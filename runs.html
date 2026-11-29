@@ -1,0 +1,436 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Runs and models — MH370 Model Atlas</title><meta name="description" content="Part of the MH370 Model Atlas: an independent, physics-based reconstruction of the final flight of 9M-MRO from Inmarsat satellite measurements, aircraft performance and ocean transport."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css?v=atlas-20261129"><script src="common.js?v=atlas-20261129"></script></head><body><div class="wrap"><nav id="nav"></nav><p class="ix-eyebrow">Research register · Reviewed 29 November 2026</p>
+<h1>Runs and models</h1>
+<p class="lead">Find the question an experiment asked, the flight or debris family it tested, and what its saved result establishes.</p>
+<p>A completed run can return no candidate. A flight can meet cruise criteria without an eligible terminal response. A numerical repeat can agree while a physical assumption remains uncertain. This register keeps execution, numerical checks and measurement criteria separate.</p>
+<p>Start with the <a href="statements.html#t1">current synthesis</a>, inspect <a href="evidence.html">reports and result folders</a>, or read the <a href="#status-guide">status guide</a>. Dates identify the original studies; this register does not imply that any stopped computation has restarted.</p>
+<div class="note">Counts name different objects: starting arrivals, configurations, trial flights, distinct accepted histories and terminal responses. The 90-flight terminal study and the later 130-flight test overlap. Related records and repeated responses must not be added as independent evidence.</div>
+<form class="research-filters" data-research-filters role="search" aria-label="Filter runs">
+<label>Search runs<input type="search" name="query" placeholder="Run name, model, result or keyword" autocomplete="off"></label>
+<label>Show<select name="category"><option value="">All sections</option><option value="Flight arrivals">Flight arrivals</option><option value="Cruise flights">Cruise flights</option><option value="Final transmissions">Final transmissions</option><option value="Measurement checks">Measurement checks</option><option value="Separate flight model family">Separate flight model family</option><option value="Stopped or replaced work">Stopped or replaced work</option><option value="Coverage and reachability">Coverage and reachability</option><option value="Earlier flight families">Earlier flight families</option><option value="Saved-output analyses">Saved-output analyses</option><option value="Drift">Drift</option><option value="Drift diagnostics">Drift diagnostics</option><option value="Earlier experiments">Earlier experiments</option></select></label>
+<button type="reset">Clear filters</button><p class="filter-count" role="status" aria-live="polite" data-filter-count></p>
+</form><p class="note" data-filter-empty hidden>No records match these filters. Clear the filters to see all records.</p>
+<article class="card research-entry" id="alt-starts" data-research-entry data-category="Flight arrivals">
+<p class="entry-kicker">Flight arrivals · <span class="record-label">Completed within scope</span></p>
+<h2>Alternative starting histories to 19:41</h2><p><b>Question.</b> Can different saved early-flight histories reach the 19:41 ring?</p>
+<p><b>Population.</b> 54 selected parents from 13 starting states; 2,646 base and 751 refinement histories.</p><p><b>Recorded outcome.</b> 158 parent-and-speed timing matches; 108 arrivals meet both 19:41 measurements. Mach 0.84 examples can be model-supported while missing the frequency band.</p>
+<details><summary>Model, criteria, checks and sources</summary><dl class="record-fields">
+<dt>Run identity</dt><dd>ALT_STARTS_TO_1941</dd>
+<dt>What varied</dt><dd>Parent history, incoming speed, Mach 0.75 or Mach 0.84, and solved course; level held after the specified intervention.</dd>
+<dt>Execution</dt><dd>Completed through 19:41 only.</dd>
+<dt>Numerical checks</dt><dd>Prefix audit covers all 3,397 records: 2,213 use recorded legacy evidence and 1,184 direct repaired-runner evidence. All 158 timing-matched records have direct evidence.</dd>
+<dt>Criteria used</dt><dd>Supported aircraft state; early checks retained; 19:41 timing within 1 microsecond and frequency within 7 Hz.</dd>
+<dt>Interpretation limit</dt><dd>Admission stage only; no later flight computed here. A thrust or weather-domain stop has a different meaning from a measurement mismatch.</dd>
+<dt>Evidence</dt><dd class="source-links"><a href="https://github.com/floydclaptonblues/MH370-Ocean-GLORYS-Data/blob/8b982ed8e0989c5a40b752e04dc8861244e3d3a3/reports/diagnostic/ALT_STARTS_TO_1941/FINDINGS.md">Pinned source report · repository access may be required</a> · <a href="flight-lab.html">Flight Lab</a></dd>
+<dt>Later or related work</dt><dd><a href="#cruise-108">108-arrival cruise-level campaign</a> · <a href="#solved-course">Solved-course 19:41 crossing</a></dd>
+</dl></details></article>
+<article class="card research-entry" id="cruise-108" data-research-entry data-category="Cruise flights">
+<p class="entry-kicker">Cruise flights · <span class="record-label">Completed within scope</span></p>
+<h2>108-arrival cruise-level campaign</h2><p><b>Question.</b> Which tested cruise levels and turns can connect the later timing rings while retaining fuel?</p>
+<p><b>Population.</b> 108 arrivals; 424 configurations; 848 directional searches; 266 distinct accepted flights.</p><p><b>Recorded outcome.</b> 208 configurations contain an accepted flight; 216 have none within the completed bounded search. 266 distinct flights, 267 directional solution records.</p>
+<details><summary>Model, criteria, checks and sources</summary><dl class="record-fields">
+<dt>Run identity</dt><dd>CRUISE_LEVEL_PRODUCTION_108</dd>
+<dt>What varied</dt><dd>Incoming level or eligible cruise levels at 300, 275 or 250 hPa, at each arrival’s own Mach; both first-turn directions and a later fitted turn.</dd>
+<dt>Execution</dt><dd>All 424 configurations and 848 searches completed.</dd>
+<dt>Numerical checks</dt><dd>218 selected-flight numerical checks resolved; these do not repeat every trial or unsuccessful search.</dd>
+<dt>Criteria used</dt><dd>Aircraft support and fuel through 00:11; timing within 43 microseconds at 20:41, 21:41 and 00:11. Later frequency is a diagnostic. 22:41 was not used for selection.</dd>
+<dt>Interpretation limit</dt><dd>Tested levels are discrete. Acceptance is cruise-stage acceptance and does not itself establish compatibility with the final transmissions.</dd>
+<dt>Evidence</dt><dd class="source-links"><a href="https://github.com/floydclaptonblues/MH370-Ocean-GLORYS-Data/blob/24655869cf3fe2452615157cf59c1ed3f28c3677/reports/diagnostic/CRUISE_LEVEL_PRODUCTION_108/FINDINGS.md">Pinned source report · repository access may be required</a> · <a href="flight-lab.html#cruise-production-108">Flight Lab · CRUISE-PRODUCTION-108</a> · <a href="data/cruise-production-108/source_manifest.json">source manifest.json</a> · <a href="evidence.html#cruise_production_108_report">Drive reports and full results · access labelled</a></dd>
+<dt>Later or related work</dt><dd><a href="#terminal-266">Terminal responses of the 108-arrival catalogue</a> · <a href="#check-266">22:41 comparison of 266 cruise flights</a> · <a href="#continuation-74">Two-turn continuation of 74 arrivals</a> · <a href="#lrc-pilot">Long-range cruise with climbs</a></dd>
+</dl></details></article>
+<article class="card research-entry" id="terminal-266" data-research-entry data-category="Final transmissions">
+<p class="entry-kicker">Final transmissions · <span class="record-label">Completed within scope</span></p>
+<h2>Terminal responses of the 108-arrival catalogue</h2><p><b>Question.</b> Can a declared fuel-exhaustion response reproduce the final pair of transmissions?</p>
+<p><b>Population.</b> 90 of 266 accepted cruise flights; 138 sampled responses per flight; 12,420 responses.</p><p><b>Recorded outcome.</b> 1,375 responses continued; 7,959 stopped at model-speed support limits; 3,086 reached the pair but met no frequency treatment. No continued path reaches the sea surface.</p>
+<details><summary>Model, criteria, checks and sources</summary><dl class="record-fields">
+<dt>Run identity</dt><dd>Terminal responses of the 108-arrival catalogue</dd>
+<dt>What varied</dt><dd>Response onset from 60 seconds before to 8 seconds after 00:19:29; bank left or right by 60 degrees and lift reduced to half over 10 seconds; later continuation choices.</dd>
+<dt>Execution</dt><dd>Completed 16–17 November; accepted with one permanent provenance exception.</dd>
+<dt>Numerical checks</dt><dd>Separate recorded validation; one response was recomputed after loss of its first stored result, so equivalence to that lost result cannot be established.</dd>
+<dt>Criteria used</dt><dd>Supported to 00:19:37 and compatible under at least one of four terminal frequency treatments. Final timing reported separately. 22:41 excluded.</dd>
+<dt>Interpretation limit</dt><dd>The other 176 cruise flights have later or no recorded fuel exhaustion and are outside this response construction; that is not a global rejection. Last supported airborne states are not impact coordinates.</dd>
+<dt>Evidence</dt><dd class="source-links"><a href="terminal.html">Terminal responses</a> · <a href="data/terminal-responses-266/source_manifest.json">source manifest.json</a></dd>
+<dt>Later or related work</dt><dd><a href="#combined-overlay">Combined terminal catalogue and searched-seabed overlay</a></dd>
+</dl></details></article>
+<article class="card research-entry" id="check-266" data-research-entry data-category="Measurement checks">
+<p class="entry-kicker">Measurement checks · <span class="record-label">Completed within scope</span></p>
+<h2>22:41 comparison of 266 cruise flights</h2><p><b>Question.</b> How do accepted cruise histories compare with the timing withheld from their fit?</p>
+<p><b>Population.</b> All 266 distinct cruise histories, at full and half integration steps.</p><p><b>Recorded outcome.</b> 215 within timing band; 51 outside; 266 within frequency diagnostic band. All 90 parent flights of the terminal-response study meet timing.</p>
+<details><summary>Model, criteria, checks and sources</summary><dl class="record-fields">
+<dt>Run identity</dt><dd>CHECK_2241_CRUISE_266</dd>
+<dt>What varied</dt><dd>Integration step only; saved commands unchanged.</dd>
+<dt>Execution</dt><dd>Completed 18 November 2026; predictions sealed before comparison.</dd>
+<dt>Numerical checks</dt><dd>No classification changed across the two steps; 0 missing comparison pairs.</dd>
+<dt>Criteria used</dt><dd>Timing within 43 microseconds; frequency diagnostic within 7 Hz. Withheld-measurement consistency check with disclosed prior exposure; no refit or removal.</dd>
+<dt>Interpretation limit</dt><dd>A consistency check along a fitted leg; not independent confirmation or a location. Fixed outside-band labels remain even for small excesses.</dd>
+<dt>Evidence</dt><dd class="source-links"><a href="check2241.html">22:41 comparison</a> · <a href="data/check-2241-266/source_manifest.json">source manifest.json</a></dd>
+<dt>Later or related work</dt><dd><a href="#check-89">22:41 comparison of 89 continuation flights</a></dd>
+</dl></details></article>
+<article class="card research-entry" id="lrc-pilot" data-research-entry data-category="Cruise flights">
+<p class="entry-kicker">Cruise flights · <span class="record-label">Completed within scope</span></p>
+<h2>Long-range cruise with climbs</h2><p><b>Question.</b> Does speed and altitude responding to falling aircraft weight add acceptable cruise histories?</p>
+<p><b>Population.</b> 6 imposed arrival states × 4 schedules × 2 first-turn sides = 48 searches; 42 retained records representing 41 distinct recipes.</p><p><b>Recorded outcome.</b> 10 sides return accepted flights; 18 exhaust fuel before 00:11; 20 have no starting point. There are 32 retained LRC records and 10 fixed-Mach controls. Climbing schedules add flights for arrivals 1, 3 and 5.</p>
+<details><summary>Model, criteria, checks and sources</summary><dl class="record-fields">
+<dt>Run identity</dt><dd>LRC_CRUISE_CLIMB_PILOT</dd>
+<dt>What varied</dt><dd>Fixed-Mach control, LRC at unchanged level, LRC step climb, LRC continuous climb; first and second turns.</dd>
+<dt>Execution</dt><dd>Completed 22 November 2026 at frozen revision e80252c47000.</dd>
+<dt>Numerical checks</dt><dd>10 selected-side half-step repeats pass; 18 LRC schedule iterations converge. G6 is advisory, not demonstrated for LRC starts, and does not veto acceptance.</dd>
+<dt>Criteria used</dt><dd>Supported throughout with timing within 43 microseconds at 20:41, 21:41, 00:11; LRC command consistency required; 22:41 not selected.</dd>
+<dt>Interpretation limit</dt><dd>The later 40-flight LRC population in the combined analysis is a different accounting from this pilot’s 42 retained comparison records. Do not interchange those denominators.</dd>
+<dt>Evidence</dt><dd class="source-links"><a href="lrc-cruise-climb.html">LRC pilot and comparison</a> · <a href="data/lrc-cruise-climb-pilot/source_manifest.json">source manifest.json</a></dd>
+<dt>Later or related work</dt><dd><a href="#lrc-check">LRC 22:41 and 23:14 comparison</a> · <a href="#tier2-terminal">Final-transmission test of the 130-flight second group</a> · <a href="#combined-overlay">Combined terminal catalogue and searched-seabed overlay</a></dd>
+</dl></details></article>
+<article class="card research-entry" id="lrc-check" data-research-entry data-category="Measurement checks">
+<p class="entry-kicker">Measurement checks · <span class="record-label">Completed within scope</span></p>
+<h2>LRC 22:41 and 23:14 comparison</h2><p><b>Question.</b> Do the retained LRC pilot histories agree with later diagnostic contacts?</p>
+<p><b>Population.</b> 42 retained pilot records; 41 distinct recipes.</p><p><b>Recorded outcome.</b> 38 of 41 distinct recipes meet 22:41 timing; 38 of 42 retained records do. All 42 records meet 22:41 frequency. No offset-independent preference from 23:14.</p>
+<details><summary>Model, criteria, checks and sources</summary><dl class="record-fields">
+<dt>Run identity</dt><dd>LRC 22:41 and 23:14 comparison</dd>
+<dt>What varied</dt><dd>Full/half-step repeats; no fitted commands changed.</dd>
+<dt>Execution</dt><dd>Completed 22 November 2026; later result linked from the pilot.</dd>
+<dt>Numerical checks</dt><dd>41 replay pairs sealed before comparison; tables reproduce byte for byte under reviewed comparison code.</dd>
+<dt>Criteria used</dt><dd>22:41 timing within 43 microseconds and frequency within 7 Hz as a diagnostic. The 23:14 voice frequency is descriptive because the channel offset is unknown.</dd>
+<dt>Interpretation limit</dt><dd>Disclosed prior exposure. This comparison does not itself test the final transmissions or impact.</dd>
+<dt>Evidence</dt><dd class="source-links"><a href="lrc-cruise-climb.html#satellite-assessment">LRC pilot and comparison · SATELLITE-ASSESSMENT</a> · <a href="data/lrc-cruise-climb-assessment/source_manifest.json">source manifest.json</a></dd>
+<dt>Later or related work</dt><dd><a href="#tier2-terminal">Final-transmission test of the 130-flight second group</a></dd>
+</dl></details></article>
+<article class="card research-entry" id="task042-mach" data-research-entry data-category="Separate flight model family">
+<p class="entry-kicker">Separate flight model family · <span class="record-label">Completed within scope</span></p>
+<h2>TASK042 starting-Mach 0.80–0.84 experiment</h2><p><b>Question.</b> What supported samples can the historical TASK042 family retain at five starting Mach values?</p>
+<p><b>Population.</b> 5 starting Mach values × 2 historical origins; 547 flight calculations; 10 selected samples.</p><p><b>Recorded outcome.</b> Ten numerically repeatable samples retained. Saved-trial fuel-buffer sensitivity favours a different sampled Mach after imposing a 2-second buffer.</p>
+<details><summary>Model, criteria, checks and sources</summary><dl class="record-fields">
+<dt>Run identity</dt><dd>TASK042</dd>
+<dt>What varied</dt><dd>Starting latitude, bearing and constant pressure; fixed initial Mach plateau with the inherited late reduction of 0.01 Mach.</dd>
+<dt>Execution</dt><dd>Bounded experiment completed 21 November; 7 local searches reached their caps.</dd>
+<dt>Numerical checks</dt><dd>All 10 samples pass 20 adjacent-step comparisons at 15, 7.5 and 3.75 seconds.</dd>
+<dt>Criteria used</dt><dd>Model support and imposed engine-fuel-loss window 00:16:29–00:17:59. No statistical satellite-fit acceptance threshold.</dd>
+<dt>Interpretation limit</dt><dd>Assumed fuel and mass at 19:41; no connected ancestry from radar to 19:41. These samples do not reinstate earlier withdrawn absolute-fit conclusions.</dd>
+<dt>Evidence</dt><dd class="source-links"><a href="mach080-084.html">Starting-Mach study</a> · <a href="data/task042-mach080-084/source_manifest.json">source manifest.json</a></dd>
+<dt>Later or related work</dt><dd>No single successor is assigned; use the linked evidence and current synthesis.</dd>
+</dl></details></article>
+<article class="card research-entry" id="arc1-free-turn" data-research-entry data-category="Stopped or replaced work">
+<p class="entry-kicker">Stopped or replaced work · <span class="record-label">Stopped before production</span></p>
+<h2>Free-turn 809-parent continuation attempt</h2><p><b>Question.</b> Carry every accepted 18:40 starting state to 19:41 with final turn free.</p>
+<p><b>Population.</b> 809 parents; 25,888 planned base flights; 54 reproduction controls.</p><p><b>Recorded outcome.</b> No scientific result for the intended production population.</p>
+<details><summary>Model, criteria, checks and sources</summary><dl class="record-fields">
+<dt>Run identity</dt><dd>Free-turn 809-parent continuation attempt</dd>
+<dt>What varied</dt><dd>Final turn and speed from the saved early histories.</dd>
+<dt>Execution</dt><dd>Operationally abandoned at reproduction qualification; no production flight.</dd>
+<dt>Numerical checks</dt><dd>Final attempt replayed 21 controls with unchanged decisions but exceeded mis-scaled numerical tolerances; rule amendments disclosed.</dd>
+<dt>Criteria used</dt><dd>Qualification was a replay check, not a comparison with satellite measurements.</dd>
+<dt>Interpretation limit</dt><dd>The stop does not invalidate the starting arrivals or flight model. The source packet is private. Final handoff SHA-256: 4a024db0300f9b9c6a34b347a160c3b1a963cf279db394a5032189abf1ceba01.</dd>
+<dt>Evidence</dt><dd class="source-links"><a href="archive.html">Archive of attempts</a> · <a href="evidence.html#arc1_historical">Drive reports and full results · access labelled</a></dd>
+<dt>Later or related work</dt><dd><a href="#solved-course">Solved-course 19:41 crossing</a></dd>
+</dl></details></article>
+<article class="card research-entry" id="coarse-grid" data-research-entry data-category="Stopped or replaced work">
+<p class="entry-kicker">Stopped or replaced work · <span class="record-label">Stopped: search design inadequate</span></p>
+<h2>Fixed-course deterministic grid</h2><p><b>Question.</b> Sample starting states, turn times, speeds and courses across a broad grid.</p>
+<p><b>Population.</b> 4,206 settled cells of 1,115,784 planned.</p><p><b>Recorded outcome.</b> In the inspected early subset, 1 of 1,546 cells at 19:41 was accepted and 0 of 2,292 later cells were accepted. The coarse sampling could not answer the intended question.</p>
+<details><summary>Model, criteria, checks and sources</summary><dl class="record-fields">
+<dt>Run identity</dt><dd>MH370_3D_GRID_20261123</dd>
+<dt>What varied</dt><dd>Fixed discrete course cells plus starting conditions.</dd>
+<dt>Execution</dt><dd>Stopped as mis-designed; partial results preserved.</dd>
+<dt>Numerical checks</dt><dd>The course spacing stepped over narrow timing bands. This is a search-design failure, not a scientific rejection of the flight family.</dd>
+<dt>Criteria used</dt><dd>19:41 timing 1 microsecond; later timing 43 microseconds.</dd>
+<dt>Interpretation limit</dt><dd>Superseded by solving course to the ring. Do not interpret the low yield as evidence that the aircraft could not fly the family.</dd>
+<dt>Evidence</dt><dd class="source-links"><a href="archive.html">Archive of attempts</a> · <a href="crossing-and-endings.html#crossing">Crossing and endings · CROSSING</a> · <a href="evidence.html#older_grid">Drive reports and full results · access labelled</a></dd>
+<dt>Later or related work</dt><dd><a href="#solved-course">Solved-course 19:41 crossing</a></dd>
+</dl></details></article>
+<article class="card research-entry" id="solved-course" data-research-entry data-category="Flight arrivals">
+<p class="entry-kicker">Flight arrivals · <span class="record-label">Completed within scope</span></p>
+<h2>Solved-course 19:41 crossing</h2><p><b>Question.</b> Where can accepted early histories meet 19:41 when course is solved rather than stepped?</p>
+<p><b>Population.</b> 102 of 809 parents spanning 13 families; 765 accepted records; 700 distinct arrivals.</p><p><b>Recorded outcome.</b> All 700 distinct arrivals lie between 2.10°S and 1.27°N at 19:41; the longitude range 93.49–93.75°E follows the ring geometry.</p>
+<details><summary>Model, criteria, checks and sources</summary><dl class="record-fields">
+<dt>Run identity</dt><dd>MH370_SOLVED_COURSE_GRID_20261124</dd>
+<dt>What varied</dt><dd>Turn at 18:40:12, 19:00, 19:20 or no further turn; Mach 0.62, 0.67, 0.72, 0.78, 0.84; own incoming level; course solved.</dd>
+<dt>Execution</dt><dd>102-parent declared sample completed. Remaining 707 parents and other turn times not computed in this stage.</dd>
+<dt>Numerical checks</dt><dd>Four saved flights replayed before production with same decisions.</dd>
+<dt>Criteria used</dt><dd>Aircraft support plus 19:41 timing 1 microsecond and frequency 7 Hz. Dedup tolerances listed in crossing page.</dd>
+<dt>Interpretation limit</dt><dd>Accepted arrival is not a complete accepted flight. Related starts are not independent confirmations.</dd>
+<dt>Evidence</dt><dd class="source-links"><a href="crossing-and-endings.html#crossing">Crossing and endings · CROSSING</a> · <a href="evidence.html#solved_course">Drive reports and full results · access labelled</a></dd>
+<dt>Later or related work</dt><dd><a href="#continuation-74">Two-turn continuation of 74 arrivals</a> · <a href="#single-course">Single-course search after 19:41</a></dd>
+</dl></details></article>
+<article class="card research-entry" id="continuation-74" data-research-entry data-category="Cruise flights">
+<p class="entry-kicker">Cruise flights · <span class="record-label">Completed within scope</span></p>
+<h2>Two-turn continuation of 74 arrivals</h2><p><b>Question.</b> Can a fixed subset of newly solved arrivals connect to the later rings with the established two-turn family?</p>
+<p><b>Population.</b> 74 arrivals and 280 configurations; 65 configurations from 38 parents yield 89 distinct accepted cruise flights. Of those flights, 32 yield 505 compatible terminal responses; 57 are outside terminal eligibility.</p><p><b>Recorded outcome.</b> 89 accepted cruise flights, of which 32 yield 505 compatible terminal responses. The 57 flights outside terminal eligibility include 12 Mach 0.62 flights that retain fuel after the final transmissions. Added states span 31.2–37.0°S at 00:19:37 and fill 34.2–34.9°S.</p>
+<details><summary>Model, criteria, checks and sources</summary><dl class="record-fields">
+<dt>Run identity</dt><dd>CONTINUATION_74_TWO_TURN</dd>
+<dt>What varied</dt><dd>Established cruise-level/two-turn search on new arrivals.</dd>
+<dt>Execution</dt><dd>Completed 27 November 2026.</dd>
+<dt>Numerical checks</dt><dd>The initial package had blank numerical_check fields. The later 89-flight full/half-step comparison supplies separately documented checks; it does not overwrite the original record.</dd>
+<dt>Criteria used</dt><dd>Existing cruise timing, performance and fuel criteria; final transmissions under the existing paired rule. 22:41 was compared later.</dd>
+<dt>Interpretation limit</dt><dd>505 later terminal states have not been included in the published 221-flight coverage overlay.</dd>
+<dt>Evidence</dt><dd class="source-links"><a href="statements.html#b2">Statements and scope · B2</a> · <a href="statements.html#b10">Statements and scope · B10</a> · <a href="https://drive.google.com/drive/folders/1ANejAh0l8oNF7269-DrFJMaPueBO33Bn">Drive source · access required</a> · <a href="https://drive.google.com/file/d/1IU7cAXNXrqZaadaVxTKAZKyDDiAmeEkv/view?usp=drivesdk">Drive source · access required</a> · <a href="evidence.html#continuation_74">Drive reports and full results · access labelled</a></dd>
+<dt>Later or related work</dt><dd><a href="#check-89">22:41 comparison of 89 continuation flights</a> · <a href="#combined-overlay">Combined terminal catalogue and searched-seabed overlay</a></dd>
+</dl></details></article>
+<article class="card research-entry" id="check-89" data-research-entry data-category="Measurement checks">
+<p class="entry-kicker">Measurement checks · <span class="record-label">Completed within scope</span></p>
+<h2>22:41 comparison of 89 continuation flights</h2><p><b>Question.</b> Complete the two-step numerical and 22:41 consistency comparison for the continuation population.</p>
+<p><b>Population.</b> 89 distinct accepted continuation flights; prior single-step comparisons retained.</p><p><b>Recorded outcome.</b> 66 inside the timing band and 23 outside. Together with the 266 earlier flights: 281 of 355 inside and 74 outside, including 56 outside by at most 5 microseconds.</p>
+<details><summary>Model, criteria, checks and sources</summary><dl class="record-fields">
+<dt>Run identity</dt><dd>22:41 comparison of 89 continuation flights</dd>
+<dt>What varied</dt><dd>Full and half integration step from stored commands; no refit.</dd>
+<dt>Execution</dt><dd>Completed 28 November 2026.</dd>
+<dt>Numerical checks</dt><dd>Two steps compared; full-step results reproduce the prior comparison. The published combined 355-flight summary gives a largest 22:41 timing step difference below 0.001 microseconds.</dd>
+<dt>Criteria used</dt><dd>Same 43 microsecond timing band, 7 Hz frequency diagnostic and CHECK_2241_CRUISE_266 protocol; disclosed prior exposure.</dd>
+<dt>Interpretation limit</dt><dd>Earlier full-step exposure is disclosed; all flights retained. Numerical repeatability does not measure physical uncertainty.</dd>
+<dt>Evidence</dt><dd class="source-links"><a href="check2241.html">22:41 comparison</a> · <a href="statements.html#b10">Statements and scope · B10</a></dd>
+<dt>Later or related work</dt><dd>No single successor is assigned; use the linked evidence and current synthesis.</dd>
+</dl></details></article>
+<article class="card research-entry" id="tier2-terminal" data-research-entry data-category="Final transmissions">
+<p class="entry-kicker">Final transmissions · <span class="record-label">Completed within scope</span></p>
+<h2>Final-transmission test of the 130-flight second group</h2><p><b>Question.</b> Do the cruise-level and LRC flights in the fuel window also fit the final pair?</p>
+<p><b>Population.</b> 90 cruise-level and 40 LRC flights; 16,284 computed responses.</p><p><b>Recorded outcome.</b> All 130 flights have at least one compatible response; 1,823 compatible states.</p>
+<details><summary>Model, criteria, checks and sources</summary><dl class="record-fields">
+<dt>Run identity</dt><dd>Final-transmission test of the 130-flight second group</dd>
+<dt>What varied</dt><dd>The established terminal response map; stored cruise commands preserved.</dd>
+<dt>Execution</dt><dd>Completed 24 November 2026.</dd>
+<dt>Numerical checks</dt><dd>Every re-flown flight reproduces timing/fuel decisions; known campaign control reproduces all 138 compatibility decisions.</dd>
+<dt>Criteria used</dt><dd>Unchanged end-of-flight paired compatibility rule; all source cruise criteria preserved.</dd>
+<dt>Interpretation limit</dt><dd>Final states remain airborne. This 130-flight map includes the 90 cruise-level flights and 40 LRC flights; it must not be added to the separate earlier 90-flight terminal study as if the populations were disjoint. Package SHA-256: fd1bf657735ff5c6a51852dd293b008e60e4411832b715f083e3b6288b5567a7.</dd>
+<dt>Evidence</dt><dd class="source-links"><a href="crossing-and-endings.html#endings">Crossing and endings · ENDINGS</a> · <a href="data/combined-endings/REPORT.md">REPORT.md</a> · <a href="data/combined-endings/METHOD.md">METHOD.md</a> · <a href="evidence.html#tier2_final_transmissions">Drive reports and full results · access labelled</a></dd>
+<dt>Later or related work</dt><dd><a href="#combined-overlay">Combined terminal catalogue and searched-seabed overlay</a></dd>
+</dl></details></article>
+<article class="card research-entry" id="combined-overlay" data-research-entry data-category="Coverage and reachability">
+<p class="entry-kicker">Coverage and reachability · <span class="record-label">Completed within scope</span></p>
+<h2>Combined terminal catalogue and searched-seabed overlay</h2><p><b>Question.</b> How do the stored compatible terminal states and assumed reachable areas overlap search coverage?</p>
+<p><b>Population.</b> 221 flights and 3,245 states: 91 earlier flights with 1,422 states, plus the 130-flight second group with 1,823 states.</p><p><b>Recorded outcome.</b> The continued-descent area is 43,279 km²: 17,245 documented, 25,956 reported but unverified, and 78 outside both. The assumed glide within 45 degrees of track leaves 111,595 km² outside both.</p>
+<details><summary>Model, criteria, checks and sources</summary><dl class="record-fields">
+<dt>Run identity</dt><dd>COMBINED_SURVIVORS_SEARCHED_SEABED</dd>
+<dt>What varied</dt><dd>Continued descent; glide ratio 17 in still air; any direction, forward half, or within 45 degrees of the saved track.</dd>
+<dt>Execution</dt><dd>Published overlay completed 24 November 2026; the later 505 states have not been overlaid.</dd>
+<dt>Numerical checks</dt><dd>Geometry and source-count checks caught dropped polygons and fuel-time parsing errors before publication.</dd>
+<dt>Criteria used</dt><dd>Imports source-run acceptance. Documented sonar geometry is kept separate from the reported 2018 band. 22:41 is not a selection criterion.</dd>
+<dt>Interpretation limit</dt><dd>Coverage is not detection. The reported 2018 band has no held geometry; 2025–26 coverage is absent. The 298 northern-closing states are absent from the explicitly enumerated source sets and remain unreconciled.</dd>
+<dt>Evidence</dt><dd class="source-links"><a href="crossing-and-endings.html#coverage">Crossing and endings · COVERAGE</a> · <a href="data/combined-endings/METHOD.md">METHOD.md</a> · <a href="data/combined-endings/REPORT.md">REPORT.md</a></dd>
+<dt>Later or related work</dt><dd>No single successor is assigned; use the linked evidence and current synthesis.</dd>
+</dl></details></article>
+<article class="card research-entry" id="north-closing" data-research-entry data-category="Earlier flight families">
+<p class="entry-kicker">Earlier flight families · <span class="record-label">Completed within scope</span></p>
+<h2>Northern-closing lower-speed family</h2><p><b>Question.</b> Does the lower-speed fuel-exhaustion response family continue north when second-turn range is widened?</p>
+<p><b>Population.</b> 25 configurations on one descending arrival; 194 returned flights; 2,310 terminal responses; 298 compatible in 11 configurations.</p><p><b>Recorded outcome.</b> Compatible down to target Mach 0.610. Cases at 0.605–0.590 retain fuel after the final pair. The northern state is 28.9531°S, 99.1357°E at 00:19:37, about 7,611 m above the surface.</p>
+<details><summary>Model, criteria, checks and sources</summary><dl class="record-fields">
+<dt>Run identity</dt><dd>POST1941_NORTHERN_CLOSING_WIDE</dd>
+<dt>What varied</dt><dd>Target Mach 0.625–0.590; climb start including the latest possible climb and no climb; second course-change range 0–32 degrees; fuel multiplier 1.000.</dd>
+<dt>Execution</dt><dd>Declared 25-case grid completed 13 November under disclosed amendments.</dd>
+<dt>Numerical checks</dt><dd>Northern extreme passes the half-step comparison at 0.47 m and 0.029 Hz; the nearby response without warm-up passes at 0.40 m and 0.045 Hz. The southern witness remains unresolved at the 1 m criterion. Only the extremes and nearby responses were repeated.</dd>
+<dt>Criteria used</dt><dd>Inherited cruise timing and performance criteria; realised Mach floor 0.55; fuel exhaustion before the final transmissions; four terminal frequency treatments. 22:41 was unread.</dd>
+<dt>Interpretation limit</dt><dd>Separate unreconciled family, not included in combined catalogue. Completed grid is not a universal northern boundary; no impact computation. Stopping-rule amendment is disclosed but changed no acceptance rule.</dd>
+<dt>Evidence</dt><dd class="source-links"><a href="https://github.com/floydclaptonblues/MH370-Ocean-GLORYS-Data/blob/2f6bcbbf351611e673e62d72c4996e7865331506/reports/diagnostic/POST1941_NORTHERN_CLOSING_WIDE/FINDINGS_NORTHERN_CLOSING.md">Pinned source report · repository access may be required</a></dd>
+<dt>Later or related work</dt><dd><a href="#combined-overlay">Combined terminal catalogue and searched-seabed overlay</a></dd>
+</dl></details></article>
+<article class="card research-entry" id="single-course" data-research-entry data-category="Stopped or replaced work">
+<p class="entry-kicker">Stopped or replaced work · <span class="record-label">Stopped / incomplete</span></p>
+<h2>Single-course search after 19:41</h2><p><b>Question.</b> Can one great-circle course connect the later timing rings without the fitted later turns?</p>
+<p><b>Population.</b> 874 arrivals; 4,999 declared cases; 239 settled and 4,760 unreached.</p><p><b>Recorded outcome.</b> No accepted flight among 239 settled cases. Among the first 120, the closest timing miss was 59 microseconds and fuel was exhausted before 00:11.</p>
+<details><summary>Model, criteria, checks and sources</summary><dl class="record-fields">
+<dt>Run identity</dt><dd>Single-course search after 19:41</dd>
+<dt>What varied</dt><dd>Solved common course at each arrival’s Mach and eligible cruise levels, preserving its incoming state.</dd>
+<dt>Execution</dt><dd>Stopped at user request; incomplete.</dd>
+<dt>Numerical checks</dt><dd>Retain qualification/reproduction and settled-case records; no claim of numerical checks over uncomputed cases.</dd>
+<dt>Criteria used</dt><dd>Existing 43-microsecond timing band, frequency diagnostic and fuel rules; no selection against 22:41.</dd>
+<dt>Interpretation limit</dt><dd>Does not establish that all single-course flights fail or that later turns were necessary. Distinct from the earlier mis-designed coarse grid.</dd>
+<dt>Evidence</dt><dd class="source-links"><a href="statements.html#d1">Statements and scope · D1</a> · <a href="evidence.html#closing_runs">Drive reports and full results · access labelled</a></dd>
+<dt>Later or related work</dt><dd>No single successor is assigned; use the linked evidence and current synthesis.</dd>
+</dl></details></article>
+<article class="card research-entry" id="broad-sweep" data-research-entry data-category="Stopped or replaced work">
+<p class="entry-kicker">Stopped or replaced work · <span class="record-label">Not run</span></p>
+<h2>Broad 18:40-to-arc 7 sweep</h2><p><b>Question.</b> Explore the full declared set of early turns and later continuations.</p>
+<p><b>Population.</b> 809 saved 18:40 parents; 931,968 planned first-stage cases.</p><p><b>Recorded outcome.</b> No result. The 102-parent solved-course sample addresses a narrower declared question.</p>
+<details><summary>Model, criteria, checks and sources</summary><dl class="record-fields">
+<dt>Run identity</dt><dd>Broad 18:40-to-arc 7 sweep</dd>
+<dt>What varied</dt><dd>12 turn times, 16 courses and 6 speeds, followed by later continuation.</dd>
+<dt>Execution</dt><dd>Designed; not run as the closing-run sweep.</dd>
+<dt>Numerical checks</dt><dd>No production validation/result.</dd>
+<dt>Criteria used</dt><dd>Design-only; not evidence for or against any candidate.</dd>
+<dt>Interpretation limit</dt><dd>Keep distinct from the abandoned earlier coarse grid that did produce partial cells.</dd>
+<dt>Evidence</dt><dd class="source-links"><a href="statements.html#d1">Statements and scope · D1</a> · <a href="evidence.html#closing_runs">Drive reports and full results · access labelled</a></dd>
+<dt>Later or related work</dt><dd><a href="#solved-course">Solved-course 19:41 crossing</a></dd>
+</dl></details></article>
+<article class="card research-entry" id="doppler-states" data-research-entry data-category="Saved-output analyses">
+<p class="entry-kicker">Saved-output analyses · <span class="record-label">Completed within scope</span></p>
+<h2>Saved-state Doppler relationship</h2><p><b>Question.</b> Which velocity component does each frequency residual constrain at each contact?</p>
+<p><b>Population.</b> Fit and equation sensitivities reported from 134,000 saved states; 355 accepted constant-speed flights followed across cruise contacts.</p><p><b>Recorded outcome.</b> Conditional horizontal-velocity sensitivities and vertical-motion tradeoffs; flight-by-flight residual sign patterns.</p>
+<details><summary>Model, criteria, checks and sources</summary><dl class="record-fields">
+<dt>Run identity</dt><dd>Saved-state Doppler relationship</dd>
+<dt>What varied</dt><dd>Velocity and position regressions, latitude bins and engine-equation checks; no new flight.</dd>
+<dt>Execution</dt><dd>Completed 27 November 2026; source packet in the run record.</dd>
+<dt>Numerical checks</dt><dd>Equation sensitivities checked at three positions on each arc; restricted speed/track sampling disclosed.</dd>
+<dt>Criteria used</dt><dd>Residual analysis only. 7 Hz is the project band; 22:41 was withheld from this analysis.</dd>
+<dt>Interpretation limit</dt><dd>States were selected partly using frequency. This relationship is not an independent measurement, probability, error estimate or physical location.</dd>
+<dt>Evidence</dt><dd class="source-links"><a href="statements.html#b7">Statements and scope · B7</a> · <a href="statements.html#b9">Statements and scope · B9</a></dd>
+<dt>Later or related work</dt><dd><a href="#frequency-surface">Four-contact frequency misfit surface</a></dd>
+</dl></details></article>
+<article class="card research-entry" id="frequency-surface" data-research-entry data-category="Saved-output analyses">
+<p class="entry-kicker">Saved-output analyses · <span class="record-label">Completed within scope</span></p>
+<h2>Four-contact frequency misfit surface</h2><p><b>Question.</b> Where do the saved candidate families fit four cruise frequencies most closely?</p>
+<p><b>Population.</b> 7,197 timing-matched saved flights; 355 accepted constant-speed flights; a separate 40-flight LRC comparison.</p><p><b>Recorded outcome.</b> The lowest sampled constant-speed RMS is 2.2 Hz near Mach 0.72. Two climbing LRC families give 0.7–1.1 Hz and the third climbing family 2.9–3.0 Hz.</p>
+<details><summary>Model, criteria, checks and sources</summary><dl class="record-fields">
+<dt>Run identity</dt><dd>Four-contact frequency misfit surface</dd>
+<dt>What varied</dt><dd>Grouping by latitude at 00:11, Mach and level. Constant-offset, horizontal-motion and vertical-motion explanations are reported separately.</dd>
+<dt>Execution</dt><dd>Completed 27 November 2026; LRC omission corrected 28–29 November.</dd>
+<dt>Numerical checks</dt><dd>Saved-record aggregation; no new flight or independent confirmation.</dd>
+<dt>Criteria used</dt><dd>Four-contact residual RMS. Timing and support population and frequency selection are disclosed.</dd>
+<dt>Interpretation limit</dt><dd>The position at 00:11 differs from the final-transmission position. Speed, height, turn and latitude vary together; no single region is selected across all flight families.</dd>
+<dt>Evidence</dt><dd class="source-links"><a href="statements.html#b8">Statements and scope · B8</a> · <a href="statements.html#t1">Statements and scope · T1</a></dd>
+<dt>Later or related work</dt><dd>No single successor is assigned; use the linked evidence and current synthesis.</dd>
+</dl></details></article>
+<article class="card research-entry" id="fuel-scaling" data-research-entry data-category="Saved-output analyses">
+<p class="entry-kicker">Saved-output analyses · <span class="record-label">Completed within scope</span></p>
+<h2>Saved-flight fuel-burn scaling</h2><p><b>Question.</b> How would the saved fuel-exhaustion positions shift under different burn multipliers?</p>
+<p><b>Population.</b> 356 saved flights.</p><p><b>Recorded outcome.</b> Counts and positions change substantially with the assumed burn multiplier; the published table retains each factor.</p>
+<details><summary>Model, criteria, checks and sources</summary><dl class="record-fields">
+<dt>Run identity</dt><dd>Saved-flight fuel-burn scaling</dd>
+<dt>What varied</dt><dd>Whole-flight fuel record scaled; trajectory held unchanged.</dd>
+<dt>Execution</dt><dd>Completed first-order saved-record estimate.</dd>
+<dt>Numerical checks</dt><dd>No re-flight; dynamic effect of changed mass not tested.</dd>
+<dt>Criteria used</dt><dd>Count fuel exhaustion between 00:11 and 00:19:37.</dd>
+<dt>Interpretation limit</dt><dd>Fuel-exhaustion positions are not crash sites; scaling is not a physically recomputed trajectory or adopted calibration change.</dd>
+<dt>Evidence</dt><dd class="source-links"><a href="statements.html#b11">Statements and scope · B11</a></dd>
+<dt>Later or related work</dt><dd>No single successor is assigned; use the linked evidence and current synthesis.</dd>
+</dl></details></article>
+<article class="card research-entry" id="drift-coastal" data-research-entry data-category="Drift">
+<p class="entry-kicker">Drift · <span class="record-label">Completed within scope</span></p>
+<h2>Coastal-arrival drift study</h2><p><b>Question.</b> Where do objects from arc 7 reach coast regions when coastal arrival is explicitly recorded?</p>
+<p><b>Population.</b> 420 objects per field; 14 latitudes; 4 ocean fields; one object class and release time.</p><p><b>Recorded outcome.</b> African and Madagascan counts exceed Australian counts in this run. The band at and south of 41°S is unmeasured. The original absence of Réunion arrivals for generic debris does not apply to the flaperon.</p>
+<details><summary>Model, criteria, checks and sources</summary><dl class="record-fields">
+<dt>Run identity</dt><dd>Coastal-arrival drift study</dd>
+<dt>What varied</dt><dd>Ocean reconstruction and release latitude; declared coastal-event and coastal-halo policy.</dd>
+<dt>Execution</dt><dd>Completed 21 October 2026; several original claims have been superseded or withdrawn.</dd>
+<dt>Numerical checks</dt><dd>The censoring audit identifies incomplete shoreline coverage; southern zeros are not observed failures.</dd>
+<dt>Criteria used</dt><dd>Coastal crossing or velocity failure within the 60 km coastal halo; the count classes are kept distinct.</dd>
+<dt>Interpretation limit</dt><dd>The shoreline is clipped at 130°E and Australian arrivals are undercounted. This is not a complete global shoreline comparison.</dd>
+<dt>Evidence</dt><dd class="source-links"><a href="drift4.html">Four-year drift record</a> · <a href="statements.html#c1">Statements and scope · C1</a> · <a href="archive.html">Archive of attempts</a></dd>
+<dt>Later or related work</dt><dd><a href="#drift-production">Basin-wide debris-source inversion</a> · <a href="#drift-dense">Dense arc 7 debris releases</a></dd>
+</dl></details></article>
+<article class="card research-entry" id="drift-production" data-research-entry data-category="Drift">
+<p class="entry-kicker">Drift · <span class="record-label">Completed within scope</span></p>
+<h2>Basin-wide debris-source inversion</h2><p><b>Question.</b> Which modeled release locations deliver debris to observed regions before discovery dates?</p>
+<p><b>Population.</b> 24 runs of 41,961 objects: 2,062 lattice cells plus 16 arc stretches and controls.</p><p><b>Recorded outcome.</b> Basin-wide pattern available; the sparse arc sample motivated a dense release.</p>
+<details><summary>Model, criteria, checks and sources</summary><dl class="record-fields">
+<dt>Run identity</dt><dd>MH370_DRIFT_INVERSION_20261125</dd>
+<dt>What varied</dt><dd>4 ocean fields × 3 object classes × 2 release instants; 6-hour RK2 integration step.</dd>
+<dt>Execution</dt><dd>Production completed 27 November 2026; all three scoring tiers reported complete.</dd>
+<dt>Numerical checks</dt><dd>Preflight comparison was identical; release and shoreline provenance are recorded. Twenty objects per arc stretch are insufficient for latitude discrimination.</dd>
+<dt>Criteria used</dt><dd>Arrivals by the declared region and date. Objects not followed to the bound are reported as unresolved.</dd>
+<dt>Interpretation limit</dt><dd>Counts are model frequencies, not location probabilities. The two GLORYS fields share institutional lineage.</dd>
+<dt>Evidence</dt><dd class="source-links"><a href="drift5.html">Dense arc and wave results</a> · <a href="evidence.html#drift_inversion">Drive reports and full results · access labelled</a></dd>
+<dt>Later or related work</dt><dd><a href="#drift-step">Drift time-step comparison</a> · <a href="#drift-dense">Dense arc 7 debris releases</a></dd>
+</dl></details></article>
+<article class="card research-entry" id="drift-step" data-research-entry data-category="Drift diagnostics">
+<p class="entry-kicker">Drift diagnostics · <span class="record-label">Completed within scope</span></p>
+<h2>Drift time-step comparison</h2><p><b>Question.</b> How sensitive are trajectories and aggregate outcomes to integration step?</p>
+<p><b>Population.</b> The same 41,961-object population; 6-hour control and 3-hour repeat, followed by selected dense flaperon checks at 1.5 hours.</p><p><b>Recorded outcome.</b> All pairwise orderings separated at 6 hours in the displayed flaperon comparison retain their direction at 3 hours.</p>
+<details><summary>Model, criteria, checks and sources</summary><dl class="record-fields">
+<dt>Run identity</dt><dd>Drift time-step comparison</dd>
+<dt>What varied</dt><dd>Integration step; forcing and release inputs unchanged.</dd>
+<dt>Execution</dt><dd>Completed; limits reported.</dd>
+<dt>Numerical checks</dt><dd>The 6-hour control was identical. Individual trajectories can separate greatly. The displayed regional robustness check concerns the flaperon at Réunion.</dd>
+<dt>Criteria used</dt><dd>Compare ending types, locations, arrival counts and declared intervals; no acceptance band is retuned.</dd>
+<dt>Interpretation limit</dt><dd>Failure to detect a difference does not establish numerical convergence. The flaperon check does not validate every debris class and destination.</dd>
+<dt>Evidence</dt><dd class="source-links"><a href="drift5.html#timestep">Dense arc and wave results · TIMESTEP</a> · <a href="drift2.html">Drift Diagnostics</a> · <a href="evidence.html#drift_timestep">Drive reports and full results · access labelled</a></dd>
+<dt>Later or related work</dt><dd><a href="#drift-dense">Dense arc 7 debris releases</a></dd>
+</dl></details></article>
+<article class="card research-entry" id="drift-dense" data-research-entry data-category="Drift">
+<p class="entry-kicker">Drift · <span class="record-label">Completed within scope</span></p>
+<h2>Dense arc 7 debris releases</h2><p><b>Question.</b> With more objects on each stretch, can debris arrival counts discriminate release latitude?</p>
+<p><b>Population.</b> 36 runs; 2,000 objects in each of 16 stretches from 26.6°S to 40.2°S.</p><p><b>Recorded outcome.</b> Generic-debris western arrivals usually fall off south of 33–34°S; the fall occurs farther south in GLORYS2V4. The flaperon at Réunion does not consistently separate latitudes across fields.</p>
+<details><summary>Model, criteria, checks and sources</summary><dl class="record-fields">
+<dt>Run identity</dt><dd>Dense arc 7 debris releases</dd>
+<dt>What varied</dt><dd>4 ocean fields, object response, release instant, 6-hour and 3-hour steps, and selected 1.5-hour flaperon runs.</dd>
+<dt>Execution</dt><dd>Completed 27 November 2026.</dd>
+<dt>Numerical checks</dt><dd>The original 320 arc objects reproduce their production endings in each of the 24 six-hour runs; seed 20261127.</dd>
+<dt>Criteria used</dt><dd>Regional arrival counts before the declared date; lost and censored objects reported separately for each bound.</dd>
+<dt>Interpretation limit</dt><dd>Package SHA-256: a5f1d8f4fb9e7a803c8d0601ae0633cdd75485723b9228e0214f7710bef9da20. Substantial censoring south of 38.5°S limits negative inference.</dd>
+<dt>Evidence</dt><dd class="source-links"><a href="drift5.html">Dense arc and wave results</a> · <a href="statements.html#c3">Statements and scope · C3</a> · <a href="statements.html#c5">Statements and scope · C5</a> · <a href="evidence.html#dense_arc">Drive reports and full results · access labelled</a></dd>
+<dt>Later or related work</dt><dd><a href="#wave-comparison">ERA5 wave-drift comparison</a> · <a href="#wave-drift">Dense arc 7 wave-response sensitivity</a></dd>
+</dl></details></article>
+<article class="card research-entry" id="wave-comparison" data-research-entry data-category="Drift diagnostics">
+<p class="entry-kicker">Drift diagnostics · <span class="record-label">Completed within scope</span></p>
+<h2>ERA5 wave-drift comparison</h2><p><b>Question.</b> How does direct surface wave drift compare with the 1.2 per cent wind proxy?</p>
+<p><b>Population.</b> 16 fixed arc positions; 2014–2017 record; no objects released.</p><p><b>Recorded outcome.</b> Surface wave drift is 1.3–1.75 times the proxy at the sampled arc positions, typically rotated north and east.</p>
+<details><summary>Model, criteria, checks and sources</summary><dl class="record-fields">
+<dt>Run identity</dt><dd>MH370_STOKES_COMPARISON_20261127</dd>
+<dt>What varied</dt><dd>Hourly Stokes vectors against the wind proxy: size, direction and time aggregation.</dd>
+<dt>Execution</dt><dd>Completed 27–28 November 2026.</dd>
+<dt>Numerical checks</dt><dd>Input and comparison package hashes recorded.</dd>
+<dt>Criteria used</dt><dd>Descriptive field comparison, not a trajectory fit.</dd>
+<dt>Interpretation limit</dt><dd>Summed differences at fixed positions are not paths; surface drift is an upper case for partly submerged objects.</dd>
+<dt>Evidence</dt><dd class="source-links"><a href="drift5.html#waves">Dense arc and wave results · WAVES</a> · <a href="evidence.html#stokes_comparison">Drive reports and full results · access labelled</a></dd>
+<dt>Later or related work</dt><dd><a href="#wave-drift">Dense arc 7 wave-response sensitivity</a></dd>
+</dl></details></article>
+<article class="card research-entry" id="wave-drift" data-research-entry data-category="Drift">
+<p class="entry-kicker">Drift · <span class="record-label">Completed within scope</span></p>
+<h2>Dense arc 7 wave-response sensitivity</h2><p><b>Question.</b> Do arrival patterns persist when wave drift replaces the wind term?</p>
+<p><b>Population.</b> 24 runs; 2,000 objects per arc stretch.</p><p><b>Recorded outcome.</b> Northern Mauritius counts exceed southern counts in the displayed cases. The ratio varies by treatment, including about 1.8 for half-strength GLORYS2V4.</p>
+<details><summary>Model, criteria, checks and sources</summary><dl class="record-fields">
+<dt>Run identity</dt><dd>MH370_DENSE_ARC_WAVE_SENSITIVITY_20261128</dd>
+<dt>What varied</dt><dd>Full surface hourly wave drift, full monthly mean and half strength; the wind proxy is replaced, not added.</dd>
+<dt>Execution</dt><dd>Completed 28 November 2026.</dd>
+<dt>Numerical checks</dt><dd>Declared wave cases preserved; half-strength results included with their limits.</dd>
+<dt>Criteria used</dt><dd>Same arrival regions and discovery bounds; absence of coastal wave data causes censoring.</dd>
+<dt>Interpretation limit</dt><dd>Counts beyond the Mascarenes are incomplete because objects stop near island coasts. The record ends on 31 December 2017. No overall time-step convergence is claimed.</dd>
+<dt>Evidence</dt><dd class="source-links"><a href="drift5.html#waves">Dense arc and wave results · WAVES</a> · <a href="evidence.html#explicit_wave">Drive reports and full results · access labelled</a></dd>
+<dt>Later or related work</dt><dd>No single successor is assigned; use the linked evidence and current synthesis.</dd>
+</dl></details></article>
+<h2 class="section" id="earlier-experiments">Earlier experiments in the published record</h2><p>These entries retain the outcome and scope of their dated source. They are historical experiments, not additional members of the current flight catalogues.</p>
+<article class="card research-entry" id="earlier-1" data-research-entry data-category="Earlier experiments">
+<p class="entry-kicker">Earlier experiments · Historical record</p><h2>TERMINAL ALL CANDIDATES ONSET</h2>
+<p>All 24 candidates carried to the final transmissions, with the fuel-timing filter removed (3,462 runs)</p><details><summary>Recorded outcome and source</summary><p>The nine Mach 0.67-to-0.70 flights also reproduce the final transmissions (282 responses). Positions at 00:19:37 form five groups along the arc (about 126 km) instead of two (53 km). The published six have no compatible response at the uncalibrated fuel flow.</p><p><b>Scope.</b> Closed: no response window touches the grid edge</p><p><a href="https://github.com/floydclaptonblues/MH370-Ocean-GLORYS-Data/blob/7c4e80f/reports/diagnostic/TERMINAL_ALL_CANDIDATES_ONSET/FINDINGS.md">Pinned source report · repository access may be required</a></p></details></article>
+<article class="card research-entry" id="earlier-2" data-research-entry data-category="Earlier experiments">
+<p class="entry-kicker">Earlier experiments · Historical record</p><h2>TERMINAL ALL CANDIDATES CONTINUATION</h2>
+<p>Those 282 responses continued beyond 00:19:37 (1,974 propagations)</p><details><summary>Recorded outcome and source</summary><p>943 of 1,128 arms stop at the lift-support limit; 185 glide to the weather floor. With the published 68, the last computed states span 32.96–34.06°S, 93.88–96.29°E (published alone: 32.96–33.55°S, 94.36–96.29°E).</p><p><b>Scope.</b> Same assumptions as the published glides</p><p><a href="https://github.com/floydclaptonblues/MH370-Ocean-GLORYS-Data/blob/26ff92e/reports/diagnostic/TERMINAL_ALL_CANDIDATES_CONTINUATION/FINDINGS.md">Pinned source report · repository access may be required</a></p></details></article>
+<article class="card research-entry" id="earlier-3" data-research-entry data-category="Earlier experiments">
+<p class="entry-kicker">Earlier experiments · Historical record</p><h2>S1 EDGE EXTENSION 1828</h2>
+<p>First leg, 18:22–18:29, beyond the tested climb rates and Mach targets (4,557 cases computed)</p><details><summary>Recorded outcome and source</summary><p>Level and descending first legs: 415 compatible, 288 accepted by the fuel and lift rules, at courses 310–314°. The 18:28 frequency residuals move from the limit of their band (−5.9 / −6.9 Hz, bound 7 Hz) to its centre (+0.8 / −0.1 Hz).</p><p><b>Scope.</b> Not closed.  Steeper descents and Mach targets above 0.70 untested; two slow-climb profiles could not be built</p><p><a href="https://github.com/floydclaptonblues/MH370-Ocean-GLORYS-Data/blob/44e061f/reports/diagnostic/S1_EDGE_EXTENSION_1828/FINDINGS.md">Pinned source report · repository access may be required</a></p></details></article>
+<article class="card research-entry" id="earlier-4" data-research-entry data-category="Earlier experiments">
+<p class="entry-kicker">Earlier experiments · Historical record</p><h2>EDGE PARENTS CONTINUATION 1839</h2>
+<p>New first legs carried to 18:39:58 (1,496 histories)</p><details><summary>Recorded outcome and source</summary><p>1,466 satisfy all six early components and the fuel and lift rules; all 33 new first legs pass at every course from 165° to 195° and every turn start from 18:30:12 to 18:36:12.</p><p><b>Scope.</b> Not closed  on any side of the grid</p><p><a href="https://github.com/floydclaptonblues/MH370-Ocean-GLORYS-Data/blob/44e061f/reports/diagnostic/EDGE_PARENTS_CONTINUATION_1839/FINDINGS.md">Pinned source report · repository access may be required</a></p></details></article>
+<article class="card research-entry" id="earlier-5" data-research-entry data-category="Earlier experiments">
+<p class="entry-kicker">Earlier experiments · Historical record</p><h2>HANDOFF VARIATION 1828</h2>
+<p>Starting state at 18:22:12 varied (5,508 cases)</p><details><summary>Recorded outcome and source</summary><p>21 of 27 alternative starting states admit a compatible first leg. Track, Mach and altitude at 18:22:12 are not selected by the data; a 5 NM east–west shift of position is rejected within the courses tested.</p><p><b>Scope.</b> First stage only</p><p><a href="https://github.com/floydclaptonblues/MH370-Ocean-GLORYS-Data/blob/44e061f/reports/diagnostic/HANDOFF_VARIATION_1828/FINDINGS.md">Pinned source report · repository access may be required</a></p></details></article>
+<article class="card research-entry" id="earlier-6" data-research-entry data-category="Earlier experiments">
+<p class="entry-kicker">Earlier experiments · Historical record</p><h2>NEW BRANCHES TO 1941</h2>
+<p>Twelve of the new branches carried through the 18:42:12 intervention to the 19:41 arc (576 histories)</p><details><summary>Recorded outcome and source</summary><p>All twelve match the 19:41 timing at Mach 0.67, each at one course between 188° and 196.5°. They arrive within about half a degree of latitude of the published arrivals, but 700–1,400 m lower and with 200–730 kg less fuel. None is rejected by the fuel and lift rules.</p><p><b>Scope.</b> Sample only; nothing after 19:41 computed</p><p><a href="https://github.com/floydclaptonblues/MH370-Ocean-GLORYS-Data/blob/fe3980a/reports/diagnostic/NEW_BRANCHES_TO_1941/FINDINGS.md">Pinned source report · repository access may be required</a></p></details></article>
+<article class="card research-entry" id="earlier-7" data-research-entry data-category="Earlier experiments">
+<p class="entry-kicker">Earlier experiments · Historical record</p><h2>NEW BRANCHES SCHEDULE 0011</h2>
+<p>Speed schedules from the new 19:41 arrivals to 00:11 (18 arrivals, 108 schedules)</p><details><summary>Recorded outcome and source</summary><p>The lower branches burn about 5,800–6,300 kg per hour against 5,540–5,640 for the published histories. 93 schedules run out of fuel before 00:11; only the level branch holding Mach 0.67 reaches 00:11, with 179–195 kg, which puts fuel exhaustion near 00:13, several minutes too early for the 00:19:29 log-on.</p><p><b>Scope.</b> Fuel endurance separates the branches ; a later climb and speeds below Mach 0.67 untested</p><p><a href="https://github.com/floydclaptonblues/MH370-Ocean-GLORYS-Data/blob/4c354a7/reports/diagnostic/NEW_BRANCHES_SCHEDULE_0011/FINDINGS.md">Pinned source report · repository access may be required</a></p></details></article>
+<article class="card research-entry" id="earlier-8" data-research-entry data-category="Earlier experiments">
+<p class="entry-kicker">Earlier experiments · Historical record</p><h2>NEW BRANCHES CLIMB 0011</h2>
+<p>The same arrivals with a climb to the published height after 19:41 (108 flights; climb at 19:41, 20:41 or 21:41)</p><details><summary>Recorded outcome and source</summary><p>45 flights reach 00:11, and after the climb the consumption equals the published one. The time of the climb moves the estimated fuel-exhaustion time from several minutes before the 00:19:29 log-on to several minutes after it.</p><p><b>Scope.</b> The fuel constraint requires a climb but does not fix when ; speeds below Mach 0.67 and slower first-leg climbs untested</p><p><a href="https://github.com/floydclaptonblues/MH370-Ocean-GLORYS-Data/blob/25f2fef/reports/diagnostic/NEW_BRANCHES_CLIMB_0011/FINDINGS.md">Pinned source report · repository access may be required</a></p></details></article>
+<article class="card research-entry" id="earlier-9" data-research-entry data-category="Earlier experiments">
+<p class="entry-kicker">Earlier experiments · Historical record</p><h2>NEW BRANCH TWO TURNS 0011</h2>
+<p>Two climbed branches through the two later turn stages to 00:11 (12 arrivals, 205 flights)</p><details><summary>Recorded outcome and source</summary><p>All 12 match the 20:41, 21:41 and 00:11 timings after the same two fitted turns as the published work. At 00:11 each is 4–36 km from a published history flying the same speed schedule, with frequency residuals in the published ranges and 383–433 kg of fuel.</p><p><b>Scope.</b> Late-flight geography is set by the speed schedule and the two turns, not by the first hour ; nothing after 00:11 computed for these branches</p><p><a href="https://github.com/floydclaptonblues/MH370-Ocean-GLORYS-Data/blob/294f1c6/reports/diagnostic/NEW_BRANCH_TWO_TURNS_0011/FINDINGS.md">Pinned source report · repository access may be required</a></p></details></article>
+<article class="card research-entry" id="earlier-10" data-research-entry data-category="Earlier experiments">
+<p class="entry-kicker">Earlier experiments · Historical record</p><h2>NEW BRANCH TERMINAL</h2>
+<p>The same 12 flights carried to fuel exhaustion, the final transmissions and the descent (1,656 terminal responses, 185 continuations)</p><details><summary>Recorded outcome and source</summary><p>Fuel runs out 219–265 s before the 00:19:29 log-on. All 12 flights have terminal responses that reproduce both final transmissions (185 in all), beginning 14 to 6 s before the log-on as in every other family. Holding Mach 0.67, the aircraft is at 31.51–32.68°S, 95.60–96.83°E at 00:19:37. 277 of 740 continuation arms glide to the weather floor.</p><p><b>Scope.</b> Closed for these two branches: no response window touches the grid edge</p><p><a href="https://github.com/floydclaptonblues/MH370-Ocean-GLORYS-Data/blob/9debb91/reports/diagnostic/NEW_BRANCH_TERMINAL/FINDINGS.md">Pinned source report · repository access may be required</a></p></details></article>
+<article class="card research-entry" id="earlier-11" data-research-entry data-category="Earlier experiments">
+<p class="entry-kicker">Earlier experiments · Historical record</p><h2>POST1941 ENVELOPE BOUNDARY VALIDATION</h2>
+<p>Speed after 19:41 and time of the climb varied together: 44 combinations on 3 of the 22 arrivals at the 19:41 arc (one level, one descending, one published), Mach 0.65–0.86 held from 20:41, climb starting between 19:41 and 00:04; a two-turn fit was attempted for each, and cases that ran out of fuel before 00:11 on the first trial ended before the second turn was refined (2,076 terminal responses)</p><details><summary>Recorded outcome and source</summary><p>16 combinations are compatible, at Mach 0.655 to 0.71; 244 terminal responses reproduce the final frequency pair, beginning 14 to 6 s before the log-on. Speeds 0.655–0.66 need a late climb. Positions at 00:19:37 run from 32.04°S, 96.29°E (Mach 0.655) to 34.03°S, 94.00°E (Mach 0.71). The highest target Mach producing a compatible history in this sample was 0.71. In the original sample one trial was flown for each faster configuration; each exhausted fuel before 00:11 and was not continued by the powered-through-00:11 fitting procedure. A follow-up examined ten further second-turn configurations for the published arrival at Mach 0.72, with the first turn held fixed: all exhausted fuel 7 to 16 s before 00:11. Other allowed turn solutions, the other arrivals and intermediate speeds remain unresolved. The closest of these, the published arrival at Mach 0.72, ran out 7.7 s before 00:11. In 13 combinations fuel remains after the final transmissions: they were not rejected by the fitted timing constraints but were outside the terminal response construction used here, and their alternative terminal behaviour remains untested. One combination has no compatible response.</p><p><b>Scope.</b> Open at both ends. The Mach 0.65 trials stopped because the calculated air-relative speed fell slightly below an inherited minimum-Mach acceptance rule. The native performance checks passed at the stopping points. This does not establish the aircraft’s minimum speed or demonstrate a complete compatible flight at Mach 0.65 ( diagnostic findings ). Above 0.71 the original sample flew one trial per faster case; the follow-up added ten for one arrival. 19 arrivals not sampled.</p><p><a href="https://github.com/floydclaptonblues/MH370-Ocean-GLORYS-Data/blob/d8b576303be4217648af82eeff0f8b17aa0e12c3/reports/diagnostic/POST1941_ENVELOPE_BOUNDARY_VALIDATION/FINDINGS.md">Pinned source report · repository access may be required</a> · <a href="https://github.com/floydclaptonblues/MH370-Ocean-GLORYS-Data/blob/033ada8/reports/diagnostic/POST1941_SPEED_CLIMB_ENVELOPE/FINDINGS.md">Pinned source report · repository access may be required</a></p></details></article>
+<article class="card research-entry" id="earlier-12" data-research-entry data-category="Earlier experiments">
+<p class="entry-kicker">Earlier experiments · Historical record</p><h2>POST1941 FULL POPULATION CAMPAIGN</h2>
+<p>12 November: 22 targeted combinations on four arrivals at the 19:41 arc, chosen to test the northern and southern ends of the catalogue, plus completion of 17 previously searched combinations at Mach 0.655 (39 in all, on 17 arrivals), from a grid of 5,750 of which 5,458 were not computed (3,016 terminal responses)</p><details><summary>Recorded outcome and source</summary><p>18 combinations are compatible (376 responses). Northern group, Mach 0.655–0.66 with a late climb or none: 30.90–31.22°S, 97.06–97.43°E at 00:19:37. Southern group, Mach 0.71: 33.92–34.06°S, 93.96–94.15°E. Verified by repeating the flight at half the time step: the northernmost and easternmost state, 30.9034°S, 97.4283°E, is 88 km from the previous one; the southernmost, 34.0634°S, 93.9665°E, and westernmost, 34.0630°S, 93.9613°E, are 5 km from the previous ones. The northernmost and westernmost responses are compatible only if the satellite terminal is assumed to be warming up; the southernmost is compatible under one of the four terminal treatments evaluated (no warm-up). Six flights were checked in this way, not all 376 responses. Mach 0.72 returned no flight on either southern arrival: fuel ran out in every flight searched. In 19 combinations fuel remains at the final transmissions (17 to 913 s after 00:19:29), so the response studied does not apply. Three flights at the extremes of single arrivals did not meet the 1 m repeatability tolerance on terminal position (changes of 1.0 to 4.1 m; no classification changed) and are recorded as numerically unresolved.</p><p><b>Scope.</b> Extended at both ends; neither end located.  The northern extreme lies one sampled climb time from a combination that is still powered at 00:19:29. Speeds between Mach 0.65 and 0.655 and between 0.71 and 0.72, are untested, and most combinations on the other arrivals were not computed</p><p><a href="https://github.com/floydclaptonblues/MH370-Ocean-GLORYS-Data/blob/276e58e51e8f1cd4f5238d8352dd4cfcc0d85af8/reports/diagnostic/POST1941_FULL_POPULATION_CAMPAIGN/FINDINGS_NARROW_FINISH.md">Pinned source report · repository access may be required</a></p></details></article>
+<article class="card research-entry" id="earlier-13" data-research-entry data-category="Earlier experiments">
+<p class="entry-kicker">Earlier experiments · Historical record</p><h2>POST1941 BELOW MACH065 NORTHERN</h2>
+<p>12 November, lower-speed run: target Mach 0.650, 0.645, 0.640, 0.635 and 0.630 after 20:41 on the two northern arrivals (one descending, one level), 28 selected combinations of speed and climb start. A separate experiment under its own speed rule: a flight is kept if its realised Mach stays at or above 0.55, where the earlier runs required 0.65 ( evidence for using the fuel-flow model at these speeds ). 216 returned flights, 1,952 terminal responses</p><details><summary>Recorded outcome and source</summary><p>15 combinations are compatible (239 responses), all on the descending arrival: three climb starts at each of the five speeds. Latitude at 00:19:37 by target Mach: 0.650, 30.74–30.81°S; 0.645, 30.55–30.59°S; 0.640, 30.35–30.36°S; 0.635, 30.12–30.13°S; 0.630, 29.88–29.94°S (97.48–98.35°E overall). Verified by repeating the flight at half the time step: the northernmost and easternmost state, 29.8833°S, 98.3491°E, is 144 km beyond the previous one. That response is compatible only if the satellite terminal is assumed to be warming up; a response on the same flight about 470 m away, 29.8843°S, 98.3444°E, is compatible under all four terminal treatments and was also verified at half step. Every one of the 15 combinations has four responses compatible without the warm-up assumption. The southernmost state of this run, 30.8076°S, 97.4779°E, did not meet the 1 m tolerance at half step (1.1 m) and met it at quarter step (0.5 m). No combination failed the timing fit at 20:41, 21:41 and 00:11, and none was stopped by the speed rule. In 12 combinations fuel remains at the final transmissions (all 7 on the level arrival, by 36 to 492 s; 5 on the descending arrival, by 11 to 93 s), so the response studied does not apply. One combination, with fuel exhaustion 3.7 s after 00:19:29, was mapped and has no compatible response.</p><p><b>Scope.</b> Extended north; no northern limit located.  The compatible states move north by about 0.2° of latitude for each 0.005 of Mach and had not stopped at Mach 0.630, the lowest speed computed. The run ends there by its frozen scope. Only the two extremes and their neighbouring onsets were repeated at half step. The other 1,222 combinations of this run’s grid, lower speeds and the other arrivals were not computed</p><p><a href="https://github.com/floydclaptonblues/MH370-Ocean-GLORYS-Data/blob/c4d2ddddd51cd6c71c622b3efb84bd61be8ce4c9/reports/diagnostic/POST1941_BELOW_MACH065_NORTHERN/FINDINGS_BELOW_MACH065.md">Pinned source report · repository access may be required</a></p></details></article>
+<article class="card research-entry" id="earlier-14" data-research-entry data-category="Earlier experiments">
+<p class="entry-kicker">Earlier experiments · Historical record</p><h2>POST1941 NORTHERN CLOSING WIDE</h2>
+<p>12–13 November, northern closing run: the descending northern arrival at target Mach 0.625 to 0.590, 25 selected combinations of speed and climb start (including the latest possible climb and no climb), same model and speed rule as the lower-speed run. The range searched for the second turn was widened from 16° to 32° of course change (applied over five minutes; this is a course change, not a bank angle) after the fitted turn reached the old edge. All 25 computed; 194 returned flights, 2,310 terminal responses</p><details><summary>Recorded outcome and source</summary><p>11 of the 25 are compatible (298 responses; these are variants of the terminal response on a few flights, not independent routes). Latitude at 00:19:37 by target speed: Mach 0.625, 29.66–29.72°S; 0.620, 29.44–29.52°S; 0.615, 29.21–29.23°S; 0.610, 28.95–28.99°S (98.46–99.14°E overall). From Mach 0.605 to 0.590 no combination is compatible: every one, including the latest climb and no climb, still has fuel after the second final transmission, by 59–78 s at Mach 0.605 rising to 407–412 s at Mach 0.590. Those flights are outside the response studied; they are not shown to be impossible. Verified by repeating the flight at half the time step: the northernmost state, 28.9531°S, 99.1357°E at about 7,611 m, is 128 km beyond the northernmost state of the lower-speed run and is compatible under the two warm-up treatments; a response on the same flight at 28.9541°S, 99.1323°E, about 8,047 m, is compatible under all four treatments and is also verified (differences of 0.47 and 0.40 m). The southernmost state of this run, 29.7160°S, 98.4553°E, is numerically unresolved at the 1 m criterion (4.5 m at half step, 3.2 m at quarter step; no classification changed). Fitted second turns grow from 16.0° at Mach 0.625 to 20.9° at Mach 0.590; none lies on an edge of the search. The agreement to under a metre describes how well the calculation repeats; it is not a statement about the real aircraft’s position, and these are not impact coordinates.</p><p><b>Scope.</b> In the completed grid the outcome changes between the sampled targets Mach 0.610 and 0.605.  Nothing was computed between them, and a finite search is not a proof about every speed or turn solution. The result holds for this arrival, fuel-flow multiplier 1.000, one climb profile to one cruise level, and flights that run out of fuel before the final transmissions; it is not a limit on the aircraft’s position. Seventeen of the combinations first stopped on an input range inherited from an earlier module and were retried with that range lowered. The last two (Mach 0.590) were completed by releasing an unused part of the time allowance after the other 23 results were known. That reversed a stated commitment not to relaunch; it changed no acceptance rule and stayed inside the original allowance, and it is recorded in the method as a departure. Only the extremes and their neighbouring onsets were repeated at half step</p><p><a href="https://github.com/floydclaptonblues/MH370-Ocean-GLORYS-Data/blob/2f6bcbbf351611e673e62d72c4996e7865331506/reports/diagnostic/POST1941_NORTHERN_CLOSING_WIDE/FINDINGS_NORTHERN_CLOSING.md">Pinned source report · repository access may be required</a></p></details></article>
+<article class="card research-entry" id="earlier-15" data-research-entry data-category="Earlier experiments">
+<p class="entry-kicker">Earlier experiments · Historical record</p><h2>ALT STARTS TO 1941</h2>
+<p>13 November, alternative starts to 19:41: 54 selected parents from 13 starting states, each with its own speed, Mach 0.75 and Mach 0.84 tested (2,646 base histories and 751 refinement histories)</p><details><summary>Recorded outcome and source</summary><p>158 parent-and-speed groups have a supported course matching the 19:41 timing within 1 µs. Of these, 108 retain the earlier checks and meet both 19:41 measurements: 54 at the parent’s own speed and 54 at Mach 0.75. The four Mach 0.78 parents at 30,000 ft pressure altitude survive, with frequency residuals of 6.593–6.599 Hz against the adopted 7 Hz bound. Mach 0.84 from the 50 lower parents is supported and timing-matched but misses the frequency bound; from the four higher parents the specified acceleration stops on thrust.</p><p><b>Scope.</b> Completed through 19:41:03 only.  Nothing after that time was computed. One selected continuation per accepted first leg, all turning at 18:32:12; 755 other histories accepted at 18:40, other turn times and later cruise levels remain untested in this stage. Counts are sampled histories, not probabilities.</p><p><a href="https://github.com/floydclaptonblues/MH370-Ocean-GLORYS-Data/blob/8b982ed8e0989c5a40b752e04dc8861244e3d3a3/reports/diagnostic/ALT_STARTS_TO_1941/FINDINGS.md">Pinned source report · repository access may be required</a></p></details></article>
+<section class="card" id="status-guide"><h2>How to read a status</h2>
+<div class="scroll"><table><thead><tr><th>Label</th><th>What it establishes</th></tr></thead><tbody>
+<tr><th>Completed within scope</th><td>The declared cases were processed under their recorded stopping rules. Read the outcome separately.</td></tr>
+<tr><th>Stopped / incomplete</th><td>Some cases were settled and preserved; remaining cases were not reached.</td></tr>
+<tr><th>Stopped before production</th><td>Qualification or reproduction did not permit the intended production run. That supplies no result for its planned population.</td></tr>
+<tr><th>Search design inadequate</th><td>The search could not answer its intended question, for example because grid spacing skipped a narrow acceptance band.</td></tr>
+<tr><th>Not run</th><td>A design exists, but the stated production calculation has no result.</td></tr>
+<tr><th>Candidate outside a criterion</th><td>A computed candidate missed the named declared rule. Its numerical residual and margin should remain visible.</td></tr>
+<tr><th>Model-support stop</th><td>The calculation reached a performance, weather or numerical support boundary. This is not automatically an impact or physical impossibility.</td></tr>
+<tr><th>Numerical check passed</th><td>Specified repeat calculations agreed to their tolerances. This does not measure real-world positional accuracy or establish independence.</td></tr>
+<tr><th>Compatible terminal response</th><td>A specified continuation meets the final-transmission rule. The parent flight, response and endpoint type must remain attached.</td></tr>
+</tbody></table></div></section>
+<p class="sub">This register indexes the published Atlas studies and the result collections located for this update. It is not an enumeration of every trial stored inside every runtime archive. <a href="data/research-register.json">Download the register metadata (JSON)</a>.</p><script>MH.nav("runs.html");</script><script src="src/research-index.js"></script></div></body></html>

@@ -1,0 +1,807 @@
+{
+  "checked_date": "2026-11-29",
+  "task": "MH370 Atlas overhaul — read-only Google Drive evidence-link inventory",
+  "method": "Metadata and bounded direct folder listings; selected reports, count tables and checksum sidecars read. No sharing changed, files moved, simulation executed, flight replayed, or archive downloaded.",
+  "limits": [
+    "Name search omitted known current ZIPs even under their exact parent. Absence from search is not evidence of absence.",
+    "Initial fetch listings capped at 100 items. The extension resolved those caps using the dedicated paginated listing: all 584 root children across two pages and all 195 ARC1 children were listed. This is not a recursive listing of every saved flight object.",
+    "Archive checksums below were read from stored sidecars, not independently recomputed.",
+    "Restricted links preserve their permissions; placing a link on a public page does not make its data public.",
+    "No raw observed or predicted satellite values were copied into this inventory."
+  ],
+  "entries": [
+    {
+      "key": "solved_course",
+      "name": "MH370_SOLVED_COURSE_GRID_20261124",
+      "folder_url": "https://drive.google.com/drive/folders/1X7wNSjaIRM-vqHhnZVHHbAbeVZlheV6H",
+      "access": "Restricted",
+      "purpose": "Solve the 18:40–19:41 timing crossing instead of relying on the former coarse course grid.",
+      "scope": "Final priority-102 output exists; this folder also contains runtime and historical Part 2 material.",
+      "results_folder_url": "https://drive.google.com/drive/folders/1LVrrMQrW8isAmTCogKOeuMCU1eQ1aXkO",
+      "run_folder_url": "https://drive.google.com/drive/folders/1B3WHbe6bhPMrrdqf07_cV_7qVN4JGJFp",
+      "status": "Priority arrival batch complete; downstream material has separate status",
+      "count_evidence": {
+        "source": "priority_102_distinct_counts.csv",
+        "distinct_arrivals": 700,
+        "by_mach": {
+          "0.62": 90,
+          "0.67": 200,
+          "0.72": 234,
+          "0.78": 144,
+          "0.84": 32
+        }
+      },
+      "files": [
+        {
+          "name": "priority_102_complete.json",
+          "url": "https://drive.google.com/file/d/1RFS0FxJQpqP-u1KRw54RJv9u9WuMkmxN/view?usp=drivesdk",
+          "mime_type": "application/json",
+          "size_bytes": 85,
+          "access": "Restricted"
+        },
+        {
+          "name": "priority_102_crossings_by_family_speed.csv",
+          "url": "https://drive.google.com/file/d/1jJDxovlqbGIwo6cVkjRTssAW8vcKLxf3/view?usp=drivesdk",
+          "mime_type": "text/csv",
+          "size_bytes": 5301,
+          "access": "Restricted"
+        },
+        {
+          "name": "priority_102_distinct_counts.csv",
+          "url": "https://drive.google.com/file/d/14O2kv0bQWAcdO3jXGji4Ilx5IiZvxa-M/view?usp=drivesdk",
+          "mime_type": "text/csv",
+          "size_bytes": 321,
+          "access": "Restricted"
+        },
+        {
+          "name": "priority_102_arrivals.csv",
+          "url": "https://drive.google.com/file/d/1uXG7zQWOkFlaZPd3uSsXjtaLqUeqXwrb/view?usp=drivesdk",
+          "mime_type": "text/csv",
+          "size_bytes": 316218,
+          "access": "Restricted"
+        },
+        {
+          "name": "priority_crossings.png",
+          "url": "https://drive.google.com/file/d/1WBNRUzCgw6W_NMRmzxL5n6MVelANSlc6/view?usp=drivesdk",
+          "mime_type": "image/png",
+          "size_bytes": 68043,
+          "access": "Restricted"
+        }
+      ],
+      "notes": [
+        "700 is the distinct-arrival count in the saved counts table. It is not the raw accepted-row total quoted earlier.",
+        "Direct reports listing has 10 entries.",
+        "Completion JSON content was not returned by text fetch; its existence is metadata evidence only."
+      ]
+    },
+    {
+      "key": "continuation_74",
+      "name": "CONTINUATION_74_TWO_TURN",
+      "folder_url": "https://drive.google.com/drive/folders/1Se6_8yP7braUxgtUApVFkb_2acd4JZg-",
+      "access": "Restricted",
+      "purpose": "Continue 74 selected 19:41 arrivals using the existing flight-search model and test eligible end-of-flight responses.",
+      "scope": "Final report and result archive located and report read.",
+      "status": "Complete within declared population and terminal eligibility",
+      "results_folder_url": "https://drive.google.com/drive/folders/1ANejAh0l8oNF7269-DrFJMaPueBO33Bn",
+      "counts": {
+        "arrivals": 74,
+        "configurations": 280,
+        "configurations_accepted": 65,
+        "arrivals_with_accepted_flight": 38,
+        "distinct_accepted_flights": 89,
+        "terminal_scenarios": 4314,
+        "compatible_terminal_responses": 505,
+        "distinct_flights_with_compatible_terminal_response": 32,
+        "flights_not_terminal_tested": 57
+      },
+      "files": [
+        {
+          "name": "continuation_terminal_responses.csv",
+          "url": "https://drive.google.com/file/d/1mPh8-PE36dMoT61jBmU9_daz7ZBBfV5m/view?usp=drivesdk",
+          "mime_type": "text/csv",
+          "size_bytes": 4367865,
+          "access": "Restricted"
+        },
+        {
+          "name": "continuation_configurations.csv",
+          "url": "https://drive.google.com/file/d/1EEpo-_iOIvLBBjAIRH7khUm0oHuIeBiv/view?usp=drivesdk",
+          "mime_type": "text/csv",
+          "size_bytes": 111012,
+          "access": "Restricted"
+        },
+        {
+          "name": "continuation_terminal_summary.csv",
+          "url": "https://drive.google.com/file/d/1gXueMMWjij9qozKLxs333f0IQoS-4kFO/view?usp=drivesdk",
+          "mime_type": "text/csv",
+          "size_bytes": 24455,
+          "access": "Restricted"
+        },
+        {
+          "name": "continuation_74_results.zip",
+          "url": "https://drive.google.com/file/d/1IU7cAXNXrqZaadaVxTKAZKyDDiAmeEkv/view?usp=drivesdk",
+          "mime_type": "application/zip",
+          "size_bytes": 1298634,
+          "access": "Restricted"
+        },
+        {
+          "name": "REPORT.md",
+          "url": "https://docs.google.com/document/d/1igLY2q790bCa_d-DLtDbZrOL9-_8CknU/edit?usp=drivesdk",
+          "mime_type": "text/markdown",
+          "size_bytes": 2958,
+          "access": "Restricted"
+        },
+        {
+          "name": "continuation_accepted_flights.csv",
+          "url": "https://drive.google.com/file/d/1_wUxUATCWYw3MkLirzWWudjpADGaEWmC/view?usp=drivesdk",
+          "mime_type": "text/csv",
+          "size_bytes": 77574,
+          "access": "Restricted"
+        },
+        {
+          "name": "Mach_0.84_verified_search_results.csv",
+          "url": "https://drive.google.com/file/d/1P-LrJGtdBmScGcqSGe7KmSyZYph3GJlI/view?usp=drivesdk",
+          "mime_type": "text/csv",
+          "size_bytes": 15138,
+          "access": "Restricted"
+        }
+      ],
+      "notes": [
+        "The 57 flights not terminal-tested comprise 52 with fuel exhaustion after the final transmission and five still powered at 00:40.",
+        "The report's 89-flight 22:41 results are the earlier retrospective single-step comparisons, not evidence that the later full/half-step sealed comparison completed.",
+        "These terminal positions are airborne states at 00:19:37, not sea-impact coordinates."
+      ]
+    },
+    {
+      "key": "continuation_2241_prior",
+      "name": "withheld_2241",
+      "folder_url": "https://drive.google.com/drive/folders/15HIq2xNxkGtAbykWVkQdUA99g6nAt3ZI",
+      "access": "Restricted",
+      "purpose": "Preserved earlier 22:41 comparison material for continuation flights.",
+      "scope": "Prior exposure archive; not identified as the later full/half-step sealed completion.",
+      "status": "Earlier comparison only",
+      "files": [
+        {
+          "name": "prediction_digest.json",
+          "url": "https://drive.google.com/file/d/1o7XwXmxG59PeOS_N5lrTMi-wwjvvn1_B/view?usp=drivesdk",
+          "mime_type": "application/json",
+          "size_bytes": 93,
+          "access": "Restricted"
+        },
+        {
+          "name": "accepted_population.json",
+          "url": "https://drive.google.com/file/d/1IsUEHvYlWvkYTkOrCp112vffCPmf9kk0/view?usp=drivesdk",
+          "mime_type": "application/json",
+          "size_bytes": 1668,
+          "access": "Restricted"
+        }
+      ],
+      "notes": [
+        "Folder created 27 November 2026 around 01:30 UTC.",
+        "Raw prediction values were not read or reproduced in this inventory.",
+        "Keep this separate from the later 89-flight verification request."
+      ]
+    },
+    {
+      "key": "closing_runs",
+      "name": "MH370_CLOSING_RUNS_20261127",
+      "folder_url": "https://drive.google.com/drive/folders/10Jj_Q4n2kN91CpwN6Lv2xTztABryVcKh",
+      "access": "Restricted",
+      "purpose": "Archive the single-course closing search, its initial record, Doppler reuse decision and unexecuted restart material.",
+      "scope": "Checkpoint and omission records located; a completed single-course search is not established.",
+      "status": "Stopped / checkpoint archive; restart notebook explicitly unexecuted",
+      "files": [
+        {
+          "name": "MH370_Closing_Runs_Part1_Checkpoint_20261127.zip",
+          "url": "https://drive.google.com/file/d/1rbMxD9o3U2fHy-tDuhzLF1AT8HR_iwsI/view?usp=drivesdk",
+          "mime_type": "application/zip",
+          "size_bytes": 37785731,
+          "access": "Restricted"
+        },
+        {
+          "name": "MH370_Doppler_Reuse_And_Part2_Omission_20261127.zip",
+          "url": "https://drive.google.com/file/d/1JXX5I0m1UUXVFvvarArY2O6F1rQqkrif/view?usp=drivesdk",
+          "mime_type": "application/zip",
+          "size_bytes": 379034,
+          "access": "Restricted"
+        },
+        {
+          "name": "MH370_CLOSING_SWEEP_RESUME_UNEXECUTED.ipynb",
+          "url": "https://drive.google.com/file/d/1XoVAAsYC4nozr9ZkxLHL5HoVr-aRwDMm/view?usp=drivesdk",
+          "mime_type": "application/x-ipynb+json",
+          "size_bytes": 1528,
+          "access": "Restricted"
+        },
+        {
+          "name": "closing_sweep_private_runtime_20261128.zip",
+          "url": "https://drive.google.com/file/d/1E-au_fp4nmZuQCLYNuLuJ_US-pY9xcrs/view?usp=drivesdk",
+          "mime_type": "application/zip",
+          "size_bytes": 53305058,
+          "access": "Restricted"
+        },
+        {
+          "name": "MH370_Closing_Runs_Initial_Record_20261127.zip",
+          "url": "https://drive.google.com/file/d/1io3oa3yTurxR9Efjl99lPf-tHcBRU2C4/view?usp=drivesdk",
+          "mime_type": "application/zip",
+          "size_bytes": 877966,
+          "access": "Restricted"
+        }
+      ],
+      "notes": [
+        "Archive internals not downloaded in this metadata inventory.",
+        "Do not infer settled-cell totals or overall completeness from the checkpoint filename.",
+        "Doppler reuse/Part 2 omission is distinct from the original saved-flight Doppler surface packet."
+      ]
+    },
+    {
+      "key": "tier2_final_transmissions",
+      "name": "TIER2_FINAL_TRANSMISSIONS_54784403",
+      "folder_url": "https://drive.google.com/drive/folders/1104Vks5sPiuSTHmMGY6qFlqhgEssoDNa",
+      "access": "Restricted",
+      "purpose": "Test the previously less-tested 130 saved cruise and long-range-cruise flights against the final transmissions.",
+      "scope": "Report read: all 130 flights were mapped and had at least one compatible response.",
+      "status": "Complete within the 130-flight population",
+      "parent_folder_url": "https://drive.google.com/drive/folders/1Oe5aPed2ra6A3A-rjN-iLwBeUlIhFsrL",
+      "counts": {
+        "saved_flights": 130,
+        "cruise_level_flights": 90,
+        "lrc_cruise_climb_flights": 40,
+        "distinct_end_of_flight_maps": 118,
+        "responses": 16284,
+        "flights_with_compatible_response": 130
+      },
+      "files": [
+        {
+          "name": "tier2_event_states.csv",
+          "url": "https://drive.google.com/file/d/1zb7IfskKrqXY3M4-Flu0x8gbHUggIoiX/view?usp=drivesdk",
+          "mime_type": "text/csv",
+          "size_bytes": 348285,
+          "access": "Restricted"
+        },
+        {
+          "name": "REPORT.md",
+          "url": "https://docs.google.com/document/d/1eGdLwWQ9TnaUG0jBG4jRiyVe_ZSRqTXM/edit?usp=drivesdk",
+          "mime_type": "text/markdown",
+          "size_bytes": 2921,
+          "access": "Restricted"
+        },
+        {
+          "name": "completion.json",
+          "url": "https://drive.google.com/file/d/1Bh1Aztm6mHftdc2rwKUIuU0JqEexgpCS/view?usp=drivesdk",
+          "mime_type": "application/json",
+          "size_bytes": 157,
+          "access": "Restricted"
+        },
+        {
+          "name": "tier2_summary.csv",
+          "url": "https://drive.google.com/file/d/1717xjjvksUtXUt7LhWAt5vCHqOQ3Jh9m/view?usp=drivesdk",
+          "mime_type": "text/csv",
+          "size_bytes": 43463,
+          "access": "Restricted"
+        },
+        {
+          "name": "tier2_terminal_responses.csv",
+          "url": "https://drive.google.com/file/d/10Lldqq0Rlg_8D9xmyzz1gf2hyNdiIyof/view?usp=drivesdk",
+          "mime_type": "text/csv",
+          "size_bytes": 15612923,
+          "access": "Restricted"
+        },
+        {
+          "name": "source_revision.json",
+          "url": "https://drive.google.com/file/d/1G9RKPHAo4g7oUNPyTgxOKtXlHtSR8mNU/view?usp=drivesdk",
+          "mime_type": "application/json",
+          "size_bytes": 3257,
+          "access": "Restricted"
+        }
+      ],
+      "notes": [
+        "22:41 was excluded.",
+        "The known control reproduced its decisions for all 138 bank/onset combinations.",
+        "The cruise-level 00:19:37 airborne latitude range is 32.28060–36.72183°S; LRC cruise-climb is 32.53461–37.88405°S.",
+        "The job ZIP is a setup archive, not the final result ZIP. No final result ZIP was observed in the direct folder listing."
+      ]
+    },
+    {
+      "key": "drift_inversion",
+      "name": "MH370_DRIFT_INVERSION_20261125",
+      "folder_url": "https://drive.google.com/drive/folders/1MjQhPDsPTetbRzP-yk17wXfqZ8LH-PBu",
+      "access": "Restricted",
+      "purpose": "Basin-wide drift inversion with several ocean fields and debris classes.",
+      "scope": "Result ZIP and work records located; also parent of later time-step and dense-arc extensions.",
+      "status": "Result archive located; detailed scientific conclusions belong to its published report",
+      "results_folder_url": "https://drive.google.com/drive/folders/1liqb9Fo-epRipZa4-5Ce6WdhThxMzSJx",
+      "files": [
+        {
+          "name": "coastline_resolution_audit.zip",
+          "url": "https://drive.google.com/file/d/1aHLFPK2BS6TrAshkcAc82pfxzJ7YiCST/view?usp=drivesdk",
+          "mime_type": "application/zip",
+          "size_bytes": 9180,
+          "access": "Restricted"
+        },
+        {
+          "name": "MH370_drift_inversion_results.zip",
+          "url": "https://drive.google.com/file/d/1kOml08_b_31-fBN4N-GZBximUUcGo4ii/view?usp=drivesdk",
+          "mime_type": "application/zip",
+          "size_bytes": 25515264,
+          "access": "Restricted"
+        },
+        {
+          "name": "per_run_counts.csv",
+          "url": "https://drive.google.com/file/d/1jqNt_iCgeyZvUElY4uuUE_l9ohb4h_hC/view?usp=drivesdk",
+          "mime_type": "text/csv",
+          "size_bytes": 1406,
+          "access": "Restricted"
+        },
+        {
+          "name": "seeds_hash.json",
+          "url": "https://drive.google.com/file/d/1vzz-dhO6q1gJiPY5k-LGWnuPiNTGU2DM/view?usp=drivesdk",
+          "mime_type": "application/json",
+          "size_bytes": 169,
+          "access": "Restricted"
+        },
+        {
+          "name": "checkout_receipt.json",
+          "url": "https://drive.google.com/file/d/1-UqdUr-H8al6PNMLzd3DoWPS32qshzZn/view?usp=drivesdk",
+          "mime_type": "application/json",
+          "size_bytes": 620,
+          "access": "Restricted"
+        },
+        {
+          "name": "forcing_manifest.csv",
+          "url": "https://drive.google.com/file/d/1Dbo7VmtlzrpCKV6dIWSqXZhDFUdh1gr2/view?usp=drivesdk",
+          "mime_type": "text/csv",
+          "size_bytes": 12718,
+          "access": "Restricted"
+        }
+      ],
+      "notes": [
+        "The work folder contains many forcing and upload logs; 64 direct entries were listed.",
+        "The archive SHA-256 was not independently computed or found in a standalone checksum file during this pass."
+      ]
+    },
+    {
+      "key": "drift_timestep",
+      "name": "timestep_3h",
+      "folder_url": "https://drive.google.com/drive/folders/1-YGuXX5FcIeb1WnOUJIHDtsFr2tO8LMK",
+      "access": "Restricted",
+      "purpose": "Compare the archived six-hour drift integrator with a three-hour copy.",
+      "scope": "Comparison ZIP and checksum sidecar located.",
+      "status": "Comparison package located",
+      "files": [
+        {
+          "name": "archive_sha256.txt",
+          "url": "https://drive.google.com/file/d/1Qff_82wGttutypk8U6VJG-R-4IY78z9z/view?usp=drivesdk",
+          "mime_type": "text/plain",
+          "size_bytes": 99,
+          "access": "Restricted"
+        },
+        {
+          "name": "MH370_timestep_3h_comparison.zip",
+          "url": "https://drive.google.com/file/d/1PlG4JS-tRrHf5C9Yf7HZHV7o0X1L0WaU/view?usp=drivesdk",
+          "mime_type": "application/zip",
+          "size_bytes": 2165649,
+          "access": "Restricted"
+        },
+        {
+          "name": "control_result.json",
+          "url": "https://drive.google.com/file/d/1bnV2VIe7ANhDn3cybfKob82MT_8GkkMF/view?usp=drivesdk",
+          "mime_type": "application/json",
+          "size_bytes": 317,
+          "access": "Restricted"
+        },
+        {
+          "name": "control_differences.csv",
+          "url": "https://drive.google.com/file/d/1KG1cNF6Yzhe-3SCQNRuM2tJ7H181-atk/view?usp=drivesdk",
+          "mime_type": "text/csv",
+          "size_bytes": 51,
+          "access": "Restricted"
+        }
+      ],
+      "sha256": "f77897f8a0aab3ffb18ebd5c347845e7d4eadf9209592e16e90db492e569e6f6",
+      "sha256_basis": "Read archive_sha256.txt; archive bytes were not downloaded and rehashed in this inventory.",
+      "notes": [
+        "Keep this basin-wide time-step packet separate from the later dense-arc finer-step results.",
+        "15 direct entries listed."
+      ]
+    },
+    {
+      "key": "dense_arc",
+      "name": "arc_dense",
+      "folder_url": "https://drive.google.com/drive/folders/1b42I7NHndtl6RUSs--OTpbX84TsZh6bp",
+      "access": "Restricted",
+      "purpose": "Concentrate drift releases on 16 arc segments and examine finite-sampling and integration-step behavior.",
+      "scope": "Report read: 36 integrations complete, with 2,000 seeded objects per segment.",
+      "status": "Complete for its declared classes, fields and steps",
+      "results_folder_url": "https://drive.google.com/drive/folders/1n3DlnHvPzAxmYbUgW-D2LeH7bTLhleUl",
+      "counts": {
+        "seeded_objects": 32000,
+        "segments": 16,
+        "objects_per_segment": 2000,
+        "integrations": 36,
+        "six_hour_integrations": 24,
+        "three_hour_integrations": 8,
+        "one_point_five_hour_integrations": 4
+      },
+      "files": [
+        {
+          "name": "archive_sha256.txt",
+          "url": "https://drive.google.com/file/d/1PTMm7JQyhWT9Qcr2nfmnseCWteAbKY-M/view?usp=drivesdk",
+          "mime_type": "text/plain",
+          "size_bytes": 94,
+          "access": "Restricted"
+        },
+        {
+          "name": "MH370_dense_arc_results.zip",
+          "url": "https://drive.google.com/file/d/1Eaxag_4cUZuntKE6KgsxcggPgsCTveAa/view?usp=drivesdk",
+          "mime_type": "application/zip",
+          "size_bytes": 18459568,
+          "access": "Restricted"
+        },
+        {
+          "name": "runtime.json",
+          "url": "https://drive.google.com/file/d/1NWLmKg4Sr5KQd0V1YK1xKjgeJ591Snaj/view?usp=drivesdk",
+          "mime_type": "application/json",
+          "size_bytes": 435,
+          "access": "Restricted"
+        },
+        {
+          "name": "REPORT.md",
+          "url": "https://docs.google.com/document/d/1tSX5grmmgvp7FvJLKx1bns-uZ--yMLp7/edit?usp=drivesdk",
+          "mime_type": "text/markdown",
+          "size_bytes": 5821,
+          "access": "Restricted"
+        },
+        {
+          "name": "segment_differences.csv",
+          "url": "https://drive.google.com/file/d/15_idAdDQlihWf5Js5QCaW9g1HVwA2-As/view?usp=drivesdk",
+          "mime_type": "text/csv",
+          "size_bytes": 1326182,
+          "access": "Restricted"
+        },
+        {
+          "name": "time_step_summary.csv",
+          "url": "https://drive.google.com/file/d/1bXYMfPk2lr8Tvu9Bmhmum8MnaFxgTAjI/view?usp=drivesdk",
+          "mime_type": "text/csv",
+          "size_bytes": 24979,
+          "access": "Restricted"
+        },
+        {
+          "name": "04_step_comparison.csv",
+          "url": "https://drive.google.com/file/d/1WHBJf_NjuoOqdJwczVDpWx1rcKZJWo8V/view?usp=drivesdk",
+          "mime_type": "text/csv",
+          "size_bytes": 1471126,
+          "access": "Restricted"
+        },
+        {
+          "name": "02_region_arrivals.csv",
+          "url": "https://drive.google.com/file/d/1yCfQtaEGK_g5RpbMpJHCCMbo0-U-3qSZ/view?usp=drivesdk",
+          "mime_type": "text/csv",
+          "size_bytes": 1853287,
+          "access": "Restricted"
+        },
+        {
+          "name": "05_destinations.csv",
+          "url": "https://drive.google.com/file/d/1g0b0LvwkIB5yDuQk9p97immGPGAzUHbz/view?usp=drivesdk",
+          "mime_type": "text/csv",
+          "size_bytes": 198395,
+          "access": "Restricted"
+        },
+        {
+          "name": "03_first_arrival_days.csv",
+          "url": "https://drive.google.com/file/d/1Ay7oWnonBXfSsIobrS9eKoFKhUvQv9Jp/view?usp=drivesdk",
+          "mime_type": "text/csv",
+          "size_bytes": 1065322,
+          "access": "Restricted"
+        },
+        {
+          "name": "01_outcomes.csv",
+          "url": "https://drive.google.com/file/d/1ykhwJoPlNCPYVg3MdmWwoWcIE11s7fie/view?usp=drivesdk",
+          "mime_type": "text/csv",
+          "size_bytes": 51522,
+          "access": "Restricted"
+        }
+      ],
+      "sha256": "a5f1d8f4fb9e7a803c8d0601ae0633cdd75485723b9228e0214f7710bef9da20",
+      "sha256_basis": "Read archive_sha256.txt; archive bytes were not downloaded and rehashed in this inventory.",
+      "notes": [
+        "Finer 1.5-hour comparison covers flap16 at 00 UTC only; it does not certify all debris classes and release times.",
+        "Wilson intervals describe finite release sampling, not ocean-field uncertainty.",
+        "The primary Réunion comparison had no pair with non-overlapping intervals and the same six-hour direction in all four ocean fields."
+      ]
+    },
+    {
+      "key": "stokes_comparison",
+      "name": "MH370_STOKES_COMPARISON_20261127",
+      "folder_url": "https://drive.google.com/drive/folders/19A9mZ2MHE05rZMKpbi_xnU9DfeMfOE6S",
+      "access": "Restricted",
+      "purpose": "Compare explicit wave/Stokes drift against the wind-based drift term.",
+      "scope": "Comparison archive and checksum located.",
+      "status": "Comparison package located",
+      "files": [
+        {
+          "name": "archive_sha256.txt",
+          "url": "https://drive.google.com/file/d/1vBk48GyoRPt9q1m_Vx4fpsYfjqmzu0rp/view?usp=drivesdk",
+          "mime_type": "text/plain",
+          "size_bytes": 94,
+          "access": "Restricted"
+        },
+        {
+          "name": "MH370_Stokes_Comparison.zip",
+          "url": "https://drive.google.com/file/d/1yBcqrIyDRE1qr7iB6B6QIDyUM9jD_JK1/view?usp=drivesdk",
+          "mime_type": "application/zip",
+          "size_bytes": 977228,
+          "access": "Restricted"
+        }
+      ],
+      "sha256": "34ffa24164a14fd79aace70246fa3d1ff6bfc5dfdc6b2b961cc3b681bf6d4314",
+      "sha256_basis": "Read archive_sha256.txt; archive bytes were not downloaded and rehashed in this inventory.",
+      "notes": [
+        "Keep this comparison distinct from the later full trajectory wave-sensitivity repeat."
+      ]
+    },
+    {
+      "key": "explicit_wave",
+      "name": "MH370_DENSE_ARC_WAVE_SENSITIVITY_20261128",
+      "folder_url": "https://drive.google.com/drive/folders/1wA_WnVM1RtkwtAN-SlpDlTC-MFz3rs5a",
+      "access": "Restricted",
+      "purpose": "Repeat dense-arc drift trajectories using fixed explicit-wave variants V1–V3 and archived V0 baseline.",
+      "scope": "Report read: 24 new integrations and eight V0 diagnostic replays.",
+      "status": "Complete for declared wave variants; six-hour sensitivity study",
+      "results_folder_url": "https://drive.google.com/drive/folders/1r6bk5RBj41S0WSSKNeWGDfRsL5N3pFbN",
+      "counts": {
+        "new_integrations": 24,
+        "baseline_diagnostic_replays": 8,
+        "segments": 16,
+        "objects_per_segment": 2000
+      },
+      "files": [
+        {
+          "name": "archive_sha256.txt",
+          "url": "https://drive.google.com/file/d/1V-Bbm0GqAXwTjqrtLN8R_FhNJXHxFi6Z/view?usp=drivesdk",
+          "mime_type": "text/plain",
+          "size_bytes": 100,
+          "access": "Restricted"
+        },
+        {
+          "name": "MH370_dense_arc_explicit_wave.zip",
+          "url": "https://drive.google.com/file/d/1YOfTJuXmLHFK5Wdn1_024Fhho0uzV0-X/view?usp=drivesdk",
+          "mime_type": "application/zip",
+          "size_bytes": 9901995,
+          "access": "Restricted"
+        },
+        {
+          "name": "HANDLING.md",
+          "url": "https://docs.google.com/document/d/1vmokJNCchG8gd_HpV2Cf3Ei5jYgeVCog/edit?usp=drivesdk",
+          "mime_type": "text/markdown",
+          "size_bytes": 4592,
+          "access": "Restricted"
+        },
+        {
+          "name": "REPORT.md",
+          "url": "https://docs.google.com/document/d/19az6kl3cW1sUMlt-dl-YjdQVTEoiyhsR/edit?usp=drivesdk",
+          "mime_type": "text/markdown",
+          "size_bytes": 4836,
+          "access": "Restricted"
+        },
+        {
+          "name": "04_variants_vs_V0.csv",
+          "url": "https://drive.google.com/file/d/1GGB2FZ1cDkmfcrc5VWqcNgGXNKrVyuJ3/view?usp=drivesdk",
+          "mime_type": "text/csv",
+          "size_bytes": 1179648,
+          "access": "Restricted"
+        },
+        {
+          "name": "05_destinations.csv",
+          "url": "https://drive.google.com/file/d/1MWrtIl1ITvsP5OSKShqoNkE2s7QOFhsf/view?usp=drivesdk",
+          "mime_type": "text/csv",
+          "size_bytes": 253915,
+          "access": "Restricted"
+        },
+        {
+          "name": "03_first_arrival_days.csv",
+          "url": "https://drive.google.com/file/d/13kKQO-zWC6Jpsbgtl1DVTDNyf1H2vABP/view?usp=drivesdk",
+          "mime_type": "text/csv",
+          "size_bytes": 3129235,
+          "access": "Restricted"
+        },
+        {
+          "name": "02_region_arrivals.csv",
+          "url": "https://drive.google.com/file/d/1EqQ_DuERsRtmWaA7bTI94tlIFGcHJjJX/view?usp=drivesdk",
+          "mime_type": "text/csv",
+          "size_bytes": 2574320,
+          "access": "Restricted"
+        },
+        {
+          "name": "01_outcomes.csv",
+          "url": "https://drive.google.com/file/d/1rV6KwoVW-IelFhxXP2CuQAFpPnDFwjpb/view?usp=drivesdk",
+          "mime_type": "text/csv",
+          "size_bytes": 46619,
+          "access": "Restricted"
+        }
+      ],
+      "sha256": "9d31fb3d7f7f7fa2823054baa4a9d37e01e8fbb6ea53433bc84c6d3c30ff7ced",
+      "sha256_basis": "Read archive_sha256.txt; archive bytes were not downloaded and rehashed in this inventory.",
+      "notes": [
+        "Half-strength Stokes is a declared sensitivity case, not a fitted parameter.",
+        "Common wave follow-up ends at day 1395; archived V0 outcomes retain native follow-up to day 1637.",
+        "Ocean-field, wave-model, coverage and object-response sensitivity remain visible; this packet does not supply a combined source probability."
+      ]
+    },
+    {
+      "key": "older_grid",
+      "name": "MH370_3D_GRID_20261123",
+      "folder_url": "https://drive.google.com/drive/folders/1Oe5aPed2ra6A3A-rjN-iLwBeUlIhFsrL",
+      "access": "Restricted",
+      "purpose": "Historical grid setup, runtime backups and source inputs.",
+      "scope": "Historical collection, including the successful separate Tier2 final-transmission subfolder.",
+      "status": "Mixed historical material; do not treat the collection as a single completed run",
+      "files": [],
+      "notes": [
+        "Contains PRODUCTION_01 and large source-input snapshots.",
+        "The snapshot/upgrade backup is not the finished solved-course priority batch.",
+        "Tier2 final-transmission results have their own entry."
+      ]
+    },
+    {
+      "key": "terminal_candidates_30_33p5",
+      "name": "MH370_Terminal_Candidates_30_33p5S_20261128.zip",
+      "access": "Restricted",
+      "purpose": "Saved terminal-candidate extraction for the requested latitude slice.",
+      "scope": "Archive name and metadata observed; contents not inspected.",
+      "status": "Metadata only",
+      "files": [
+        {
+          "name": "MH370_Terminal_Candidates_30_33p5S_20261128.zip",
+          "url": "https://drive.google.com/file/d/1mEfd0QnMSFlbxEx9xbdtMDTsXxiN_ED6/view?usp=drivesdk",
+          "mime_type": "application/zip",
+          "size_bytes": 1093877,
+          "access": "Restricted"
+        }
+      ],
+      "notes": [
+        "Do not infer impact-coordinate status or completeness from the filename."
+      ]
+    },
+    {
+      "key": "arc1_historical",
+      "name": "ARC1_COLAB",
+      "folder_url": "https://drive.google.com/drive/folders/1h-cvtjmB2k-UZUuMvORudylmEfjF8dkQ",
+      "access": "Restricted",
+      "purpose": "Earlier arc-one repair, review and stop records.",
+      "scope": "Folder contains stop handoffs and multiple historical gate/repair packets.",
+      "status": "Historical stopped / repair material",
+      "files": [
+        {
+          "name": "MH370_ARC1_PREFIX_REPAIR_GATE_STOP_HANDOFF_20261123.zip",
+          "url": "https://drive.google.com/file/d/1zzKHgD0bEkqQO1T3M8p4c3H3MsrSfOpK/view?usp=drivesdk",
+          "mime_type": "application/zip",
+          "size_bytes": 17913687,
+          "access": "Restricted"
+        },
+        {
+          "name": "ARC1_PREFIX_REPAIR_STOP_DOCUMENTATION_20261123.zip",
+          "url": "https://drive.google.com/file/d/1x5CC-itblWRq3qVjf4RP8EE6YvC6sfoV/view?usp=drivesdk",
+          "mime_type": "application/zip",
+          "size_bytes": 639301,
+          "access": "Restricted"
+        }
+      ],
+      "notes": [
+        "Dedicated paginated folder listing returned all 195 direct children, with no continuation token. No child folders were present.",
+        "Folder presence and stopped archives do not establish a completed scientific search."
+      ]
+    },
+    {
+      "key": "ocean_transport_public",
+      "name": "MH370 Ocean Transport Lab / GLORYS Daily Currents",
+      "folder_url": "https://drive.google.com/drive/folders/1xEW-iBrd_KOpjx7YAqCQxMIngxCGEWw3",
+      "access": "Anyone with link can read",
+      "purpose": "Older shared ocean forcing inputs.",
+      "scope": "Two large NetCDF files, not the current drift result packages.",
+      "status": "Publicly readable input collection",
+      "files": [
+        {
+          "name": "cmems_mod_glo_phy_my_0.083deg_P1D-m_1791871584853.nc",
+          "url": "https://drive.google.com/file/d/1iQSfablBclFRR1jehBjB-_9u0ug5ew2K/view?usp=drivesdk",
+          "mime_type": "application/x-netcdf",
+          "size_bytes": 791902323,
+          "access": "Not separately checked"
+        },
+        {
+          "name": "cmems_mod_glo_phy_my_0.083deg_P1D-m_1791871396339.nc",
+          "url": "https://drive.google.com/file/d/1L3SJmuNiHZtmFd54GT8EADN9J4NnqSYX/view?usp=drivesdk",
+          "mime_type": "application/x-netcdf",
+          "size_bytes": 791902323,
+          "access": "Not separately checked"
+        }
+      ],
+      "notes": [
+        "Anyone-with-link reader permission verified.",
+        "This folder should not be presented as public access to all project results."
+      ]
+    },
+    {
+      "key": "replication_2025",
+      "name": "mh370_replication_pack",
+      "folder_url": "https://drive.google.com/drive/folders/1ko-et1Vv123lQEqk7g0BpsY85-j48Z4A",
+      "access": "Anyone with link can read",
+      "purpose": "Older 2025 replication package.",
+      "scope": "Root permissions verified; children not inspected in this pass.",
+      "status": "Historical publicly readable collection",
+      "notes": [
+        "Anyone-with-link reader permission verified.",
+        "Do not substitute this older collection for the 2026 scientific result packages."
+      ]
+    },
+    {
+      "key": "cruise_production_108_report",
+      "name": "CRUISE_LEVEL_PRODUCTION_108 — saved findings and summary tables",
+      "access": "Restricted",
+      "purpose": "Saved findings from the completed cruise-level continuation of the 108-arrival catalogue.",
+      "scope": "Report and two summary CSVs located directly in My Drive; full result directory, flight ledgers and ZIP not located.",
+      "status": "Report verified; full Drive package not located",
+      "counts": {
+        "arrivals": 108,
+        "configurations": 424,
+        "one_sided_searches": 848,
+        "accepted_configurations": 208,
+        "configurations_without_returned_flight": 216,
+        "distinct_accepted_flights": 266,
+        "numerical_checks_performed": 218,
+        "numerical_checks_resolved": 218
+      },
+      "files": [
+        {
+          "name": "PROD_SUMMARY_BY_GROUP_AND_LEVEL.csv",
+          "url": "https://drive.google.com/file/d/11sLhRB9ZpkuLF1-lRRCJRz8rs2Sa-8CE/view?usp=drivesdk",
+          "mime_type": "text/comma-separated-values",
+          "size_bytes": 1419,
+          "access": "Restricted"
+        },
+        {
+          "name": "PROD_GROUPS_WITH_MIXED_OUTCOMES.csv",
+          "url": "https://drive.google.com/file/d/1CS5AAZy0F8q3HhKEyspuiaLTB2v8CT7c/view?usp=drivesdk",
+          "mime_type": "text/comma-separated-values",
+          "size_bytes": 13477,
+          "access": "Restricted"
+        },
+        {
+          "name": "FINDINGS.md",
+          "url": "https://docs.google.com/document/d/1mMAT50xoKKHAWE90ywukRuHMKZuGrPI2/edit?usp=drivesdk",
+          "mime_type": "text/markdown",
+          "size_bytes": 22470,
+          "access": "Restricted"
+        }
+      ],
+      "notes": [
+        "FINDINGS.md dated 16 November 2026 was read in full. It identifies frozen runner 2a016b1294fa, commit 37199ce.",
+        "22:41 was not evaluated in this production run.",
+        "Frequency residuals at the three fitted cruise contacts were recorded as diagnostics and were not used in production acceptance.",
+        "218 numerical checks are checks of specific returned flights; they do not validate every trial flight or repeat the unsuccessful searches.",
+        "The report explicitly points to the repository for search records and flight ledgers. Four historical input files were held on the computing machine outside the repository, with hashes recorded.",
+        "Counts of related accepted flights are not probabilities; positions at 00:11 and fuel exhaustion are airborne states."
+      ]
+    }
+  ],
+  "not_located": [
+    {
+      "name": "CRUISE_LEVEL_PRODUCTION_108 full result directory or ZIP",
+      "scope": "FINDINGS.md and two summary CSVs now located and linked in cruise_production_108_report. Full flight-ledger package not located in Drive."
+    },
+    {
+      "name": "CHECK_2241_CRUISE_266",
+      "scope": "Exact Drive result package not located."
+    },
+    {
+      "name": "Later sealed full/half-step comparison for the 89 continuation flights",
+      "scope": "Earlier retrospective withheld_2241 folder found, but it must not be mislabeled as the later completion."
+    },
+    {
+      "name": "27 November Doppler states, sequence and frequency-misfit surface full packets",
+      "scope": "Closing Doppler reuse/Part2 omission ZIP found; it is a different artifact."
+    },
+    {
+      "name": "COMBINED_SURVIVORS_SEARCHED_SEABED",
+      "scope": "Exact Drive folder not located; existing published repository evidence may be used."
+    }
+  ]
+}

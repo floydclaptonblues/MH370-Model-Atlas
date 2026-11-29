@@ -4,7 +4,10 @@ A static research atlas of the project's satellite-measurement, aircraft-perform
 
 ## Reading the Atlas
 
-- `index.html`: published experiment summaries and links to their source records. Includes the 24 November lower bound on the aircraft's movement between the 22:41 and 00:11 exchanges, with its use of the 22:41 timing disclosed.
+- `index.html`: a short introduction to the current interpretation, how to read model results, and the remaining questions.
+- `runs.html`: the searchable experiment register. Each entry identifies what was varied, the tested population, execution status, validation scope, limitations and successor. A stopped search, a model-support limit and a flight failing a declared criterion are different outcomes.
+- `evidence.html`: verified links to selected Google Drive result collections and files, alongside the reports and tables already published here. Restricted sources are labelled; adding a link does not change its sharing permissions. Located reports are distinguished from full archives, and packages whose exact link has not been located are listed explicitly.
+- `experiments.html`: the preserved, detailed experiment record formerly on the Overview. Includes the 24 November lower bound on movement between the 22:41 and 00:11 exchanges, with its use of the 22:41 timing disclosed. Old Overview section bookmarks redirect here.
 - `lrc-cruise-climb.html`: the 22 November long-range-cruise (LRC) cruise-climb pilot: 24 configurations of six arrival states and four cruise schedules, the accepted flights they add, their fuel events before the final transmissions, numerical repeats and the advisory G6 outcomes. Its [completed satellite assessment](lrc-cruise-climb.html#satellite-assessment) compares all 42 retained records (41 distinct recipes) with the 22:41 timing and frequency and the 23:14 voice frequency, with prior exposure disclosed and the voice-channel offset unknown.
 - `mach080-084.html`: the separate 21 November TASK042 starting-Mach experiment, its ten selected samples, numerical checks, fuel-window sensitivity and assumed starting-state scope. These records are not added to the 108-arrival catalogue.
 - `methods.html`: current experimental workflow first, with earlier methods and corrections in a dated, collapsed archive.
@@ -16,13 +19,17 @@ A static research atlas of the project's satellite-measurement, aircraft-perform
 - `flight-lab.html`: the completed 108-arrival cruise catalogue, with filters, saved airborne positions, directional search outcomes, fuel and numerical-check scope. The earlier terminal catalogue remains a separately labelled view. See `flight-lab/README.md` for both pinned sources.
 - `terminal.html`: terminal responses of the accepted cruise flights at the two final transmissions, with their conditional airborne positions, endings, limits and provenance exception.
 - `arc7-demo.html`: illustrative satellite geometry and simplified fuel–mass teaching tool. See `src/arc7_demo_NOTES.md`.
-- `drift.html`, `drift2.html`, `drift3.html`, `drift4.html`: separate ocean-transport studies and diagnostics, with experiment-specific forcing and limitations.
+- `drift.html`, `drift2.html`, `drift3.html`, `drift4.html`, `drift5.html`: separate ocean-transport studies and diagnostics, with experiment-specific forcing and limitations. Canonical Data, Drift, Drift Diagnostics and Flight Lab retain their own pages.
 
 Older satellite and flight pages remain available as historical records. Their scoring rules, parameter ranges and closed-task statements must not be treated as the current project's universal policy. Each later experiment's frozen method and final accounting govern its own results.
 
 ## Sources and presentation
 
 `src/` contains page bodies and selected scripts. `gen.py` combines these with the shared shell and inline historical templates. `data/`, `img/` and `fields/` hold published display assets. The Lab has its own compiled dataset, source manifest and offline download under `flight-lab/`.
+
+`data/research-register.json` and `data/evidence-index.json` are the source metadata for the run register and evidence index. `scripts/build_research_index.py` generates their page bodies; it does not evaluate scientific records. Keep each entry's population, measurement time, exposure and validation scope attached to its numbers. The index is a curated guide, not an exhaustive inventory or a probability ranking.
+
+Shared navigation provides a collapsible section menu on narrow screens, keyboard focus and a skip link. Tables scroll within their own container. The historical Flight Lab catalogue loads its existing data and application only when its view is selected; the current catalogue remains the default. The loader shares an in-flight request and allows a failed request to be retried.
 
 The Lab displays saved states, not continuously simulated motion. State, time, cursor and variables must refer to the same selected record. Missing fields stay unavailable. Illustrative wind controls and approximate explanatory quantities remain distinct from retained model outputs. The current cruise catalogue contains no 22:41 prediction or residual. Earlier exposure of that measurement is disclosed in the source project; it is not described as a sealed holdout.
 
@@ -41,6 +48,7 @@ The pilot's separate 22:41 and 23:14 assessment uses saved results in `data/lrc-
 From the repository root:
 
 ```sh
+python3 scripts/build_research_index.py
 python3 gen.py
 ```
 

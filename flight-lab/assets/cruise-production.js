@@ -18,8 +18,21 @@
     });
     document.body.dataset.flightCatalogue = catalogue;
     window.dispatchEvent(new CustomEvent('atlas:catalogue', {detail: {catalogue: catalogue}}));
-    if (catalogue === 'legacy') window.dispatchEvent(new Event('resize'));
     notifyState();
+    if (catalogue === 'legacy') {
+      if (!window.ATLAS_LEGACY) {
+        $('#legacy-load-message').textContent = 'The earlier viewer could not load. The offline download remains available.';
+        return Promise.resolve(false);
+      }
+      return window.ATLAS_LEGACY.load().then(function () {
+        if (catalogue === 'legacy') {
+          window.dispatchEvent(new Event('resize'));
+          if (location.hash === '#lab') $('#lab').scrollIntoView({block:'start'});
+        }
+        return true;
+      }).catch(function () { return false; });
+    }
+    return Promise.resolve(true);
   }
   $('#cp-current-tab').addEventListener('click', function () { switchCatalogue('cruise'); });
   $('#cp-earlier-tab').addEventListener('click', function () { switchCatalogue('legacy'); });
@@ -203,9 +216,11 @@
     $('#cruise-scenarios').scrollIntoView({block:'start', behavior:'smooth'});
   });
   $('#cp-open-earlier-grid').addEventListener('click', function () {
-    switchCatalogue('legacy');
-    $('#earlier-terminal-catalogue [data-view="grid"]').click();
-    $('#lab').scrollIntoView({block:'start', behavior:'smooth'});
+    switchCatalogue('legacy').then(function (loaded) {
+      if (!loaded || catalogue !== 'legacy') return;
+      $('#earlier-terminal-catalogue [data-view="grid"]').click();
+      $('#lab').scrollIntoView({block:'start', behavior:'smooth'});
+    });
   });
   var mapFlights = [];
   var mapX = function (lon) { return 78 + (lon - 90) * 68.75; };

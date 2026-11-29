@@ -1,8 +1,21 @@
 const MH={};
 MH.J=async u=>(await fetch(u)).json();
 MH.css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-MH.nav=function(cur){const p=[["index.html","Overview"],["statements.html","Statements and scope"],["assessment.html","Ryan’s assessment"],["flighthistories.html","Flight histories"],["flight-lab.html","Flight Dynamics Lab"],["mach080-084.html","Mach 0.80–0.84"],["lrc-cruise-climb.html","LRC cruise climb"],["crossing-and-endings.html","Crossing and endings"],["canonical.html","Canonical data"],["archive.html","Archive of attempts"],["methods.html","Methods"],["drift.html","Drift"],["drift2.html","Drift diagnostics"],["drift3.html","Forward transport"],["drift4.html","Four years"],["drift5.html","Debris source on arc 7"]];
- document.getElementById("nav").innerHTML=p.map(([h,l])=>`<a href="${h}"${h===cur?' aria-current="page"':''}>${l}</a>`).join("")};
+MH.sections=[
+ ["index.html","Overview"],["statements.html","Statements and scope"],["assessment.html","Ryan’s assessment"],
+ ["runs.html","Runs and models"],["evidence.html","Results and evidence"],["flight-lab.html","Flight Dynamics Lab"],
+ ["canonical.html","Canonical data"],["drift.html","Drift"],["drift2.html","Drift diagnostics"],["drift5.html","Debris source on arc 7"],
+ ["flighthistories.html","Flight histories"],["mach080-084.html","Mach 0.80–0.84"],["lrc-cruise-climb.html","LRC cruise climb"],
+ ["crossing-and-endings.html","Crossing and endings"],["methods.html","Methods"],["experiments.html","Experiment record"],
+ ["archive.html","Archive of attempts"],["drift3.html","Forward transport"],["drift4.html","Four years"]
+];
+MH.nav=function(cur){
+ const nav=document.getElementById("nav");if(!nav)return;
+ nav.innerHTML='<button type="button" class="ix-menu-toggle" aria-expanded="false" aria-controls="atlas-menu-links">Browse Atlas sections</button><div id="atlas-menu-links" class="ix-menu-links">'+MH.sections.map(([h,l])=>`<a href="${h}"${h===cur?' aria-current="page"':''}>${l}</a>`).join("")+'</div>';
+ const toggle=nav.querySelector('.ix-menu-toggle');
+ toggle.addEventListener('click',()=>toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true')));
+ nav.addEventListener('keydown',e=>{if(e.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){toggle.setAttribute('aria-expanded','false');toggle.focus();}});
+};
 MH.fit=function(c,h){const r=c.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);c.width=Math.round(r.width*d);c.height=Math.round(h*d);c.style.height=h+"px";const x=c.getContext("2d");x.setTransform(d,0,0,d,0,0);return {x,w:r.width,h}};
 MH.fmt=(v,d=0)=>v==null?"–":Number(v).toLocaleString("en",{maximumFractionDigits:d,minimumFractionDigits:d});
 MH.hm=m=>{const h=Math.floor(m/60)%24,mi=Math.floor(m%60);return String(h).padStart(2,"0")+":"+String(mi).padStart(2,"0")};
@@ -85,11 +98,7 @@ MH.L.peaks=(R)=>({on:true,draw(x,m){const cols={shuffled_regions:"--c1",random_c
    rack and a status bar. It moves existing nodes; it does not change data, IDs or handlers. */
 (() => {
   'use strict';
-  const SECTIONS = [
-    ['index.html','Overview'],['statements.html','Statements and scope'],['assessment.html','Ryan’s assessment'],['flighthistories.html','Flight histories'],['flight-lab.html','Flight Dynamics Lab'],['mach080-084.html','Mach 0.80–0.84'],['lrc-cruise-climb.html','LRC cruise climb'],['crossing-and-endings.html','Crossing and endings'],
-    ['canonical.html','Canonical data'],['archive.html','Archive of attempts'],['methods.html','Methods'],null,
-    ['drift.html','Drift'],['drift2.html','Drift diagnostics'],['drift3.html','Forward transport'],['drift4.html','Four years'],['drift5.html','Debris source on arc 7']
-  ];
+  const SECTIONS = MH.sections;
   const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
   function init() {
     const app = document.querySelector('body > .wrap'), nav = document.getElementById('nav');
@@ -99,10 +108,12 @@ MH.L.peaks=(R)=>({on:true,draw(x,m){const cols={shuffled_regions:"--c1",random_c
     const isFlightLab = file === 'flight-lab.html';
     const isMachStudy = file === 'mach080-084.html';
     const isLrcPilot = file === 'lrc-cruise-climb.html';
+    const hasCatalogue = isFlightLab || isMachStudy || isLrcPilot;
     nav.setAttribute('aria-label', 'Atlas sections');
     const rest = [...app.children].filter(n => n !== nav);
     const title = el('header', 'ix-title', '<i aria-hidden="true"></i><span>MH370 Model Atlas — ' + here + '</span>');
     app.insertBefore(title, nav);
+    const skip = el('a', 'ix-skip', 'Skip to page content'); skip.href = '#main-content'; app.insertBefore(skip, title);
     const catalogueSummary = legacy => isLrcPilot ?
       '<div class="ix-cap">LRC cruise-climb pilot · 22 November</div><div class="ix-ro">' +
       '<div><span>CONFIGS</span><output>24</output></div><div><span>ACCEPTED SIDES</span><output>10</output></div>' +
@@ -126,13 +137,16 @@ MH.L.peaks=(R)=>({on:true,draw(x,m){const cols={shuffled_regions:"--c1",random_c
       '<span><i class="lamp green"></i>16 Nov cruise run: complete</span><span><i class="lamp"></i>Its numerical checks: resolved</span>' +
       '<span><i class="lamp green"></i>Terminal responses: 90 flights</span><span><i class="lamp green"></i>22:41 check: compared</span><span><i class="lamp"></i>Aircraft located: no</span>';
     let legacyCatalogue = isFlightLab && document.body.dataset.flightCatalogue === 'legacy';
-    const strip = el('section', 'ix-strip',
+    const strip = el('section', hasCatalogue ? 'ix-strip' : 'ix-strip ix-project-strip', hasCatalogue ?
       '<div><div class="ix-cap">Aircraft and flight</div><div class="ix-id">9M-MRO · B777-200ER<small>Malaysia Airlines MH370 · 7–8 March 2014 UTC</small></div></div>' +
       '<div><div class="ix-cap">Record status</div><div class="ix-lamps" id="ix-catalogue-status">' + catalogueStatus(legacyCatalogue) + '</div></div>' +
-      '<div id="ix-catalogue-summary">' + catalogueSummary(legacyCatalogue) + '</div>');
-    strip.setAttribute('aria-label', 'Status of the catalogue shown, not of the whole project');
+      '<div id="ix-catalogue-summary">' + catalogueSummary(legacyCatalogue) + '</div>' :
+      '<div><div class="ix-cap">Research record</div><div class="ix-id">MH370 Model Atlas<small>Saved results, with the scope of each experiment stated</small></div></div>' +
+      '<div class="ix-project-links"><a href="statements.html#t1">Current interpretation</a><a href="runs.html">Run status and model families</a><a href="evidence.html">Reports and result folders</a></div>');
+    strip.setAttribute('aria-label', hasCatalogue ? 'Status of the catalogue shown, not of the whole project' : 'Research navigation');
     nav.after(strip);
     const main = el('div', 'ix-main'), rack = el('aside', 'ix-rack'), work = el('main', 'ix-work');
+    work.id = 'main-content'; work.tabIndex = -1;
     rack.setAttribute('aria-label', 'Reference rack');
     const tree = el('ul', 'ix-tree');
     SECTIONS.forEach(s => { if (!s) { tree.append(el('li', 'sep')); return; }
@@ -166,7 +180,13 @@ MH.L.peaks=(R)=>({on:true,draw(x,m){const cols={shuffled_regions:"--c1",random_c
     rack.append(b1, b2, b3);
     rest.forEach(n => work.append(n));
     main.append(rack, work); app.append(main);
-    work.querySelectorAll('table').forEach(t => { if (!t.closest('.scroll,.ix-well')) { const w = el('div', 'ix-well'); t.before(w); w.append(t); } });
+    work.querySelectorAll('table').forEach(t => {
+      let w = t.closest('.scroll,.ix-well');
+      if (!w) { w = el('div', 'ix-well'); t.before(w); w.append(t); }
+      if (!w.hasAttribute('tabindex')) w.tabIndex = 0;
+      if (!w.hasAttribute('role')) w.setAttribute('role', 'region');
+      if (!w.hasAttribute('aria-label') && !w.hasAttribute('aria-labelledby')) w.setAttribute('aria-label', ((t.caption && t.caption.textContent.trim()) || 'Data table') + '; scroll horizontally if needed');
+    });
     const status = el('footer', 'ix-status', '<div>Document: ' + here + '</div><div class="flex">Model coordinates are conditional; observation and source layers are labelled separately. No aircraft location is established.</div><div class="mono" id="ix-clock"></div>');
     app.append(status);
     const tick = () => { const d = new Date(); status.querySelector('#ix-clock').textContent = 'now ' + d.toISOString().slice(11, 16) + ' UTC'; };

@@ -1,0 +1,38 @@
+/* Readable labels and touch controls over the existing Flight Lab window styles. */
+#flight-lab-app{font-size:1rem;line-height:1.6}
+#flight-lab-app p{font-size:1rem!important;line-height:1.6}
+#flight-lab-app button,#flight-lab-app select{font-size:.875rem;min-height:38px}
+#flight-lab-app .cp-panel table{font-size:.875rem}
+#flight-lab-app .cp-filters label,#flight-lab-app .cp-filters select,
+#flight-lab-app .cp-catalogue-tabs button,#flight-lab-app .cp-view-tabs button,
+#flight-lab-app .cp-flight-select,#flight-lab-app .cp-direction strong,#flight-lab-app .cp-direction span,
+#flight-lab-app .field label,#flight-lab-app .toolbar select,#flight-lab-app .toolbar .inline-toggle,
+#flight-lab-app .view-tabs button,#flight-lab-app .segmented button,#flight-lab-app .legend,
+#flight-lab-app .cp-overlap label,#flight-lab-app #cp-grid-overlap select,
+#flight-lab-app .cp-downloads a,#flight-lab-app .cp-panel summary{font-size:.875rem}
+#flight-lab-app .cp-stats span,#flight-lab-app .cp-flight-metrics span,
+#flight-lab-app .cp-flight-metrics small,#flight-lab-app .cp-direction small,
+#flight-lab-app .cp-config-table small,#flight-lab-app .cp-catalogue-tabs button small,
+#flight-lab-app .cp-view-tabs button small,#flight-lab-app .intro-facts span,
+#flight-lab-app .readout-note,#flight-lab-app .cp-result-tag{font-size:.8125rem}
+#flight-lab-app .cp-panel h3,#flight-lab-app .cp-limit h3,#flight-lab-app .cp-detail h4{font-size:1rem}
+#flight-lab-app .cp-map-legend,#flight-lab-app .cp-source-id,#flight-lab-app #cp-grid-count,
+#flight-lab-app #cp-grid-caption,#flight-lab-app .scene-controls-note{font-size:.875rem!important}
+#flight-lab-app .cp-map-legend span:last-child,#flight-lab-app .cp-map-heading>span{font-size:.8125rem}
+#flight-lab-app .cp-result-tag{white-space:normal}
+#flight-lab-app .cp-config-table button{font-size:.875rem;min-height:36px}
+#flight-lab-app #legacy-load-status{margin:15px;padding:16px;background:#f5f2e7;border:1px solid #7f9096}
+#flight-lab-app #legacy-load-status p{margin:0 0 10px}
+#flight-lab-app #legacy-load-status a{display:inline-block;margin:6px 12px 6px 0}
+#flight-lab-app .cp-view-tabs button,#flight-lab-app .view-tabs button{white-space:normal}
+#flight-lab-app :focus-visible{outline:2px solid #245b88;outline-offset:3px}
+@media(max-width:700px){
+ #flight-lab-app button,#flight-lab-app select{min-height:44px}
+ #flight-lab-app .cp-panel{padding:12px 9px}
+ #flight-lab-app .view-tabs{flex-wrap:wrap}
+ #flight-lab-app .view-tabs button{flex:1 1 160px;font-size:.875rem}
+ #flight-lab-app .view-tabs button span{font-size:.8125rem}
+ #flight-lab-app .toolbar select{font-size:1rem}
+ #flight-lab-app .view-heading .outline-button{font-size:.875rem;min-height:44px}
+ #flight-lab-app .cp-catalogue-tabs button small{font-size:.8125rem}
+}
