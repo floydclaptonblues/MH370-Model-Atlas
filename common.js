@@ -113,7 +113,7 @@ MH.L.peaks=(R)=>({on:true,draw(x,m){const cols={shuffled_regions:"--c1",random_c
       '<div class="ix-cap">Earlier terminal snapshot · de50a52</div><div class="ix-ro">' +
       '<div><span>ARRIVALS</span><output>22</output></div><div><span>CONFIGS</span><output>5,750</output></div>' +
       '<div><span>FLIGHT RECORDS</span><output>278</output></div><div><span>FINAL STATES</span><output>3,171</output></div></div>' :
-      '<div class="ix-cap">Completed cruise study · 16 November</div><div class="ix-ro">' +
+      '<div class="ix-cap">16 November catalogue of 108 arrivals only</div><div class="ix-ro">' +
       '<div><span>ARRIVALS</span><output>108</output></div><div><span>CONFIGS</span><output>424</output></div>' +
       '<div><span>ACCEPTED FLIGHTS</span><output>266</output></div><div><span>CHECKS RESOLVED</span><output>218</output></div></div>';
     const catalogueStatus = legacy => isLrcPilot ?
@@ -123,14 +123,14 @@ MH.L.peaks=(R)=>({on:true,draw(x,m){const cols={shuffled_regions:"--c1",random_c
       '<span><i class="lamp"></i>Numerical checks: passed</span><span><i class="lamp"></i>Fit acceptance: not certified</span>' : legacy ?
       '<span><i class="lamp green"></i>Earlier catalogue: frozen</span><span><i class="lamp"></i>Viewer: display-only</span>' +
       '<span><i class="lamp amber"></i>22:41: excluded</span><span><i class="lamp"></i>States: airborne</span>' :
-      '<span><i class="lamp green"></i>Cruise run: complete</span><span><i class="lamp"></i>Checks: resolved</span>' +
+      '<span><i class="lamp green"></i>16 Nov cruise run: complete</span><span><i class="lamp"></i>Its numerical checks: resolved</span>' +
       '<span><i class="lamp green"></i>Terminal responses: 90 flights</span><span><i class="lamp green"></i>22:41 check: compared</span><span><i class="lamp"></i>Aircraft located: no</span>';
     let legacyCatalogue = isFlightLab && document.body.dataset.flightCatalogue === 'legacy';
     const strip = el('section', 'ix-strip',
       '<div><div class="ix-cap">Aircraft and flight</div><div class="ix-id">9M-MRO · B777-200ER<small>Malaysia Airlines MH370 · 7–8 March 2014 UTC</small></div></div>' +
       '<div><div class="ix-cap">Record status</div><div class="ix-lamps" id="ix-catalogue-status">' + catalogueStatus(legacyCatalogue) + '</div></div>' +
       '<div id="ix-catalogue-summary">' + catalogueSummary(legacyCatalogue) + '</div>');
-    strip.setAttribute('aria-label', 'Project summary');
+    strip.setAttribute('aria-label', 'Status of the catalogue shown, not of the whole project');
     nav.after(strip);
     const main = el('div', 'ix-main'), rack = el('aside', 'ix-rack'), work = el('main', 'ix-work');
     rack.setAttribute('aria-label', 'Reference rack');
