@@ -528,7 +528,7 @@
       "execution": "Completed 27 November 2026.",
       "numerical_checks": "The original 320 arc objects reproduce their production endings in each of the 24 six-hour runs; seed 20261127.",
       "acceptance_rule": "Regional arrival counts before the declared date; lost and censored objects reported separately for each bound.",
-      "outcome": "Generic-debris western arrivals usually fall off south of 33–34°S; the fall occurs farther south in GLORYS2V4. The flaperon at Réunion does not consistently separate latitudes across fields.",
+      "outcome": "Non-flaperon debris arrivals in the western Indian Ocean usually fall off south of 33–34°S; the fall occurs farther south in GLORYS2V4. The flaperon at Réunion does not consistently separate latitudes across fields.",
       "successor": [
         "wave-comparison",
         "wave-drift"
