@@ -460,7 +460,7 @@
       "execution": "Completed 21 October 2026; several original claims have been superseded or withdrawn.",
       "numerical_checks": "The censoring audit identifies incomplete shoreline coverage; southern zeros are not observed failures.",
       "acceptance_rule": "Coastal crossing or velocity failure within the 60 km coastal halo; the count classes are kept distinct.",
-      "outcome": "African and Madagascan counts exceed Australian counts in this run. The band at and south of 41°S is unmeasured. The original absence of Réunion arrivals for generic debris does not apply to the flaperon.",
+      "outcome": "African and Madagascan counts exceed Australian counts in this run. The band at and south of 41°S is unmeasured. The original absence of Réunion arrivals for non-flaperon debris does not apply to the flaperon.",
       "successor": [
         "drift-production",
         "drift-dense"
