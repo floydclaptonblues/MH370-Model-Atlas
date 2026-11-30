@@ -408,5 +408,10 @@ pages["index.html"]=INDEX_HEAD+fill(open("src/index_body.html").read())+'<script
 pages["experiments.html"]=HEAD%"Dated experiment record — MH370 Model Atlas"+fill(open("src/experiments_body.html").read())+'<script>MH.nav("experiments.html");</script>'+TAIL
 pages["runs.html"]=HEAD%"Runs and models — MH370 Model Atlas"+open("src/runs_body.html").read()+'<script>MH.nav("runs.html");</script><script src="src/research-index.js"></script>'+TAIL
 pages["evidence.html"]=HEAD%"Results and evidence — MH370 Model Atlas"+open("src/evidence_body.html").read()+'<script>MH.nav("evidence.html");</script><script src="src/research-index.js"></script>'+TAIL
+AI_ROLE_HEAD='''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A.I.'s Role — MH370 Model Atlas</title><meta name="description" content="Ryan Hall describes how Claude and ChatGPT/Codex contributed to the MH370 Model Atlas: human direction, delegated technical decisions, numerical checks and a documented exchange.">
+<link rel="canonical" href="https://mh370atlasmodel.y2kneverended.net/ai-role.html"><meta property="og:title" content="A.I.'s Role — MH370 Model Atlas"><meta property="og:description" content="Who directed the investigation, who made technical decisions, and how AI assistance supported the research workflow."><meta property="og:type" content="article"><meta property="og:url" content="https://mh370atlasmodel.y2kneverended.net/ai-role.html">
+<link rel="stylesheet" href="common.css?v=atlas-20261129"><link rel="stylesheet" href="ai-role.css?v=20261130"><script src="common.js?v=atlas-20261130-ai-role"></script></head><body class="atlas-ai-role"><div class="wrap"><nav id="nav"></nav>'''
+pages["ai-role.html"]=AI_ROLE_HEAD+open("src/ai_role_body.html").read()+'<script>MH.nav("ai-role.html");</script>'+TAIL
 for k,v in pages.items(): open(k,"w").write(v)
 

@@ -1,0 +1,71 @@
+<header class="hero">
+  <p class="kicker">Research process · Published <time datetime="2026-11-30">30 November 2026</time></p>
+  <h1>A.I.'s Role</h1>
+  <p class="sub">Ryan Hall · Roles, decisions and a documented exchange</p>
+  <p class="lead">This project has been directed by me, with substantial assistance from Claude and ChatGPT/Codex, which I call “MewTwo.” I supplied the investigative questions, proposed physical explanations and research priorities. The AI systems helped turn those questions into executable calculations, inspect the results and maintain a record that others can review.</p>
+</header>
+
+<div class="ctl page-jumps" role="navigation" aria-label="On this page">
+  <a href="#roles">Roles</a>
+  <a href="#decision-chain">The decision chain</a>
+  <a href="#documented-example">A documented example</a>
+  <a href="#practical-effect">Practical effect</a>
+  <a href="#accountability">Checks and responsibility</a>
+  <a href="#sources">Supporting records</a>
+</div>
+
+<section class="card" id="roles" aria-labelledby="roles-heading">
+  <h2 id="roles-heading">Claude and MewTwo</h2>
+  <p>Claude contributed extensively to programming and numerical-analysis work: implementing calculation routines, preparing computational campaigns, extracting saved flight states, producing comparison tables and maps, and documenting the relationships found within the modelled histories. It also proposed experiment designs, parameter ranges and diagnostic comparisons. Its ability to translate detailed specifications into working code substantially reduced the programming and data-processing burden.</p>
+  <p>MewTwo contributed to both implementation and critical review, with particular emphasis on connecting results across experiments and examining what they actually establish. This included tracing candidates through their saved histories, checking acceptance rules and numerical comparisons, identifying omitted flight families, and distinguishing aircraft positions at satellite contacts from later terminal states and possible debris locations. It also operated computational campaigns, helped organize the public Atlas and connected its claims to supporting records. Both systems contributed code and analysis; their roles overlapped, and disagreements prompted further examination.</p>
+</section>
+
+<section class="card" id="decision-chain" aria-labelledby="decision-chain-heading">
+  <h2 id="decision-chain-heading">The decision chain</h2>
+  <p>The division of responsibility is important for understanding how the work was produced:</p>
+  <ol>
+    <li><p><strong>Research question and authorized scope — Ryan Hall.</strong> I decided which questions and hypotheses to pursue, established priorities and authorized the scope of the work. I also directed major starts, stops and changes of direction.</p></li>
+    <li><p><strong>Study design — Claude and/or MewTwo under delegated authority.</strong> The assistants proposed or selected computational methods, parameter ranges, comparison criteria and required outputs. Some settings came from existing models, published sources or earlier project protocols. I delegated substantial technical judgment; I did not personally derive or approve every numerical setting.</p></li>
+    <li><p><strong>Implementation and operation — the assistant assigned to the task.</strong> Claude and MewTwo wrote and revised code, prepared execution instructions, operated authorized computations and made routine technical decisions within scope. Changes affecting the physics, acceptance rules or research scope were handled under the instructions applicable to that experiment.</p></li>
+    <li><p><strong>Numerical classification — the executed software applying that experiment’s recorded rules.</strong> The program calculated the flight or drift history and applied the stated criteria. A “pass” therefore meant that a case satisfied a particular implemented test. It did not automatically mean that the case had passed every other check or identified the actual aircraft’s location.</p></li>
+    <li><p><strong>Review and interpretation — Claude and MewTwo, in discussion with me.</strong> The assistants investigated discrepancies, compared outputs with saved records and proposed interpretations. Reproduction and integration-step checks contributed evidence where those checks had actually been completed. Their conclusions could be challenged, corrected or limited by subsequent examination.</p></li>
+    <li><p><strong>Further investigation and public assessment — Ryan Hall’s retained authority.</strong> The assistants recommended next steps and drafted explanations. I decided how the evidence informed my personal assessment, which hypotheses to advance and what work to authorize next. Implementation and editing could remain delegated.</p></li>
+  </ol>
+  <p>This describes the project’s division of responsibility. The detailed history of a particular decision belongs with its original instructions, specification author, model and code versions, applicable criteria, saved outputs, review and subsequent action.</p>
+</section>
+
+<section class="card" id="documented-example" aria-labelledby="documented-example-heading">
+  <h2 id="documented-example-heading">A documented example</h2>
+  <p>The following excerpts are from the 30 November 2026 discussion preparing the Ocean Infinity enquiry. Ellipses indicate omitted text.</p>
+  <p><strong>My prompt:</strong></p>
+  <blockquote>
+    <p>“…how the plane could have been travelling at a slower speed much further north to satisfy the BFO value (insert northernmost candidate with the low Mach 0.67 (or 0.62, I can't remember))…”</p>
+  </blockquote>
+  <p><strong>MewTwo’s response:</strong></p>
+  <blockquote>
+    <p>“The distinction is important: the farthest-north case used commanded cruise Mach 0.610, but misses the project’s ±7 Hz cruise-frequency band at one contact by 0.339 Hz. The stronger case to lead with is Mach 0.620, at 29.4385°S, 98.7331°E, still about 7.76 km above the sea at the last transmission. It meets the fitted cruise bands and the terminal rule with the warm-up allowance; its 22:41 comparison remains outstanding.”</p>
+  </blockquote>
+  <p>The decision sequence in that exchange was specific: I asked for the slower northern candidate to be included; MewTwo consulted the saved eligibility report and terminal-state table, corrected the remembered Mach number, distinguished the two selection standards and identified the outstanding check. The enquiry was then revised to carry those qualifications. This was an examination of existing results; it did not involve a new flight integration.</p>
+</section>
+
+<section class="card" id="practical-effect" aria-labelledby="practical-effect-heading">
+  <h2 id="practical-effect-heading">Practical effect on the research</h2>
+  <p>The practical benefit was the speed and scale of the workflow. Comparing thousands of saved histories required extracting states at several contacts, joining records by flight identifier, checking satellite residuals and fuel status, and connecting terminal responses to their parent flights. AI assistance helped turn these operations into repeatable processing routines.</p>
+  <p>Those routines made it practical to investigate discrepancies repeatedly and regenerate affected comparisons, tables and figures. The same assistance accelerated software development, reconciliation of separate campaigns, documentation and preparation of evidence for outside review. This work would otherwise have demanded substantially more manual effort from an individual researcher. I have not measured that saving against an equivalent project conducted without AI, so I do not assign a numerical acceleration factor.</p>
+</section>
+
+<section class="card" id="accountability" aria-labelledby="accountability-heading">
+  <h2 id="accountability-heading">Checks and responsibility</h2>
+  <p>The flight and drift results come from executing numerical models with recorded inputs and assumptions. AI-generated code and interpretations required checking; the project’s documented checks include reproduction of saved records, integration-step comparisons and examination of satellite residuals. Agreement between the two AI systems is not treated as independent scientific validation.</p>
+  <p>I remain responsible for the assessment presented here, including the distinction between computed results and my proposed breakup, flotation and displacement hypotheses.</p>
+</section>
+
+<section class="card" id="sources" aria-labelledby="sources-heading">
+  <h2 id="sources-heading">Supporting records</h2>
+  <ul>
+    <li><a href="statements.html#b2">B2: where the tested flights end, with the northern-closing extension</a></li>
+    <li><a href="https://github.com/floydclaptonblues/MH370-Model-Atlas/blob/860fbc11df7af0d848f6b3eaa78fd056f43ccbf8/reports/B2_NORTHERN_CLOSING_ELIGIBILITY.md">Northern-candidate eligibility reconciliation</a></li>
+    <li><a href="https://github.com/floydclaptonblues/MH370-Model-Atlas/blob/860fbc11df7af0d848f6b3eaa78fd056f43ccbf8/data/combined-endings/northern_closing_001937.csv">298 saved northern-closing airborne states (CSV)</a></li>
+  </ul>
+  <p class="sub">The eligibility report and CSV links preserve the repository revision used for this publication.</p>
+</section>

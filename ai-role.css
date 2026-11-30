@@ -1,0 +1,20 @@
+.atlas-ai-role .hero { gap: 12px; }
+.atlas-ai-role .hero .lead { font-size: 1.0625rem; line-height: 1.7; }
+.atlas-ai-role .page-jumps { padding: 10px 0; gap: 8px 18px; }
+.atlas-ai-role .page-jumps a { padding: 4px 0; }
+.atlas-ai-role .card { scroll-margin-top: 16px; }
+.atlas-ai-role .card > p:last-child { margin-bottom: 0; }
+.atlas-ai-role ol { padding-inline-start: 1.6rem; }
+.atlas-ai-role ol li + li { margin-top: 14px; }
+.atlas-ai-role blockquote { margin: 12px 0 20px; padding: 14px 18px; border-inline-start: 4px solid #245b88; background: #fbfaf5; overflow-wrap: anywhere; }
+.atlas-ai-role blockquote p { margin: 0; }
+.atlas-ai-role #sources a { overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .atlas-ai-role .page-jumps a { min-height: 44px; display: inline-flex; align-items: center; }
+  .atlas-ai-role blockquote { padding: 12px; }
+}
+@media print {
+  .atlas-ai-role .page-jumps { display: none; }
+  .atlas-ai-role blockquote { background: none; border-color: #333; }
+  .atlas-ai-role #decision-chain { break-inside: auto; }
+}
