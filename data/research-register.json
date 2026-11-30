@@ -269,19 +269,33 @@
       "category": "Measurement checks",
       "run_id": null,
       "question": "Complete the two-step numerical and 22:41 consistency comparison for the continuation population.",
-      "population": "89 distinct accepted continuation flights; prior single-step comparisons retained.",
+      "population": "89 distinct accepted continuation flights; 89 full-step and 89 half-step replays. Earlier single-step comparisons are retained as prior exposure.",
       "varied": "Full and half integration step from stored commands; no refit.",
-      "execution": "Completed 28 November 2026.",
-      "numerical_checks": "Two steps compared; full-step results reproduce the prior comparison. The published combined 355-flight summary gives a largest 22:41 timing step difference below 0.001 microseconds.",
+      "execution": "Completed 28 November 2026; the completed comparison package has now been recovered and inspected.",
+      "numerical_checks": "The saved report records exact full-step residual/fuel reproduction and no fitted-contact acceptance changes at half step across 267 contact comparisons. Earlier 22:41 full-step residuals reproduce exactly. Largest 22:41 full/half differences: 0.00023989303736016154 microseconds in timing and 1.0792544742344035e-6 Hz in frequency, within the unchanged 0.1-microsecond and 0.01-Hz agreement limits.",
       "acceptance_rule": "Same 43 microsecond timing band, 7 Hz frequency diagnostic and CHECK_2241_CRUISE_266 protocol; disclosed prior exposure.",
       "outcome": "66 inside the timing band and 23 outside. Together with the 266 earlier flights: 281 of 355 inside and 74 outside, including 56 outside by at most 5 microseconds.",
       "successor": [],
       "evidence": [
         "check2241.html",
-        "statements.html#b10"
+        "statements.html#b10",
+        "evidence.html#check_89_recovered"
       ],
       "limits": "Earlier full-step exposure is disclosed; all flights retained. Numerical repeatability does not measure physical uncertainty.",
-      "execution_status": "completed_scope"
+      "execution_status": "completed_scope",
+      "recovery_review": {
+        "date": "2026-11-29",
+        "timezone": "America/Chicago",
+        "resolved": [
+          "The later completed full/half-step comparison is directly evidenced by its recovered packet; it no longer depends only on the combined 355-flight summary.",
+          "The packet records 66 timing passes, 23 outside and all 89 inside the separate frequency diagnostic; original flights are retained."
+        ],
+        "unresolved": [
+          "Historical blank numerical_check fields remain part of their original export; this later packet supplies separate evidence rather than rewriting those cells.",
+          "The packet does not add 23:14 diagnostic columns or establish completion of every possible validation.",
+          "Prior exposure is disclosed; numerical agreement is not an estimate of physical model uncertainty."
+        ]
+      }
     },
     {
       "id": "tier2-terminal",
@@ -394,10 +408,10 @@
       "category": "Saved-output analyses",
       "run_id": null,
       "question": "Which velocity component does each frequency residual constrain at each contact?",
-      "population": "Fit and equation sensitivities reported from 134,000 saved states; 355 accepted constant-speed flights followed across cruise contacts.",
+      "population": "134,168 exported saved-state rows: 134,000 primary analysis rows, 8 control rows and 160 LRC lineage-only rows. The cruise accepted population is 355 fixed-Mach histories; terminal pairing records 2,328 compatible sequences from 150 parent histories.",
       "varied": "Velocity and position regressions, latitude bins and engine-equation checks; no new flight.",
-      "execution": "Completed 27 November 2026; source packet in the run record.",
-      "numerical_checks": "Equation sensitivities checked at three positions on each arc; restricted speed/track sampling disclosed.",
+      "execution": "Completed 27 November 2026; the original state, sequence, fit and diagnostic packet has now been recovered and inspected.",
+      "numerical_checks": "Saved residual relationships and engine-equation sensitivities are tabulated at three positions on each arc, with latitude-adjusted fits and restricted speed/track ranges disclosed. Archive integrity and retained public bytes were verified. This saved-output analysis is not a new full/half-step flight replay.",
       "acceptance_rule": "Residual analysis only. 7 Hz is the project band; 22:41 was withheld from this analysis.",
       "outcome": "Conditional horizontal-velocity sensitivities and vertical-motion tradeoffs; flight-by-flight residual sign patterns.",
       "successor": [
@@ -405,10 +419,24 @@
       ],
       "evidence": [
         "statements.html#b7",
-        "statements.html#b9"
+        "statements.html#b9",
+        "evidence.html#doppler_recovered"
       ],
       "limits": "States were selected partly using frequency. This relationship is not an independent measurement, probability, error estimate or physical location.",
-      "execution_status": "completed_scope"
+      "execution_status": "completed_scope",
+      "recovery_review": {
+        "date": "2026-11-29",
+        "timezone": "America/Chicago",
+        "resolved": [
+          "The complete original packet is recovered, distinct from the later Doppler-reuse/Part-2-omission archive.",
+          "Primary and exported row totals are reconciled; the added LRC rows are explicitly lineage-only."
+        ],
+        "unresolved": [
+          "The relationship remains conditional on position, vertical speed and calibration and describes candidate states partly selected using frequency.",
+          "The six-contact analysis excludes 22:41; its 7-Hz reference does not replace the final-pair acceptance rule.",
+          "Residual coefficients and intercepts are not independent measurements or a guarantee of observation secrecy when combined with external model information."
+        ]
+      }
     },
     {
       "id": "frequency-surface",
@@ -416,19 +444,33 @@
       "category": "Saved-output analyses",
       "run_id": null,
       "question": "Where do the saved candidate families fit four cruise frequencies most closely?",
-      "population": "7,197 timing-matched saved flights; 355 accepted constant-speed flights; a separate 40-flight LRC comparison.",
+      "population": "Original fixed-Mach surface: 16,740 complete saved histories, 7,197 meeting all three timing bands and 355 published accepted histories. The later 40-flight LRC comparison is separate and remains part of the corrected scientific interpretation.",
       "varied": "Grouping by latitude at 00:11, Mach and level. Constant-offset, horizontal-motion and vertical-motion explanations are reported separately.",
       "execution": "Completed 27 November 2026; LRC omission corrected 28–29 November.",
-      "numerical_checks": "Saved-record aggregation; no new flight or independent confirmation.",
+      "numerical_checks": "Saved-record aggregation and diagnostics only; no new flight or independent confirmation. The recovered original packet, its member hashes and unchanged public scientific files were verified. Its 355 published accepted histories include 345 within all four tabulated frequency bands; acceptance and diagnostic counts retain their separate meanings.",
       "acceptance_rule": "Four-contact residual RMS. Timing and support population and frequency selection are disclosed.",
       "outcome": "The lowest sampled constant-speed RMS is 2.2 Hz near Mach 0.72. Two climbing LRC families give 0.7–1.1 Hz and the third climbing family 2.9–3.0 Hz.",
       "successor": [],
       "evidence": [
         "statements.html#b8",
-        "statements.html#t1"
+        "statements.html#t1",
+        "evidence.html#frequency_surface_recovered"
       ],
       "limits": "The position at 00:11 differs from the final-transmission position. Speed, height, turn and latitude vary together; no single region is selected across all flight families.",
-      "execution_status": "completed_scope"
+      "execution_status": "completed_scope",
+      "recovery_review": {
+        "date": "2026-11-29",
+        "timezone": "America/Chicago",
+        "resolved": [
+          "The original complete-history surface packet is recovered, including the all-flight population, timing-qualified subset and accepted subset.",
+          "The original counts are 12,815 complete cruise-108 histories plus 3,925 complete continuation histories."
+        ],
+        "unresolved": [
+          "This recovered original packet does not supply the later LRC correction. Retain separate LRC evidence and the existing corrected outcome: 0.7–1.1 Hz for two climbing families and 2.9–3.0 Hz for the third.",
+          "The constant-speed and LRC families prefer different sampled latitudes. Do not reinstate a single 32–34-degree conclusion from the recovered original alone.",
+          "The surface latitude is at 00:11; it is not the final-transmission latitude or an impact coordinate."
+        ]
+      }
     },
     {
       "id": "fuel-scaling",
@@ -739,10 +781,9 @@
     ]
   },
   "unresolved": [
-    "Verify the full 89-flight comparison packet link and its exact numerical-check summary against Drive. Current published totals are 66 inside and 23 outside.",
     "No saved extension of the 221-flight, 3,245-state coverage overlay to the later 505 states has been identified. Do not apply its 99.8 per cent coverage to all 3,750 states.",
     "The 40 LRC flights in the combined analysis, 42 pilot comparison records representing 41 recipes, and 35 climbing flights in B8 are differently defined populations. Preserve each denominator.",
-    "Only displayed summary metadata were inventoried for the saved-state frequency and fuel-scaling packages. Link their Drive reports without claiming independent validation.",
+    "The original saved-state Doppler and frequency-misfit packets are now recovered and linked. The full fuel-scaling package remains outside this publication review; its published summary does not imply independent validation.",
     "Old source reports retain original openings followed by later addenda. Link dated current summaries and the relevant addendum instead of silently rewriting source evidence."
   ]
 }

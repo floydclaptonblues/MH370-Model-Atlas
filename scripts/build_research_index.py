@@ -58,7 +58,9 @@ DRIVE_RUNS = {
     'coarse-grid': ['older_grid'], 'arc1-free-turn': ['arc1_historical'],
     'drift-production': ['drift_inversion'], 'drift-step': ['drift_timestep'],
     'drift-dense': ['dense_arc'], 'wave-comparison': ['stokes_comparison'],
-    'wave-drift': ['explicit_wave']
+    'wave-drift': ['explicit_wave'], 'check-89': ['check_89_recovered'],
+    'check-266': ['check_266_stage_b_recovered'], 'doppler-states': ['doppler_recovered'],
+    'frequency-surface': ['frequency_surface_recovered']
 }
 
 def build_runs(data):
@@ -72,8 +74,9 @@ def build_runs(data):
 <p>Start with the <a href="statements.html#t1">current synthesis</a>, inspect <a href="evidence.html">reports and result folders</a>, or read the <a href="#status-guide">status guide</a>. Dates identify the original studies; this register does not imply that any stopped computation has restarted.</p>
 <div class="note">Counts name different objects: starting arrivals, configurations, trial flights, distinct accepted histories and terminal responses. The 90-flight terminal study and the later 130-flight test overlap. Related records and repeated responses must not be added as independent evidence.</div>''', controls('runs', categories)]
     for x in entries:
-        sources = [a(u, source_label(u)) for u in x.get('evidence', [])]
-        sources += [a('evidence.html#' + key, 'Drive reports and full results · access labelled') for key in DRIVE_RUNS.get(x['id'], [])]
+        collection_sources = {'evidence.html#' + key: 'Reviewed result collection · access labelled' for key in DRIVE_RUNS.get(x['id'], [])}
+        source_urls = dict.fromkeys(x.get('evidence', []) + list(collection_sources))
+        sources = [a(u, collection_sources.get(u, source_label(u))) for u in source_urls]
         successors = [a('#' + ident, by_id[ident]['title']) for ident in x.get('successor', []) if ident in by_id]
         status = STATUS.get(x.get('execution_status'), 'See execution record')
         parts.append(f'''<article class="card research-entry" id="{e(x['id'])}" data-research-entry data-category="{e(x['category'])}">
@@ -129,44 +132,57 @@ TITLES = {
     'stokes_comparison':'ERA5 wave-drift comparison', 'explicit_wave':'Explicit-wave sensitivity runs',
     'older_grid':'Earlier coarse grid and preserved outputs', 'terminal_candidates_30_33p5':'Terminal candidate extraction: 30–33.5°S',
     'arc1_historical':'ARC1 qualification and stop records', 'ocean_transport_public':'Ocean-current input files',
-    'replication_2025':'Earlier 2025 replication pack', 'cruise_production_108_report':'108-arrival saved findings in Drive'
+    'replication_2025':'Earlier 2025 replication pack', 'cruise_production_108_report':'108-arrival saved findings in Drive',
+    'check_89_recovered':'89-flight full/half-step 22:41 comparison',
+    'doppler_recovered':'Original saved-state Doppler analysis',
+    'frequency_surface_recovered':'Original four-contact frequency-misfit surface',
+    'check_266_stage_b_recovered':'266-flight 22:41 Stage B delivery'
 }
 
 def build_evidence(data):
     parts = ['''<p class="ix-eyebrow">Evidence index · Links and access checked 29 November 2026</p>
 <h1>Results and evidence</h1>
-<p class="lead">Open the reports behind a result, inspect its tables, or reach the full saved collection in Google Drive.</p>
-<p><b>Published copies</b> below are served with this site. <b>Restricted Drive</b> links require permission from the folder owner; placing a link here does not change sharing. An <b>anyone-with-link</b> label means that access setting was observed in Drive. Existing permissions were preserved.</p>
-<p>The <a href="runs.html">run register</a> explains execution and scientific scope. A folder may contain checkpoints, old controls and an unexecuted notebook as well as results; its existence does not mean every planned run completed.</p>
-<nav class="page-jumps" aria-label="Evidence sections"><a href="#published">Published copies</a> · <a href="#drive-results">Drive result collections</a> · <a href="#unlocated">Result links still to reconcile</a></nav>
-<h2 class="section" id="published">Published reports, tables and source identities</h2>''']
+<p class="lead">Open the reports behind a result, inspect its tables, and download reviewed result packages.</p>
+<p>The new Google Drive result copies are shared for anyone with the link to read. They cover the selected evidence files indexed here, plus four recovered result packages. Original working folders and sealed source archives remain private.</p>
+<p>Some public copies omit identifying computer paths, raw satellite observations, absolute signal predictions or private runtime inputs. Every changed copy is labelled, with separate source and public checksums. Read the release notes before using a package for reproduction; a public derivative is not the original sealed artifact.</p>
+<p>The <a href="runs.html">run register</a> explains execution and scientific scope. A preserved checkpoint or unexecuted notebook does not establish that a planned run completed. Publication review did not rerun a scientific model or change a result decision.</p>
+<nav class="page-jumps" aria-label="Evidence sections"><a href="#published">Site copies</a> · <a href="#drive-results">Public result collections</a> · <a href="#release-scope">Release scope</a> · <a href="#unlocated">Packages still unlocated</a></nav>''']
+    release = data.get('public_release', {})
+    release_root = release.get('root_url') or release.get('root_folder_url')
+    if release_root:
+        release_links = [a(release_root, 'Open the reviewed Google Drive collection'), a('data/public-release-manifest.json', 'File identities, checksums and changes (JSON)')]
+        if release.get('release_readme_url'):
+            release_links.append(a(release['release_readme_url'], 'Read the release notes'))
+        release_scope = release.get('scope') or '67 reviewed evidence files: 63 previously indexed files and four recovered packages. Three publication documents accompany them. The original working folders and unlisted files remain outside this release.'
+        parts.append('<div class="note" id="release-scope"><b>Public results.</b> ' + ' · '.join(release_links) + '<p>' + e(release_scope) + '</p></div>')
+    parts.append('<h2 class="section" id="published">Reports, tables and source identities served with this site</h2>')
     for ident, title, files in PUBLISHED:
         parts.append(f'<section class="card" id="{ident}"><h2>{e(title)}</h2><p class="source-links">'+ ' · '.join(a(u,l) for u,l in files) + '</p></section>')
-    parts.append('<h2 class="section" id="drive-results">Drive result collections</h2>')
-    parts.append(controls('collections', ['Restricted', 'Anyone with link']))
+    parts.append('<h2 class="section" id="drive-results">Public result collections and existing shared inputs</h2>')
+    parts.append(controls('collections', ['Reviewed result copies', 'Existing shared collections']))
     for x in data['entries']:
         access = x['access']
-        category = 'Anyone with link' if 'anyone' in access.lower() or 'public' in access.lower() else 'Restricted'
+        category = 'Reviewed result copies' if x.get('public_release') else 'Existing shared collections'
         title = TITLES.get(x['key'], x['name'])
         folder_links = []
-        for key, label in [('results_folder_url','Reports and results folder'),('folder_url','Full collection'),('run_folder_url','Run folder')]:
+        for key, label in [('results_folder_url','Reports and results folder'),('folder_url','Public result collection' if x.get('public_release') else 'Shared collection'),('run_folder_url','Run folder')]:
             if x.get(key) and x[key] not in [u for u,_ in folder_links]:
                 folder_links.append((x[key],label))
-        file_rows=''.join(f'<tr><td>{a(f["url"],f["name"])}</td><td>{e(f.get("mime_type","Saved file"))}</td><td>{e(f.get("access",access))}</td></tr>' for f in x.get('files',[]))
+        file_rows=''.join(f'<tr><td>{a(f["url"],f["name"])}</td><td>{e(f.get("mime_type","Saved file"))}</td><td>{e(f.get("access",access))}</td><td>{e(f.get("release_note", "Existing shared source; not part of this release review."))}</td></tr>' for f in x.get('files',[]))
         notes=''.join(f'<li>{e(n)}</li>' for n in x.get('notes',[]) if not n.startswith('Direct reports listing'))
-        digest=(f'<p><b>Stored archive SHA-256</b><br><code class="checksum">{e(x["sha256"])}</code></p><p class="sub">{e(x.get("sha256_basis","Read from the saved checksum record; not recomputed during this website update."))}</p>') if x.get('sha256') else ''
+        digest_label = 'Public archive SHA-256' if x.get('public_release') else 'Stored archive SHA-256'
+        digest=(f'<p><b>{digest_label}</b><br><code class="checksum">{e(x["sha256"])}</code></p><p class="sub">{e(x.get("sha256_basis","Read from the saved checksum record; not recomputed during this website update."))}</p>') if x.get('sha256') else ''
         parts.append(f'''<article class="card research-entry" id="{e(x['key'])}" data-research-entry data-category="{e(category)}">
 <p class="entry-kicker">Google Drive · <span class="record-label">{e(access)}</span></p><h2>{e(title)}</h2>
 <p>{e(x['purpose'])}</p><p><b>Scope.</b> {e(x['scope'])}</p><p><b>Record status.</b> {e(x['status'])}</p>
 <p class="source-links">{' · '.join(a(u,l) for u,l in folder_links)}</p>
 <details><summary>Reports, tables, archives and provenance</summary><p class="sub">Collection identity: <code>{e(x['name'])}</code></p>
-{('<div class="scroll"><table><thead><tr><th>Selected file</th><th>Format</th><th>Access</th></tr></thead><tbody>'+file_rows+'</tbody></table></div>') if file_rows else '<p>Use the collection link to inspect the saved files. This index does not duplicate its entire file listing.</p>'}
+{('<div class="scroll"><table><thead><tr><th>Selected file</th><th>Format</th><th>Access</th><th>Public-copy scope</th></tr></thead><tbody>'+file_rows+'</tbody></table></div>') if file_rows else '<p>Use the collection link for its scope note and related result links. No additional original working files are implied by this listing.</p>'}
 {digest}{('<ul>'+notes+'</ul>') if notes else ''}</details></article>''')
-    parts.append('''<section class="card" id="unlocated"><h2>Result links still to reconcile</h2>
-<p>The exact Drive packages for the later sealed 89-flight comparison, the original saved-state Doppler and frequency-misfit analyses, the combined-coverage overlay and the 266-flight comparison were not located in this review. Their published summaries and existing repository copies are linked above. The 108-arrival findings and two summary tables were located in Drive; its full Drive ledger directory or archive was not.</p>
-<p>The continuation’s <a href="#continuation_2241_prior">earlier single-step exposure folder</a> is identified separately. It must not be substituted for the later sealed comparison. A result not located in this index is not a claim that the result does not exist.</p>
-<p>Root and ARC1 folder pagination was completed. Nested runtime archives and every individual flight subfolder were not exhaustively inspected. Stored ZIP checksums are labelled as read from their sidecar records; this website update did not download and rehash those archives.</p>
-</section><p class="sub"><a href="data/evidence-index.json">Download this evidence-link metadata (JSON)</a>. The index contains links and scope notes; it does not change the original files, their permissions or their scientific results.</p>''')
+    parts.append('<section class="card" id="unlocated"><h2>Packages still unlocated</h2><ul>' + ''.join(f'<li><b>{e(x["name"])}.</b> {e(x["scope"])}</li>' for x in data.get('not_located', [])) + '''</ul>
+<p>The four recovered packages are now identified above. The <a href="#check_266_stage_b_recovered">266-flight packet</a> is a Stage B delivery with supporting Stage A records; it is not the full original runtime or the 108-arrival flight ledger. The <a href="#continuation_2241_prior">earlier single-step exposure</a> remains separate from the later <a href="#check_89_recovered">89-flight full/half-step completion</a>.</p>
+<p>The release review covers the selected files and their archive contents, not every private working folder or every historical flight. The older shared input collections have their own access and review scope. A package not located here may still exist elsewhere.</p>
+</section><p class="sub"><a href="data/evidence-index.json">Download the evidence-link metadata (JSON)</a>. Original source hashes identify the preserved private bytes. Public hashes identify the downloadable release bytes. No scientific computation was restarted for this publication.</p>''')
     return '\n'.join(parts)
 
 def main():

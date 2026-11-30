@@ -1,0 +1,3067 @@
+{
+  "schema": "ATLAS_PUBLIC_RESULTS_RELEASE_V1",
+  "release_date": "2026-11-29",
+  "release_timezone": "America/Chicago",
+  "zip_packaging_date_utc": "2026-11-30",
+  "scope": "67 reviewed result/evidence files: 63 previously indexed files and four recovered result packages. Original working folders and unlisted files are outside the release.",
+  "public_root_url": "https://drive.google.com/drive/folders/19ddvVwpIQNZVHWStLi2r2HZvrZ2zpbnE",
+  "access_at_assembly": "Anyone with link can read",
+  "permissions_verified_before_publication": true,
+  "counts": {
+    "reviewed_result_files": 67,
+    "indexed_drive_files": 63,
+    "recovered_packages": 4,
+    "reviewed_collection_folders": 15,
+    "formerly_restricted_evidence_entries": 14,
+    "existing_public_entries_outside_review": 2,
+    "publication_documents_separate_from_result_count": 3,
+    "release_types": {
+      "content_redaction": 8,
+      "documentation_subset": 3,
+      "historical_original_checksum_sidecar": 4,
+      "notes_only_packaging": 10,
+      "unchanged_file": 42
+    }
+  },
+  "collections": [
+    {
+      "key": "arc1_historical",
+      "name": "ARC1_COLAB",
+      "url": "https://drive.google.com/drive/folders/1-EGVw-wcWnZRx_4gMev2UWncd3RHPIPd",
+      "reviewed_result_files": 2,
+      "scope_note_only": false
+    },
+    {
+      "key": "closing_runs",
+      "name": "MH370_CLOSING_RUNS_20261127",
+      "url": "https://drive.google.com/drive/folders/1NQ8pvMuWcH-KE4O5TRMw4r5Svq4e6qm7",
+      "reviewed_result_files": 5,
+      "scope_note_only": false
+    },
+    {
+      "key": "continuation_2241_prior",
+      "name": "withheld_2241",
+      "url": "https://drive.google.com/drive/folders/109UOf9SlVjDq0aePxiWImhFe5DYJT3qd",
+      "reviewed_result_files": 2,
+      "scope_note_only": false
+    },
+    {
+      "key": "continuation_74",
+      "name": "CONTINUATION_74_TWO_TURN",
+      "url": "https://drive.google.com/drive/folders/1gqV6XUZ9CkpKLnqWMbStqLBSoqL4Otea",
+      "reviewed_result_files": 7,
+      "scope_note_only": false
+    },
+    {
+      "key": "cruise_production_108_report",
+      "name": "CRUISE_LEVEL_PRODUCTION_108 — saved findings and summary tables",
+      "url": "https://drive.google.com/drive/folders/1HB_g-n8zsz9TYmeVXU_FP-wE2-MM7AOR",
+      "reviewed_result_files": 3,
+      "scope_note_only": false
+    },
+    {
+      "key": "dense_arc",
+      "name": "arc_dense",
+      "url": "https://drive.google.com/drive/folders/1N7OIVX7T9MYQIbMVch2eG-S4QA4JGWd6",
+      "reviewed_result_files": 11,
+      "scope_note_only": false
+    },
+    {
+      "key": "drift_inversion",
+      "name": "MH370_DRIFT_INVERSION_20261125",
+      "url": "https://drive.google.com/drive/folders/1SVcdpc313AUGUouq5yBNqLn3TzmBIcAe",
+      "reviewed_result_files": 6,
+      "scope_note_only": false
+    },
+    {
+      "key": "drift_timestep",
+      "name": "timestep_3h",
+      "url": "https://drive.google.com/drive/folders/1tx3qVjRbMC26Fd74ErTWMg9iLix4829b",
+      "reviewed_result_files": 4,
+      "scope_note_only": false
+    },
+    {
+      "key": "explicit_wave",
+      "name": "MH370_DENSE_ARC_WAVE_SENSITIVITY_20261128",
+      "url": "https://drive.google.com/drive/folders/1xZLxHF7Ys2Wd-uWMb5ag5XPI7k-f1iVu",
+      "reviewed_result_files": 9,
+      "scope_note_only": false
+    },
+    {
+      "key": "older_grid",
+      "name": "MH370_3D_GRID_20261123",
+      "url": "https://drive.google.com/drive/folders/1FcEBW2Y3RKh36_Au17ZSJoTxajan3Ckc",
+      "reviewed_result_files": 0,
+      "scope_note_only": true
+    },
+    {
+      "key": "recovered_library",
+      "name": "RECOVERED_LIBRARY_RESULT_PACKAGES",
+      "url": "https://drive.google.com/drive/folders/1fI3YT2HKTmGxKIXctVrFEDM51ehtdyYu",
+      "reviewed_result_files": 4,
+      "scope_note_only": false
+    },
+    {
+      "key": "solved_course",
+      "name": "MH370_SOLVED_COURSE_GRID_20261124",
+      "url": "https://drive.google.com/drive/folders/1tNUf7uiluSy9SFoKupHhg2eBJfCNvMpe",
+      "reviewed_result_files": 5,
+      "scope_note_only": false
+    },
+    {
+      "key": "stokes_comparison",
+      "name": "MH370_STOKES_COMPARISON_20261127",
+      "url": "https://drive.google.com/drive/folders/1awzbzuYhwJN1uGMMB0aJgr1ThVFdMgU8",
+      "reviewed_result_files": 2,
+      "scope_note_only": false
+    },
+    {
+      "key": "terminal_candidates_30_33p5",
+      "name": "MH370_Terminal_Candidates_30_33p5S_20261128",
+      "url": "https://drive.google.com/drive/folders/14CXmz8VlmTk7TtL0TzKc8v-CmeYtVWsh",
+      "reviewed_result_files": 1,
+      "scope_note_only": false
+    },
+    {
+      "key": "tier2_final_transmissions",
+      "name": "TIER2_FINAL_TRANSMISSIONS_54784403",
+      "url": "https://drive.google.com/drive/folders/1ZMI3MUeJbeeS97ME_RllDlCoa0KaWVB5",
+      "reviewed_result_files": 6,
+      "scope_note_only": false
+    }
+  ],
+  "files": [
+    {
+      "collection": "solved_course",
+      "evidence_key": "solved_course",
+      "source": {
+        "filename": "priority_102_complete.json",
+        "size_bytes": 85,
+        "sha256": "96f0839ce60b3e558e53ca938bf522497c6f4d0f0dcfc59cbb12f3a90d19b0d3"
+      },
+      "public": {
+        "filename": "priority_102_complete.json",
+        "size_bytes": 85,
+        "sha256": "96f0839ce60b3e558e53ca938bf522497c6f4d0f0dcfc59cbb12f3a90d19b0d3",
+        "mime_type": "application/json",
+        "url": "https://drive.google.com/file/d/18FAPYDZpvXuSQknXFk6q1HE2h22vHcpF/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1tNUf7uiluSy9SFoKupHhg2eBJfCNvMpe"
+      },
+      "release_type": "unchanged_file",
+      "scope": "Reviewed individual result or provenance file from the solved_course collection. This release does not alter its original scientific scope or historical status.",
+      "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+      "changes": []
+    },
+    {
+      "collection": "solved_course",
+      "evidence_key": "solved_course",
+      "source": {
+        "filename": "priority_102_crossings_by_family_speed.csv",
+        "size_bytes": 5301,
+        "sha256": "c65c6e015e635fdc53d022dd1716ef26d3920cecc8b114675c8d89ae52809528"
+      },
+      "public": {
+        "filename": "priority_102_crossings_by_family_speed.csv",
+        "size_bytes": 5301,
+        "sha256": "c65c6e015e635fdc53d022dd1716ef26d3920cecc8b114675c8d89ae52809528",
+        "mime_type": "text/csv",
+        "url": "https://drive.google.com/file/d/1Tkq73hyCEsp3pykdcXKCY_YO4qIr8vsA/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1tNUf7uiluSy9SFoKupHhg2eBJfCNvMpe"
+      },
+      "release_type": "unchanged_file",
+      "scope": "Reviewed individual result or provenance file from the solved_course collection. This release does not alter its original scientific scope or historical status.",
+      "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+      "changes": []
+    },
+    {
+      "collection": "solved_course",
+      "evidence_key": "solved_course",
+      "source": {
+        "filename": "priority_102_distinct_counts.csv",
+        "size_bytes": 321,
+        "sha256": "c3312c960eecb7321f7a82dca514e1db405b0084f572b0ec340ecac408853f14"
+      },
+      "public": {
+        "filename": "priority_102_distinct_counts.csv",
+        "size_bytes": 321,
+        "sha256": "c3312c960eecb7321f7a82dca514e1db405b0084f572b0ec340ecac408853f14",
+        "mime_type": "text/csv",
+        "url": "https://drive.google.com/file/d/1pXA-cF1eUk35CDFSeMSz6ElBIfsa1wZQ/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1tNUf7uiluSy9SFoKupHhg2eBJfCNvMpe"
+      },
+      "release_type": "unchanged_file",
+      "scope": "Reviewed individual result or provenance file from the solved_course collection. This release does not alter its original scientific scope or historical status.",
+      "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+      "changes": []
+    },
+    {
+      "collection": "solved_course",
+      "evidence_key": "solved_course",
+      "source": {
+        "filename": "priority_102_arrivals.csv",
+        "size_bytes": 316218,
+        "sha256": "92397820156e794edb4cf0ccf9d13f6f9c8bfe170c90dc250195cc3b71d2e9a0"
+      },
+      "public": {
+        "filename": "priority_102_arrivals.csv",
+        "size_bytes": 316218,
+        "sha256": "92397820156e794edb4cf0ccf9d13f6f9c8bfe170c90dc250195cc3b71d2e9a0",
+        "mime_type": "text/csv",
+        "url": "https://drive.google.com/file/d/1v5KwX7Se9wthHvqoDjCey36DaFh2XrLr/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1tNUf7uiluSy9SFoKupHhg2eBJfCNvMpe"
+      },
+      "release_type": "unchanged_file",
+      "scope": "Reviewed individual result or provenance file from the solved_course collection. This release does not alter its original scientific scope or historical status.",
+      "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+      "changes": []
+    },
+    {
+      "collection": "solved_course",
+      "evidence_key": "solved_course",
+      "source": {
+        "filename": "priority_crossings.png",
+        "size_bytes": 68043,
+        "sha256": "2d3aab8d2606645f34c1368e4c6e09c4c0b7088b857c0b5dd737192b087e3c92"
+      },
+      "public": {
+        "filename": "priority_crossings.png",
+        "size_bytes": 68043,
+        "sha256": "2d3aab8d2606645f34c1368e4c6e09c4c0b7088b857c0b5dd737192b087e3c92",
+        "mime_type": "image/png",
+        "url": "https://drive.google.com/file/d/1lKXjX42vm2TMFIyPTzHSM910kxB-W6vN/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1tNUf7uiluSy9SFoKupHhg2eBJfCNvMpe"
+      },
+      "release_type": "unchanged_file",
+      "scope": "Reviewed individual result or provenance file from the solved_course collection. This release does not alter its original scientific scope or historical status.",
+      "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+      "changes": []
+    },
+    {
+      "collection": "continuation_74",
+      "evidence_key": "continuation_74",
+      "source": {
+        "filename": "continuation_terminal_responses.csv",
+        "size_bytes": 4367865,
+        "sha256": "a55df220bea4bfbceac69d42dc424afc80ba06e93f0961a1049c039082eab8e2"
+      },
+      "public": {
+        "filename": "continuation_terminal_responses_PUBLIC.csv",
+        "size_bytes": 4213924,
+        "sha256": "39e9be19e0c4f0c628c5bbead6c3485d2d8fbeb50764ab7e982dbc01b7f465b0",
+        "mime_type": "text/csv",
+        "url": "https://drive.google.com/file/d/1sJ1EjgaZnwLqKj4Feuf_9qXuaNBXEa9h/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1gqV6XUZ9CkpKLnqWMbStqLBSoqL4Otea"
+      },
+      "release_type": "content_redaction",
+      "scope": "Reviewed individual result file from the continuation_74 collection, with only the declared column omissions; no scientific values recomputed.",
+      "release_note": "Content redaction: removed absolute terminal prediction columns; all other fields and rows retained.",
+      "changes": [
+        {
+          "category": "predicted_satcom_values_with_residuals",
+          "confirmed": true,
+          "locations": [
+            "0019_29_predicted_bfo_hz",
+            "0019_29_predicted_bto_us",
+            "0019_37_predicted_bfo_hz",
+            "0019_37_predicted_bto_us"
+          ],
+          "action": "Removed the four prediction columns from the public copy. All rows, outcomes, residuals and other fields are retained.",
+          "reason": "Predictions paired with residuals can reconstruct observations, contrary to the project's residual-only publication rule."
+        }
+      ]
+    },
+    {
+      "collection": "continuation_74",
+      "evidence_key": "continuation_74",
+      "source": {
+        "filename": "continuation_configurations.csv",
+        "size_bytes": 111012,
+        "sha256": "f3a44fbbbf72bb87251c12dc19ee20c3150add4866c7b703d87403ad21274c06"
+      },
+      "public": {
+        "filename": "continuation_configurations.csv",
+        "size_bytes": 111012,
+        "sha256": "f3a44fbbbf72bb87251c12dc19ee20c3150add4866c7b703d87403ad21274c06",
+        "mime_type": "text/csv",
+        "url": "https://drive.google.com/file/d/19v3MpahO_meNUqF5OUJQ3AU01uCWj6ka/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1gqV6XUZ9CkpKLnqWMbStqLBSoqL4Otea"
+      },
+      "release_type": "unchanged_file",
+      "scope": "Reviewed individual result or provenance file from the continuation_74 collection. This release does not alter its original scientific scope or historical status.",
+      "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+      "changes": []
+    },
+    {
+      "collection": "continuation_74",
+      "evidence_key": "continuation_74",
+      "source": {
+        "filename": "continuation_terminal_summary.csv",
+        "size_bytes": 24455,
+        "sha256": "d3b6ef5c02a30b0b64f822bb1af4a51b4b896652f07d9b48904f85f686675c85"
+      },
+      "public": {
+        "filename": "continuation_terminal_summary.csv",
+        "size_bytes": 24455,
+        "sha256": "d3b6ef5c02a30b0b64f822bb1af4a51b4b896652f07d9b48904f85f686675c85",
+        "mime_type": "text/csv",
+        "url": "https://drive.google.com/file/d/1bAglXcAE054XnCvZGKvQh56ZfegKcB2P/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1gqV6XUZ9CkpKLnqWMbStqLBSoqL4Otea"
+      },
+      "release_type": "unchanged_file",
+      "scope": "Reviewed individual result or provenance file from the continuation_74 collection. This release does not alter its original scientific scope or historical status.",
+      "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+      "changes": []
+    },
+    {
+      "collection": "continuation_74",
+      "evidence_key": "continuation_74",
+      "source": {
+        "filename": "REPORT.md",
+        "size_bytes": 2958,
+        "sha256": "ab88f88c21214b7cfaf3079bc66e59d848d8dd750e83e59536eeb74050a48627"
+      },
+      "public": {
+        "filename": "REPORT.md",
+        "size_bytes": 2958,
+        "sha256": "ab88f88c21214b7cfaf3079bc66e59d848d8dd750e83e59536eeb74050a48627",
+        "mime_type": "text/markdown",
+        "url": "https://docs.google.com/document/d/1YDQC-dX_5bYvhI0hElnEizxRO25TP2wI/edit?usp=drivesdk&ouid=106335633532459237374&rtpof=true&sd=true",
+        "collection_url": "https://drive.google.com/drive/folders/1gqV6XUZ9CkpKLnqWMbStqLBSoqL4Otea"
+      },
+      "release_type": "unchanged_file",
+      "scope": "Reviewed individual result or provenance file from the continuation_74 collection. This release does not alter its original scientific scope or historical status.",
+      "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+      "changes": []
+    },
+    {
+      "collection": "continuation_74",
+      "evidence_key": "continuation_74",
+      "source": {
+        "filename": "continuation_accepted_flights.csv",
+        "size_bytes": 77574,
+        "sha256": "213590041852d424f31f0977c130732f74747df21fe4914d0e50cbab95ae7d32"
+      },
+      "public": {
+        "filename": "continuation_accepted_flights.csv",
+        "size_bytes": 77574,
+        "sha256": "213590041852d424f31f0977c130732f74747df21fe4914d0e50cbab95ae7d32",
+        "mime_type": "text/csv",
+        "url": "https://drive.google.com/file/d/1j_InvEhICMjmzEzzCzR6HNN4kcNUKsx6/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1gqV6XUZ9CkpKLnqWMbStqLBSoqL4Otea"
+      },
+      "release_type": "unchanged_file",
+      "scope": "Reviewed individual result or provenance file from the continuation_74 collection. This release does not alter its original scientific scope or historical status.",
+      "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+      "changes": []
+    },
+    {
+      "collection": "continuation_74",
+      "evidence_key": "continuation_74",
+      "source": {
+        "filename": "Mach_0.84_verified_search_results.csv",
+        "size_bytes": 15138,
+        "sha256": "d9feb0c55206576d1b10296c9e034b82825988589c32dd6ac286460e76ace1cc"
+      },
+      "public": {
+        "filename": "Mach_0.84_verified_search_results.csv",
+        "size_bytes": 15138,
+        "sha256": "d9feb0c55206576d1b10296c9e034b82825988589c32dd6ac286460e76ace1cc",
+        "mime_type": "text/csv",
+        "url": "https://drive.google.com/file/d/1MNLZnxe1ZI8Bm_gbqVX5Mnv3RG9vc2sh/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1gqV6XUZ9CkpKLnqWMbStqLBSoqL4Otea"
+      },
+      "release_type": "unchanged_file",
+      "scope": "Reviewed individual result or provenance file from the continuation_74 collection. This release does not alter its original scientific scope or historical status.",
+      "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+      "changes": []
+    },
+    {
+      "collection": "continuation_2241_prior",
+      "evidence_key": "continuation_2241_prior",
+      "source": {
+        "filename": "prediction_digest.json",
+        "size_bytes": 93,
+        "sha256": "9729829f96032b3d169a22e14d9986cfeb6856a62ebba2e1a543b261c986aaaa"
+      },
+      "public": {
+        "filename": "prediction_digest.json",
+        "size_bytes": 93,
+        "sha256": "9729829f96032b3d169a22e14d9986cfeb6856a62ebba2e1a543b261c986aaaa",
+        "mime_type": "application/json",
+        "url": "https://drive.google.com/file/d/1UnHeNA2YqRNqm4CgNCDSQDBJhauhjrft/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/109UOf9SlVjDq0aePxiWImhFe5DYJT3qd"
+      },
+      "release_type": "unchanged_file",
+      "scope": "Reviewed individual result or provenance file from the continuation_2241_prior collection. This release does not alter its original scientific scope or historical status.",
+      "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+      "changes": []
+    },
+    {
+      "collection": "continuation_2241_prior",
+      "evidence_key": "continuation_2241_prior",
+      "source": {
+        "filename": "accepted_population.json",
+        "size_bytes": 1668,
+        "sha256": "527caadeaf2af954e9c6fa6b3f0dd428f85cd73daf7d2ae1b66e0203ec8580c1"
+      },
+      "public": {
+        "filename": "accepted_population.json",
+        "size_bytes": 1668,
+        "sha256": "527caadeaf2af954e9c6fa6b3f0dd428f85cd73daf7d2ae1b66e0203ec8580c1",
+        "mime_type": "application/json",
+        "url": "https://drive.google.com/file/d/1_SVtiDWSkDq6kLKeWE76-GlXFqogFtnF/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/109UOf9SlVjDq0aePxiWImhFe5DYJT3qd"
+      },
+      "release_type": "unchanged_file",
+      "scope": "Reviewed individual result or provenance file from the continuation_2241_prior collection. This release does not alter its original scientific scope or historical status.",
+      "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+      "changes": []
+    },
+    {
+      "collection": "closing_runs",
+      "evidence_key": "closing_runs",
+      "source": {
+        "filename": "MH370_CLOSING_SWEEP_RESUME_UNEXECUTED.ipynb",
+        "size_bytes": 1528,
+        "sha256": "44452bec6a3872b76843aafb4bec92d7de3cf471a0aaa83abc8da10cf2c52411"
+      },
+      "public": {
+        "filename": "MH370_CLOSING_SWEEP_RESUME_UNEXECUTED.ipynb",
+        "size_bytes": 1528,
+        "sha256": "44452bec6a3872b76843aafb4bec92d7de3cf471a0aaa83abc8da10cf2c52411",
+        "mime_type": "application/x-ipynb+json",
+        "url": "https://drive.google.com/file/d/1JOjlJKWCbm-EuCvUIT2H0ZVpd9RR4oeX/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1NQ8pvMuWcH-KE4O5TRMw4r5Svq4e6qm7"
+      },
+      "release_type": "unchanged_file",
+      "scope": "Reviewed individual result or provenance file from the closing_runs collection. This release does not alter its original scientific scope or historical status.",
+      "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+      "changes": []
+    },
+    {
+      "collection": "tier2_final_transmissions",
+      "evidence_key": "tier2_final_transmissions",
+      "source": {
+        "filename": "tier2_event_states.csv",
+        "size_bytes": 348285,
+        "sha256": "4d48b1430b82bbab277037c2f22d51856f06dac09e04f6d165a5c53020336a41"
+      },
+      "public": {
+        "filename": "tier2_event_states_PUBLIC.csv",
+        "size_bytes": 241175,
+        "sha256": "9f4b97bcebf458ee35e5777915985f4d3201729652b78716e20545292da1c8cf",
+        "mime_type": "text/csv",
+        "url": "https://drive.google.com/file/d/1aqdLtJx050ATJ0OfkLZ055xAzQCsQjZ3/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1ZMI3MUeJbeeS97ME_RllDlCoa0KaWVB5"
+      },
+      "release_type": "content_redaction",
+      "scope": "Reviewed individual result file from the tier2_final_transmissions collection, with only the declared column omissions; no scientific values recomputed.",
+      "release_note": "Content redaction: omitted the opaque fitted_epoch_states column; all other fields and rows retained.",
+      "changes": [
+        {
+          "category": "unverified_embedded_epoch_vector_schema",
+          "confirmed_prediction_disclosure": false,
+          "locations": [
+            "fitted_epoch_states"
+          ],
+          "action": "Omitted only the embedded fitted_epoch_states field from the public copy; retained every row, explicit event state, timing residual and other field.",
+          "reason": "The field contains unlabeled ten-number vectors. Static inspection did not establish an authoritative schema, so it has not been cleared as residual-only. This is a conservative omission, not a claim that the field contains a credential or observation."
+        }
+      ]
+    },
+    {
+      "collection": "tier2_final_transmissions",
+      "evidence_key": "tier2_final_transmissions",
+      "source": {
+        "filename": "REPORT.md",
+        "size_bytes": 2921,
+        "sha256": "3b38c27c1114fb72312a406bb4daccdbc4dbdc7c34e0fe86cea2cf0c3c4af9d1"
+      },
+      "public": {
+        "filename": "REPORT.md",
+        "size_bytes": 2921,
+        "sha256": "3b38c27c1114fb72312a406bb4daccdbc4dbdc7c34e0fe86cea2cf0c3c4af9d1",
+        "mime_type": "text/markdown",
+        "url": "https://docs.google.com/document/d/1wBosB8c09dBgJbkz5a7bPPvbSTeDi4yv/edit?usp=drivesdk&ouid=106335633532459237374&rtpof=true&sd=true",
+        "collection_url": "https://drive.google.com/drive/folders/1ZMI3MUeJbeeS97ME_RllDlCoa0KaWVB5"
+      },
+      "release_type": "unchanged_file",
+      "scope": "Reviewed individual result or provenance file from the tier2_final_transmissions collection. This release does not alter its original scientific scope or historical status.",
+      "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+      "changes": []
+    },
+    {
+      "collection": "tier2_final_transmissions",
+      "evidence_key": "tier2_final_transmissions",
+      "source": {
+        "filename": "completion.json",
+        "size_bytes": 157,
+        "sha256": "32bd0d48d6f62896d4582ac1701eb8c139b5f4a21b126cbbfcfe97db5d1d9e8f"
+      },
+      "public": {
+        "filename": "completion.json",
+        "size_bytes": 157,
+        "sha256": "32bd0d48d6f62896d4582ac1701eb8c139b5f4a21b126cbbfcfe97db5d1d9e8f",
+        "mime_type": "application/json",
+        "url": "https://drive.google.com/file/d/1Nk_Yn6UOJOT2q63vgAzfiFuuMSyyGqir/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1ZMI3MUeJbeeS97ME_RllDlCoa0KaWVB5"
+      },
+      "release_type": "unchanged_file",
+      "scope": "Reviewed individual result or provenance file from the tier2_final_transmissions collection. This release does not alter its original scientific scope or historical status.",
+      "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+      "changes": []
+    },
+    {
+      "collection": "tier2_final_transmissions",
+      "evidence_key": "tier2_final_transmissions",
+      "source": {
+        "filename": "tier2_summary.csv",
+        "size_bytes": 43463,
+        "sha256": "bc211fcc523e1cb0cd24694008a1411d5ef2615f456e03fe241f5a24e0e57ba5"
+      },
+      "public": {
+        "filename": "tier2_summary.csv",
+        "size_bytes": 43463,
+        "sha256": "bc211fcc523e1cb0cd24694008a1411d5ef2615f456e03fe241f5a24e0e57ba5",
+        "mime_type": "text/csv",
+        "url": "https://drive.google.com/file/d/1OMXJHXPukHs367PrB_bikwvZfCx0LQ6j/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1ZMI3MUeJbeeS97ME_RllDlCoa0KaWVB5"
+      },
+      "release_type": "unchanged_file",
+      "scope": "Reviewed individual result or provenance file from the tier2_final_transmissions collection. This release does not alter its original scientific scope or historical status.",
+      "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+      "changes": []
+    },
+    {
+      "collection": "tier2_final_transmissions",
+      "evidence_key": "tier2_final_transmissions",
+      "source": {
+        "filename": "tier2_terminal_responses.csv",
+        "size_bytes": 15612923,
+        "sha256": "dd25ea92aca58a944b7b7a031e0bd924d439c0e1f89941dc31e63c2991a02bc5"
+      },
+      "public": {
+        "filename": "tier2_terminal_responses_PUBLIC.csv",
+        "size_bytes": 15044569,
+        "sha256": "a75f076a0149909caff2e8316c610ee53aac7e2a6ad4fd10908261cc500d45bc",
+        "mime_type": "text/csv",
+        "url": "https://drive.google.com/file/d/1xYJaB9kx3hOTOJrsW9gF244iRA3csgFC/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1ZMI3MUeJbeeS97ME_RllDlCoa0KaWVB5"
+      },
+      "release_type": "content_redaction",
+      "scope": "Reviewed individual result file from the tier2_final_transmissions collection, with only the declared column omissions; no scientific values recomputed.",
+      "release_note": "Content redaction: removed absolute terminal prediction columns; all other fields and rows retained.",
+      "changes": [
+        {
+          "category": "predicted_satcom_values_with_residuals",
+          "confirmed": true,
+          "locations": [
+            "0019_29_predicted_bfo_hz",
+            "0019_29_predicted_bto_us",
+            "0019_37_predicted_bfo_hz",
+            "0019_37_predicted_bto_us"
+          ],
+          "action": "Removed the four prediction columns from the public copy. All rows, outcomes, residuals and other fields are retained.",
+          "reason": "Predictions paired with residuals can reconstruct observations, contrary to the project's residual-only publication rule."
+        }
+      ]
+    },
+    {
+      "collection": "tier2_final_transmissions",
+      "evidence_key": "tier2_final_transmissions",
+      "source": {
+        "filename": "source_revision.json",
+        "size_bytes": 3257,
+        "sha256": "d72f3a1557c20a1b5afe8f003b3fa7b409d22d665a924ae2fe78e64bc27ca0f0"
+      },
+      "public": {
+        "filename": "source_revision.json",
+        "size_bytes": 3257,
+        "sha256": "d72f3a1557c20a1b5afe8f003b3fa7b409d22d665a924ae2fe78e64bc27ca0f0",
+        "mime_type": "application/json",
+        "url": "https://drive.google.com/file/d/1ak50ZLVrTYfwv1U-flHxSQDLrAWk8mxE/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1ZMI3MUeJbeeS97ME_RllDlCoa0KaWVB5"
+      },
+      "release_type": "unchanged_file",
+      "scope": "Reviewed individual result or provenance file from the tier2_final_transmissions collection. This release does not alter its original scientific scope or historical status.",
+      "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+      "changes": []
+    },
+    {
+      "collection": "drift_inversion",
+      "evidence_key": "drift_inversion",
+      "source": {
+        "filename": "per_run_counts.csv",
+        "size_bytes": 1406,
+        "sha256": "cc675b1e666e32191850e27233c93d176d178311a3b98934dc248923c617bb29"
+      },
+      "public": {
+        "filename": "per_run_counts.csv",
+        "size_bytes": 1406,
+        "sha256": "cc675b1e666e32191850e27233c93d176d178311a3b98934dc248923c617bb29",
+        "mime_type": "text/csv",
+        "url": "https://drive.google.com/file/d/1yXY8WuMYqwgrCqlAbby5RVzCdYS7p-gn/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1SVcdpc313AUGUouq5yBNqLn3TzmBIcAe"
+      },
+      "release_type": "unchanged_file",
+      "scope": "Reviewed individual result or provenance file from the drift_inversion collection. This release does not alter its original scientific scope or historical status.",
+      "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+      "changes": []
+    },
+    {
+      "collection": "drift_inversion",
+      "evidence_key": "drift_inversion",
+      "source": {
+        "filename": "seeds_hash.json",
+        "size_bytes": 169,
+        "sha256": "f4c3e3d47048fe96fbc61c40bec63858b92eb8aa177cf76844b7119474f20443"
+      },
+      "public": {
+        "filename": "seeds_hash.json",
+        "size_bytes": 169,
+        "sha256": "f4c3e3d47048fe96fbc61c40bec63858b92eb8aa177cf76844b7119474f20443",
+        "mime_type": "application/json",
+        "url": "https://drive.google.com/file/d/1B8MjHAj07URv9rtdHGTLMcDMSAONaDMM/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1SVcdpc313AUGUouq5yBNqLn3TzmBIcAe"
+      },
+      "release_type": "unchanged_file",
+      "scope": "Reviewed individual result or provenance file from the drift_inversion collection. This release does not alter its original scientific scope or historical status.",
+      "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+      "changes": []
+    },
+    {
+      "collection": "drift_inversion",
+      "evidence_key": "drift_inversion",
+      "source": {
+        "filename": "checkout_receipt.json",
+        "size_bytes": 620,
+        "sha256": "105d8569739657c9cee2685837c3d18302d2c6528e481f52ac4aa8aab383d62b"
+      },
+      "public": {
+        "filename": "checkout_receipt.json",
+        "size_bytes": 620,
+        "sha256": "105d8569739657c9cee2685837c3d18302d2c6528e481f52ac4aa8aab383d62b",
+        "mime_type": "application/json",
+        "url": "https://drive.google.com/file/d/1mbJs2S7pe-nIruhfklRwlcPIFOz-MepS/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1SVcdpc313AUGUouq5yBNqLn3TzmBIcAe"
+      },
+      "release_type": "unchanged_file",
+      "scope": "Reviewed individual result or provenance file from the drift_inversion collection. This release does not alter its original scientific scope or historical status.",
+      "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+      "changes": []
+    },
+    {
+      "collection": "drift_inversion",
+      "evidence_key": "drift_inversion",
+      "source": {
+        "filename": "forcing_manifest.csv",
+        "size_bytes": 12718,
+        "sha256": "96de885787c500b07347602e58408d65faee2220ba9d3819bd0fb668e4144a9e"
+      },
+      "public": {
+        "filename": "forcing_manifest.csv",
+        "size_bytes": 12718,
+        "sha256": "96de885787c500b07347602e58408d65faee2220ba9d3819bd0fb668e4144a9e",
+        "mime_type": "text/csv",
+        "url": "https://drive.google.com/file/d/1EqH3ssUV8-FKilKKpIcMH5ZyApJxGLRP/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1SVcdpc313AUGUouq5yBNqLn3TzmBIcAe"
+      },
+      "release_type": "unchanged_file",
+      "scope": "Reviewed individual result or provenance file from the drift_inversion collection. This release does not alter its original scientific scope or historical status.",
+      "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+      "changes": []
+    },
+    {
+      "collection": "drift_timestep",
+      "evidence_key": "drift_timestep",
+      "source": {
+        "filename": "archive_sha256.txt",
+        "size_bytes": 99,
+        "sha256": "f5dcc1b457becd28ecd5b08dde4c8336fb545655929b659703fb4b21acaabc81"
+      },
+      "public": {
+        "filename": "archive_sha256.txt",
+        "size_bytes": 99,
+        "sha256": "f5dcc1b457becd28ecd5b08dde4c8336fb545655929b659703fb4b21acaabc81",
+        "mime_type": "text/plain",
+        "url": "https://drive.google.com/file/d/1LinKTkHO0Hab_zMZ7rJfj0NPgkI5weBs/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1tx3qVjRbMC26Fd74ErTWMg9iLix4829b"
+      },
+      "release_type": "historical_original_checksum_sidecar",
+      "scope": "Historical checksum text for the original archive in the drift_timestep collection. This file is not the checksum of the public ZIP.",
+      "release_note": "Historical original-checksum sidecar; unchanged. It identifies its named original ZIP, not a later public derivative.",
+      "changes": []
+    },
+    {
+      "collection": "drift_timestep",
+      "evidence_key": "drift_timestep",
+      "source": {
+        "filename": "control_result.json",
+        "size_bytes": 317,
+        "sha256": "4bc6deb043fdbcbefdb93fb9bb6db1ace92b4923642191dba8e2b08ffcc606d4"
+      },
+      "public": {
+        "filename": "control_result.json",
+        "size_bytes": 317,
+        "sha256": "4bc6deb043fdbcbefdb93fb9bb6db1ace92b4923642191dba8e2b08ffcc606d4",
+        "mime_type": "application/json",
+        "url": "https://drive.google.com/file/d/1iVLX0cp0XsAqKabAvO4XREjdeGfyzIFl/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1tx3qVjRbMC26Fd74ErTWMg9iLix4829b"
+      },
+      "release_type": "unchanged_file",
+      "scope": "Reviewed individual result or provenance file from the drift_timestep collection. This release does not alter its original scientific scope or historical status.",
+      "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+      "changes": []
+    },
+    {
+      "collection": "drift_timestep",
+      "evidence_key": "drift_timestep",
+      "source": {
+        "filename": "control_differences.csv",
+        "size_bytes": 51,
+        "sha256": "c215cccfe3ab2ca675f76fa81798fdd4e4673b3d06172d22aabf25b6be01e9d8"
+      },
+      "public": {
+        "filename": "control_differences.csv",
+        "size_bytes": 51,
+        "sha256": "c215cccfe3ab2ca675f76fa81798fdd4e4673b3d06172d22aabf25b6be01e9d8",
+        "mime_type": "text/csv",
+        "url": "https://drive.google.com/file/d/12jOv7pSLFuUQeMx5HOmlubjWZ2C8vKrz/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1tx3qVjRbMC26Fd74ErTWMg9iLix4829b"
+      },
+      "release_type": "unchanged_file",
+      "scope": "Reviewed individual result or provenance file from the drift_timestep collection. This release does not alter its original scientific scope or historical status.",
+      "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+      "changes": []
+    },
+    {
+      "collection": "dense_arc",
+      "evidence_key": "dense_arc",
+      "source": {
+        "filename": "archive_sha256.txt",
+        "size_bytes": 94,
+        "sha256": "4c1c97cbcdc3c1dcc85b920c6078b23b41acc874e8ff90533b3de1f9362dc1b2"
+      },
+      "public": {
+        "filename": "archive_sha256.txt",
+        "size_bytes": 94,
+        "sha256": "4c1c97cbcdc3c1dcc85b920c6078b23b41acc874e8ff90533b3de1f9362dc1b2",
+        "mime_type": "text/plain",
+        "url": "https://drive.google.com/file/d/1Ybs8C5S54p4rs--OsCeSw4NkAc_ccFqJ/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1N7OIVX7T9MYQIbMVch2eG-S4QA4JGWd6"
+      },
+      "release_type": "historical_original_checksum_sidecar",
+      "scope": "Historical checksum text for the original archive in the dense_arc collection. This file is not the checksum of the public ZIP.",
+      "release_note": "Historical original-checksum sidecar; unchanged. It identifies its named original ZIP, not a later public derivative.",
+      "changes": []
+    },
+    {
+      "collection": "dense_arc",
+      "evidence_key": "dense_arc",
+      "source": {
+        "filename": "runtime.json",
+        "size_bytes": 435,
+        "sha256": "1af0aab44bcdd2eb4ad87547dbc2d07e97407834d835bb310f7135a98513df0e"
+      },
+      "public": {
+        "filename": "runtime.json",
+        "size_bytes": 435,
+        "sha256": "1af0aab44bcdd2eb4ad87547dbc2d07e97407834d835bb310f7135a98513df0e",
+        "mime_type": "application/json",
+        "url": "https://drive.google.com/file/d/1HzGJLJvsUkGsmKD3SGZgNArCQHN2ODgJ/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1N7OIVX7T9MYQIbMVch2eG-S4QA4JGWd6"
+      },
+      "release_type": "unchanged_file",
+      "scope": "Reviewed individual result or provenance file from the dense_arc collection. This release does not alter its original scientific scope or historical status.",
+      "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+      "changes": []
+    },
+    {
+      "collection": "dense_arc",
+      "evidence_key": "dense_arc",
+      "source": {
+        "filename": "REPORT.md",
+        "size_bytes": 5821,
+        "sha256": "9de72a7c423ae93bd65705b3f4cbc80880134703643303bed1b26e0511404bf3"
+      },
+      "public": {
+        "filename": "REPORT.md",
+        "size_bytes": 5821,
+        "sha256": "9de72a7c423ae93bd65705b3f4cbc80880134703643303bed1b26e0511404bf3",
+        "mime_type": "text/markdown",
+        "url": "https://docs.google.com/document/d/1YMP1CYNPSthOf9evSqm7z3ycuA6tNBF8/edit?usp=drivesdk&ouid=106335633532459237374&rtpof=true&sd=true",
+        "collection_url": "https://drive.google.com/drive/folders/1N7OIVX7T9MYQIbMVch2eG-S4QA4JGWd6"
+      },
+      "release_type": "unchanged_file",
+      "scope": "Reviewed individual result or provenance file from the dense_arc collection. This release does not alter its original scientific scope or historical status.",
+      "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+      "changes": []
+    },
+    {
+      "collection": "dense_arc",
+      "evidence_key": "dense_arc",
+      "source": {
+        "filename": "segment_differences.csv",
+        "size_bytes": 1326182,
+        "sha256": "9d13c6d25c934cf66089392154303ef5530f6d8b8f9a0f245803c9b37439407d"
+      },
+      "public": {
+        "filename": "segment_differences.csv",
+        "size_bytes": 1326182,
+        "sha256": "9d13c6d25c934cf66089392154303ef5530f6d8b8f9a0f245803c9b37439407d",
+        "mime_type": "text/csv",
+        "url": "https://drive.google.com/file/d/1do4C8j5S0x2n_L6FT1gogRUpqQibwRFY/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1N7OIVX7T9MYQIbMVch2eG-S4QA4JGWd6"
+      },
+      "release_type": "unchanged_file",
+      "scope": "Reviewed individual result or provenance file from the dense_arc collection. This release does not alter its original scientific scope or historical status.",
+      "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+      "changes": []
+    },
+    {
+      "collection": "dense_arc",
+      "evidence_key": "dense_arc",
+      "source": {
+        "filename": "time_step_summary.csv",
+        "size_bytes": 24979,
+        "sha256": "4db8e1b7f424fba0e083ab2a9a284a1d05cbe27b20e38224e1ad8a57a36c60aa"
+      },
+      "public": {
+        "filename": "time_step_summary.csv",
+        "size_bytes": 24979,
+        "sha256": "4db8e1b7f424fba0e083ab2a9a284a1d05cbe27b20e38224e1ad8a57a36c60aa",
+        "mime_type": "text/csv",
+        "url": "https://drive.google.com/file/d/1BKRon-OjVMEx0WGUspzb9vSM_RqFcl4m/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1N7OIVX7T9MYQIbMVch2eG-S4QA4JGWd6"
+      },
+      "release_type": "unchanged_file",
+      "scope": "Reviewed individual result or provenance file from the dense_arc collection. This release does not alter its original scientific scope or historical status.",
+      "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+      "changes": []
+    },
+    {
+      "collection": "dense_arc",
+      "evidence_key": "dense_arc",
+      "source": {
+        "filename": "04_step_comparison.csv",
+        "size_bytes": 1471126,
+        "sha256": "57af5af148cbfa2b525a696204c8d9cf8636d71cc341236b1f1a2e31d3ad4f59"
+      },
+      "public": {
+        "filename": "04_step_comparison.csv",
+        "size_bytes": 1471126,
+        "sha256": "57af5af148cbfa2b525a696204c8d9cf8636d71cc341236b1f1a2e31d3ad4f59",
+        "mime_type": "text/csv",
+        "url": "https://drive.google.com/file/d/1ItlLWC8NGvPGmYFD_x0Dyl6taw19S8Lo/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1N7OIVX7T9MYQIbMVch2eG-S4QA4JGWd6"
+      },
+      "release_type": "unchanged_file",
+      "scope": "Reviewed individual result or provenance file from the dense_arc collection. This release does not alter its original scientific scope or historical status.",
+      "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+      "changes": []
+    },
+    {
+      "collection": "dense_arc",
+      "evidence_key": "dense_arc",
+      "source": {
+        "filename": "02_region_arrivals.csv",
+        "size_bytes": 1853287,
+        "sha256": "eb4a054939c3d2236d0e78fe53dafde6a3c90530c6f7a9860552659507a97b22"
+      },
+      "public": {
+        "filename": "02_region_arrivals.csv",
+        "size_bytes": 1853287,
+        "sha256": "eb4a054939c3d2236d0e78fe53dafde6a3c90530c6f7a9860552659507a97b22",
+        "mime_type": "text/csv",
+        "url": "https://drive.google.com/file/d/1S0H5EABrr8VYNWZpkI9RIKsqJdPdAxog/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1N7OIVX7T9MYQIbMVch2eG-S4QA4JGWd6"
+      },
+      "release_type": "unchanged_file",
+      "scope": "Reviewed individual result or provenance file from the dense_arc collection. This release does not alter its original scientific scope or historical status.",
+      "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+      "changes": []
+    },
+    {
+      "collection": "dense_arc",
+      "evidence_key": "dense_arc",
+      "source": {
+        "filename": "05_destinations.csv",
+        "size_bytes": 198395,
+        "sha256": "84e37268fe4fbf1594ae3bf97286263d198b1a7b239e2a381ac5b312f72d06cf"
+      },
+      "public": {
+        "filename": "05_destinations.csv",
+        "size_bytes": 198395,
+        "sha256": "84e37268fe4fbf1594ae3bf97286263d198b1a7b239e2a381ac5b312f72d06cf",
+        "mime_type": "text/csv",
+        "url": "https://drive.google.com/file/d/1iUim3aBkP0whfPUYxAbZk7eTD9X3EbhY/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1N7OIVX7T9MYQIbMVch2eG-S4QA4JGWd6"
+      },
+      "release_type": "unchanged_file",
+      "scope": "Reviewed individual result or provenance file from the dense_arc collection. This release does not alter its original scientific scope or historical status.",
+      "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+      "changes": []
+    },
+    {
+      "collection": "dense_arc",
+      "evidence_key": "dense_arc",
+      "source": {
+        "filename": "03_first_arrival_days.csv",
+        "size_bytes": 1065322,
+        "sha256": "7aec179b8b0f1ee701c1af34adb39cd1cca986141c559a67db36314e74f844f1"
+      },
+      "public": {
+        "filename": "03_first_arrival_days.csv",
+        "size_bytes": 1065322,
+        "sha256": "7aec179b8b0f1ee701c1af34adb39cd1cca986141c559a67db36314e74f844f1",
+        "mime_type": "text/csv",
+        "url": "https://drive.google.com/file/d/1aCIleh1IqDcxOOZllSop-T34E3spgRjO/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1N7OIVX7T9MYQIbMVch2eG-S4QA4JGWd6"
+      },
+      "release_type": "unchanged_file",
+      "scope": "Reviewed individual result or provenance file from the dense_arc collection. This release does not alter its original scientific scope or historical status.",
+      "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+      "changes": []
+    },
+    {
+      "collection": "dense_arc",
+      "evidence_key": "dense_arc",
+      "source": {
+        "filename": "01_outcomes.csv",
+        "size_bytes": 51522,
+        "sha256": "81f2d397f37785b159af2ae06bb38d2d18a254cc7b26510987ae367eceaa2d3a"
+      },
+      "public": {
+        "filename": "01_outcomes.csv",
+        "size_bytes": 51522,
+        "sha256": "81f2d397f37785b159af2ae06bb38d2d18a254cc7b26510987ae367eceaa2d3a",
+        "mime_type": "text/csv",
+        "url": "https://drive.google.com/file/d/1wnX1cQl5F8U3HJSWLXVoSsLLQqBt5Eus/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1N7OIVX7T9MYQIbMVch2eG-S4QA4JGWd6"
+      },
+      "release_type": "unchanged_file",
+      "scope": "Reviewed individual result or provenance file from the dense_arc collection. This release does not alter its original scientific scope or historical status.",
+      "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+      "changes": []
+    },
+    {
+      "collection": "stokes_comparison",
+      "evidence_key": "stokes_comparison",
+      "source": {
+        "filename": "archive_sha256.txt",
+        "size_bytes": 94,
+        "sha256": "d9625a6c0c49240922894953cf7be9abbb317fc9da27e9c6297b81914a15c470"
+      },
+      "public": {
+        "filename": "archive_sha256.txt",
+        "size_bytes": 94,
+        "sha256": "d9625a6c0c49240922894953cf7be9abbb317fc9da27e9c6297b81914a15c470",
+        "mime_type": "text/plain",
+        "url": "https://drive.google.com/file/d/1KZb1BZ0uV-aZdHGHnk3ut9zl9V28XsQO/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1awzbzuYhwJN1uGMMB0aJgr1ThVFdMgU8"
+      },
+      "release_type": "historical_original_checksum_sidecar",
+      "scope": "Historical checksum text for the original archive in the stokes_comparison collection. This file is not the checksum of the public ZIP.",
+      "release_note": "Historical original-checksum sidecar; unchanged. It identifies its named original ZIP, not a later public derivative.",
+      "changes": []
+    },
+    {
+      "collection": "explicit_wave",
+      "evidence_key": "explicit_wave",
+      "source": {
+        "filename": "archive_sha256.txt",
+        "size_bytes": 100,
+        "sha256": "2ef8ce93a2e37e432472f1eaa001a3d8040c0fbc754cdc6ab18bdcf6856f74b1"
+      },
+      "public": {
+        "filename": "archive_sha256.txt",
+        "size_bytes": 100,
+        "sha256": "2ef8ce93a2e37e432472f1eaa001a3d8040c0fbc754cdc6ab18bdcf6856f74b1",
+        "mime_type": "text/plain",
+        "url": "https://drive.google.com/file/d/1NVIctZMxlkxxi16vzy_PjUo6vqgySsIm/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1xZLxHF7Ys2Wd-uWMb5ag5XPI7k-f1iVu"
+      },
+      "release_type": "historical_original_checksum_sidecar",
+      "scope": "Historical checksum text for the original archive in the explicit_wave collection. This file is not the checksum of the public ZIP.",
+      "release_note": "Historical original-checksum sidecar; unchanged. It identifies its named original ZIP, not a later public derivative.",
+      "changes": []
+    },
+    {
+      "collection": "explicit_wave",
+      "evidence_key": "explicit_wave",
+      "source": {
+        "filename": "HANDLING.md",
+        "size_bytes": 4592,
+        "sha256": "42e35662414b0c25c5c11a42f2b94b513fad7c50180edf368d9db8279cadacaf"
+      },
+      "public": {
+        "filename": "HANDLING.md",
+        "size_bytes": 4592,
+        "sha256": "42e35662414b0c25c5c11a42f2b94b513fad7c50180edf368d9db8279cadacaf",
+        "mime_type": "text/markdown",
+        "url": "https://docs.google.com/document/d/1rM6pO1IVRDayJT1KvvIARuQtmUEAfA3l/edit?usp=drivesdk&ouid=106335633532459237374&rtpof=true&sd=true",
+        "collection_url": "https://drive.google.com/drive/folders/1xZLxHF7Ys2Wd-uWMb5ag5XPI7k-f1iVu"
+      },
+      "release_type": "unchanged_file",
+      "scope": "Reviewed individual result or provenance file from the explicit_wave collection. This release does not alter its original scientific scope or historical status.",
+      "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+      "changes": []
+    },
+    {
+      "collection": "explicit_wave",
+      "evidence_key": "explicit_wave",
+      "source": {
+        "filename": "REPORT.md",
+        "size_bytes": 4836,
+        "sha256": "3e132b037cfe2f1d9c620142375d1a7afc5fca3731742f8877e552d510822e9d"
+      },
+      "public": {
+        "filename": "REPORT.md",
+        "size_bytes": 4836,
+        "sha256": "3e132b037cfe2f1d9c620142375d1a7afc5fca3731742f8877e552d510822e9d",
+        "mime_type": "text/markdown",
+        "url": "https://docs.google.com/document/d/16GsrdEPkIyy4UuM4medxWIQ5DlRRnMeH/edit?usp=drivesdk&ouid=106335633532459237374&rtpof=true&sd=true",
+        "collection_url": "https://drive.google.com/drive/folders/1xZLxHF7Ys2Wd-uWMb5ag5XPI7k-f1iVu"
+      },
+      "release_type": "unchanged_file",
+      "scope": "Reviewed individual result or provenance file from the explicit_wave collection. This release does not alter its original scientific scope or historical status.",
+      "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+      "changes": []
+    },
+    {
+      "collection": "explicit_wave",
+      "evidence_key": "explicit_wave",
+      "source": {
+        "filename": "04_variants_vs_V0.csv",
+        "size_bytes": 1179648,
+        "sha256": "c140397fc7904ee46aa9a745941596ffe5ba70f05d09f39b39638bfcc258a4ed"
+      },
+      "public": {
+        "filename": "04_variants_vs_V0.csv",
+        "size_bytes": 1179648,
+        "sha256": "c140397fc7904ee46aa9a745941596ffe5ba70f05d09f39b39638bfcc258a4ed",
+        "mime_type": "text/csv",
+        "url": "https://drive.google.com/file/d/1GamfJQx9PgXMFmPIHED1etmD-Oet-cTr/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1xZLxHF7Ys2Wd-uWMb5ag5XPI7k-f1iVu"
+      },
+      "release_type": "unchanged_file",
+      "scope": "Reviewed individual result or provenance file from the explicit_wave collection. This release does not alter its original scientific scope or historical status.",
+      "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+      "changes": []
+    },
+    {
+      "collection": "explicit_wave",
+      "evidence_key": "explicit_wave",
+      "source": {
+        "filename": "05_destinations.csv",
+        "size_bytes": 253915,
+        "sha256": "da947e5b18db20c0184aa525f8423e5f0f5f7b635c18ab6ad82fef951fa45d3f"
+      },
+      "public": {
+        "filename": "05_destinations.csv",
+        "size_bytes": 253915,
+        "sha256": "da947e5b18db20c0184aa525f8423e5f0f5f7b635c18ab6ad82fef951fa45d3f",
+        "mime_type": "text/csv",
+        "url": "https://drive.google.com/file/d/1pjxAUYfmmbTXOYh-1cCEL5_uNykTPj9d/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1xZLxHF7Ys2Wd-uWMb5ag5XPI7k-f1iVu"
+      },
+      "release_type": "unchanged_file",
+      "scope": "Reviewed individual result or provenance file from the explicit_wave collection. This release does not alter its original scientific scope or historical status.",
+      "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+      "changes": []
+    },
+    {
+      "collection": "explicit_wave",
+      "evidence_key": "explicit_wave",
+      "source": {
+        "filename": "03_first_arrival_days.csv",
+        "size_bytes": 3129235,
+        "sha256": "9d7ffbb98b1f4f1400f4ed3e1ce14af039aae87ff05e7ce7e3f195cb0613adcc"
+      },
+      "public": {
+        "filename": "03_first_arrival_days.csv",
+        "size_bytes": 3129235,
+        "sha256": "9d7ffbb98b1f4f1400f4ed3e1ce14af039aae87ff05e7ce7e3f195cb0613adcc",
+        "mime_type": "text/csv",
+        "url": "https://drive.google.com/file/d/1vYLygvh2FtCrjF0fEtcf8cj9GehoRNw7/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1xZLxHF7Ys2Wd-uWMb5ag5XPI7k-f1iVu"
+      },
+      "release_type": "unchanged_file",
+      "scope": "Reviewed individual result or provenance file from the explicit_wave collection. This release does not alter its original scientific scope or historical status.",
+      "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+      "changes": []
+    },
+    {
+      "collection": "explicit_wave",
+      "evidence_key": "explicit_wave",
+      "source": {
+        "filename": "02_region_arrivals.csv",
+        "size_bytes": 2574320,
+        "sha256": "d501af60aa619ae6dbacd814bb08c45df1a3e5398899354a6e697b6f01b4935a"
+      },
+      "public": {
+        "filename": "02_region_arrivals.csv",
+        "size_bytes": 2574320,
+        "sha256": "d501af60aa619ae6dbacd814bb08c45df1a3e5398899354a6e697b6f01b4935a",
+        "mime_type": "text/csv",
+        "url": "https://drive.google.com/file/d/1F4W9n57Qg4A6OM4n2OfENRqpGo4U987m/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1xZLxHF7Ys2Wd-uWMb5ag5XPI7k-f1iVu"
+      },
+      "release_type": "unchanged_file",
+      "scope": "Reviewed individual result or provenance file from the explicit_wave collection. This release does not alter its original scientific scope or historical status.",
+      "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+      "changes": []
+    },
+    {
+      "collection": "explicit_wave",
+      "evidence_key": "explicit_wave",
+      "source": {
+        "filename": "01_outcomes.csv",
+        "size_bytes": 46619,
+        "sha256": "1b2784a17e8abbc061c76194a4ed26629489437709fcb87eb9ec502c393da402"
+      },
+      "public": {
+        "filename": "01_outcomes.csv",
+        "size_bytes": 46619,
+        "sha256": "1b2784a17e8abbc061c76194a4ed26629489437709fcb87eb9ec502c393da402",
+        "mime_type": "text/csv",
+        "url": "https://drive.google.com/file/d/1ARYw0Mk6z0aGLDV2Hnz2Uj5PUZruPee9/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1xZLxHF7Ys2Wd-uWMb5ag5XPI7k-f1iVu"
+      },
+      "release_type": "unchanged_file",
+      "scope": "Reviewed individual result or provenance file from the explicit_wave collection. This release does not alter its original scientific scope or historical status.",
+      "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+      "changes": []
+    },
+    {
+      "collection": "cruise_production_108_report",
+      "evidence_key": "cruise_production_108_report",
+      "source": {
+        "filename": "PROD_SUMMARY_BY_GROUP_AND_LEVEL.csv",
+        "size_bytes": 1419,
+        "sha256": "1ffc12c31d6306896f1159e1ff0b5e687524e31ab91edf2986ab40e56f510d4b"
+      },
+      "public": {
+        "filename": "PROD_SUMMARY_BY_GROUP_AND_LEVEL.csv",
+        "size_bytes": 1419,
+        "sha256": "1ffc12c31d6306896f1159e1ff0b5e687524e31ab91edf2986ab40e56f510d4b",
+        "mime_type": "text/comma-separated-values",
+        "url": "https://drive.google.com/file/d/16YXuCKgN6K5LJM59iGGN8UbDj2s-eauH/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1HB_g-n8zsz9TYmeVXU_FP-wE2-MM7AOR"
+      },
+      "release_type": "unchanged_file",
+      "scope": "Reviewed individual result or provenance file from the cruise_production_108_report collection. This release does not alter its original scientific scope or historical status.",
+      "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+      "changes": []
+    },
+    {
+      "collection": "cruise_production_108_report",
+      "evidence_key": "cruise_production_108_report",
+      "source": {
+        "filename": "PROD_GROUPS_WITH_MIXED_OUTCOMES.csv",
+        "size_bytes": 13477,
+        "sha256": "8310fa93e292234a0fe616eb27f1a44a135d8018922908250b5fae15bd3f8e8e"
+      },
+      "public": {
+        "filename": "PROD_GROUPS_WITH_MIXED_OUTCOMES.csv",
+        "size_bytes": 13477,
+        "sha256": "8310fa93e292234a0fe616eb27f1a44a135d8018922908250b5fae15bd3f8e8e",
+        "mime_type": "text/comma-separated-values",
+        "url": "https://drive.google.com/file/d/1sqp4lZoCq8n6fYqnRrOWPJnAPryeBtKG/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1HB_g-n8zsz9TYmeVXU_FP-wE2-MM7AOR"
+      },
+      "release_type": "unchanged_file",
+      "scope": "Reviewed individual result or provenance file from the cruise_production_108_report collection. This release does not alter its original scientific scope or historical status.",
+      "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+      "changes": []
+    },
+    {
+      "collection": "cruise_production_108_report",
+      "evidence_key": "cruise_production_108_report",
+      "source": {
+        "filename": "FINDINGS.md",
+        "size_bytes": 22470,
+        "sha256": "ec02f879a70a9009fb8ccb985f4280fad55d7e0429eb1136d9ad9e97eb968882"
+      },
+      "public": {
+        "filename": "FINDINGS.md",
+        "size_bytes": 22470,
+        "sha256": "ec02f879a70a9009fb8ccb985f4280fad55d7e0429eb1136d9ad9e97eb968882",
+        "mime_type": "text/markdown",
+        "url": "https://docs.google.com/document/d/1FyDDlzj0h2WqlqRledBd2Iq_9yqLpoH3/edit?usp=drivesdk&ouid=106335633532459237374&rtpof=true&sd=true",
+        "collection_url": "https://drive.google.com/drive/folders/1HB_g-n8zsz9TYmeVXU_FP-wE2-MM7AOR"
+      },
+      "release_type": "unchanged_file",
+      "scope": "Reviewed individual result or provenance file from the cruise_production_108_report collection. This release does not alter its original scientific scope or historical status.",
+      "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+      "changes": []
+    },
+    {
+      "collection": "arc1_historical",
+      "evidence_key": "arc1_historical",
+      "source": {
+        "filename": "ARC1_PREFIX_REPAIR_STOP_DOCUMENTATION_20261123.zip",
+        "size_bytes": 639301,
+        "sha256": "c04a2cbbdb16c11ece2ce4b52eb92663222779f10787e96e283e326383a04624"
+      },
+      "public": {
+        "filename": "ARC1_PREFIX_REPAIR_STOP_DOCUMENTATION_20261123_PUBLIC_RESULTS_20261130.zip",
+        "size_bytes": 248912,
+        "sha256": "22ce8a06c74840830a93b7597bf8b265c5c812ea3799cb22be1dbe9e4dab8c07",
+        "mime_type": "application/zip",
+        "url": "https://drive.google.com/file/d/1dj2lf0PpYpdFBaLgTOMf2RcULxIwF83M/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1-EGVw-wcWnZRx_4gMev2UWncd3RHPIPd"
+      },
+      "release_type": "documentation_subset",
+      "scope": "Public stopped-gate documentation and metadata subset. Working source/test tooling is excluded.",
+      "release_note": "Documentation subset: 62 top-level working members omitted; scope and every omission are documented inside the ZIP.",
+      "changes": [
+        {
+          "operation": "omit_original_members",
+          "members": [
+            {
+              "member": "build_adopted_setup_packet.py",
+              "bytes": 7028,
+              "sha256": "02858407bee5c2d357d9fbb96b81bea1029fbfcb282f50b8505313c640435f25",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "evidence/PREFIX_LOOKUP_ADOPTED.patch",
+              "bytes": 1315,
+              "sha256": "80845024fff5d5853145380eb3a9e6eb3ccc3ab664d5d94fb198cd7053febfe1",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "gate_templates/ARC1_PREFIX_REPAIR_GATE_EXECUTION_20261123.py",
+              "bytes": 16860,
+              "sha256": "e1e58fbd39f32835f6ecaff1457dc51acc79f4afe055fcbb62ba7f5be001ba42",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "gate_templates/ARC1_PREFIX_REPAIR_GATE_RETURN_20261123.py",
+              "bytes": 21359,
+              "sha256": "3408dd65e287c6d4535df87b06b1dff827cb4c6f31a5658f78380ab91b93bf4e",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "gate_templates/build_gate_packet.py",
+              "bytes": 14013,
+              "sha256": "58728e62a310a9ce9fd94b58a2dbc50eab0ebd013835018680248dc619c4fe7b",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "gate_templates/prefix_repair_gate_common.py",
+              "bytes": 9452,
+              "sha256": "dd97cb2093a90491ccd7cbbc7d19dc481169f43af5e1eabe254dd5da0a7d0579",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "gate_templates/validate_arc1_prefix_repair_gate.py",
+              "bytes": 5442,
+              "sha256": "6c50260ce819e5f59a808083bee9a6c9272dba13a1e64c3bef0956aa30150987",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "inventory/inventory_historical_counts.py",
+              "bytes": 7088,
+              "sha256": "6e2b8c802fbb2723c0d0e81d695fff18f36f1420c812948b81377a472fdae47e",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "prefix_repair_execution_evidence.py",
+              "bytes": 8396,
+              "sha256": "96c3de726f651ca45aae8b14c4f45ea1678755d8eacf6eb0e7c9fbf9ffeb1b9a",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "prepare_adopted_colab.py",
+              "bytes": 13693,
+              "sha256": "362ff4a35f0339fbdbd052d724655b5bf51063d1a02e45b6c6c2f9f3a1b30db7",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "production_tools/arc1_production_checkpoint.py",
+              "bytes": 30967,
+              "sha256": "30c692950d9f482397786dbdfe7b2d1ee94dbfac18e247fdbbf511ba25187542",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "production_tools/arc1_production_progress.py",
+              "bytes": 31007,
+              "sha256": "b90b3b5a3701cf932df2847edb576774a38260762b02a1af4de5d8b5d0218296",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "production_tools/arc1_production_supervisor.py",
+              "bytes": 59056,
+              "sha256": "caa1305924ea84b49536f48d96ac06e937f399262567080667486f7f1fd928d5",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "production_tools/build_v4_production_packet.py",
+              "bytes": 20850,
+              "sha256": "b55cb4704ab392532fe07660e189bf0480d74f04d1904ddb19551c56feb9d699",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "production_tools/launch_v4_production.py",
+              "bytes": 4472,
+              "sha256": "93e8a5c46a7d5731af46e34e9cffd9614e941d78190ed6953ddcdc1fc4784d81",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "production_tools/reviews/PRODUCTION_BINDING_CHANGES.patch",
+              "bytes": 9656,
+              "sha256": "61a1b566fc2c5a3d29301fb97c7fed67e618fd3821039acec157585437eb0678",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "production_tools/reviews/PRODUCTION_BINDING_CHANGES_R2.patch",
+              "bytes": 11687,
+              "sha256": "b48a8b5887de664fdbf94f46ab8874cbdd52887f557aa4674bc5c1d955971482",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "production_tools/run_production_offline_tests.py",
+              "bytes": 4317,
+              "sha256": "3ff22dd2a3c67313cbfbbc39941e9f2d57282dc6172f5250ef68593e8bfb2677",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "production_tools/test_checkpoint_offline.py",
+              "bytes": 11856,
+              "sha256": "65e0c8445da659e22b7c7dbdcc9836833320610a3b91d363674e604df1ed50c7",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "production_tools/test_production_progress_offline.py",
+              "bytes": 12486,
+              "sha256": "64f47277e68d8b6af7123f72ab5591839b80c13a8a0ce30fa8ee4e55ac1dd729",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "production_tools/test_production_supervisor_offline.py",
+              "bytes": 25178,
+              "sha256": "63fdbf32affb4d7758e1c5ff72ca782cf79376b12debf49812a0821e931adb12",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "production_tools/test_v4_production_binding_offline.py",
+              "bytes": 20499,
+              "sha256": "658386d6b82e0dfae1109c95a9997cf27e81d05d6c19cf76e8283398cbbe77fb",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "records_preflight/check_all54_saved_prefix_lookup_in_place.py",
+              "bytes": 13114,
+              "sha256": "28a6de9adf43bcf46188dd0cf364fbe5433758055b9366631be6d0769e6383f5",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "records_preflight/test_saved_lookup_preflight_offline.py",
+              "bytes": 3829,
+              "sha256": "fc5e597d3e227af5b3e44abbcc71a8584c3b5a95d8342db1716380586b709bbd",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "review_tools/review_prefix_repair_gate_in_place.py",
+              "bytes": 62737,
+              "sha256": "c5f8b52698e3103c120a417cf79f202580d4956926bda3a793d44d04dc8fce7f",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "review_tools/review_prefix_repair_target_plan_in_place.py",
+              "bytes": 28729,
+              "sha256": "438e1343e213199e6b48a284824d26cf298b796c2dcacc2b18906369203eda7e",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "run_offline_tests_guarded.py",
+              "bytes": 2147,
+              "sha256": "89ac134a8fc1cd6ee47633242401c46a58d98a074cc076fecd982b88b6b96fbd",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "source/program/ADAPTER_INPUTS.json",
+              "bytes": 22911,
+              "sha256": "d66847ef9a87e38cabe55dceed0a469d6ce7fc251688c381dbef22a499c634dd",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "source/program/ARC1_CANONICAL_BINDING.json",
+              "bytes": 463,
+              "sha256": "f7356538c0f11f11d64ea14526951c3b6f3e5621783f23301db71ddced35c863",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "source/program/ARC1_CONTROL_EQUIVALENCE_RULE.json",
+              "bytes": 59967,
+              "sha256": "0d8d408073970750834eefa642cbc53e6b5225319a46ed5e7c5872f0eac47f8c",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "source/program/OVERLAP_CONTROLS_54.json",
+              "bytes": 11879,
+              "sha256": "e7cda53cb1f551a3d0671e70fc9dce58f7ad75b4a81686c8c8e1853c299fc620",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "source/program/SAMPLE_MANIFEST.json",
+              "bytes": 530220,
+              "sha256": "91682fc5a03249279a9990ef36eb34ebc881ab89cdeb25a1f4d3f5fd86c27f75",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "source/program/SOURCE_IDENTITIES.json",
+              "bytes": 24291,
+              "sha256": "75f8b93d3677ac5980ac167208eb56aad9e0b5ac8e23c2f518d7a8310fd1a882",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "source/program/arc1_contract.py",
+              "bytes": 16663,
+              "sha256": "634abb3936ef745cb00b48e6b08f7fec61c227c51b1997a1da3311894ccc49b2",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "source/program/arc1_control_equivalence.py",
+              "bytes": 36441,
+              "sha256": "1b51d0009cc9bb29e4af0a6989d490a670766cfe31041b610f5f8eb420a648ed",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "source/program/arc1_control_semantics.py",
+              "bytes": 29113,
+              "sha256": "d55805aecf33be06710a51436fe1c531105d153ca71ba11e3c16d22501335cd5",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "source/program/arc1_dependencies.py",
+              "bytes": 7730,
+              "sha256": "eea02861477ad6664224bc18a44799f0c925ed6b4e3be5e266068b32502fda78",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "source/program/arc1_native_adapter.py",
+              "bytes": 49358,
+              "sha256": "1dd27159bf11a65e5615c43759e1e00cf83cd2f2a0f5df1c0a4bc99032807fbe",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "source/program/arc1_parallel.py",
+              "bytes": 22733,
+              "sha256": "a6c3f049de093e52f5f0aa7d2cdadbd9227440c5b2628b9737df9354959c25ef",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "source/program/arc1_prefix.py",
+              "bytes": 37524,
+              "sha256": "dde72decbc1bc030fca9311c8118612ed60b3a99edd089c86a89da65d068ab59",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "source/program/arc1_prepare.py",
+              "bytes": 10410,
+              "sha256": "01945c5e61ad2020b909e5ee372de4012c4d7877e8ca5ed4ee8e5405e142f0aa",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "source/program/arc1_records.py",
+              "bytes": 30140,
+              "sha256": "e893b7903f090f1194f36878d2148586377856a1655e453dacb4b2448464f9a0",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "source/program/arc1_reference_loader.py",
+              "bytes": 10090,
+              "sha256": "246ced9ba9f3c17ae127a726f7ca58f2c129c440c999b6ab7e876b2e5ee5ec6e",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "source/program/arc1_runtime.py",
+              "bytes": 41750,
+              "sha256": "ca579604c744828b1552909c7cffa4add121e4ba444935717074dfa671112fc3",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "source/program/arc1_sample.py",
+              "bytes": 9815,
+              "sha256": "6c9585140edb3017bd7c38c75754d8255e851caeab5f1ae14f33c7a8855179cf",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "source/tests/evidence/engine_deps.py",
+              "bytes": 7781,
+              "sha256": "ec84938845c7602eadfe375731680f262e1b46bc958d3d74e2f63f079ca09289",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "source/tests/test_arc1_contract.py",
+              "bytes": 10043,
+              "sha256": "48aca8fea727cad45fd6479424f519628f96c2b5c30f2280ee6c430776d3eb8b",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "source/tests/test_arc1_control_equivalence.py",
+              "bytes": 20568,
+              "sha256": "87136c3ecbdf691a59c934bcde80c361212990367e17fd6695c3396d50bcd2de",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "source/tests/test_arc1_control_integration.py",
+              "bytes": 7939,
+              "sha256": "3fe08580e4267914b876b2ff100a6318248ab2cd947bab0357ded4019dd9c97d",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "source/tests/test_arc1_eight_workers.py",
+              "bytes": 6696,
+              "sha256": "81823a63d5b579f7365d685e37084d3257b7756e8bcce6796eb8008302bfbd98",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "source/tests/test_arc1_final_rule_adversarial.py",
+              "bytes": 19761,
+              "sha256": "514444787eef2c74debef75d1eb41ae7087e51f64fe77f241222255d81c8a74d",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "source/tests/test_arc1_fuel_time_adversarial.py",
+              "bytes": 16755,
+              "sha256": "31034a4003103d08012e5237e42b21a858b03797611654d136601d7a880c9c46",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "source/tests/test_arc1_full809.py",
+              "bytes": 10857,
+              "sha256": "ebfb3a6f8b78a8c3b235a9ec643103a6ca99976c516d15d364488800f9125f66",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "source/tests/test_arc1_live_scalar_boundary.py",
+              "bytes": 7620,
+              "sha256": "fc7183d1ceb3a4bb9d6c127d5f9dbdb52a608e9dcb898754154546f2e33ce63e",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "source/tests/test_arc1_native_adapter.py",
+              "bytes": 5511,
+              "sha256": "fd7770c07f4bb37891fa438faafe7ab672e5f6648ea63411c26934d1ec6ce006",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "source/tests/test_arc1_parallel.py",
+              "bytes": 7932,
+              "sha256": "199dddca67c5a4c6534073fb0e22fdfb4483792b0b630bc3be3f302fb9372b41",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "source/tests/test_arc1_prefix.py",
+              "bytes": 12774,
+              "sha256": "b8b6784f1e668dc68ffcd3984ff7e25a6e16a3e52b7053162dd75647a1e113de",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "source/tests/test_arc1_prepare_repair.py",
+              "bytes": 11386,
+              "sha256": "662cbd04560e48fdb1523d7b6624a5c0206f52bf15852b1c58cd3a9ee3bcde0f",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "source/tests/test_arc1_runtime.py",
+              "bytes": 21986,
+              "sha256": "7dccb905fbd433705da8f2b06cd4d61c528e0a98c49b49eae836bd8b9e2a0f63",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "source/tests/test_arc1_sample.py",
+              "bytes": 6294,
+              "sha256": "1fb9ad88c9966aa985c59266d67ab764016bfb72169b2f4782c86b6bb84c89c8",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "source/tests/test_arc1_v4_counter_amendment.py",
+              "bytes": 8933,
+              "sha256": "cebfd448ef0a9091a7a53bf4982b80233298ae9ae4dd6a3b37a2f7fa453e2030",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            },
+            {
+              "member": "source/tests/test_prefix_exact_boundary_proposal.py",
+              "bytes": 7913,
+              "sha256": "9f44f3a3c0dba8e6b291d393203879da2fa2176ac32b130b831dd072bcce5961",
+              "reason": "Working source and test tooling omitted from documentation-only public subset; source includes canonical observation literals."
+            }
+          ],
+          "omitted_descendant_count": 0,
+          "complete_descendant_list": "PUBLIC_OMITTED_MEMBERS.csv",
+          "description": "The original private archive remains preserved. The public subset must not be represented as the complete working runtime or private control package."
+        },
+        {
+          "operation": "add_release_documentation",
+          "members": [
+            "PUBLIC_RELEASE_README.md",
+            "PUBLIC_RELEASE_MANIFEST.json",
+            "PUBLIC_FILES_SHA256.csv",
+            "PUBLIC_OMITTED_MEMBERS.csv"
+          ],
+          "description": "Added public-release scope, fresh content hashes, and the exact omission list. Historical manifests retained inside the archive still identify original bytes."
+        }
+      ]
+    },
+    {
+      "collection": "arc1_historical",
+      "evidence_key": "arc1_historical",
+      "source": {
+        "filename": "MH370_ARC1_PREFIX_REPAIR_GATE_STOP_HANDOFF_20261123.zip",
+        "size_bytes": 17913687,
+        "sha256": "4a024db0300f9b9c6a34b347a160c3b1a963cf279db394a5032189abf1ceba01"
+      },
+      "public": {
+        "filename": "MH370_ARC1_PREFIX_REPAIR_GATE_STOP_HANDOFF_20261123_PUBLIC_RESULTS_20261130.zip",
+        "size_bytes": 242917,
+        "sha256": "754b60ee0fd941e9cf9a6fa00809fe5e8cc600edae055c9c65a2112f142c0b25",
+        "mime_type": "application/zip",
+        "url": "https://drive.google.com/file/d/18CW3-wjCeYaic8Wdw22yAZrZ95MrAvkH/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1-EGVw-wcWnZRx_4gMev2UWncd3RHPIPd"
+      },
+      "release_type": "documentation_subset",
+      "scope": "Public handoff and stopped-gate documentation subset. The nested private working/control archives are excluded.",
+      "release_note": "Documentation subset: 4 top-level working members omitted; scope and every omission are documented inside the ZIP.",
+      "changes": [
+        {
+          "operation": "omit_original_members",
+          "members": [
+            {
+              "member": "ARC1_PREFIX_REPAIR_GATE_PACKAGE_20261123.zip",
+              "bytes": 24289,
+              "sha256": "a7abbf37a75e82da5e202a99fbf48191b4cf21108ca0986f758755cdf5584896",
+              "reason": "Nested working/control packages omitted from public handoff documentation; include raw SATCOM predictions/observations or identifying workstation paths. Separate reviewed stopped-gate documentation is available."
+            },
+            {
+              "member": "ARC1_PREFIX_REPAIR_GATE_RETURN_20261123.zip",
+              "bytes": 16467924,
+              "sha256": "e21f8db24cc51eb6bb3c4906fd796f77e44c1eb006de7d2ee796d583b58f84ef",
+              "reason": "Nested working/control packages omitted from public handoff documentation; include raw SATCOM predictions/observations or identifying workstation paths. Separate reviewed stopped-gate documentation is available."
+            },
+            {
+              "member": "ARC1_PREFIX_REPAIR_PLAN_RETURN_20261123.zip",
+              "bytes": 1601253,
+              "sha256": "8b87ab478e8c5bbe58c957cc4f97f86ebd0eb8f2034b2838a3d85ed9839009c8",
+              "reason": "Nested working/control packages omitted from public handoff documentation; include raw SATCOM predictions/observations or identifying workstation paths. Separate reviewed stopped-gate documentation is available."
+            },
+            {
+              "member": "ARC1_PREFIX_REPAIR_STOP_DOCUMENTATION_20261123.zip",
+              "bytes": 639301,
+              "sha256": "c04a2cbbdb16c11ece2ce4b52eb92663222779f10787e96e283e326383a04624",
+              "reason": "Nested working/control packages omitted from public handoff documentation; include raw SATCOM predictions/observations or identifying workstation paths. Separate reviewed stopped-gate documentation is available."
+            }
+          ],
+          "omitted_descendant_count": 652,
+          "complete_descendant_list": "PUBLIC_OMITTED_MEMBERS.csv",
+          "description": "The original private archive remains preserved. The public subset must not be represented as the complete working runtime or private control package."
+        },
+        {
+          "operation": "add_release_documentation",
+          "members": [
+            "PUBLIC_RELEASE_README.md",
+            "PUBLIC_RELEASE_MANIFEST.json",
+            "PUBLIC_FILES_SHA256.csv",
+            "PUBLIC_OMITTED_MEMBERS.csv"
+          ],
+          "description": "Added public-release scope, fresh content hashes, and the exact omission list. Historical manifests retained inside the archive still identify original bytes."
+        }
+      ]
+    },
+    {
+      "collection": "closing_runs",
+      "evidence_key": "closing_runs",
+      "source": {
+        "filename": "MH370_Closing_Runs_Initial_Record_20261127.zip",
+        "size_bytes": 877966,
+        "sha256": "660ca417ce93a33337f01443a435c3ed1c921997c1cd039c2d16b39db16ecacd"
+      },
+      "public": {
+        "filename": "MH370_Closing_Runs_Initial_Record_20261127_PUBLIC_RESULTS_20261130.zip",
+        "size_bytes": 884390,
+        "sha256": "efbaddd619ce3bd885ccc64f464ad5ff5ee9bc942b117563a891c98755dc11dd",
+        "mime_type": "application/zip",
+        "url": "https://drive.google.com/file/d/1NYUrRFWGyMgVdTREfNUCvO3JdsT6Q3RO/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1NQ8pvMuWcH-KE4O5TRMw4r5Svq4e6qm7"
+      },
+      "release_type": "notes_only_packaging",
+      "scope": "Public result package. Original research members are retained except for the exact field/path changes listed in the manifest.",
+      "release_note": "Notes-only packaging: every original research member is byte-identical; release notes and a fresh public manifest added.",
+      "changes": [
+        {
+          "operation": "add_release_documentation",
+          "members": [
+            "PUBLIC_RELEASE_README.md",
+            "PUBLIC_RELEASE_MANIFEST.json",
+            "PUBLIC_FILES_SHA256.csv",
+            "PUBLIC_OMITTED_MEMBERS.csv"
+          ],
+          "description": "Added public-release scope, fresh content hashes, and the exact omission list. Historical manifests retained inside the archive still identify original bytes."
+        }
+      ]
+    },
+    {
+      "collection": "closing_runs",
+      "evidence_key": "closing_runs",
+      "source": {
+        "filename": "MH370_Closing_Runs_Part1_Checkpoint_20261127.zip",
+        "size_bytes": 37785731,
+        "sha256": "649383e66c33a8cf0c1ab9fd1a2c1c924037e2377a640afb5ccc5ec9d9e2e75c"
+      },
+      "public": {
+        "filename": "MH370_Closing_Runs_Part1_Checkpoint_20261127_PUBLIC_RESULTS_20261130.zip",
+        "size_bytes": 37958902,
+        "sha256": "edd23c043696faa667df6c7ed4236daa232a490c498a1a87a3d973df8379a0fe",
+        "mime_type": "application/zip",
+        "url": "https://drive.google.com/file/d/1UDeg2z6dauZphs4G0H6TFx_2yMuYFn88/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1NQ8pvMuWcH-KE4O5TRMw4r5Svq4e6qm7"
+      },
+      "release_type": "content_redaction",
+      "scope": "Public result package. Original research members are retained except for the exact field/path changes listed in the manifest.",
+      "release_note": "Content redaction: identifying user/workspace path prefixes replaced; scientific result values unchanged. Release notes and a new manifest added.",
+      "changes": [
+        {
+          "member": "controls/TERMINAL_SOURCE_RESTORE.json",
+          "original_sha256": "8d1a6cd1605b2e0a89c1f6dbbf7a68e9667c4b529a7057a96dbbdc0c86ef7241",
+          "public_sha256": "74291e3665c773502f13fa6d76f1a192da0aba2fadd39bd0ddd6d898cc5442d1",
+          "original_bytes": 803,
+          "public_bytes": 839,
+          "operations": [
+            {
+              "operation": "redact_identifying_path_prefixes",
+              "windows_user_prefixes": 0,
+              "private_home_prefixes": 3,
+              "replacement_tokens": [
+                "[PRIVATE_USER_ROOT]",
+                "[PRIVATE_WORKSPACE_ROOT]"
+              ],
+              "reason": "Remove identifying local user/workspace prefixes; preserve generic /content paths and public source identifiers."
+            }
+          ]
+        },
+        {
+          "operation": "add_release_documentation",
+          "members": [
+            "PUBLIC_RELEASE_README.md",
+            "PUBLIC_RELEASE_MANIFEST.json",
+            "PUBLIC_FILES_SHA256.csv",
+            "PUBLIC_OMITTED_MEMBERS.csv"
+          ],
+          "description": "Added public-release scope, fresh content hashes, and the exact omission list. Historical manifests retained inside the archive still identify original bytes."
+        }
+      ]
+    },
+    {
+      "collection": "closing_runs",
+      "evidence_key": "closing_runs",
+      "source": {
+        "filename": "MH370_Doppler_Reuse_And_Part2_Omission_20261127.zip",
+        "size_bytes": 379034,
+        "sha256": "eee75c7287d8393e3485c255fc5ddfcad52f7b89b258fd776ee20bb834aec987"
+      },
+      "public": {
+        "filename": "MH370_Doppler_Reuse_And_Part2_Omission_20261127_PUBLIC_RESULTS_20261130.zip",
+        "size_bytes": 386003,
+        "sha256": "0dde749bb9f3477e68deb23a537036b27e1a317c6fe7c270eeeb371534126f94",
+        "mime_type": "application/zip",
+        "url": "https://drive.google.com/file/d/1IJlNX0lXRmry1Vn0Qi330bTI3fWIZFgK/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1NQ8pvMuWcH-KE4O5TRMw4r5Svq4e6qm7"
+      },
+      "release_type": "notes_only_packaging",
+      "scope": "Public result package. Original research members are retained except for the exact field/path changes listed in the manifest.",
+      "release_note": "Notes-only packaging: every original research member is byte-identical; release notes and a fresh public manifest added.",
+      "changes": [
+        {
+          "operation": "add_release_documentation",
+          "members": [
+            "PUBLIC_RELEASE_README.md",
+            "PUBLIC_RELEASE_MANIFEST.json",
+            "PUBLIC_FILES_SHA256.csv",
+            "PUBLIC_OMITTED_MEMBERS.csv"
+          ],
+          "description": "Added public-release scope, fresh content hashes, and the exact omission list. Historical manifests retained inside the archive still identify original bytes."
+        }
+      ]
+    },
+    {
+      "collection": "stokes_comparison",
+      "evidence_key": "stokes_comparison",
+      "source": {
+        "filename": "MH370_Stokes_Comparison.zip",
+        "size_bytes": 977228,
+        "sha256": "34ffa24164a14fd79aace70246fa3d1ff6bfc5dfdc6b2b961cc3b681bf6d4314"
+      },
+      "public": {
+        "filename": "MH370_Stokes_Comparison_PUBLIC_RESULTS_20261130.zip",
+        "size_bytes": 981591,
+        "sha256": "35130ff56428a2e3f8e752052d0754724252b78fea57b270b3225489e28163da",
+        "mime_type": "application/zip",
+        "url": "https://drive.google.com/file/d/1tpf1GX327fEMCQf83sXouGaDy4ryhm1g/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1awzbzuYhwJN1uGMMB0aJgr1ThVFdMgU8"
+      },
+      "release_type": "notes_only_packaging",
+      "scope": "Public result package. Original research members are retained except for the exact field/path changes listed in the manifest.",
+      "release_note": "Notes-only packaging: every original research member is byte-identical; release notes and a fresh public manifest added.",
+      "changes": [
+        {
+          "operation": "add_release_documentation",
+          "members": [
+            "PUBLIC_RELEASE_README.md",
+            "PUBLIC_RELEASE_MANIFEST.json",
+            "PUBLIC_FILES_SHA256.csv",
+            "PUBLIC_OMITTED_MEMBERS.csv"
+          ],
+          "description": "Added public-release scope, fresh content hashes, and the exact omission list. Historical manifests retained inside the archive still identify original bytes."
+        }
+      ]
+    },
+    {
+      "collection": "terminal_candidates_30_33p5",
+      "evidence_key": "terminal_candidates_30_33p5",
+      "source": {
+        "filename": "MH370_Terminal_Candidates_30_33p5S_20261128.zip",
+        "size_bytes": 1093877,
+        "sha256": "756288c7f4627c6ae5c501c5d8a386962349cedb79a0d7501349394567766d1f"
+      },
+      "public": {
+        "filename": "MH370_Terminal_Candidates_30_33p5S_20261128_PUBLIC_RESULTS_20261130.zip",
+        "size_bytes": 1159946,
+        "sha256": "50b5417d3fca5ae223b967320a5e83b2ab90bc2273fedca9e96a167213d20257",
+        "mime_type": "application/zip",
+        "url": "https://drive.google.com/file/d/1m-16yK9XjyqurqH5V2UUrWyngROb-E9s/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/14CXmz8VlmTk7TtL0TzKc8v-CmeYtVWsh"
+      },
+      "release_type": "notes_only_packaging",
+      "scope": "Public result package. Original research members are retained except for the exact field/path changes listed in the manifest.",
+      "release_note": "Notes-only packaging: every original research member is byte-identical; release notes and a fresh public manifest added.",
+      "changes": [
+        {
+          "operation": "add_release_documentation",
+          "members": [
+            "PUBLIC_RELEASE_README.md",
+            "PUBLIC_RELEASE_MANIFEST.json",
+            "PUBLIC_FILES_SHA256.csv",
+            "PUBLIC_OMITTED_MEMBERS.csv"
+          ],
+          "description": "Added public-release scope, fresh content hashes, and the exact omission list. Historical manifests retained inside the archive still identify original bytes."
+        }
+      ]
+    },
+    {
+      "collection": "explicit_wave",
+      "evidence_key": "explicit_wave",
+      "source": {
+        "filename": "MH370_dense_arc_explicit_wave.zip",
+        "size_bytes": 9901995,
+        "sha256": "9d31fb3d7f7f7fa2823054baa4a9d37e01e8fbb6ea53433bc84c6d3c30ff7ced"
+      },
+      "public": {
+        "filename": "MH370_dense_arc_explicit_wave_PUBLIC_RESULTS_20261130.zip",
+        "size_bytes": 9907891,
+        "sha256": "2a0485693724da11af131522fb421c5d18e6891561c259fbec432cfb7b1d9ae5",
+        "mime_type": "application/zip",
+        "url": "https://drive.google.com/file/d/1VXSJ5KNqHA-BdVMeRMuliyRpYuVDivWt/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1xZLxHF7Ys2Wd-uWMb5ag5XPI7k-f1iVu"
+      },
+      "release_type": "notes_only_packaging",
+      "scope": "Public result package. Original research members are retained except for the exact field/path changes listed in the manifest.",
+      "release_note": "Notes-only packaging: every original research member is byte-identical; release notes and a fresh public manifest added.",
+      "changes": [
+        {
+          "operation": "add_release_documentation",
+          "members": [
+            "PUBLIC_RELEASE_README.md",
+            "PUBLIC_RELEASE_MANIFEST.json",
+            "PUBLIC_FILES_SHA256.csv",
+            "PUBLIC_OMITTED_MEMBERS.csv"
+          ],
+          "description": "Added public-release scope, fresh content hashes, and the exact omission list. Historical manifests retained inside the archive still identify original bytes."
+        }
+      ]
+    },
+    {
+      "collection": "dense_arc",
+      "evidence_key": "dense_arc",
+      "source": {
+        "filename": "MH370_dense_arc_results.zip",
+        "size_bytes": 18459568,
+        "sha256": "a5f1d8f4fb9e7a803c8d0601ae0633cdd75485723b9228e0214f7710bef9da20"
+      },
+      "public": {
+        "filename": "MH370_dense_arc_results_PUBLIC_RESULTS_20261130.zip",
+        "size_bytes": 18470118,
+        "sha256": "6e9bdb755b9b7cd0f45cd6a3a2abb7716cd2a419f672f8cf44faf6c05cf69203",
+        "mime_type": "application/zip",
+        "url": "https://drive.google.com/file/d/1N5aVlT_6MBeigKmW2Dy0QvqZARM5DYX4/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1N7OIVX7T9MYQIbMVch2eG-S4QA4JGWd6"
+      },
+      "release_type": "notes_only_packaging",
+      "scope": "Public result package. Original research members are retained except for the exact field/path changes listed in the manifest.",
+      "release_note": "Notes-only packaging: every original research member is byte-identical; release notes and a fresh public manifest added.",
+      "changes": [
+        {
+          "operation": "add_release_documentation",
+          "members": [
+            "PUBLIC_RELEASE_README.md",
+            "PUBLIC_RELEASE_MANIFEST.json",
+            "PUBLIC_FILES_SHA256.csv",
+            "PUBLIC_OMITTED_MEMBERS.csv"
+          ],
+          "description": "Added public-release scope, fresh content hashes, and the exact omission list. Historical manifests retained inside the archive still identify original bytes."
+        }
+      ]
+    },
+    {
+      "collection": "drift_inversion",
+      "evidence_key": "drift_inversion",
+      "source": {
+        "filename": "MH370_drift_inversion_results.zip",
+        "size_bytes": 25515264,
+        "sha256": "a74856652b99d7af980d7d5c4330511e25a0a0ed14ff19ae34afb3fcd366f596"
+      },
+      "public": {
+        "filename": "MH370_drift_inversion_results_PUBLIC_RESULTS_20261130.zip",
+        "size_bytes": 25531946,
+        "sha256": "edad1af2fe6f5cd4d6a81c8349ccfb4b79ae1de18721e36ca583b9cf8610d8cc",
+        "mime_type": "application/zip",
+        "url": "https://drive.google.com/file/d/1EsVvq1R_S4B_fIQESd1KXJVBPOWMxU4k/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1SVcdpc313AUGUouq5yBNqLn3TzmBIcAe"
+      },
+      "release_type": "notes_only_packaging",
+      "scope": "Public result package. Original research members are retained except for the exact field/path changes listed in the manifest.",
+      "release_note": "Notes-only packaging: every original research member is byte-identical; release notes and a fresh public manifest added.",
+      "changes": [
+        {
+          "operation": "add_release_documentation",
+          "members": [
+            "PUBLIC_RELEASE_README.md",
+            "PUBLIC_RELEASE_MANIFEST.json",
+            "PUBLIC_FILES_SHA256.csv",
+            "PUBLIC_OMITTED_MEMBERS.csv"
+          ],
+          "description": "Added public-release scope, fresh content hashes, and the exact omission list. Historical manifests retained inside the archive still identify original bytes."
+        }
+      ]
+    },
+    {
+      "collection": "drift_timestep",
+      "evidence_key": "drift_timestep",
+      "source": {
+        "filename": "MH370_timestep_3h_comparison.zip",
+        "size_bytes": 2165649,
+        "sha256": "f77897f8a0aab3ffb18ebd5c347845e7d4eadf9209592e16e90db492e569e6f6"
+      },
+      "public": {
+        "filename": "MH370_timestep_3h_comparison_PUBLIC_RESULTS_20261130.zip",
+        "size_bytes": 2170209,
+        "sha256": "3c513ebbc9cf9396564c8654e0eed3630087d9ca9265c6613840e6f7f156a717",
+        "mime_type": "application/zip",
+        "url": "https://drive.google.com/file/d/1hoRrI528KrUn9EIx0YMoL6Ocq07-iZmT/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1tx3qVjRbMC26Fd74ErTWMg9iLix4829b"
+      },
+      "release_type": "notes_only_packaging",
+      "scope": "Public result package. Original research members are retained except for the exact field/path changes listed in the manifest.",
+      "release_note": "Notes-only packaging: every original research member is byte-identical; release notes and a fresh public manifest added.",
+      "changes": [
+        {
+          "operation": "add_release_documentation",
+          "members": [
+            "PUBLIC_RELEASE_README.md",
+            "PUBLIC_RELEASE_MANIFEST.json",
+            "PUBLIC_FILES_SHA256.csv",
+            "PUBLIC_OMITTED_MEMBERS.csv"
+          ],
+          "description": "Added public-release scope, fresh content hashes, and the exact omission list. Historical manifests retained inside the archive still identify original bytes."
+        }
+      ]
+    },
+    {
+      "collection": "closing_runs",
+      "evidence_key": "closing_runs",
+      "source": {
+        "filename": "closing_sweep_private_runtime_20261128.zip",
+        "size_bytes": 53305058,
+        "sha256": "7ae623eaaa069cacf8b0c24322caf87ff8974ebfa052dca5227ec5ab23cce74a"
+      },
+      "public": {
+        "filename": "closing_sweep_private_runtime_20261128_PUBLIC_RESULTS_20261130.zip",
+        "size_bytes": 361487,
+        "sha256": "ffea64695cad15848d235e6456384f1440e9791446050a3e68d8c4f5cba0f4c2",
+        "mime_type": "application/zip",
+        "url": "https://drive.google.com/file/d/1gkFi6GBoSYr-I-248crzmB-vQc2ZIOEN/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1NQ8pvMuWcH-KE4O5TRMw4r5Svq4e6qm7"
+      },
+      "release_type": "documentation_subset",
+      "scope": "Public runtime design/documentation and selected residual-only reference tables. This is not the complete runnable private runtime and is not a completed sweep result.",
+      "release_note": "Documentation subset: 104 top-level working members omitted; scope and every omission are documented inside the ZIP.",
+      "changes": [
+        {
+          "member": "closing_runs_20261127/controls/TERMINAL_SOURCE_RESTORE.json",
+          "original_sha256": "8d1a6cd1605b2e0a89c1f6dbbf7a68e9667c4b529a7057a96dbbdc0c86ef7241",
+          "public_sha256": "74291e3665c773502f13fa6d76f1a192da0aba2fadd39bd0ddd6d898cc5442d1",
+          "original_bytes": 803,
+          "public_bytes": 839,
+          "operations": [
+            {
+              "operation": "redact_identifying_path_prefixes",
+              "windows_user_prefixes": 0,
+              "private_home_prefixes": 3,
+              "replacement_tokens": [
+                "[PRIVATE_USER_ROOT]",
+                "[PRIVATE_WORKSPACE_ROOT]"
+              ],
+              "reason": "Remove identifying local user/workspace prefixes; preserve generic /content paths and public source identifiers."
+            }
+          ]
+        },
+        {
+          "member": "closing_runs_20261127/controls/restore_helper/BUNDLE_MANIFEST.json",
+          "original_sha256": "5e2c7e3aef1bdf38e80329eea605bdfcd5d3d803d62b81416700deccf6a81caf",
+          "public_sha256": "009084271ddd32bcbe6e937f8d425da1f3fb1a7923f6ec4072976cc022bb1122",
+          "original_bytes": 49467,
+          "public_bytes": 49485,
+          "operations": [
+            {
+              "operation": "redact_identifying_path_prefixes",
+              "windows_user_prefixes": 6,
+              "private_home_prefixes": 0,
+              "replacement_tokens": [
+                "[PRIVATE_USER_ROOT]",
+                "[PRIVATE_WORKSPACE_ROOT]"
+              ],
+              "reason": "Remove identifying local user/workspace prefixes; preserve generic /content paths and public source identifiers."
+            }
+          ]
+        },
+        {
+          "member": "closing_runs_20261127/controls/restore_helper/REQUIRED_PATHS_AND_HASHES.json",
+          "original_sha256": "d3463b1bf7286fda8de16a12d786c5335ee5d293792977d8c9cadf6f6d904ccb",
+          "public_sha256": "984913c0a12fe67dec58f03bd66a9fcc082cd081539db5d5aad2c9ed81a007b4",
+          "original_bytes": 36011,
+          "public_bytes": 36062,
+          "operations": [
+            {
+              "operation": "redact_identifying_path_prefixes",
+              "windows_user_prefixes": 5,
+              "private_home_prefixes": 3,
+              "replacement_tokens": [
+                "[PRIVATE_USER_ROOT]",
+                "[PRIVATE_WORKSPACE_ROOT]"
+              ],
+              "reason": "Remove identifying local user/workspace prefixes; preserve generic /content paths and public source identifiers."
+            }
+          ]
+        },
+        {
+          "member": "closing_runs_20261127/controls/restore_helper/SOURCE_DESTINATION_HASH_INVENTORY.json",
+          "original_sha256": "d71a83eb9293272dffe5da26f4a395ef0ce532a18fa7351cfe45ddaf1e87b701",
+          "public_sha256": "22c8cb553ea277f1861adde95d9925dd9b73aef5f7d076f3ffabbf7576a10a7d",
+          "original_bytes": 52850,
+          "public_bytes": 52931,
+          "operations": [
+            {
+              "operation": "redact_identifying_path_prefixes",
+              "windows_user_prefixes": 15,
+              "private_home_prefixes": 3,
+              "replacement_tokens": [
+                "[PRIVATE_USER_ROOT]",
+                "[PRIVATE_WORKSPACE_ROOT]"
+              ],
+              "reason": "Remove identifying local user/workspace prefixes; preserve generic /content paths and public source identifiers."
+            }
+          ]
+        },
+        {
+          "member": "closing_runs_20261127/design/written_design/03_MH370_3D_GRID_RESOLUTION_PACKET_20261123.md",
+          "original_sha256": "c577e0c467e43f052984fab2d3f2bfa7221b185fa5ed4d7b991c64b8a23a1a85",
+          "public_sha256": "6cc1452c47b6fe41e206c017aaeea5487fb4eb78c3a8dbaea5047db0e405ecd6",
+          "original_bytes": 28204,
+          "public_bytes": 28216,
+          "operations": [
+            {
+              "operation": "redact_identifying_path_prefixes",
+              "windows_user_prefixes": 0,
+              "private_home_prefixes": 1,
+              "replacement_tokens": [
+                "[PRIVATE_USER_ROOT]",
+                "[PRIVATE_WORKSPACE_ROOT]"
+              ],
+              "reason": "Remove identifying local user/workspace prefixes; preserve generic /content paths and public source identifiers."
+            }
+          ]
+        },
+        {
+          "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/TERMINAL_SEARCH_COVERAGE_OVERLAY/SOURCE_MANIFEST.csv",
+          "original_sha256": "6a9bc2380cce333c411055742f330f208a423f0b99c4774f387573e523119656",
+          "public_sha256": "eca3d4d41fed8ddfb3861f8d7c3667a6cf421c845b841f1b325dd91a961ac30f",
+          "original_bytes": 12548,
+          "public_bytes": 12603,
+          "operations": [
+            {
+              "operation": "redact_identifying_path_prefixes",
+              "windows_user_prefixes": 11,
+              "private_home_prefixes": 0,
+              "replacement_tokens": [
+                "[PRIVATE_USER_ROOT]",
+                "[PRIVATE_WORKSPACE_ROOT]"
+              ],
+              "reason": "Remove identifying local user/workspace prefixes; preserve generic /content paths and public source identifiers."
+            }
+          ]
+        },
+        {
+          "operation": "omit_original_members",
+          "members": [
+            {
+              "member": "closing_runs_20261127/controls/restore_helper/restore_private_inputs.py",
+              "bytes": 15408,
+              "sha256": "51d5321967b39f8030b05b0af9c55d1760413298ba8d456bed7dd3dc3210eb0c",
+              "reason": "Runtime execution tooling, declared request queues, or logs omitted from public documentation/reference-table subset."
+            },
+            {
+              "member": "closing_runs_20261127/controls/restore_helper/test_restore_private_inputs.py",
+              "bytes": 9111,
+              "sha256": "13f1bf5d4bb5680cef63e206f13352974d109592840a367881d19e9fbca445f4",
+              "reason": "Runtime execution tooling, declared request queues, or logs omitted from public documentation/reference-table subset."
+            },
+            {
+              "member": "closing_runs_20261127/design/sweep_queue/downstream_108_declared_requests.jsonl.gz",
+              "bytes": 9377374,
+              "sha256": "a9fde5f4a785a154429a8ce4a5fe3ece447d16f2706742a73639ae6365bef641",
+              "reason": "Runtime execution tooling, declared request queues, or logs omitted from public documentation/reference-table subset."
+            },
+            {
+              "member": "closing_runs_20261127/design/sweep_queue/upstream_809_declared_requests.jsonl.gz",
+              "bytes": 46062206,
+              "sha256": "b38c798fb6697e8caad226b3419dd82cbc722f3f34e9373e44c6d074eccf874c",
+              "reason": "Runtime execution tooling, declared request queues, or logs omitted from public documentation/reference-table subset."
+            },
+            {
+              "member": "closing_runs_20261127/part1/case_manifest.jsonl",
+              "bytes": 4110321,
+              "sha256": "f60179bc9ece556862835e31206f16ea91c12f84b098c2ad91a9b39d89325005",
+              "reason": "Runtime execution tooling, declared request queues, or logs omitted from public documentation/reference-table subset."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/downstream_orchestration.patch",
+              "bytes": 5479,
+              "sha256": "4bc8af18dc34c9242aa354e7ad1b04840f2b1922429266acbcdb55f6cbe82d6b",
+              "reason": "Runtime execution tooling, declared request queues, or logs omitted from public documentation/reference-table subset."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/export_results.py",
+              "bytes": 9912,
+              "sha256": "c590f46253b227b70033c913d330b15fa9684636fd0b1de433690b5baab87a17",
+              "reason": "Runtime execution tooling, declared request queues, or logs omitted from public documentation/reference-table subset."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/ALT_STARTS_CRUISE_LEVEL_PILOT/camp_engine.py",
+              "bytes": 15208,
+              "sha256": "72ce399ea7f3c7f23c0589e2cba7c26c97bb21f0ff113b9905d260958c98cf16",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/ALT_STARTS_CRUISE_LEVEL_PILOT/campaign.py",
+              "bytes": 70972,
+              "sha256": "dc1a991b94e42c0392b9f20c9ab2c9a51bc312d709c6c859e31f61841cef943a",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/ALT_STARTS_CRUISE_LEVEL_PILOT/pilot.py",
+              "bytes": 33896,
+              "sha256": "c2abb24debfc80a891987cd9adc41bd5490750913881c019894f8b9df86bfa66",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/ALT_STARTS_TO_1941/alt_commands.py",
+              "bytes": 3487,
+              "sha256": "068b3447390f4840ecdbaf90a0c88fc8910932b10370e6fe96b8c9429f7c8e43",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/CHECK_2241_CRUISE_266/stage_b_results_9a67641/inputs/canonical_events.csv",
+              "bytes": 3327,
+              "sha256": "06f2684f9ff77c02d2ac13cfa9ed20e28a3ed800cb221f1b5107f5db76927642",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/CRUISE_LEVEL_PRODUCTION_108/ENGINE_DEPENDENCIES.json",
+              "bytes": 7869,
+              "sha256": "b0dd9f602d1a608d22df94d8224ec13127146e4afbc1d12b510ff0ce9b160efc",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/CRUISE_LEVEL_PRODUCTION_108/HANDOFF_REFERENCE_108.json",
+              "bytes": 109971,
+              "sha256": "e490b1753a587b56fc74a52971f0e5c000ad9871e2e5d43fa38a4f0dae0d129c",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/CRUISE_LEVEL_PRODUCTION_108/METHOD.md",
+              "bytes": 43646,
+              "sha256": "6f0699b3a99a0ff82a7a76bcb3081daf90e9bd7bcdd669db09a583f2904acdf6",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/CRUISE_LEVEL_PRODUCTION_108/PINNED.json",
+              "bytes": 1919,
+              "sha256": "79536b79b95298a8701a08b3e90b21e8c0f719f85b94a125da7326894714fbf9",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/CRUISE_LEVEL_PRODUCTION_108/build_manifest.py",
+              "bytes": 13628,
+              "sha256": "82432a9a96ebe06e7be1c28609f35bfd07659c61de6ceb03930c4a7024161b15",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/CRUISE_LEVEL_PRODUCTION_108/checkpoint/2a016b1294fa/arrivals/A001.tar.gz",
+              "bytes": 67231,
+              "sha256": "4fa71dab103485863eaebe77d1c03f536064847a5be064999d0cf0361bbb3816",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/CRUISE_LEVEL_PRODUCTION_108/checkpoint/2a016b1294fa/arrivals/A054.tar.gz",
+              "bytes": 89871,
+              "sha256": "bed76557db3e3ab8b27278088e12e56736336989beb38c850e4f5d0cf9e534d0",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/CRUISE_LEVEL_PRODUCTION_108/checkpoint/2a016b1294fa/arrivals/A108.tar.gz",
+              "bytes": 88895,
+              "sha256": "893cda30fdc6fdc40f00787da911ebc4216f1f076b9ca4765da95b0fdb069725",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/CRUISE_LEVEL_PRODUCTION_108/engine_deps.py",
+              "bytes": 7781,
+              "sha256": "ec84938845c7602eadfe375731680f262e1b46bc958d3d74e2f63f079ca09289",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/CRUISE_LEVEL_PRODUCTION_108/prod.py",
+              "bytes": 52942,
+              "sha256": "ff499e4946e53feb4086d36bf278e933eac984c2b41d9d711a95306fb874bbcf",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/CRUISE_LEVEL_PRODUCTION_108/prod_rules.py",
+              "bytes": 7401,
+              "sha256": "12b3d830b85b6e9c38baeaa4908686eb454cde0c41ddb4a1b273629257b050e0",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/EARLY_GEOMETRY_WIDE_FIELDS/FIELD_QUALIFICATION.json",
+              "bytes": 3762,
+              "sha256": "9417bf91d03e1436dd6236bd640315f6d28555fa7a8c76b93407795384ad0379",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/EARLY_GEOMETRY_WIDE_FIELDS/build_wide_fields.py",
+              "bytes": 9428,
+              "sha256": "0b9bc3226a0696d3d6a43b862a9833be1203099e6ec5c6d32466ca5724cce7ff",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/EARLY_SATCOM_SIX_COMPONENTS/early_prefix_runner.py",
+              "bytes": 28728,
+              "sha256": "04a553b3287bb0d049002d4dbbc4289edb66a2cb76fb69fc68d41a15dc96d522",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/HANDOFF_VARIATION_1828/hv_runner.py",
+              "bytes": 24280,
+              "sha256": "b6da7d2e772305d4e612b40a476d4019c459578a8baf641521b6e6e300e37eba",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/LIFT_SHADOW_PAIRED_REPLAY/record_pair.py",
+              "bytes": 30531,
+              "sha256": "2111e0f2e992af17b0268d2671e5b7fd08784ffeeaf8b8aaed80a10ea0211453",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/LOW_MACH_CONTINUATION_1839/continuation_runner.py",
+              "bytes": 27593,
+              "sha256": "b6261355fb4017bc490b1746d047e13054b48e96a75582bb8e17d1247f9ad16c",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/LRC_CRUISE_CLIMB_PILOT/FROZEN.json",
+              "bytes": 6539,
+              "sha256": "f3ee2c5d21bae5097caec133cc323a10dd36e55fe9166cee52e86b2cd499989c",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/LRC_CRUISE_CLIMB_PILOT/RELEASE_PILOT.json",
+              "bytes": 7698,
+              "sha256": "c32a58658b4a5eb158c8baab7b0ac7ab7a9f93a9d994c07a5b13448d6a554cc9",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/LRC_CRUISE_CLIMB_PILOT/lrc_engine.py",
+              "bytes": 19778,
+              "sha256": "59c4c8e0a8e143e609a9b4075fea5f9383e8b7eb19ff3c832f904f39b0d89b0e",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/LRC_CRUISE_CLIMB_PILOT/lrc_manifest.py",
+              "bytes": 7169,
+              "sha256": "035592bf09917e75e17c14f70f76d15294c6ee23dbd3a0a7c13ab3b82fe2d6d0",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/LRC_CRUISE_CLIMB_PILOT/lrc_model.py",
+              "bytes": 16519,
+              "sha256": "3a3caec0a5d838f8f4cb56875d840a98b0a0aa645c1ff6cc9572073f65babde8",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/LRC_CRUISE_CLIMB_PILOT/lrc_pilot.py",
+              "bytes": 58015,
+              "sha256": "8bdd2b88b1d2f51bedf0119619a783531edf621e266c0cd7d20ad37c18633835",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/LRC_CRUISE_CLIMB_PILOT/native/g6_powtrace.c",
+              "bytes": 5358,
+              "sha256": "87b0241bacb6174d0b25336ea499bd67126e95b1b4804dc8593ac14a9879b238",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/LRC_CRUISE_CLIMB_PILOT/policy.py",
+              "bytes": 27894,
+              "sha256": "194892ecd3b1a4838068eb1fd3f55677941004d15a0ac0d0a153612b338c3197",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/LRC_CRUISE_CLIMB_PILOT/records.py",
+              "bytes": 12551,
+              "sha256": "e34d57d54da9e579ba1d50b4f141c442a62d99607adda1edf7ec937df7086961",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/LRC_CRUISE_CLIMB_PILOT/results_pilot_e80252c47000/REPORT.md",
+              "bytes": 19343,
+              "sha256": "32e89fe004a486244c38657b5fef82ed0a995bebc89fa99142da067c560a30ee",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/LRC_CRUISE_CLIMB_PILOT/results_pilot_e80252c47000/pilot_accepted_flights.csv",
+              "bytes": 28100,
+              "sha256": "6ccc24aa76bb9791f961ea72170fe894d0ad1d8e85c52c46ac772c4f5005932e",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/LRC_CRUISE_CLIMB_PILOT/run/e80252c47000/w0/results/R_9f7f27ea0db46f3f.json",
+              "bytes": 63271,
+              "sha256": "351cee51045764f65019016dce843ae12222530dc0748e90075cfda553b2cb23",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/LRC_CRUISE_CLIMB_PILOT/run/e80252c47000/w0/results/R_adb83b81966e69fb.json",
+              "bytes": 3976,
+              "sha256": "8e861031e11c1816a46cec3e71b36cb11b1a9920b2fbcbc435752cd4fede8fca",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/LRC_CRUISE_CLIMB_PILOT/run/e80252c47000/w0/results/R_c4a450dfc8432ba4.json",
+              "bytes": 112505,
+              "sha256": "cf09a93ef4040c94e16361309793afe25decb23c1237a5fac7346c957ed9be26",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/NEW_BRANCH_TERMINAL/ev_runner.py",
+              "bytes": 16733,
+              "sha256": "1fb86e41b49ebe4ddbc9839ca77d936ebea5203afa667ef7c020173b7327a9fd",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/NEW_BRANCH_TERMINAL/term_runner.py",
+              "bytes": 7482,
+              "sha256": "6de82fb0a52a401eb2881c2f149b32d8ca660ddd9de215456b65b42f44cde607",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/POST_1842_SPEED_THEN_CLIMB/local_commands.py",
+              "bytes": 6262,
+              "sha256": "4f7f8f7e307d2dd78b5baf8db4ac0a1eeba44f6a710b0ea1ec660e8db87cfb0a",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/POST_1941_CONTINUATION_2041/continuation_runner.py",
+              "bytes": 32071,
+              "sha256": "acaaa2081eca4e55c9eeb00578573d7e48a8a4161295198f287c66a7352d600d",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/POST_1941_MACH_SCHEDULE_0011/schedule_runner.py",
+              "bytes": 34559,
+              "sha256": "e3a6de011a20950e64243c592e0356380b544bb6b173e3f7a215c409e32373bb",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/POST_1941_TURN_0011/turn_runner.py",
+              "bytes": 55820,
+              "sha256": "2622dc40e647a36b4b528e064548edff400a60061c33fc75fa2c38c72b0ea2bb",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/POST_2041_SECOND_TURN_0011/second_turn_runner.py",
+              "bytes": 58448,
+              "sha256": "e3de71743cff181f09423631fa3dd842b50e045cdea8ed46f0fcb57a55fd9f37",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/TERMINAL_ALL_CANDIDATES_CONTINUATION/tcc_common.py",
+              "bytes": 10256,
+              "sha256": "31539397604c2ce38fe9b43db2386b3d9c409bd61be23cce4f80f36f518183a9",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/TERMINAL_ALL_CANDIDATES_ONSET/tac_common.py",
+              "bytes": 5496,
+              "sha256": "62fa1d551aa68695de48fd1ac63174f8a92d48d8a97e210e0c0ef4a7adb8aaf2",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/TERMINAL_ALL_CANDIDATES_ONSET/tac_runner.py",
+              "bytes": 6458,
+              "sha256": "5e351a3de0e6ea9ed79255984950d1aea001e7a042155274d3cd1ca5c745bd2e",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/TERMINAL_BANK_DRAG_COMPARISON/bdc_common.py",
+              "bytes": 19004,
+              "sha256": "d01a7836e47592ebd0e86d512da5fa7f4bd05e71f9a9ebafe1048bae1fb2105c",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/TERMINAL_DRAG_RISE_COMPARISON/cmp_common.py",
+              "bytes": 21984,
+              "sha256": "90fda82e57ca03c4714705c3588c1619b9b0a6cb4a2c956f2387509cc75e54e7",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/TERMINAL_PATH_TO_SURFACE_CATALOGUE/ptsc_common.py",
+              "bytes": 17270,
+              "sha256": "47562b0dc4de01d9d3e65aba322cb911f4957dacc75cff284aa1b8f85f12caf6",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/TERMINAL_REMAINING_DESCENT_PILOT/rdp_common.py",
+              "bytes": 24146,
+              "sha256": "54731eca030c641e64bd69777918a9bd89c7ba600bebac839a2c369005f4af67",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/TERMINAL_SEARCH_COVERAGE_OVERLAY/overlay2.py",
+              "bytes": 10379,
+              "sha256": "871430ce1bdd27027c985d3cf8846ee92553276cb41d37387266b1a01a45e773",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/TERMINAL_SEARCH_COVERAGE_OVERLAY/sco2_common.py",
+              "bytes": 12790,
+              "sha256": "0fc78005b78f399a7c4aa1f7f39cb843b65e3b3ec7baab481a3e5e93585fd235",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/TERMINAL_SEARCH_COVERAGE_OVERLAY/sco_common.py",
+              "bytes": 15397,
+              "sha256": "d96b4cdabf89f10d896ba40caf917ef6cb2fd80246adf760f7cf705dbffb9132",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/TERMINAL_TIER_B_POPULATION/tbp_common.py",
+              "bytes": 7110,
+              "sha256": "e5d949542357fdf4f6d6d0fffae42641f2c25b63d2324ede1ef7033a8f4b3320",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/TERMINAL_TO_DRAG_RISE_ONSET/dr_common.py",
+              "bytes": 21207,
+              "sha256": "8ae072b86a32d35fa08a8cf1ed994ea0abee42af37b96d3610b9470228b76722",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/TWO_TURN_POST_BURST_CONTINUATION/pc_common.py",
+              "bytes": 21054,
+              "sha256": "aca4c549ba41f87f73f163aae08ee65003246b73d2e9596bf9460dd5a15cdff9",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/TWO_TURN_TERMINAL_DYNAMICS_PILOT/pilot_runner.py",
+              "bytes": 41881,
+              "sha256": "f0463f74da2febd2a8c1ed9d47fcb28d200922d27f8490112366bbd7a74a0d39",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/TWO_TURN_TERMINAL_ONSET_REQUIREMENTS/or_common.py",
+              "bytes": 8485,
+              "sha256": "e4922bd32cc80b11a98d24abf11819d5218e4c50611898fb5faf1047501798e0",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/reports/diagnostic/TWO_TURN_TERMINAL_POWERED_CONTINUATION/terminal_runner.py",
+              "bytes": 42222,
+              "sha256": "c97161daa7d94c88180009c705599b0ea358c5c72db2cc5c23e65764b9eaf87e",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/scripts/gate3b/bench_continuation.py",
+              "bytes": 6667,
+              "sha256": "abcb2655cc1e6d603e15e27268ce3c83ce35c890306f7f4b6ae7d7de802feec1",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/scripts/gate3b/g3b_campaign.py",
+              "bytes": 10996,
+              "sha256": "2d8b07fb4fc0e423cd0c41068b705b6aa51e9eb48a2076a60acc0be637b79dc2",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/native_repo/scripts/gate3c/g3c_holdout_bto.py",
+              "bytes": 7574,
+              "sha256": "35fcb74237721d011a129e4e9879e282c952e2152abe51ee4cad6f706f69275c",
+              "reason": "Native working engine, observation inputs, or complete reference histories omitted; public subset retains selected residual-only reference tables and documentation."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/offline_checks.py",
+              "bytes": 3696,
+              "sha256": "6dc909fd9adf9c1ecdb114acafe83bdecea4e2a08677bfbe12ebf0ebb99a4076",
+              "reason": "Runtime execution tooling, declared request queues, or logs omitted from public documentation/reference-table subset."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/ordered_runtime.log",
+              "bytes": 438,
+              "sha256": "07b3474ff20a68f4f359fbe65343352df2988f975a924b4fbc5b748f2ef9537d",
+              "reason": "Runtime execution tooling, declared request queues, or logs omitted from public documentation/reference-table subset."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/prepare_runtime.py",
+              "bytes": 7134,
+              "sha256": "541befa0a941af5bbe7392e2f3c4ce9a2e46175d835c49fc8171945410c808b0",
+              "reason": "Runtime execution tooling, declared request queues, or logs omitted from public documentation/reference-table subset."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/record_store.py",
+              "bytes": 14477,
+              "sha256": "5b035ef2fe42830d0bbdb32b4d52557909e4315bcd1282a3c2010d553553e206",
+              "reason": "Runtime execution tooling, declared request queues, or logs omitted from public documentation/reference-table subset."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/references/part1/0433c22427db1dd5d2e5335976c35a9535b703456e9243aaea99a116a3c6cd0f.json",
+              "bytes": 8649,
+              "sha256": "0cf4b2e3f972f8440e5c8959936c71602c9dc537107086dd08dbf39a7831acc7",
+              "reason": "Private runtime input/reference payload omitted; contains or can embed absolute SATCOM values."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/references/part1/2a26e260bc3dcb856a48674b653ad3ed636d80e549ba2aac381a29692b1042f7.json",
+              "bytes": 46093,
+              "sha256": "c6ab81970339c2df5771ef120e0f5ea712582abd4d997255d32cc9beaf2eef53",
+              "reason": "Private runtime input/reference payload omitted; contains or can embed absolute SATCOM values."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/references/part1/376016e8aeacffea83a7a0879fde84da55444be4c22be5f0522ac1a84950c814.json",
+              "bytes": 45968,
+              "sha256": "bdf5b01c58223fb8dac28f445d3fc05262e06405b72bb59bb11364f82735c6e5",
+              "reason": "Private runtime input/reference payload omitted; contains or can embed absolute SATCOM values."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/references/part2/38c5ba68017d1d2970f5917b4197885af5e6fe5742e3c45a090d74e1c720e956.json",
+              "bytes": 2906,
+              "sha256": "3280b57f4580c5e63dda3521921a67efa2a83be6fbd6e7b7c1795dc127ec76be",
+              "reason": "Private runtime input/reference payload omitted; contains or can embed absolute SATCOM values."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/references/part2/cbccfa386fac041b0e612372606b65b8f9b61492954eecf767bf98bc9756d696.json",
+              "bytes": 2905,
+              "sha256": "7169ad4e6990dbdc3de6947cdf991242db0056d0bd4678741bffeff6a9d33033",
+              "reason": "Private runtime input/reference payload omitted; contains or can embed absolute SATCOM values."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/references/part2/fd6e7fc2a13a3aed26baa823901909eb44c3389b26008692f4779a69c1792653.json",
+              "bytes": 4376,
+              "sha256": "9893dd8ca0d7ac6d1884e9e43c92ff7e0308dd60891e9a9843695bdab53dc83f",
+              "reason": "Private runtime input/reference payload omitted; contains or can embed absolute SATCOM values."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/references/terminal_control.json",
+              "bytes": 133055,
+              "sha256": "a40ef5f8104fb260c2e23e1e065777a5c293af9703727fde9e3c38e769327c50",
+              "reason": "Private runtime input/reference payload omitted; contains or can embed absolute SATCOM values."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/references/upstream_lrc/0d77aefab2f879d44b78f265ba41490986f1b2297d859e1e547b47b4a4785081.json",
+              "bytes": 66585,
+              "sha256": "b8572e9d1897b5efa980ea84b1899bf1d0b1f3bfcd3cacd05885126547127ed0",
+              "reason": "Private runtime input/reference payload omitted; contains or can embed absolute SATCOM values."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/references/upstream_lrc/1f1678c480bc8456757920473ce3656bb2fbd922f402643952d0a4011014add4.json",
+              "bytes": 66477,
+              "sha256": "f4588b59eb2e9f6ceef4fd7c6632f56284671a4de5b210bcf01cb5ad4cfdec02",
+              "reason": "Private runtime input/reference payload omitted; contains or can embed absolute SATCOM values."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/resume_records.py",
+              "bytes": 4449,
+              "sha256": "2d02697496980efff06ad82c38010493e3d225a241b424f382459c80e1bb14cc",
+              "reason": "Runtime execution tooling, declared request queues, or logs omitted from public documentation/reference-table subset."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/runtime_support/TERMINAL_FILES.json",
+              "bytes": 693,
+              "sha256": "10406938d53e88486a93f83ecd9fa484a713c1c744691fd73d4f90f39581d9f7",
+              "reason": "Private runtime input/reference payload omitted; contains or can embed absolute SATCOM values."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/runtime_support/restore_terminal_sources.py",
+              "bytes": 1898,
+              "sha256": "6d9e425e0ec0ee26a0da72cd6110e103ad2b9e044cf31895aeeae6feaafe9622",
+              "reason": "Private runtime input/reference payload omitted; contains or can embed absolute SATCOM values."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/runtime_support/terminal/descent.py",
+              "bytes": 13440,
+              "sha256": "961d8b70de53402cb35be553ffa92a9b9d16f2da60c85dc6ba06f22057dc34b8",
+              "reason": "Private runtime input/reference payload omitted; contains or can embed absolute SATCOM values."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/runtime_support/terminal/envelopes.py",
+              "bytes": 2588,
+              "sha256": "6d2bff906801808672ea9f1c30d2eb61b553bc54376032828f62a7d901901461",
+              "reason": "Private runtime input/reference payload omitted; contains or can embed absolute SATCOM values."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/runtime_support/terminal/force_contract.py",
+              "bytes": 2579,
+              "sha256": "05fdbdcee48eda51f993e30e21388570ef52fef29864cd45040a209b6c165c42",
+              "reason": "Private runtime input/reference payload omitted; contains or can embed absolute SATCOM values."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/source/PARENTS_809_START_STATES.json",
+              "bytes": 1676533,
+              "sha256": "30eebb77da9f46424aedb723f53facfe33a4ca27a96e0df3882106165d2a9458",
+              "reason": "Private runtime input/reference payload omitted; contains or can embed absolute SATCOM values."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/source/TERMINAL_INPUT_BINDINGS.json",
+              "bytes": 77580,
+              "sha256": "47e856bd6cc99f5dfe8eeb90797b368c9cd834df010cbc0e972972cf948cd6c1",
+              "reason": "Private runtime input/reference payload omitted; contains or can embed absolute SATCOM values."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/source/UPSTREAM_INPUT_BINDINGS.json",
+              "bytes": 10997,
+              "sha256": "3403bc92ec05bca8c46e75a8c50dbcac76e2ef4d3b1334ba8eb8557396ae0516",
+              "reason": "Private runtime input/reference payload omitted; contains or can embed absolute SATCOM values."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/source/UPSTREAM_LRC_INPUT_BINDINGS.json",
+              "bytes": 847,
+              "sha256": "e57f8f95099890f2db4a80861f33a10ed89628d9aaa5d64b68ba233edd3f6e97",
+              "reason": "Private runtime input/reference payload omitted; contains or can embed absolute SATCOM values."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/source/composed_lrc.py",
+              "bytes": 9211,
+              "sha256": "884b95b1e57e0b91983f5e22d968719353f8909b31e46a456b5a7d683220cd5c",
+              "reason": "Private runtime input/reference payload omitted; contains or can embed absolute SATCOM values."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/source/downstream.py",
+              "bytes": 19662,
+              "sha256": "0ced543cd3516ea7334be71271031de3781a0ca75be82c3775a485bf7472d95d",
+              "reason": "Private runtime input/reference payload omitted; contains or can embed absolute SATCOM values."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/source/grid_arrivals.py",
+              "bytes": 32327,
+              "sha256": "3acb59cf1fba43f5cb2bdf7977a73065f83b58ae962ee9717f4852b5230049c5",
+              "reason": "Private runtime input/reference payload omitted; contains or can embed absolute SATCOM values."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/source/grid_contract.py",
+              "bytes": 5989,
+              "sha256": "c7be94d2f2230b5692317246c57c2e2cf85c3b6617276c6c6524eba2d38ad0ab",
+              "reason": "Private runtime input/reference payload omitted; contains or can embed absolute SATCOM values."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/source/terminal.py",
+              "bytes": 19590,
+              "sha256": "260fb5737538a17f69577d02b095f3b57bac259d3dcade6d01a992f576b2fe43",
+              "reason": "Private runtime input/reference payload omitted; contains or can embed absolute SATCOM values."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/source/upstream.py",
+              "bytes": 23622,
+              "sha256": "e057503eba9f05600df719d9686072004634941b60dc89701bf9dcc822979b0d",
+              "reason": "Private runtime input/reference payload omitted; contains or can embed absolute SATCOM values."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/source/upstream_LRC.py",
+              "bytes": 13969,
+              "sha256": "5694b19a2352fab5368d967c8fe355a03a722f4fa7a3aa16982fc237d3c3804d",
+              "reason": "Private runtime input/reference payload omitted; contains or can embed absolute SATCOM values."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/supervisor.py",
+              "bytes": 31747,
+              "sha256": "58559d9b334dd4b3971b601752bf912d0e1c6b00705e18dc1db4d689f35e62e3",
+              "reason": "Runtime execution tooling, declared request queues, or logs omitted from public documentation/reference-table subset."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/sweep_common.py",
+              "bytes": 7069,
+              "sha256": "4dfb32a0682e1457a176d4b49e4d5c16fc4a1af5ec4fc677b46e329d0f06c0a3",
+              "reason": "Runtime execution tooling, declared request queues, or logs omitted from public documentation/reference-table subset."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/terminal_job.py",
+              "bytes": 4811,
+              "sha256": "d2b5b6e6036143e2ca84bba1909f5c8813d8f8734d1f83b052d578c79bd1a8a0",
+              "reason": "Runtime execution tooling, declared request queues, or logs omitted from public documentation/reference-table subset."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/wait_then_run.py",
+              "bytes": 1380,
+              "sha256": "bffbc1c977b2d865916dd36ed6e73debac513f2d25fd536ef0cc6a230ccb00a2",
+              "reason": "Runtime execution tooling, declared request queues, or logs omitted from public documentation/reference-table subset."
+            },
+            {
+              "member": "closing_runs_20261127/sweep/worker.py",
+              "bytes": 11612,
+              "sha256": "0770d690cb21e280eebcf2042362977e57d6e5533618aff82c933e47ba5891f0",
+              "reason": "Runtime execution tooling, declared request queues, or logs omitted from public documentation/reference-table subset."
+            }
+          ],
+          "omitted_descendant_count": 25,
+          "complete_descendant_list": "PUBLIC_OMITTED_MEMBERS.csv",
+          "description": "The original private archive remains preserved. The public subset must not be represented as the complete working runtime or private control package."
+        },
+        {
+          "operation": "add_release_documentation",
+          "members": [
+            "PUBLIC_RELEASE_README.md",
+            "PUBLIC_RELEASE_MANIFEST.json",
+            "PUBLIC_FILES_SHA256.csv",
+            "PUBLIC_OMITTED_MEMBERS.csv"
+          ],
+          "description": "Added public-release scope, fresh content hashes, and the exact omission list. Historical manifests retained inside the archive still identify original bytes."
+        }
+      ]
+    },
+    {
+      "collection": "drift_inversion",
+      "evidence_key": "drift_inversion",
+      "source": {
+        "filename": "coastline_resolution_audit.zip",
+        "size_bytes": 9180,
+        "sha256": "e332f674cf36c23abe87e907c7b23d584658a3f46cd46c96dd338095f7fb0ef2"
+      },
+      "public": {
+        "filename": "coastline_resolution_audit_PUBLIC_RESULTS_20261130.zip",
+        "size_bytes": 13259,
+        "sha256": "98b76c57fa2005fa2a0409d19c473e31a679f662da645a72a165607f9085cbea",
+        "mime_type": "application/zip",
+        "url": "https://drive.google.com/file/d/1mFOJxd3aZ2dKpBmF75rqMNhMb0Pq4q6a/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1SVcdpc313AUGUouq5yBNqLn3TzmBIcAe"
+      },
+      "release_type": "content_redaction",
+      "scope": "Public result package. Original research members are retained except for the exact field/path changes listed in the manifest.",
+      "release_note": "Content redaction: identifying user/workspace path prefixes replaced; scientific result values unchanged. Release notes and a new manifest added.",
+      "changes": [
+        {
+          "member": "check.cjs",
+          "original_sha256": "96bfe982ec40be641aeaeb4633a8df1ca2bbc87efa4afb9e5ebbeb8d6b654d78",
+          "public_sha256": "1a1e3d29dd8592d1ff388bd00d6c008d44baa48c4e7887321b872a58614cb5de",
+          "original_bytes": 4919,
+          "public_bytes": 4924,
+          "operations": [
+            {
+              "operation": "redact_identifying_path_prefixes",
+              "windows_user_prefixes": 1,
+              "private_home_prefixes": 0,
+              "replacement_tokens": [
+                "[PRIVATE_USER_ROOT]",
+                "[PRIVATE_WORKSPACE_ROOT]"
+              ],
+              "reason": "Remove identifying local user/workspace prefixes; preserve generic /content paths and public source identifiers."
+            }
+          ]
+        },
+        {
+          "operation": "add_release_documentation",
+          "members": [
+            "PUBLIC_RELEASE_README.md",
+            "PUBLIC_RELEASE_MANIFEST.json",
+            "PUBLIC_FILES_SHA256.csv",
+            "PUBLIC_OMITTED_MEMBERS.csv"
+          ],
+          "description": "Added public-release scope, fresh content hashes, and the exact omission list. Historical manifests retained inside the archive still identify original bytes."
+        }
+      ]
+    },
+    {
+      "collection": "continuation_74",
+      "evidence_key": "continuation_74",
+      "source": {
+        "filename": "continuation_74_results.zip",
+        "size_bytes": 1298634,
+        "sha256": "418767436c7c39b8bea00e186b6a31cd67e47999598cfec2e4407fe3995cc21e"
+      },
+      "public": {
+        "filename": "continuation_74_results_PUBLIC_RESULTS_20261130.zip",
+        "size_bytes": 1255720,
+        "sha256": "afd8762ac9f04c115f98af5636d2c274198e0cc8f2872396b4d9cccfe67c2576",
+        "mime_type": "application/zip",
+        "url": "https://drive.google.com/file/d/1n_RmvTC2dtEVEDNCi6fvQDJ0xbyHwwtZ/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1gqV6XUZ9CkpKLnqWMbStqLBSoqL4Otea"
+      },
+      "release_type": "content_redaction",
+      "scope": "Public result package. Original research members are retained except for the exact field/path changes listed in the manifest.",
+      "release_note": "Content redaction: four absolute terminal prediction columns removed; retained cells and row count verified unchanged. Release notes and a new manifest added.",
+      "changes": [
+        {
+          "member": "continuation_terminal_responses.csv",
+          "original_sha256": "a55df220bea4bfbceac69d42dc424afc80ba06e93f0961a1049c039082eab8e2",
+          "public_sha256": "62ebab0e12a171ae729bda532f464e5de6a8ca77ea59b9c3658cccdcd771562a",
+          "original_bytes": 4367865,
+          "public_bytes": 4218239,
+          "operations": [
+            {
+              "operation": "remove_columns",
+              "columns": [
+                "0019_29_predicted_bfo_hz",
+                "0019_29_predicted_bto_us",
+                "0019_37_predicted_bfo_hz",
+                "0019_37_predicted_bto_us"
+              ],
+              "rows_preserved": 4314,
+              "retained_cells_verified_equal": true,
+              "reason": "Absolute predictions alongside residuals allow reconstruction of observations; retain only residuals and flight states."
+            }
+          ]
+        },
+        {
+          "operation": "add_release_documentation",
+          "members": [
+            "PUBLIC_RELEASE_README.md",
+            "PUBLIC_RELEASE_MANIFEST.json",
+            "PUBLIC_FILES_SHA256.csv",
+            "PUBLIC_OMITTED_MEMBERS.csv"
+          ],
+          "description": "Added public-release scope, fresh content hashes, and the exact omission list. Historical manifests retained inside the archive still identify original bytes."
+        }
+      ]
+    },
+    {
+      "collection": "recovered_library",
+      "evidence_key": "check_89_recovered",
+      "source": {
+        "filename": "MH370_Continuation89_2241_Comparison_20261128.zip",
+        "size_bytes": 141923,
+        "sha256": "c8865d04a5db41e6430799ce0eeffaef1500c97736a9a12cdcbca4e0d70ba4d5"
+      },
+      "public": {
+        "filename": "MH370_Continuation89_2241_Comparison_PUBLIC_20261130.zip",
+        "size_bytes": 148324,
+        "sha256": "132b8cda759471b4977226b1dc76e875d5c4fa6d9752dbe9f2c6c3305b9120eb",
+        "mime_type": "application/zip",
+        "url": "https://drive.google.com/file/d/1xI0ncvfToKPorNrpJOa6L1ggVqJiAifU/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1fI3YT2HKTmGxKIXctVrFEDM51ehtdyYu"
+      },
+      "release_type": "content_redaction",
+      "scope": "89-flight continuation: completed full/half-step 22:41 comparison, saved-record reproduction, earlier single-step comparisons, residual tables, counts and provenance.",
+      "release_note": "Content redaction: ten identifying workstation-user prefixes in two audit records replaced; every original result CSV is byte-identical.",
+      "changes": [
+        {
+          "source_member": "audit/GATE_RESULT.json",
+          "public_member": "audit/GATE_RESULT.json",
+          "description": "Replaced five identifying Windows workstation username prefixes with <LOCAL_USER>; preserved path tails, generic runtime paths, all hash values, all numerical results and all decisions."
+        },
+        {
+          "source_member": "audit/STAGE_A_SEAL.json",
+          "public_member": "audit/STAGE_A_SEAL.json",
+          "description": "Replaced five identifying Windows workstation username prefixes with <LOCAL_USER>; preserved path tails, generic runtime paths, all hash values, all numerical results and all decisions."
+        },
+        {
+          "source_member": "MANIFEST.json",
+          "public_member": "provenance/ORIGINAL_MANIFEST.json",
+          "description": "Moved the byte-identical original manifest under provenance because its hashes identify original private bytes, not the two public audit JSON derivatives."
+        },
+        {
+          "operation": "add_release_documentation",
+          "description": "Added public-release notes and a fresh manifest with a distinct derivative SHA-256; original source hashes remain historical provenance."
+        }
+      ]
+    },
+    {
+      "collection": "recovered_library",
+      "evidence_key": "doppler_recovered",
+      "source": {
+        "filename": "MH370_Doppler_Saved_States_20261127.zip",
+        "size_bytes": 25583966,
+        "sha256": "553c01c68183d7bd571bbc2883816ca53f8b7ca7ec61c6bbce4859dc84393aa5"
+      },
+      "public": {
+        "filename": "MH370_Doppler_Saved_States_PUBLIC_20261130.zip",
+        "size_bytes": 25589062,
+        "sha256": "88c02ab4d895ed03a93a2fc9b02680a2ed35b0e0b2ffb8a0a1c7680ff30677b7",
+        "mime_type": "application/zip",
+        "url": "https://drive.google.com/file/d/12ItyA0i_EwrFZMcpXnw4jd1WrNiItMEb/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1fI3YT2HKTmGxKIXctVrFEDM51ehtdyYu"
+      },
+      "release_type": "notes_only_packaging",
+      "scope": "Original saved-state Doppler analysis at six declared contacts, including cruise and paired terminal diagnostics, lineage, fit tables and plots. Every original scientific member is retained byte for byte.",
+      "release_note": "Notes-only packaging: all 37 original research members are byte-identical; public-release notes and a manifest added.",
+      "changes": [
+        {
+          "operation": "add_release_documentation",
+          "description": "Added public-release notes and a fresh manifest with a distinct derivative SHA-256; original source hashes remain historical provenance."
+        }
+      ]
+    },
+    {
+      "collection": "recovered_library",
+      "evidence_key": "frequency_surface_recovered",
+      "source": {
+        "filename": "MH370_Frequency_Misfit_Surface_20261127.zip",
+        "size_bytes": 19390503,
+        "sha256": "d138d0d9b258ceb1df1ceede9a95e557d3767a7d28728cf264581cb277d4ebed"
+      },
+      "public": {
+        "filename": "MH370_Frequency_Misfit_Surface_PUBLIC_20261130.zip",
+        "size_bytes": 19395552,
+        "sha256": "5dc877dc4d52817165e41f1a160b0c8109efab5e1681d5564cbe573ef4711f38",
+        "mime_type": "application/zip",
+        "url": "https://drive.google.com/file/d/1eXiEdE0uB4S4pmidL-ri8buzMUX1Ka9P/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1fI3YT2HKTmGxKIXctVrFEDM51ehtdyYu"
+      },
+      "release_type": "notes_only_packaging",
+      "scope": "Original four-contact misfit surface for the two named fixed-Mach campaigns, saved-state counterfactual diagnostics and earlier-contact inventory. Every original scientific member is retained byte for byte.",
+      "release_note": "Notes-only packaging: all 36 original research members are byte-identical; public-release notes and a manifest added.",
+      "changes": [
+        {
+          "operation": "add_release_documentation",
+          "description": "Added public-release notes and a fresh manifest with a distinct derivative SHA-256; original source hashes remain historical provenance."
+        }
+      ]
+    },
+    {
+      "collection": "recovered_library",
+      "evidence_key": "check_266_stage_b_recovered",
+      "source": {
+        "filename": "MH370_2241_Stage_B_Results_9a67641.zip",
+        "size_bytes": 1956450,
+        "sha256": "6271fbfaf94c8487d0847d833e1cb6edfbfd9aaa6862ccf1c9c9e8df1bb00c97"
+      },
+      "public": {
+        "filename": "MH370_2241_Stage_B_Results_PUBLIC_20261130.zip",
+        "size_bytes": 1769053,
+        "sha256": "ba605db7037ef708d40ffb4499e899bd0cffa90db1976e8f14c6794ea4ab0672",
+        "mime_type": "application/zip",
+        "url": "https://drive.google.com/file/d/1K3vebHUj1R0qbh3vUo0k9eYXoK__o3O5/view?usp=drivesdk",
+        "collection_url": "https://drive.google.com/drive/folders/1fI3YT2HKTmGxKIXctVrFEDM51ehtdyYu"
+      },
+      "release_type": "content_redaction",
+      "scope": "266-flight Stage B result delivery with supporting Stage A accounting, original protocol and provenance, native population states with absolute signal predictions removed, terminal overlap results and independent arithmetic reconciliation. This is not the complete original runtime or 108-arrival ledger.",
+      "release_note": "Content redaction: absolute observations and predictions removed from supporting inputs/fields; original residual findings and decisions retained. This is a Stage B delivery, not the full runtime.",
+      "changes": [
+        {
+          "source_member": "MH370_2241_Stage_B_Results_9a67641/inputs/canonical_events.csv",
+          "public_member": null,
+          "description": "Omitted the pinned observation input table. Its original hash remains in the historical provenance records."
+        },
+        {
+          "source_member": "MH370_2241_Stage_B_Results_9a67641/comparison/run/91266581e659/PREDICTIONS_2241_266.csv",
+          "public_member": "MH370_2241_Stage_B_Results_9a67641/comparison/run/91266581e659/STATE_AND_STEP_DIFFERENCES_2241_266.csv",
+          "description": "Removed four absolute signal-prediction columns; retained all 266 rows, physical states, full/half differences, statuses and source hashes. Renamed to identify the remaining content."
+        },
+        {
+          "source_member": "MH370_2241_Stage_B_Results_9a67641/comparison/POPULATION_266.json",
+          "public_member": "MH370_2241_Stage_B_Results_9a67641/comparison/POPULATION_266.json",
+          "description": "Removed the two absolute signal predictions from each of 1,064 native epoch tuples; retained all 266 flights, commands, physical states, fuel, residuals, labels and original provenance hashes; updated tuple field names."
+        },
+        {
+          "source_member": "MH370_2241_Stage_B_Results_9a67641/comparison/run/91266581e659/STAGE_A_REPORT.json",
+          "public_member": "MH370_2241_Stage_B_Results_9a67641/comparison/run/91266581e659/STAGE_A_REPORT.json",
+          "description": "Removed 35 absolute timing-prediction summary values; preserved flight counts, spread/difference statistics, coverage and accounting."
+        },
+        {
+          "source_member": "MH370_2241_Stage_B_Results_9a67641/EXPOSURE_STAGE_B_CODEX.json",
+          "public_member": "MH370_2241_Stage_B_Results_9a67641/EXPOSURE_STAGE_B_CODEX.json",
+          "description": "Removed the two absolute observation values; retained event identity, source hashes, calibration definitions, residual statistics and decisions."
+        },
+        {
+          "source_member": "MH370_2241_Stage_B_Results_9a67641/results/STAGE_B_SUMMARY.json",
+          "public_member": "MH370_2241_Stage_B_Results_9a67641/results/STAGE_B_SUMMARY.json",
+          "description": "Removed the two absolute observation values; retained event identity, source hashes, calibration definitions, residual statistics and decisions."
+        },
+        {
+          "source_member": "MH370_2241_Stage_B_Results_9a67641/independent/results/INDEPENDENT_SUMMARY.json",
+          "public_member": "MH370_2241_Stage_B_Results_9a67641/independent/results/INDEPENDENT_SUMMARY.json",
+          "description": "Removed the two absolute observation values; retained event identity, source hashes, calibration definitions, residual statistics and decisions."
+        },
+        {
+          "source_member": "MH370_2241_Stage_B_Results_9a67641/terminal_sources/sources/RESPONSES.csv",
+          "public_member": "MH370_2241_Stage_B_Results_9a67641/terminal_sources/sources/RESPONSES.csv",
+          "description": "Removed five predicted-signal fields and one alternate timing-residual column whose header contains a pinned observation. Retained all 12,420 response rows, ordinary residuals, physical states and compatibility decisions."
+        },
+        {
+          "source_member": "MH370_2241_Stage_B_Results_9a67641/STAGE_B_FINDINGS.md",
+          "public_member": "MH370_2241_Stage_B_Results_9a67641/STAGE_B_FINDINGS.md",
+          "description": "Redacted two absolute observation entries and two absolute predicted-timing bounds; clarified the public/private package distinction. Residual findings and interpretation are unchanged."
+        },
+        {
+          "source_member": "MH370_2241_Stage_B_Results_9a67641/independent/REPORT.md",
+          "public_member": "MH370_2241_Stage_B_Results_9a67641/independent/REPORT.md",
+          "description": "Omitted the sentence containing the two absolute observation values; preserved independent arithmetic results, hashes and interpretation."
+        },
+        {
+          "source_member": "MH370_2241_Stage_B_Results_9a67641/README.md",
+          "public_member": "MH370_2241_Stage_B_Results_9a67641/README.md",
+          "description": "Added an explicit public-derivative notice before the historical original README; retained historical provenance and reproduction instructions as a record, not an executable public workflow."
+        },
+        {
+          "source_member": "MH370_2241_Stage_B_Results_9a67641/SHA256SUMS",
+          "public_member": "MH370_2241_Stage_B_Results_9a67641/provenance/ORIGINAL_SHA256SUMS",
+          "description": "Moved the byte-identical original checksum list under provenance; its hashes identify the private original members."
+        },
+        {
+          "operation": "add_release_documentation",
+          "description": "Added public-release notes and a fresh manifest with a distinct derivative SHA-256; original source hashes remain historical provenance."
+        }
+      ]
+    }
+  ],
+  "publication_documents": [
+    {
+      "filename": "README_PUBLIC_RESULTS.md",
+      "note": "Published separately; its observed download link is recorded in the website index after upload, without rewriting this manifest."
+    },
+    {
+      "filename": "README_HISTORICAL_GRID_SCOPE.md",
+      "note": "Published separately; its observed download link is recorded in the website index after upload, without rewriting this manifest."
+    },
+    {
+      "filename": "public-release-manifest.json",
+      "note": "Published separately; its observed download link is recorded in the website index after upload, without rewriting this manifest."
+    }
+  ],
+  "limits": [
+    "This release covers 67 reviewed evidence files and three publication documents, not every project folder or original working tree.",
+    "Three ZIPs are documentation subsets. Their names, scopes and omission records do not imply that a private runtime or stopped production run was released or completed.",
+    "Original manifests, seals and historical checksum sidecars identify original bytes. Public derivatives have their own hashes and declared changes.",
+    "Residual-only describes the published signal fields, not an observation-secrecy guarantee when combined with an exact model or information available elsewhere.",
+    "The older ocean-input and 2025 replication collections retain their previous metadata and are outside this release review.",
+    "The full 108-arrival flight-ledger package and combined searched-seabed coverage package remain unlocated in this evidence release."
+  ],
+  "verification_scope": "All 67 uploaded result files were downloaded in full from Drive and their names, sizes, parent folders and SHA-256 hashes matched the reviewed public copies. Anyone-with-link reader permission was verified for the release root, all 15 child folders and all 67 result files. No flight model, replay, drift run, search or scientific refit was performed."
+}

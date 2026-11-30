@@ -1,24 +1,22 @@
 {
   "checked_date": "2026-11-29",
-  "task": "MH370 Atlas overhaul — read-only Google Drive evidence-link inventory",
-  "method": "Metadata and bounded direct folder listings; selected reports, count tables and checksum sidecars read. No sharing changed, files moved, simulation executed, flight replayed, or archive downloaded.",
+  "task": "MH370 Atlas reviewed public-results release",
+  "method": "Static inspection of 63 indexed Drive files and four recovered original result packages; public-copy identities checked against all 67 recorded uploads. Original and public hashes are distinguished. No scientific run, replay or refit was performed for publication.",
   "limits": [
-    "Name search omitted known current ZIPs even under their exact parent. Absence from search is not evidence of absence.",
-    "Initial fetch listings capped at 100 items. The extension resolved those caps using the dedicated paginated listing: all 584 root children across two pages and all 195 ARC1 children were listed. This is not a recursive listing of every saved flight object.",
-    "Archive checksums below were read from stored sidecars, not independently recomputed.",
-    "Restricted links preserve their permissions; placing a link on a public page does not make its data public.",
-    "No raw observed or predicted satellite values were copied into this inventory."
+    "This release covers 67 reviewed evidence files and three publication documents, not every project folder or original working tree.",
+    "Three ZIPs are documentation subsets. Their names, scopes and omission records do not imply that a private runtime or stopped production run was released or completed.",
+    "Original manifests, seals and historical checksum sidecars identify original bytes. Public derivatives have their own hashes and declared changes.",
+    "Residual-only describes the published signal fields, not an observation-secrecy guarantee when combined with an exact model or information available elsewhere.",
+    "The older ocean-input and 2025 replication collections retain their previous metadata and are outside this release review.",
+    "The full 108-arrival flight-ledger package and combined searched-seabed coverage package remain unlocated in this evidence release."
   ],
   "entries": [
     {
       "key": "solved_course",
       "name": "MH370_SOLVED_COURSE_GRID_20261124",
-      "folder_url": "https://drive.google.com/drive/folders/1X7wNSjaIRM-vqHhnZVHHbAbeVZlheV6H",
-      "access": "Restricted",
+      "access": "Anyone with link can read",
       "purpose": "Solve the 18:40–19:41 timing crossing instead of relying on the former coarse course grid.",
-      "scope": "Final priority-102 output exists; this folder also contains runtime and historical Part 2 material.",
-      "results_folder_url": "https://drive.google.com/drive/folders/1LVrrMQrW8isAmTCogKOeuMCU1eQ1aXkO",
-      "run_folder_url": "https://drive.google.com/drive/folders/1B3WHbe6bhPMrrdqf07_cV_7qVN4JGJFp",
+      "scope": "Reviewed final priority-102 reports, accepted-arrival table, count tables and plot. The working runtime and historical Part 2 directory are outside this collection.",
       "status": "Priority arrival batch complete; downstream material has separate status",
       "count_evidence": {
         "source": "priority_102_distinct_counts.csv",
@@ -34,55 +32,100 @@
       "files": [
         {
           "name": "priority_102_complete.json",
-          "url": "https://drive.google.com/file/d/1RFS0FxJQpqP-u1KRw54RJv9u9WuMkmxN/view?usp=drivesdk",
+          "url": "https://drive.google.com/file/d/18FAPYDZpvXuSQknXFk6q1HE2h22vHcpF/view?usp=drivesdk",
           "mime_type": "application/json",
           "size_bytes": 85,
-          "access": "Restricted"
+          "sha256": "96f0839ce60b3e558e53ca938bf522497c6f4d0f0dcfc59cbb12f3a90d19b0d3",
+          "access": "Anyone with link can read",
+          "original_name": "priority_102_complete.json",
+          "original_size_bytes": 85,
+          "original_sha256": "96f0839ce60b3e558e53ca938bf522497c6f4d0f0dcfc59cbb12f3a90d19b0d3",
+          "public_sha256": "96f0839ce60b3e558e53ca938bf522497c6f4d0f0dcfc59cbb12f3a90d19b0d3",
+          "release_type": "unchanged_file",
+          "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+          "release_scope": "Reviewed individual result or provenance file from the solved_course collection. This release does not alter its original scientific scope or historical status."
         },
         {
           "name": "priority_102_crossings_by_family_speed.csv",
-          "url": "https://drive.google.com/file/d/1jJDxovlqbGIwo6cVkjRTssAW8vcKLxf3/view?usp=drivesdk",
+          "url": "https://drive.google.com/file/d/1Tkq73hyCEsp3pykdcXKCY_YO4qIr8vsA/view?usp=drivesdk",
           "mime_type": "text/csv",
           "size_bytes": 5301,
-          "access": "Restricted"
+          "sha256": "c65c6e015e635fdc53d022dd1716ef26d3920cecc8b114675c8d89ae52809528",
+          "access": "Anyone with link can read",
+          "original_name": "priority_102_crossings_by_family_speed.csv",
+          "original_size_bytes": 5301,
+          "original_sha256": "c65c6e015e635fdc53d022dd1716ef26d3920cecc8b114675c8d89ae52809528",
+          "public_sha256": "c65c6e015e635fdc53d022dd1716ef26d3920cecc8b114675c8d89ae52809528",
+          "release_type": "unchanged_file",
+          "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+          "release_scope": "Reviewed individual result or provenance file from the solved_course collection. This release does not alter its original scientific scope or historical status."
         },
         {
           "name": "priority_102_distinct_counts.csv",
-          "url": "https://drive.google.com/file/d/14O2kv0bQWAcdO3jXGji4Ilx5IiZvxa-M/view?usp=drivesdk",
+          "url": "https://drive.google.com/file/d/1pXA-cF1eUk35CDFSeMSz6ElBIfsa1wZQ/view?usp=drivesdk",
           "mime_type": "text/csv",
           "size_bytes": 321,
-          "access": "Restricted"
+          "sha256": "c3312c960eecb7321f7a82dca514e1db405b0084f572b0ec340ecac408853f14",
+          "access": "Anyone with link can read",
+          "original_name": "priority_102_distinct_counts.csv",
+          "original_size_bytes": 321,
+          "original_sha256": "c3312c960eecb7321f7a82dca514e1db405b0084f572b0ec340ecac408853f14",
+          "public_sha256": "c3312c960eecb7321f7a82dca514e1db405b0084f572b0ec340ecac408853f14",
+          "release_type": "unchanged_file",
+          "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+          "release_scope": "Reviewed individual result or provenance file from the solved_course collection. This release does not alter its original scientific scope or historical status."
         },
         {
           "name": "priority_102_arrivals.csv",
-          "url": "https://drive.google.com/file/d/1uXG7zQWOkFlaZPd3uSsXjtaLqUeqXwrb/view?usp=drivesdk",
+          "url": "https://drive.google.com/file/d/1v5KwX7Se9wthHvqoDjCey36DaFh2XrLr/view?usp=drivesdk",
           "mime_type": "text/csv",
           "size_bytes": 316218,
-          "access": "Restricted"
+          "sha256": "92397820156e794edb4cf0ccf9d13f6f9c8bfe170c90dc250195cc3b71d2e9a0",
+          "access": "Anyone with link can read",
+          "original_name": "priority_102_arrivals.csv",
+          "original_size_bytes": 316218,
+          "original_sha256": "92397820156e794edb4cf0ccf9d13f6f9c8bfe170c90dc250195cc3b71d2e9a0",
+          "public_sha256": "92397820156e794edb4cf0ccf9d13f6f9c8bfe170c90dc250195cc3b71d2e9a0",
+          "release_type": "unchanged_file",
+          "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+          "release_scope": "Reviewed individual result or provenance file from the solved_course collection. This release does not alter its original scientific scope or historical status."
         },
         {
           "name": "priority_crossings.png",
-          "url": "https://drive.google.com/file/d/1WBNRUzCgw6W_NMRmzxL5n6MVelANSlc6/view?usp=drivesdk",
+          "url": "https://drive.google.com/file/d/1lKXjX42vm2TMFIyPTzHSM910kxB-W6vN/view?usp=drivesdk",
           "mime_type": "image/png",
           "size_bytes": 68043,
-          "access": "Restricted"
+          "sha256": "2d3aab8d2606645f34c1368e4c6e09c4c0b7088b857c0b5dd737192b087e3c92",
+          "access": "Anyone with link can read",
+          "original_name": "priority_crossings.png",
+          "original_size_bytes": 68043,
+          "original_sha256": "2d3aab8d2606645f34c1368e4c6e09c4c0b7088b857c0b5dd737192b087e3c92",
+          "public_sha256": "2d3aab8d2606645f34c1368e4c6e09c4c0b7088b857c0b5dd737192b087e3c92",
+          "release_type": "unchanged_file",
+          "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+          "release_scope": "Reviewed individual result or provenance file from the solved_course collection. This release does not alter its original scientific scope or historical status."
         }
       ],
       "notes": [
-        "700 is the distinct-arrival count in the saved counts table. It is not the raw accepted-row total quoted earlier.",
-        "Direct reports listing has 10 entries.",
-        "Completion JSON content was not returned by text fetch; its existence is metadata evidence only."
-      ]
+        "700 is the distinct-arrival count in the saved counts table. It is not the raw accepted-row total quoted earlier."
+      ],
+      "public_release": true,
+      "public_release_date": "2026-11-29",
+      "release_file_count": 5,
+      "release_types": {
+        "unchanged_file": 5
+      },
+      "release_scope": "Reviewed copies of the indexed files only. Original working folders, unlisted files and source-input snapshots are not released by this link.",
+      "archive_hashes": [],
+      "folder_url": "https://drive.google.com/drive/folders/1tNUf7uiluSy9SFoKupHhg2eBJfCNvMpe"
     },
     {
       "key": "continuation_74",
       "name": "CONTINUATION_74_TWO_TURN",
-      "folder_url": "https://drive.google.com/drive/folders/1Se6_8yP7braUxgtUApVFkb_2acd4JZg-",
-      "access": "Restricted",
+      "access": "Anyone with link can read",
       "purpose": "Continue 74 selected 19:41 arrivals using the existing flight-search model and test eligible end-of-flight responses.",
       "scope": "Final report and result archive located and report read.",
       "status": "Complete within declared population and terminal eligibility",
-      "results_folder_url": "https://drive.google.com/drive/folders/1ANejAh0l8oNF7269-DrFJMaPueBO33Bn",
       "counts": {
         "arrivals": 74,
         "configurations": 280,
@@ -96,151 +139,324 @@
       },
       "files": [
         {
-          "name": "continuation_terminal_responses.csv",
-          "url": "https://drive.google.com/file/d/1mPh8-PE36dMoT61jBmU9_daz7ZBBfV5m/view?usp=drivesdk",
+          "name": "continuation_terminal_responses_PUBLIC.csv",
+          "url": "https://drive.google.com/file/d/1sJ1EjgaZnwLqKj4Feuf_9qXuaNBXEa9h/view?usp=drivesdk",
           "mime_type": "text/csv",
-          "size_bytes": 4367865,
-          "access": "Restricted"
+          "size_bytes": 4213924,
+          "sha256": "39e9be19e0c4f0c628c5bbead6c3485d2d8fbeb50764ab7e982dbc01b7f465b0",
+          "access": "Anyone with link can read",
+          "original_name": "continuation_terminal_responses.csv",
+          "original_size_bytes": 4367865,
+          "original_sha256": "a55df220bea4bfbceac69d42dc424afc80ba06e93f0961a1049c039082eab8e2",
+          "public_sha256": "39e9be19e0c4f0c628c5bbead6c3485d2d8fbeb50764ab7e982dbc01b7f465b0",
+          "release_type": "content_redaction",
+          "release_note": "Content redaction: removed absolute terminal prediction columns; all other fields and rows retained.",
+          "release_scope": "Reviewed individual result file from the continuation_74 collection, with only the declared column omissions; no scientific values recomputed."
         },
         {
           "name": "continuation_configurations.csv",
-          "url": "https://drive.google.com/file/d/1EEpo-_iOIvLBBjAIRH7khUm0oHuIeBiv/view?usp=drivesdk",
+          "url": "https://drive.google.com/file/d/19v3MpahO_meNUqF5OUJQ3AU01uCWj6ka/view?usp=drivesdk",
           "mime_type": "text/csv",
           "size_bytes": 111012,
-          "access": "Restricted"
+          "sha256": "f3a44fbbbf72bb87251c12dc19ee20c3150add4866c7b703d87403ad21274c06",
+          "access": "Anyone with link can read",
+          "original_name": "continuation_configurations.csv",
+          "original_size_bytes": 111012,
+          "original_sha256": "f3a44fbbbf72bb87251c12dc19ee20c3150add4866c7b703d87403ad21274c06",
+          "public_sha256": "f3a44fbbbf72bb87251c12dc19ee20c3150add4866c7b703d87403ad21274c06",
+          "release_type": "unchanged_file",
+          "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+          "release_scope": "Reviewed individual result or provenance file from the continuation_74 collection. This release does not alter its original scientific scope or historical status."
         },
         {
           "name": "continuation_terminal_summary.csv",
-          "url": "https://drive.google.com/file/d/1gXueMMWjij9qozKLxs333f0IQoS-4kFO/view?usp=drivesdk",
+          "url": "https://drive.google.com/file/d/1bAglXcAE054XnCvZGKvQh56ZfegKcB2P/view?usp=drivesdk",
           "mime_type": "text/csv",
           "size_bytes": 24455,
-          "access": "Restricted"
+          "sha256": "d3b6ef5c02a30b0b64f822bb1af4a51b4b896652f07d9b48904f85f686675c85",
+          "access": "Anyone with link can read",
+          "original_name": "continuation_terminal_summary.csv",
+          "original_size_bytes": 24455,
+          "original_sha256": "d3b6ef5c02a30b0b64f822bb1af4a51b4b896652f07d9b48904f85f686675c85",
+          "public_sha256": "d3b6ef5c02a30b0b64f822bb1af4a51b4b896652f07d9b48904f85f686675c85",
+          "release_type": "unchanged_file",
+          "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+          "release_scope": "Reviewed individual result or provenance file from the continuation_74 collection. This release does not alter its original scientific scope or historical status."
         },
         {
-          "name": "continuation_74_results.zip",
-          "url": "https://drive.google.com/file/d/1IU7cAXNXrqZaadaVxTKAZKyDDiAmeEkv/view?usp=drivesdk",
+          "name": "continuation_74_results_PUBLIC_RESULTS_20261130.zip",
+          "url": "https://drive.google.com/file/d/1n_RmvTC2dtEVEDNCi6fvQDJ0xbyHwwtZ/view?usp=drivesdk",
           "mime_type": "application/zip",
-          "size_bytes": 1298634,
-          "access": "Restricted"
+          "size_bytes": 1255720,
+          "sha256": "afd8762ac9f04c115f98af5636d2c274198e0cc8f2872396b4d9cccfe67c2576",
+          "access": "Anyone with link can read",
+          "original_name": "continuation_74_results.zip",
+          "original_size_bytes": 1298634,
+          "original_sha256": "418767436c7c39b8bea00e186b6a31cd67e47999598cfec2e4407fe3995cc21e",
+          "public_sha256": "afd8762ac9f04c115f98af5636d2c274198e0cc8f2872396b4d9cccfe67c2576",
+          "release_type": "content_redaction",
+          "release_note": "Content redaction: four absolute terminal prediction columns removed; retained cells and row count verified unchanged. Release notes and a new manifest added.",
+          "release_scope": "Public result package. Original research members are retained except for the exact field/path changes listed in the manifest."
         },
         {
           "name": "REPORT.md",
-          "url": "https://docs.google.com/document/d/1igLY2q790bCa_d-DLtDbZrOL9-_8CknU/edit?usp=drivesdk",
+          "url": "https://docs.google.com/document/d/1YDQC-dX_5bYvhI0hElnEizxRO25TP2wI/edit?usp=drivesdk&ouid=106335633532459237374&rtpof=true&sd=true",
           "mime_type": "text/markdown",
           "size_bytes": 2958,
-          "access": "Restricted"
+          "sha256": "ab88f88c21214b7cfaf3079bc66e59d848d8dd750e83e59536eeb74050a48627",
+          "access": "Anyone with link can read",
+          "original_name": "REPORT.md",
+          "original_size_bytes": 2958,
+          "original_sha256": "ab88f88c21214b7cfaf3079bc66e59d848d8dd750e83e59536eeb74050a48627",
+          "public_sha256": "ab88f88c21214b7cfaf3079bc66e59d848d8dd750e83e59536eeb74050a48627",
+          "release_type": "unchanged_file",
+          "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+          "release_scope": "Reviewed individual result or provenance file from the continuation_74 collection. This release does not alter its original scientific scope or historical status."
         },
         {
           "name": "continuation_accepted_flights.csv",
-          "url": "https://drive.google.com/file/d/1_wUxUATCWYw3MkLirzWWudjpADGaEWmC/view?usp=drivesdk",
+          "url": "https://drive.google.com/file/d/1j_InvEhICMjmzEzzCzR6HNN4kcNUKsx6/view?usp=drivesdk",
           "mime_type": "text/csv",
           "size_bytes": 77574,
-          "access": "Restricted"
+          "sha256": "213590041852d424f31f0977c130732f74747df21fe4914d0e50cbab95ae7d32",
+          "access": "Anyone with link can read",
+          "original_name": "continuation_accepted_flights.csv",
+          "original_size_bytes": 77574,
+          "original_sha256": "213590041852d424f31f0977c130732f74747df21fe4914d0e50cbab95ae7d32",
+          "public_sha256": "213590041852d424f31f0977c130732f74747df21fe4914d0e50cbab95ae7d32",
+          "release_type": "unchanged_file",
+          "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+          "release_scope": "Reviewed individual result or provenance file from the continuation_74 collection. This release does not alter its original scientific scope or historical status."
         },
         {
           "name": "Mach_0.84_verified_search_results.csv",
-          "url": "https://drive.google.com/file/d/1P-LrJGtdBmScGcqSGe7KmSyZYph3GJlI/view?usp=drivesdk",
+          "url": "https://drive.google.com/file/d/1MNLZnxe1ZI8Bm_gbqVX5Mnv3RG9vc2sh/view?usp=drivesdk",
           "mime_type": "text/csv",
           "size_bytes": 15138,
-          "access": "Restricted"
+          "sha256": "d9feb0c55206576d1b10296c9e034b82825988589c32dd6ac286460e76ace1cc",
+          "access": "Anyone with link can read",
+          "original_name": "Mach_0.84_verified_search_results.csv",
+          "original_size_bytes": 15138,
+          "original_sha256": "d9feb0c55206576d1b10296c9e034b82825988589c32dd6ac286460e76ace1cc",
+          "public_sha256": "d9feb0c55206576d1b10296c9e034b82825988589c32dd6ac286460e76ace1cc",
+          "release_type": "unchanged_file",
+          "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+          "release_scope": "Reviewed individual result or provenance file from the continuation_74 collection. This release does not alter its original scientific scope or historical status."
         }
       ],
       "notes": [
         "The 57 flights not terminal-tested comprise 52 with fuel exhaustion after the final transmission and five still powered at 00:40.",
-        "The report's 89-flight 22:41 results are the earlier retrospective single-step comparisons, not evidence that the later full/half-step sealed comparison completed.",
+        "This report retains the earlier single-step 89-flight comparison. The later completed full/half-step comparison is linked separately in the recovered 89-flight entry.",
         "These terminal positions are airborne states at 00:19:37, not sea-impact coordinates."
-      ]
+      ],
+      "public_release": true,
+      "public_release_date": "2026-11-29",
+      "release_file_count": 7,
+      "release_types": {
+        "content_redaction": 2,
+        "unchanged_file": 5
+      },
+      "release_scope": "Reviewed copies of the indexed files only. Original working folders, unlisted files and source-input snapshots are not released by this link.",
+      "archive_hashes": [
+        {
+          "original_name": "continuation_74_results.zip",
+          "original_sha256": "418767436c7c39b8bea00e186b6a31cd67e47999598cfec2e4407fe3995cc21e",
+          "public_name": "continuation_74_results_PUBLIC_RESULTS_20261130.zip",
+          "public_sha256": "afd8762ac9f04c115f98af5636d2c274198e0cc8f2872396b4d9cccfe67c2576"
+        }
+      ],
+      "sha256": "afd8762ac9f04c115f98af5636d2c274198e0cc8f2872396b4d9cccfe67c2576",
+      "public_sha256": "afd8762ac9f04c115f98af5636d2c274198e0cc8f2872396b4d9cccfe67c2576",
+      "original_sha256": "418767436c7c39b8bea00e186b6a31cd67e47999598cfec2e4407fe3995cc21e",
+      "sha256_basis": "Original and public archive hashes independently computed from bytes. The public hash identifies the linked derivative; unchanged historical checksum sidecars identify their named original archives.",
+      "folder_url": "https://drive.google.com/drive/folders/1gqV6XUZ9CkpKLnqWMbStqLBSoqL4Otea"
     },
     {
       "key": "continuation_2241_prior",
       "name": "withheld_2241",
-      "folder_url": "https://drive.google.com/drive/folders/15HIq2xNxkGtAbykWVkQdUA99g6nAt3ZI",
-      "access": "Restricted",
+      "access": "Anyone with link can read",
       "purpose": "Preserved earlier 22:41 comparison material for continuation flights.",
-      "scope": "Prior exposure archive; not identified as the later full/half-step sealed completion.",
+      "scope": "Reviewed population and prediction-digest records for the earlier single-step comparison; the later full/half-step completion has a separate recovered entry.",
       "status": "Earlier comparison only",
       "files": [
         {
           "name": "prediction_digest.json",
-          "url": "https://drive.google.com/file/d/1o7XwXmxG59PeOS_N5lrTMi-wwjvvn1_B/view?usp=drivesdk",
+          "url": "https://drive.google.com/file/d/1UnHeNA2YqRNqm4CgNCDSQDBJhauhjrft/view?usp=drivesdk",
           "mime_type": "application/json",
           "size_bytes": 93,
-          "access": "Restricted"
+          "sha256": "9729829f96032b3d169a22e14d9986cfeb6856a62ebba2e1a543b261c986aaaa",
+          "access": "Anyone with link can read",
+          "original_name": "prediction_digest.json",
+          "original_size_bytes": 93,
+          "original_sha256": "9729829f96032b3d169a22e14d9986cfeb6856a62ebba2e1a543b261c986aaaa",
+          "public_sha256": "9729829f96032b3d169a22e14d9986cfeb6856a62ebba2e1a543b261c986aaaa",
+          "release_type": "unchanged_file",
+          "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+          "release_scope": "Reviewed individual result or provenance file from the continuation_2241_prior collection. This release does not alter its original scientific scope or historical status."
         },
         {
           "name": "accepted_population.json",
-          "url": "https://drive.google.com/file/d/1IsUEHvYlWvkYTkOrCp112vffCPmf9kk0/view?usp=drivesdk",
+          "url": "https://drive.google.com/file/d/1_SVtiDWSkDq6kLKeWE76-GlXFqogFtnF/view?usp=drivesdk",
           "mime_type": "application/json",
           "size_bytes": 1668,
-          "access": "Restricted"
+          "sha256": "527caadeaf2af954e9c6fa6b3f0dd428f85cd73daf7d2ae1b66e0203ec8580c1",
+          "access": "Anyone with link can read",
+          "original_name": "accepted_population.json",
+          "original_size_bytes": 1668,
+          "original_sha256": "527caadeaf2af954e9c6fa6b3f0dd428f85cd73daf7d2ae1b66e0203ec8580c1",
+          "public_sha256": "527caadeaf2af954e9c6fa6b3f0dd428f85cd73daf7d2ae1b66e0203ec8580c1",
+          "release_type": "unchanged_file",
+          "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+          "release_scope": "Reviewed individual result or provenance file from the continuation_2241_prior collection. This release does not alter its original scientific scope or historical status."
         }
       ],
-      "notes": [
-        "Folder created 27 November 2026 around 01:30 UTC.",
-        "Raw prediction values were not read or reproduced in this inventory.",
-        "Keep this separate from the later 89-flight verification request."
-      ]
+      "notes": [],
+      "public_release": true,
+      "public_release_date": "2026-11-29",
+      "release_file_count": 2,
+      "release_types": {
+        "unchanged_file": 2
+      },
+      "release_scope": "Reviewed copies of the indexed files only. Original working folders, unlisted files and source-input snapshots are not released by this link.",
+      "archive_hashes": [],
+      "folder_url": "https://drive.google.com/drive/folders/109UOf9SlVjDq0aePxiWImhFe5DYJT3qd"
     },
     {
       "key": "closing_runs",
       "name": "MH370_CLOSING_RUNS_20261127",
-      "folder_url": "https://drive.google.com/drive/folders/10Jj_Q4n2kN91CpwN6Lv2xTztABryVcKh",
-      "access": "Restricted",
+      "access": "Anyone with link can read",
       "purpose": "Archive the single-course closing search, its initial record, Doppler reuse decision and unexecuted restart material.",
-      "scope": "Checkpoint and omission records located; a completed single-course search is not established.",
+      "scope": "Reviewed initial record, checkpoint, Doppler-reuse/omission packet and unexecuted restart notebook. The runtime-labelled archive is a documentation/reference-table subset, not the complete private runtime or a completed sweep.",
       "status": "Stopped / checkpoint archive; restart notebook explicitly unexecuted",
       "files": [
         {
-          "name": "MH370_Closing_Runs_Part1_Checkpoint_20261127.zip",
-          "url": "https://drive.google.com/file/d/1rbMxD9o3U2fHy-tDuhzLF1AT8HR_iwsI/view?usp=drivesdk",
+          "name": "MH370_Closing_Runs_Part1_Checkpoint_20261127_PUBLIC_RESULTS_20261130.zip",
+          "url": "https://drive.google.com/file/d/1UDeg2z6dauZphs4G0H6TFx_2yMuYFn88/view?usp=drivesdk",
           "mime_type": "application/zip",
-          "size_bytes": 37785731,
-          "access": "Restricted"
+          "size_bytes": 37958902,
+          "sha256": "edd23c043696faa667df6c7ed4236daa232a490c498a1a87a3d973df8379a0fe",
+          "access": "Anyone with link can read",
+          "original_name": "MH370_Closing_Runs_Part1_Checkpoint_20261127.zip",
+          "original_size_bytes": 37785731,
+          "original_sha256": "649383e66c33a8cf0c1ab9fd1a2c1c924037e2377a640afb5ccc5ec9d9e2e75c",
+          "public_sha256": "edd23c043696faa667df6c7ed4236daa232a490c498a1a87a3d973df8379a0fe",
+          "release_type": "content_redaction",
+          "release_note": "Content redaction: identifying user/workspace path prefixes replaced; scientific result values unchanged. Release notes and a new manifest added.",
+          "release_scope": "Public result package. Original research members are retained except for the exact field/path changes listed in the manifest."
         },
         {
-          "name": "MH370_Doppler_Reuse_And_Part2_Omission_20261127.zip",
-          "url": "https://drive.google.com/file/d/1JXX5I0m1UUXVFvvarArY2O6F1rQqkrif/view?usp=drivesdk",
+          "name": "MH370_Doppler_Reuse_And_Part2_Omission_20261127_PUBLIC_RESULTS_20261130.zip",
+          "url": "https://drive.google.com/file/d/1IJlNX0lXRmry1Vn0Qi330bTI3fWIZFgK/view?usp=drivesdk",
           "mime_type": "application/zip",
-          "size_bytes": 379034,
-          "access": "Restricted"
+          "size_bytes": 386003,
+          "sha256": "0dde749bb9f3477e68deb23a537036b27e1a317c6fe7c270eeeb371534126f94",
+          "access": "Anyone with link can read",
+          "original_name": "MH370_Doppler_Reuse_And_Part2_Omission_20261127.zip",
+          "original_size_bytes": 379034,
+          "original_sha256": "eee75c7287d8393e3485c255fc5ddfcad52f7b89b258fd776ee20bb834aec987",
+          "public_sha256": "0dde749bb9f3477e68deb23a537036b27e1a317c6fe7c270eeeb371534126f94",
+          "release_type": "notes_only_packaging",
+          "release_note": "Notes-only packaging: every original research member is byte-identical; release notes and a fresh public manifest added.",
+          "release_scope": "Public result package. Original research members are retained except for the exact field/path changes listed in the manifest."
         },
         {
           "name": "MH370_CLOSING_SWEEP_RESUME_UNEXECUTED.ipynb",
-          "url": "https://drive.google.com/file/d/1XoVAAsYC4nozr9ZkxLHL5HoVr-aRwDMm/view?usp=drivesdk",
+          "url": "https://drive.google.com/file/d/1JOjlJKWCbm-EuCvUIT2H0ZVpd9RR4oeX/view?usp=drivesdk",
           "mime_type": "application/x-ipynb+json",
           "size_bytes": 1528,
-          "access": "Restricted"
+          "sha256": "44452bec6a3872b76843aafb4bec92d7de3cf471a0aaa83abc8da10cf2c52411",
+          "access": "Anyone with link can read",
+          "original_name": "MH370_CLOSING_SWEEP_RESUME_UNEXECUTED.ipynb",
+          "original_size_bytes": 1528,
+          "original_sha256": "44452bec6a3872b76843aafb4bec92d7de3cf471a0aaa83abc8da10cf2c52411",
+          "public_sha256": "44452bec6a3872b76843aafb4bec92d7de3cf471a0aaa83abc8da10cf2c52411",
+          "release_type": "unchanged_file",
+          "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+          "release_scope": "Reviewed individual result or provenance file from the closing_runs collection. This release does not alter its original scientific scope or historical status."
         },
         {
-          "name": "closing_sweep_private_runtime_20261128.zip",
-          "url": "https://drive.google.com/file/d/1E-au_fp4nmZuQCLYNuLuJ_US-pY9xcrs/view?usp=drivesdk",
+          "name": "closing_sweep_private_runtime_20261128_PUBLIC_RESULTS_20261130.zip",
+          "url": "https://drive.google.com/file/d/1gkFi6GBoSYr-I-248crzmB-vQc2ZIOEN/view?usp=drivesdk",
           "mime_type": "application/zip",
-          "size_bytes": 53305058,
-          "access": "Restricted"
+          "size_bytes": 361487,
+          "sha256": "ffea64695cad15848d235e6456384f1440e9791446050a3e68d8c4f5cba0f4c2",
+          "access": "Anyone with link can read",
+          "original_name": "closing_sweep_private_runtime_20261128.zip",
+          "original_size_bytes": 53305058,
+          "original_sha256": "7ae623eaaa069cacf8b0c24322caf87ff8974ebfa052dca5227ec5ab23cce74a",
+          "public_sha256": "ffea64695cad15848d235e6456384f1440e9791446050a3e68d8c4f5cba0f4c2",
+          "release_type": "documentation_subset",
+          "release_note": "Documentation subset: 104 top-level working members omitted; scope and every omission are documented inside the ZIP.",
+          "release_scope": "Public runtime design/documentation and selected residual-only reference tables. This is not the complete runnable private runtime and is not a completed sweep result."
         },
         {
-          "name": "MH370_Closing_Runs_Initial_Record_20261127.zip",
-          "url": "https://drive.google.com/file/d/1io3oa3yTurxR9Efjl99lPf-tHcBRU2C4/view?usp=drivesdk",
+          "name": "MH370_Closing_Runs_Initial_Record_20261127_PUBLIC_RESULTS_20261130.zip",
+          "url": "https://drive.google.com/file/d/1NYUrRFWGyMgVdTREfNUCvO3JdsT6Q3RO/view?usp=drivesdk",
           "mime_type": "application/zip",
-          "size_bytes": 877966,
-          "access": "Restricted"
+          "size_bytes": 884390,
+          "sha256": "efbaddd619ce3bd885ccc64f464ad5ff5ee9bc942b117563a891c98755dc11dd",
+          "access": "Anyone with link can read",
+          "original_name": "MH370_Closing_Runs_Initial_Record_20261127.zip",
+          "original_size_bytes": 877966,
+          "original_sha256": "660ca417ce93a33337f01443a435c3ed1c921997c1cd039c2d16b39db16ecacd",
+          "public_sha256": "efbaddd619ce3bd885ccc64f464ad5ff5ee9bc942b117563a891c98755dc11dd",
+          "release_type": "notes_only_packaging",
+          "release_note": "Notes-only packaging: every original research member is byte-identical; release notes and a fresh public manifest added.",
+          "release_scope": "Public result package. Original research members are retained except for the exact field/path changes listed in the manifest."
         }
       ],
       "notes": [
-        "Archive internals not downloaded in this metadata inventory.",
         "Do not infer settled-cell totals or overall completeness from the checkpoint filename.",
         "Doppler reuse/Part 2 omission is distinct from the original saved-flight Doppler surface packet."
-      ]
+      ],
+      "public_release": true,
+      "public_release_date": "2026-11-29",
+      "release_file_count": 5,
+      "release_types": {
+        "content_redaction": 1,
+        "documentation_subset": 1,
+        "notes_only_packaging": 2,
+        "unchanged_file": 1
+      },
+      "release_scope": "Reviewed copies of the indexed files only. Original working folders, unlisted files and source-input snapshots are not released by this link.",
+      "documentation_subsets": [
+        "closing_sweep_private_runtime_20261128_PUBLIC_RESULTS_20261130.zip"
+      ],
+      "archive_hashes": [
+        {
+          "original_name": "MH370_Closing_Runs_Initial_Record_20261127.zip",
+          "original_sha256": "660ca417ce93a33337f01443a435c3ed1c921997c1cd039c2d16b39db16ecacd",
+          "public_name": "MH370_Closing_Runs_Initial_Record_20261127_PUBLIC_RESULTS_20261130.zip",
+          "public_sha256": "efbaddd619ce3bd885ccc64f464ad5ff5ee9bc942b117563a891c98755dc11dd"
+        },
+        {
+          "original_name": "MH370_Closing_Runs_Part1_Checkpoint_20261127.zip",
+          "original_sha256": "649383e66c33a8cf0c1ab9fd1a2c1c924037e2377a640afb5ccc5ec9d9e2e75c",
+          "public_name": "MH370_Closing_Runs_Part1_Checkpoint_20261127_PUBLIC_RESULTS_20261130.zip",
+          "public_sha256": "edd23c043696faa667df6c7ed4236daa232a490c498a1a87a3d973df8379a0fe"
+        },
+        {
+          "original_name": "MH370_Doppler_Reuse_And_Part2_Omission_20261127.zip",
+          "original_sha256": "eee75c7287d8393e3485c255fc5ddfcad52f7b89b258fd776ee20bb834aec987",
+          "public_name": "MH370_Doppler_Reuse_And_Part2_Omission_20261127_PUBLIC_RESULTS_20261130.zip",
+          "public_sha256": "0dde749bb9f3477e68deb23a537036b27e1a317c6fe7c270eeeb371534126f94"
+        },
+        {
+          "original_name": "closing_sweep_private_runtime_20261128.zip",
+          "original_sha256": "7ae623eaaa069cacf8b0c24322caf87ff8974ebfa052dca5227ec5ab23cce74a",
+          "public_name": "closing_sweep_private_runtime_20261128_PUBLIC_RESULTS_20261130.zip",
+          "public_sha256": "ffea64695cad15848d235e6456384f1440e9791446050a3e68d8c4f5cba0f4c2"
+        }
+      ],
+      "folder_url": "https://drive.google.com/drive/folders/1NQ8pvMuWcH-KE4O5TRMw4r5Svq4e6qm7"
     },
     {
       "key": "tier2_final_transmissions",
       "name": "TIER2_FINAL_TRANSMISSIONS_54784403",
-      "folder_url": "https://drive.google.com/drive/folders/1104Vks5sPiuSTHmMGY6qFlqhgEssoDNa",
-      "access": "Restricted",
+      "access": "Anyone with link can read",
       "purpose": "Test the previously less-tested 130 saved cruise and long-range-cruise flights against the final transmissions.",
       "scope": "Report read: all 130 flights were mapped and had at least one compatible response.",
       "status": "Complete within the 130-flight population",
-      "parent_folder_url": "https://drive.google.com/drive/folders/1Oe5aPed2ra6A3A-rjN-iLwBeUlIhFsrL",
       "counts": {
         "saved_flights": 130,
         "cruise_level_flights": 90,
@@ -251,46 +467,94 @@
       },
       "files": [
         {
-          "name": "tier2_event_states.csv",
-          "url": "https://drive.google.com/file/d/1zb7IfskKrqXY3M4-Flu0x8gbHUggIoiX/view?usp=drivesdk",
+          "name": "tier2_event_states_PUBLIC.csv",
+          "url": "https://drive.google.com/file/d/1aqdLtJx050ATJ0OfkLZ055xAzQCsQjZ3/view?usp=drivesdk",
           "mime_type": "text/csv",
-          "size_bytes": 348285,
-          "access": "Restricted"
+          "size_bytes": 241175,
+          "sha256": "9f4b97bcebf458ee35e5777915985f4d3201729652b78716e20545292da1c8cf",
+          "access": "Anyone with link can read",
+          "original_name": "tier2_event_states.csv",
+          "original_size_bytes": 348285,
+          "original_sha256": "4d48b1430b82bbab277037c2f22d51856f06dac09e04f6d165a5c53020336a41",
+          "public_sha256": "9f4b97bcebf458ee35e5777915985f4d3201729652b78716e20545292da1c8cf",
+          "release_type": "content_redaction",
+          "release_note": "Content redaction: omitted the opaque fitted_epoch_states column; all other fields and rows retained.",
+          "release_scope": "Reviewed individual result file from the tier2_final_transmissions collection, with only the declared column omissions; no scientific values recomputed."
         },
         {
           "name": "REPORT.md",
-          "url": "https://docs.google.com/document/d/1eGdLwWQ9TnaUG0jBG4jRiyVe_ZSRqTXM/edit?usp=drivesdk",
+          "url": "https://docs.google.com/document/d/1wBosB8c09dBgJbkz5a7bPPvbSTeDi4yv/edit?usp=drivesdk&ouid=106335633532459237374&rtpof=true&sd=true",
           "mime_type": "text/markdown",
           "size_bytes": 2921,
-          "access": "Restricted"
+          "sha256": "3b38c27c1114fb72312a406bb4daccdbc4dbdc7c34e0fe86cea2cf0c3c4af9d1",
+          "access": "Anyone with link can read",
+          "original_name": "REPORT.md",
+          "original_size_bytes": 2921,
+          "original_sha256": "3b38c27c1114fb72312a406bb4daccdbc4dbdc7c34e0fe86cea2cf0c3c4af9d1",
+          "public_sha256": "3b38c27c1114fb72312a406bb4daccdbc4dbdc7c34e0fe86cea2cf0c3c4af9d1",
+          "release_type": "unchanged_file",
+          "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+          "release_scope": "Reviewed individual result or provenance file from the tier2_final_transmissions collection. This release does not alter its original scientific scope or historical status."
         },
         {
           "name": "completion.json",
-          "url": "https://drive.google.com/file/d/1Bh1Aztm6mHftdc2rwKUIuU0JqEexgpCS/view?usp=drivesdk",
+          "url": "https://drive.google.com/file/d/1Nk_Yn6UOJOT2q63vgAzfiFuuMSyyGqir/view?usp=drivesdk",
           "mime_type": "application/json",
           "size_bytes": 157,
-          "access": "Restricted"
+          "sha256": "32bd0d48d6f62896d4582ac1701eb8c139b5f4a21b126cbbfcfe97db5d1d9e8f",
+          "access": "Anyone with link can read",
+          "original_name": "completion.json",
+          "original_size_bytes": 157,
+          "original_sha256": "32bd0d48d6f62896d4582ac1701eb8c139b5f4a21b126cbbfcfe97db5d1d9e8f",
+          "public_sha256": "32bd0d48d6f62896d4582ac1701eb8c139b5f4a21b126cbbfcfe97db5d1d9e8f",
+          "release_type": "unchanged_file",
+          "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+          "release_scope": "Reviewed individual result or provenance file from the tier2_final_transmissions collection. This release does not alter its original scientific scope or historical status."
         },
         {
           "name": "tier2_summary.csv",
-          "url": "https://drive.google.com/file/d/1717xjjvksUtXUt7LhWAt5vCHqOQ3Jh9m/view?usp=drivesdk",
+          "url": "https://drive.google.com/file/d/1OMXJHXPukHs367PrB_bikwvZfCx0LQ6j/view?usp=drivesdk",
           "mime_type": "text/csv",
           "size_bytes": 43463,
-          "access": "Restricted"
+          "sha256": "bc211fcc523e1cb0cd24694008a1411d5ef2615f456e03fe241f5a24e0e57ba5",
+          "access": "Anyone with link can read",
+          "original_name": "tier2_summary.csv",
+          "original_size_bytes": 43463,
+          "original_sha256": "bc211fcc523e1cb0cd24694008a1411d5ef2615f456e03fe241f5a24e0e57ba5",
+          "public_sha256": "bc211fcc523e1cb0cd24694008a1411d5ef2615f456e03fe241f5a24e0e57ba5",
+          "release_type": "unchanged_file",
+          "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+          "release_scope": "Reviewed individual result or provenance file from the tier2_final_transmissions collection. This release does not alter its original scientific scope or historical status."
         },
         {
-          "name": "tier2_terminal_responses.csv",
-          "url": "https://drive.google.com/file/d/10Lldqq0Rlg_8D9xmyzz1gf2hyNdiIyof/view?usp=drivesdk",
+          "name": "tier2_terminal_responses_PUBLIC.csv",
+          "url": "https://drive.google.com/file/d/1xYJaB9kx3hOTOJrsW9gF244iRA3csgFC/view?usp=drivesdk",
           "mime_type": "text/csv",
-          "size_bytes": 15612923,
-          "access": "Restricted"
+          "size_bytes": 15044569,
+          "sha256": "a75f076a0149909caff2e8316c610ee53aac7e2a6ad4fd10908261cc500d45bc",
+          "access": "Anyone with link can read",
+          "original_name": "tier2_terminal_responses.csv",
+          "original_size_bytes": 15612923,
+          "original_sha256": "dd25ea92aca58a944b7b7a031e0bd924d439c0e1f89941dc31e63c2991a02bc5",
+          "public_sha256": "a75f076a0149909caff2e8316c610ee53aac7e2a6ad4fd10908261cc500d45bc",
+          "release_type": "content_redaction",
+          "release_note": "Content redaction: removed absolute terminal prediction columns; all other fields and rows retained.",
+          "release_scope": "Reviewed individual result file from the tier2_final_transmissions collection, with only the declared column omissions; no scientific values recomputed."
         },
         {
           "name": "source_revision.json",
-          "url": "https://drive.google.com/file/d/1G9RKPHAo4g7oUNPyTgxOKtXlHtSR8mNU/view?usp=drivesdk",
+          "url": "https://drive.google.com/file/d/1ak50ZLVrTYfwv1U-flHxSQDLrAWk8mxE/view?usp=drivesdk",
           "mime_type": "application/json",
           "size_bytes": 3257,
-          "access": "Restricted"
+          "sha256": "d72f3a1557c20a1b5afe8f003b3fa7b409d22d665a924ae2fe78e64bc27ca0f0",
+          "access": "Anyone with link can read",
+          "original_name": "source_revision.json",
+          "original_size_bytes": 3257,
+          "original_sha256": "d72f3a1557c20a1b5afe8f003b3fa7b409d22d665a924ae2fe78e64bc27ca0f0",
+          "public_sha256": "d72f3a1557c20a1b5afe8f003b3fa7b409d22d665a924ae2fe78e64bc27ca0f0",
+          "release_type": "unchanged_file",
+          "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+          "release_scope": "Reviewed individual result or provenance file from the tier2_final_transmissions collection. This release does not alter its original scientific scope or historical status."
         }
       ],
       "notes": [
@@ -298,120 +562,245 @@
         "The known control reproduced its decisions for all 138 bank/onset combinations.",
         "The cruise-level 00:19:37 airborne latitude range is 32.28060–36.72183°S; LRC cruise-climb is 32.53461–37.88405°S.",
         "The job ZIP is a setup archive, not the final result ZIP. No final result ZIP was observed in the direct folder listing."
-      ]
+      ],
+      "public_release": true,
+      "public_release_date": "2026-11-29",
+      "release_file_count": 6,
+      "release_types": {
+        "content_redaction": 2,
+        "unchanged_file": 4
+      },
+      "release_scope": "Reviewed copies of the indexed files only. Original working folders, unlisted files and source-input snapshots are not released by this link.",
+      "archive_hashes": [],
+      "folder_url": "https://drive.google.com/drive/folders/1ZMI3MUeJbeeS97ME_RllDlCoa0KaWVB5"
     },
     {
       "key": "drift_inversion",
       "name": "MH370_DRIFT_INVERSION_20261125",
-      "folder_url": "https://drive.google.com/drive/folders/1MjQhPDsPTetbRzP-yk17wXfqZ8LH-PBu",
-      "access": "Restricted",
+      "access": "Anyone with link can read",
       "purpose": "Basin-wide drift inversion with several ocean fields and debris classes.",
-      "scope": "Result ZIP and work records located; also parent of later time-step and dense-arc extensions.",
+      "scope": "Reviewed drift-result and coastline-audit packages with selected count, seed, forcing and provenance files. Later time-step and dense-arc extensions have separate entries.",
       "status": "Result archive located; detailed scientific conclusions belong to its published report",
-      "results_folder_url": "https://drive.google.com/drive/folders/1liqb9Fo-epRipZa4-5Ce6WdhThxMzSJx",
       "files": [
         {
-          "name": "coastline_resolution_audit.zip",
-          "url": "https://drive.google.com/file/d/1aHLFPK2BS6TrAshkcAc82pfxzJ7YiCST/view?usp=drivesdk",
+          "name": "coastline_resolution_audit_PUBLIC_RESULTS_20261130.zip",
+          "url": "https://drive.google.com/file/d/1mFOJxd3aZ2dKpBmF75rqMNhMb0Pq4q6a/view?usp=drivesdk",
           "mime_type": "application/zip",
-          "size_bytes": 9180,
-          "access": "Restricted"
+          "size_bytes": 13259,
+          "sha256": "98b76c57fa2005fa2a0409d19c473e31a679f662da645a72a165607f9085cbea",
+          "access": "Anyone with link can read",
+          "original_name": "coastline_resolution_audit.zip",
+          "original_size_bytes": 9180,
+          "original_sha256": "e332f674cf36c23abe87e907c7b23d584658a3f46cd46c96dd338095f7fb0ef2",
+          "public_sha256": "98b76c57fa2005fa2a0409d19c473e31a679f662da645a72a165607f9085cbea",
+          "release_type": "content_redaction",
+          "release_note": "Content redaction: identifying user/workspace path prefixes replaced; scientific result values unchanged. Release notes and a new manifest added.",
+          "release_scope": "Public result package. Original research members are retained except for the exact field/path changes listed in the manifest."
         },
         {
-          "name": "MH370_drift_inversion_results.zip",
-          "url": "https://drive.google.com/file/d/1kOml08_b_31-fBN4N-GZBximUUcGo4ii/view?usp=drivesdk",
+          "name": "MH370_drift_inversion_results_PUBLIC_RESULTS_20261130.zip",
+          "url": "https://drive.google.com/file/d/1EsVvq1R_S4B_fIQESd1KXJVBPOWMxU4k/view?usp=drivesdk",
           "mime_type": "application/zip",
-          "size_bytes": 25515264,
-          "access": "Restricted"
+          "size_bytes": 25531946,
+          "sha256": "edad1af2fe6f5cd4d6a81c8349ccfb4b79ae1de18721e36ca583b9cf8610d8cc",
+          "access": "Anyone with link can read",
+          "original_name": "MH370_drift_inversion_results.zip",
+          "original_size_bytes": 25515264,
+          "original_sha256": "a74856652b99d7af980d7d5c4330511e25a0a0ed14ff19ae34afb3fcd366f596",
+          "public_sha256": "edad1af2fe6f5cd4d6a81c8349ccfb4b79ae1de18721e36ca583b9cf8610d8cc",
+          "release_type": "notes_only_packaging",
+          "release_note": "Notes-only packaging: every original research member is byte-identical; release notes and a fresh public manifest added.",
+          "release_scope": "Public result package. Original research members are retained except for the exact field/path changes listed in the manifest."
         },
         {
           "name": "per_run_counts.csv",
-          "url": "https://drive.google.com/file/d/1jqNt_iCgeyZvUElY4uuUE_l9ohb4h_hC/view?usp=drivesdk",
+          "url": "https://drive.google.com/file/d/1yXY8WuMYqwgrCqlAbby5RVzCdYS7p-gn/view?usp=drivesdk",
           "mime_type": "text/csv",
           "size_bytes": 1406,
-          "access": "Restricted"
+          "sha256": "cc675b1e666e32191850e27233c93d176d178311a3b98934dc248923c617bb29",
+          "access": "Anyone with link can read",
+          "original_name": "per_run_counts.csv",
+          "original_size_bytes": 1406,
+          "original_sha256": "cc675b1e666e32191850e27233c93d176d178311a3b98934dc248923c617bb29",
+          "public_sha256": "cc675b1e666e32191850e27233c93d176d178311a3b98934dc248923c617bb29",
+          "release_type": "unchanged_file",
+          "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+          "release_scope": "Reviewed individual result or provenance file from the drift_inversion collection. This release does not alter its original scientific scope or historical status."
         },
         {
           "name": "seeds_hash.json",
-          "url": "https://drive.google.com/file/d/1vzz-dhO6q1gJiPY5k-LGWnuPiNTGU2DM/view?usp=drivesdk",
+          "url": "https://drive.google.com/file/d/1B8MjHAj07URv9rtdHGTLMcDMSAONaDMM/view?usp=drivesdk",
           "mime_type": "application/json",
           "size_bytes": 169,
-          "access": "Restricted"
+          "sha256": "f4c3e3d47048fe96fbc61c40bec63858b92eb8aa177cf76844b7119474f20443",
+          "access": "Anyone with link can read",
+          "original_name": "seeds_hash.json",
+          "original_size_bytes": 169,
+          "original_sha256": "f4c3e3d47048fe96fbc61c40bec63858b92eb8aa177cf76844b7119474f20443",
+          "public_sha256": "f4c3e3d47048fe96fbc61c40bec63858b92eb8aa177cf76844b7119474f20443",
+          "release_type": "unchanged_file",
+          "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+          "release_scope": "Reviewed individual result or provenance file from the drift_inversion collection. This release does not alter its original scientific scope or historical status."
         },
         {
           "name": "checkout_receipt.json",
-          "url": "https://drive.google.com/file/d/1-UqdUr-H8al6PNMLzd3DoWPS32qshzZn/view?usp=drivesdk",
+          "url": "https://drive.google.com/file/d/1mbJs2S7pe-nIruhfklRwlcPIFOz-MepS/view?usp=drivesdk",
           "mime_type": "application/json",
           "size_bytes": 620,
-          "access": "Restricted"
+          "sha256": "105d8569739657c9cee2685837c3d18302d2c6528e481f52ac4aa8aab383d62b",
+          "access": "Anyone with link can read",
+          "original_name": "checkout_receipt.json",
+          "original_size_bytes": 620,
+          "original_sha256": "105d8569739657c9cee2685837c3d18302d2c6528e481f52ac4aa8aab383d62b",
+          "public_sha256": "105d8569739657c9cee2685837c3d18302d2c6528e481f52ac4aa8aab383d62b",
+          "release_type": "unchanged_file",
+          "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+          "release_scope": "Reviewed individual result or provenance file from the drift_inversion collection. This release does not alter its original scientific scope or historical status."
         },
         {
           "name": "forcing_manifest.csv",
-          "url": "https://drive.google.com/file/d/1Dbo7VmtlzrpCKV6dIWSqXZhDFUdh1gr2/view?usp=drivesdk",
+          "url": "https://drive.google.com/file/d/1EqH3ssUV8-FKilKKpIcMH5ZyApJxGLRP/view?usp=drivesdk",
           "mime_type": "text/csv",
           "size_bytes": 12718,
-          "access": "Restricted"
+          "sha256": "96de885787c500b07347602e58408d65faee2220ba9d3819bd0fb668e4144a9e",
+          "access": "Anyone with link can read",
+          "original_name": "forcing_manifest.csv",
+          "original_size_bytes": 12718,
+          "original_sha256": "96de885787c500b07347602e58408d65faee2220ba9d3819bd0fb668e4144a9e",
+          "public_sha256": "96de885787c500b07347602e58408d65faee2220ba9d3819bd0fb668e4144a9e",
+          "release_type": "unchanged_file",
+          "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+          "release_scope": "Reviewed individual result or provenance file from the drift_inversion collection. This release does not alter its original scientific scope or historical status."
         }
       ],
-      "notes": [
-        "The work folder contains many forcing and upload logs; 64 direct entries were listed.",
-        "The archive SHA-256 was not independently computed or found in a standalone checksum file during this pass."
-      ]
+      "notes": [],
+      "public_release": true,
+      "public_release_date": "2026-11-29",
+      "release_file_count": 6,
+      "release_types": {
+        "content_redaction": 1,
+        "notes_only_packaging": 1,
+        "unchanged_file": 4
+      },
+      "release_scope": "Reviewed copies of the indexed files only. Original working folders, unlisted files and source-input snapshots are not released by this link.",
+      "archive_hashes": [
+        {
+          "original_name": "MH370_drift_inversion_results.zip",
+          "original_sha256": "a74856652b99d7af980d7d5c4330511e25a0a0ed14ff19ae34afb3fcd366f596",
+          "public_name": "MH370_drift_inversion_results_PUBLIC_RESULTS_20261130.zip",
+          "public_sha256": "edad1af2fe6f5cd4d6a81c8349ccfb4b79ae1de18721e36ca583b9cf8610d8cc"
+        },
+        {
+          "original_name": "coastline_resolution_audit.zip",
+          "original_sha256": "e332f674cf36c23abe87e907c7b23d584658a3f46cd46c96dd338095f7fb0ef2",
+          "public_name": "coastline_resolution_audit_PUBLIC_RESULTS_20261130.zip",
+          "public_sha256": "98b76c57fa2005fa2a0409d19c473e31a679f662da645a72a165607f9085cbea"
+        }
+      ],
+      "folder_url": "https://drive.google.com/drive/folders/1SVcdpc313AUGUouq5yBNqLn3TzmBIcAe"
     },
     {
       "key": "drift_timestep",
       "name": "timestep_3h",
-      "folder_url": "https://drive.google.com/drive/folders/1-YGuXX5FcIeb1WnOUJIHDtsFr2tO8LMK",
-      "access": "Restricted",
+      "access": "Anyone with link can read",
       "purpose": "Compare the archived six-hour drift integrator with a three-hour copy.",
       "scope": "Comparison ZIP and checksum sidecar located.",
       "status": "Comparison package located",
       "files": [
         {
           "name": "archive_sha256.txt",
-          "url": "https://drive.google.com/file/d/1Qff_82wGttutypk8U6VJG-R-4IY78z9z/view?usp=drivesdk",
+          "url": "https://drive.google.com/file/d/1LinKTkHO0Hab_zMZ7rJfj0NPgkI5weBs/view?usp=drivesdk",
           "mime_type": "text/plain",
           "size_bytes": 99,
-          "access": "Restricted"
+          "sha256": "f5dcc1b457becd28ecd5b08dde4c8336fb545655929b659703fb4b21acaabc81",
+          "access": "Anyone with link can read",
+          "original_name": "archive_sha256.txt",
+          "original_size_bytes": 99,
+          "original_sha256": "f5dcc1b457becd28ecd5b08dde4c8336fb545655929b659703fb4b21acaabc81",
+          "public_sha256": "f5dcc1b457becd28ecd5b08dde4c8336fb545655929b659703fb4b21acaabc81",
+          "release_type": "historical_original_checksum_sidecar",
+          "release_note": "Historical original-checksum sidecar; unchanged. It identifies its named original ZIP, not a later public derivative.",
+          "release_scope": "Historical checksum text for the original archive in the drift_timestep collection. This file is not the checksum of the public ZIP."
         },
         {
-          "name": "MH370_timestep_3h_comparison.zip",
-          "url": "https://drive.google.com/file/d/1PlG4JS-tRrHf5C9Yf7HZHV7o0X1L0WaU/view?usp=drivesdk",
+          "name": "MH370_timestep_3h_comparison_PUBLIC_RESULTS_20261130.zip",
+          "url": "https://drive.google.com/file/d/1hoRrI528KrUn9EIx0YMoL6Ocq07-iZmT/view?usp=drivesdk",
           "mime_type": "application/zip",
-          "size_bytes": 2165649,
-          "access": "Restricted"
+          "size_bytes": 2170209,
+          "sha256": "3c513ebbc9cf9396564c8654e0eed3630087d9ca9265c6613840e6f7f156a717",
+          "access": "Anyone with link can read",
+          "original_name": "MH370_timestep_3h_comparison.zip",
+          "original_size_bytes": 2165649,
+          "original_sha256": "f77897f8a0aab3ffb18ebd5c347845e7d4eadf9209592e16e90db492e569e6f6",
+          "public_sha256": "3c513ebbc9cf9396564c8654e0eed3630087d9ca9265c6613840e6f7f156a717",
+          "release_type": "notes_only_packaging",
+          "release_note": "Notes-only packaging: every original research member is byte-identical; release notes and a fresh public manifest added.",
+          "release_scope": "Public result package. Original research members are retained except for the exact field/path changes listed in the manifest."
         },
         {
           "name": "control_result.json",
-          "url": "https://drive.google.com/file/d/1bnV2VIe7ANhDn3cybfKob82MT_8GkkMF/view?usp=drivesdk",
+          "url": "https://drive.google.com/file/d/1iVLX0cp0XsAqKabAvO4XREjdeGfyzIFl/view?usp=drivesdk",
           "mime_type": "application/json",
           "size_bytes": 317,
-          "access": "Restricted"
+          "sha256": "4bc6deb043fdbcbefdb93fb9bb6db1ace92b4923642191dba8e2b08ffcc606d4",
+          "access": "Anyone with link can read",
+          "original_name": "control_result.json",
+          "original_size_bytes": 317,
+          "original_sha256": "4bc6deb043fdbcbefdb93fb9bb6db1ace92b4923642191dba8e2b08ffcc606d4",
+          "public_sha256": "4bc6deb043fdbcbefdb93fb9bb6db1ace92b4923642191dba8e2b08ffcc606d4",
+          "release_type": "unchanged_file",
+          "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+          "release_scope": "Reviewed individual result or provenance file from the drift_timestep collection. This release does not alter its original scientific scope or historical status."
         },
         {
           "name": "control_differences.csv",
-          "url": "https://drive.google.com/file/d/1KG1cNF6Yzhe-3SCQNRuM2tJ7H181-atk/view?usp=drivesdk",
+          "url": "https://drive.google.com/file/d/12jOv7pSLFuUQeMx5HOmlubjWZ2C8vKrz/view?usp=drivesdk",
           "mime_type": "text/csv",
           "size_bytes": 51,
-          "access": "Restricted"
+          "sha256": "c215cccfe3ab2ca675f76fa81798fdd4e4673b3d06172d22aabf25b6be01e9d8",
+          "access": "Anyone with link can read",
+          "original_name": "control_differences.csv",
+          "original_size_bytes": 51,
+          "original_sha256": "c215cccfe3ab2ca675f76fa81798fdd4e4673b3d06172d22aabf25b6be01e9d8",
+          "public_sha256": "c215cccfe3ab2ca675f76fa81798fdd4e4673b3d06172d22aabf25b6be01e9d8",
+          "release_type": "unchanged_file",
+          "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+          "release_scope": "Reviewed individual result or provenance file from the drift_timestep collection. This release does not alter its original scientific scope or historical status."
         }
       ],
-      "sha256": "f77897f8a0aab3ffb18ebd5c347845e7d4eadf9209592e16e90db492e569e6f6",
-      "sha256_basis": "Read archive_sha256.txt; archive bytes were not downloaded and rehashed in this inventory.",
+      "sha256": "3c513ebbc9cf9396564c8654e0eed3630087d9ca9265c6613840e6f7f156a717",
+      "sha256_basis": "Original and public archive hashes independently computed from bytes. The public hash identifies the linked derivative; unchanged historical checksum sidecars identify their named original archives.",
       "notes": [
-        "Keep this basin-wide time-step packet separate from the later dense-arc finer-step results.",
-        "15 direct entries listed."
-      ]
+        "Keep this basin-wide time-step packet separate from the later dense-arc finer-step results."
+      ],
+      "public_release": true,
+      "public_release_date": "2026-11-29",
+      "release_file_count": 4,
+      "release_types": {
+        "historical_original_checksum_sidecar": 1,
+        "notes_only_packaging": 1,
+        "unchanged_file": 2
+      },
+      "release_scope": "Reviewed copies of the indexed files only. Original working folders, unlisted files and source-input snapshots are not released by this link.",
+      "archive_hashes": [
+        {
+          "original_name": "MH370_timestep_3h_comparison.zip",
+          "original_sha256": "f77897f8a0aab3ffb18ebd5c347845e7d4eadf9209592e16e90db492e569e6f6",
+          "public_name": "MH370_timestep_3h_comparison_PUBLIC_RESULTS_20261130.zip",
+          "public_sha256": "3c513ebbc9cf9396564c8654e0eed3630087d9ca9265c6613840e6f7f156a717"
+        }
+      ],
+      "public_sha256": "3c513ebbc9cf9396564c8654e0eed3630087d9ca9265c6613840e6f7f156a717",
+      "original_sha256": "f77897f8a0aab3ffb18ebd5c347845e7d4eadf9209592e16e90db492e569e6f6",
+      "folder_url": "https://drive.google.com/drive/folders/1tx3qVjRbMC26Fd74ErTWMg9iLix4829b"
     },
     {
       "key": "dense_arc",
       "name": "arc_dense",
-      "folder_url": "https://drive.google.com/drive/folders/1b42I7NHndtl6RUSs--OTpbX84TsZh6bp",
-      "access": "Restricted",
+      "access": "Anyone with link can read",
       "purpose": "Concentrate drift releases on 16 arc segments and examine finite-sampling and integration-step behavior.",
       "scope": "Report read: 36 integrations complete, with 2,000 seeded objects per segment.",
       "status": "Complete for its declared classes, fields and steps",
-      "results_folder_url": "https://drive.google.com/drive/folders/1n3DlnHvPzAxmYbUgW-D2LeH7bTLhleUl",
       "counts": {
         "seeded_objects": 32000,
         "segments": 16,
@@ -424,129 +813,269 @@
       "files": [
         {
           "name": "archive_sha256.txt",
-          "url": "https://drive.google.com/file/d/1PTMm7JQyhWT9Qcr2nfmnseCWteAbKY-M/view?usp=drivesdk",
+          "url": "https://drive.google.com/file/d/1Ybs8C5S54p4rs--OsCeSw4NkAc_ccFqJ/view?usp=drivesdk",
           "mime_type": "text/plain",
           "size_bytes": 94,
-          "access": "Restricted"
+          "sha256": "4c1c97cbcdc3c1dcc85b920c6078b23b41acc874e8ff90533b3de1f9362dc1b2",
+          "access": "Anyone with link can read",
+          "original_name": "archive_sha256.txt",
+          "original_size_bytes": 94,
+          "original_sha256": "4c1c97cbcdc3c1dcc85b920c6078b23b41acc874e8ff90533b3de1f9362dc1b2",
+          "public_sha256": "4c1c97cbcdc3c1dcc85b920c6078b23b41acc874e8ff90533b3de1f9362dc1b2",
+          "release_type": "historical_original_checksum_sidecar",
+          "release_note": "Historical original-checksum sidecar; unchanged. It identifies its named original ZIP, not a later public derivative.",
+          "release_scope": "Historical checksum text for the original archive in the dense_arc collection. This file is not the checksum of the public ZIP."
         },
         {
-          "name": "MH370_dense_arc_results.zip",
-          "url": "https://drive.google.com/file/d/1Eaxag_4cUZuntKE6KgsxcggPgsCTveAa/view?usp=drivesdk",
+          "name": "MH370_dense_arc_results_PUBLIC_RESULTS_20261130.zip",
+          "url": "https://drive.google.com/file/d/1N5aVlT_6MBeigKmW2Dy0QvqZARM5DYX4/view?usp=drivesdk",
           "mime_type": "application/zip",
-          "size_bytes": 18459568,
-          "access": "Restricted"
+          "size_bytes": 18470118,
+          "sha256": "6e9bdb755b9b7cd0f45cd6a3a2abb7716cd2a419f672f8cf44faf6c05cf69203",
+          "access": "Anyone with link can read",
+          "original_name": "MH370_dense_arc_results.zip",
+          "original_size_bytes": 18459568,
+          "original_sha256": "a5f1d8f4fb9e7a803c8d0601ae0633cdd75485723b9228e0214f7710bef9da20",
+          "public_sha256": "6e9bdb755b9b7cd0f45cd6a3a2abb7716cd2a419f672f8cf44faf6c05cf69203",
+          "release_type": "notes_only_packaging",
+          "release_note": "Notes-only packaging: every original research member is byte-identical; release notes and a fresh public manifest added.",
+          "release_scope": "Public result package. Original research members are retained except for the exact field/path changes listed in the manifest."
         },
         {
           "name": "runtime.json",
-          "url": "https://drive.google.com/file/d/1NWLmKg4Sr5KQd0V1YK1xKjgeJ591Snaj/view?usp=drivesdk",
+          "url": "https://drive.google.com/file/d/1HzGJLJvsUkGsmKD3SGZgNArCQHN2ODgJ/view?usp=drivesdk",
           "mime_type": "application/json",
           "size_bytes": 435,
-          "access": "Restricted"
+          "sha256": "1af0aab44bcdd2eb4ad87547dbc2d07e97407834d835bb310f7135a98513df0e",
+          "access": "Anyone with link can read",
+          "original_name": "runtime.json",
+          "original_size_bytes": 435,
+          "original_sha256": "1af0aab44bcdd2eb4ad87547dbc2d07e97407834d835bb310f7135a98513df0e",
+          "public_sha256": "1af0aab44bcdd2eb4ad87547dbc2d07e97407834d835bb310f7135a98513df0e",
+          "release_type": "unchanged_file",
+          "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+          "release_scope": "Reviewed individual result or provenance file from the dense_arc collection. This release does not alter its original scientific scope or historical status."
         },
         {
           "name": "REPORT.md",
-          "url": "https://docs.google.com/document/d/1tSX5grmmgvp7FvJLKx1bns-uZ--yMLp7/edit?usp=drivesdk",
+          "url": "https://docs.google.com/document/d/1YMP1CYNPSthOf9evSqm7z3ycuA6tNBF8/edit?usp=drivesdk&ouid=106335633532459237374&rtpof=true&sd=true",
           "mime_type": "text/markdown",
           "size_bytes": 5821,
-          "access": "Restricted"
+          "sha256": "9de72a7c423ae93bd65705b3f4cbc80880134703643303bed1b26e0511404bf3",
+          "access": "Anyone with link can read",
+          "original_name": "REPORT.md",
+          "original_size_bytes": 5821,
+          "original_sha256": "9de72a7c423ae93bd65705b3f4cbc80880134703643303bed1b26e0511404bf3",
+          "public_sha256": "9de72a7c423ae93bd65705b3f4cbc80880134703643303bed1b26e0511404bf3",
+          "release_type": "unchanged_file",
+          "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+          "release_scope": "Reviewed individual result or provenance file from the dense_arc collection. This release does not alter its original scientific scope or historical status."
         },
         {
           "name": "segment_differences.csv",
-          "url": "https://drive.google.com/file/d/15_idAdDQlihWf5Js5QCaW9g1HVwA2-As/view?usp=drivesdk",
+          "url": "https://drive.google.com/file/d/1do4C8j5S0x2n_L6FT1gogRUpqQibwRFY/view?usp=drivesdk",
           "mime_type": "text/csv",
           "size_bytes": 1326182,
-          "access": "Restricted"
+          "sha256": "9d13c6d25c934cf66089392154303ef5530f6d8b8f9a0f245803c9b37439407d",
+          "access": "Anyone with link can read",
+          "original_name": "segment_differences.csv",
+          "original_size_bytes": 1326182,
+          "original_sha256": "9d13c6d25c934cf66089392154303ef5530f6d8b8f9a0f245803c9b37439407d",
+          "public_sha256": "9d13c6d25c934cf66089392154303ef5530f6d8b8f9a0f245803c9b37439407d",
+          "release_type": "unchanged_file",
+          "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+          "release_scope": "Reviewed individual result or provenance file from the dense_arc collection. This release does not alter its original scientific scope or historical status."
         },
         {
           "name": "time_step_summary.csv",
-          "url": "https://drive.google.com/file/d/1bXYMfPk2lr8Tvu9Bmhmum8MnaFxgTAjI/view?usp=drivesdk",
+          "url": "https://drive.google.com/file/d/1BKRon-OjVMEx0WGUspzb9vSM_RqFcl4m/view?usp=drivesdk",
           "mime_type": "text/csv",
           "size_bytes": 24979,
-          "access": "Restricted"
+          "sha256": "4db8e1b7f424fba0e083ab2a9a284a1d05cbe27b20e38224e1ad8a57a36c60aa",
+          "access": "Anyone with link can read",
+          "original_name": "time_step_summary.csv",
+          "original_size_bytes": 24979,
+          "original_sha256": "4db8e1b7f424fba0e083ab2a9a284a1d05cbe27b20e38224e1ad8a57a36c60aa",
+          "public_sha256": "4db8e1b7f424fba0e083ab2a9a284a1d05cbe27b20e38224e1ad8a57a36c60aa",
+          "release_type": "unchanged_file",
+          "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+          "release_scope": "Reviewed individual result or provenance file from the dense_arc collection. This release does not alter its original scientific scope or historical status."
         },
         {
           "name": "04_step_comparison.csv",
-          "url": "https://drive.google.com/file/d/1WHBJf_NjuoOqdJwczVDpWx1rcKZJWo8V/view?usp=drivesdk",
+          "url": "https://drive.google.com/file/d/1ItlLWC8NGvPGmYFD_x0Dyl6taw19S8Lo/view?usp=drivesdk",
           "mime_type": "text/csv",
           "size_bytes": 1471126,
-          "access": "Restricted"
+          "sha256": "57af5af148cbfa2b525a696204c8d9cf8636d71cc341236b1f1a2e31d3ad4f59",
+          "access": "Anyone with link can read",
+          "original_name": "04_step_comparison.csv",
+          "original_size_bytes": 1471126,
+          "original_sha256": "57af5af148cbfa2b525a696204c8d9cf8636d71cc341236b1f1a2e31d3ad4f59",
+          "public_sha256": "57af5af148cbfa2b525a696204c8d9cf8636d71cc341236b1f1a2e31d3ad4f59",
+          "release_type": "unchanged_file",
+          "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+          "release_scope": "Reviewed individual result or provenance file from the dense_arc collection. This release does not alter its original scientific scope or historical status."
         },
         {
           "name": "02_region_arrivals.csv",
-          "url": "https://drive.google.com/file/d/1yCfQtaEGK_g5RpbMpJHCCMbo0-U-3qSZ/view?usp=drivesdk",
+          "url": "https://drive.google.com/file/d/1S0H5EABrr8VYNWZpkI9RIKsqJdPdAxog/view?usp=drivesdk",
           "mime_type": "text/csv",
           "size_bytes": 1853287,
-          "access": "Restricted"
+          "sha256": "eb4a054939c3d2236d0e78fe53dafde6a3c90530c6f7a9860552659507a97b22",
+          "access": "Anyone with link can read",
+          "original_name": "02_region_arrivals.csv",
+          "original_size_bytes": 1853287,
+          "original_sha256": "eb4a054939c3d2236d0e78fe53dafde6a3c90530c6f7a9860552659507a97b22",
+          "public_sha256": "eb4a054939c3d2236d0e78fe53dafde6a3c90530c6f7a9860552659507a97b22",
+          "release_type": "unchanged_file",
+          "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+          "release_scope": "Reviewed individual result or provenance file from the dense_arc collection. This release does not alter its original scientific scope or historical status."
         },
         {
           "name": "05_destinations.csv",
-          "url": "https://drive.google.com/file/d/1g0b0LvwkIB5yDuQk9p97immGPGAzUHbz/view?usp=drivesdk",
+          "url": "https://drive.google.com/file/d/1iUim3aBkP0whfPUYxAbZk7eTD9X3EbhY/view?usp=drivesdk",
           "mime_type": "text/csv",
           "size_bytes": 198395,
-          "access": "Restricted"
+          "sha256": "84e37268fe4fbf1594ae3bf97286263d198b1a7b239e2a381ac5b312f72d06cf",
+          "access": "Anyone with link can read",
+          "original_name": "05_destinations.csv",
+          "original_size_bytes": 198395,
+          "original_sha256": "84e37268fe4fbf1594ae3bf97286263d198b1a7b239e2a381ac5b312f72d06cf",
+          "public_sha256": "84e37268fe4fbf1594ae3bf97286263d198b1a7b239e2a381ac5b312f72d06cf",
+          "release_type": "unchanged_file",
+          "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+          "release_scope": "Reviewed individual result or provenance file from the dense_arc collection. This release does not alter its original scientific scope or historical status."
         },
         {
           "name": "03_first_arrival_days.csv",
-          "url": "https://drive.google.com/file/d/1Ay7oWnonBXfSsIobrS9eKoFKhUvQv9Jp/view?usp=drivesdk",
+          "url": "https://drive.google.com/file/d/1aCIleh1IqDcxOOZllSop-T34E3spgRjO/view?usp=drivesdk",
           "mime_type": "text/csv",
           "size_bytes": 1065322,
-          "access": "Restricted"
+          "sha256": "7aec179b8b0f1ee701c1af34adb39cd1cca986141c559a67db36314e74f844f1",
+          "access": "Anyone with link can read",
+          "original_name": "03_first_arrival_days.csv",
+          "original_size_bytes": 1065322,
+          "original_sha256": "7aec179b8b0f1ee701c1af34adb39cd1cca986141c559a67db36314e74f844f1",
+          "public_sha256": "7aec179b8b0f1ee701c1af34adb39cd1cca986141c559a67db36314e74f844f1",
+          "release_type": "unchanged_file",
+          "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+          "release_scope": "Reviewed individual result or provenance file from the dense_arc collection. This release does not alter its original scientific scope or historical status."
         },
         {
           "name": "01_outcomes.csv",
-          "url": "https://drive.google.com/file/d/1ykhwJoPlNCPYVg3MdmWwoWcIE11s7fie/view?usp=drivesdk",
+          "url": "https://drive.google.com/file/d/1wnX1cQl5F8U3HJSWLXVoSsLLQqBt5Eus/view?usp=drivesdk",
           "mime_type": "text/csv",
           "size_bytes": 51522,
-          "access": "Restricted"
+          "sha256": "81f2d397f37785b159af2ae06bb38d2d18a254cc7b26510987ae367eceaa2d3a",
+          "access": "Anyone with link can read",
+          "original_name": "01_outcomes.csv",
+          "original_size_bytes": 51522,
+          "original_sha256": "81f2d397f37785b159af2ae06bb38d2d18a254cc7b26510987ae367eceaa2d3a",
+          "public_sha256": "81f2d397f37785b159af2ae06bb38d2d18a254cc7b26510987ae367eceaa2d3a",
+          "release_type": "unchanged_file",
+          "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+          "release_scope": "Reviewed individual result or provenance file from the dense_arc collection. This release does not alter its original scientific scope or historical status."
         }
       ],
-      "sha256": "a5f1d8f4fb9e7a803c8d0601ae0633cdd75485723b9228e0214f7710bef9da20",
-      "sha256_basis": "Read archive_sha256.txt; archive bytes were not downloaded and rehashed in this inventory.",
+      "sha256": "6e9bdb755b9b7cd0f45cd6a3a2abb7716cd2a419f672f8cf44faf6c05cf69203",
+      "sha256_basis": "Original and public archive hashes independently computed from bytes. The public hash identifies the linked derivative; unchanged historical checksum sidecars identify their named original archives.",
       "notes": [
         "Finer 1.5-hour comparison covers flap16 at 00 UTC only; it does not certify all debris classes and release times.",
         "Wilson intervals describe finite release sampling, not ocean-field uncertainty.",
         "The primary Réunion comparison had no pair with non-overlapping intervals and the same six-hour direction in all four ocean fields."
-      ]
+      ],
+      "public_release": true,
+      "public_release_date": "2026-11-29",
+      "release_file_count": 11,
+      "release_types": {
+        "historical_original_checksum_sidecar": 1,
+        "notes_only_packaging": 1,
+        "unchanged_file": 9
+      },
+      "release_scope": "Reviewed copies of the indexed files only. Original working folders, unlisted files and source-input snapshots are not released by this link.",
+      "archive_hashes": [
+        {
+          "original_name": "MH370_dense_arc_results.zip",
+          "original_sha256": "a5f1d8f4fb9e7a803c8d0601ae0633cdd75485723b9228e0214f7710bef9da20",
+          "public_name": "MH370_dense_arc_results_PUBLIC_RESULTS_20261130.zip",
+          "public_sha256": "6e9bdb755b9b7cd0f45cd6a3a2abb7716cd2a419f672f8cf44faf6c05cf69203"
+        }
+      ],
+      "public_sha256": "6e9bdb755b9b7cd0f45cd6a3a2abb7716cd2a419f672f8cf44faf6c05cf69203",
+      "original_sha256": "a5f1d8f4fb9e7a803c8d0601ae0633cdd75485723b9228e0214f7710bef9da20",
+      "folder_url": "https://drive.google.com/drive/folders/1N7OIVX7T9MYQIbMVch2eG-S4QA4JGWd6"
     },
     {
       "key": "stokes_comparison",
       "name": "MH370_STOKES_COMPARISON_20261127",
-      "folder_url": "https://drive.google.com/drive/folders/19A9mZ2MHE05rZMKpbi_xnU9DfeMfOE6S",
-      "access": "Restricted",
+      "access": "Anyone with link can read",
       "purpose": "Compare explicit wave/Stokes drift against the wind-based drift term.",
       "scope": "Comparison archive and checksum located.",
       "status": "Comparison package located",
       "files": [
         {
           "name": "archive_sha256.txt",
-          "url": "https://drive.google.com/file/d/1vBk48GyoRPt9q1m_Vx4fpsYfjqmzu0rp/view?usp=drivesdk",
+          "url": "https://drive.google.com/file/d/1KZb1BZ0uV-aZdHGHnk3ut9zl9V28XsQO/view?usp=drivesdk",
           "mime_type": "text/plain",
           "size_bytes": 94,
-          "access": "Restricted"
+          "sha256": "d9625a6c0c49240922894953cf7be9abbb317fc9da27e9c6297b81914a15c470",
+          "access": "Anyone with link can read",
+          "original_name": "archive_sha256.txt",
+          "original_size_bytes": 94,
+          "original_sha256": "d9625a6c0c49240922894953cf7be9abbb317fc9da27e9c6297b81914a15c470",
+          "public_sha256": "d9625a6c0c49240922894953cf7be9abbb317fc9da27e9c6297b81914a15c470",
+          "release_type": "historical_original_checksum_sidecar",
+          "release_note": "Historical original-checksum sidecar; unchanged. It identifies its named original ZIP, not a later public derivative.",
+          "release_scope": "Historical checksum text for the original archive in the stokes_comparison collection. This file is not the checksum of the public ZIP."
         },
         {
-          "name": "MH370_Stokes_Comparison.zip",
-          "url": "https://drive.google.com/file/d/1yBcqrIyDRE1qr7iB6B6QIDyUM9jD_JK1/view?usp=drivesdk",
+          "name": "MH370_Stokes_Comparison_PUBLIC_RESULTS_20261130.zip",
+          "url": "https://drive.google.com/file/d/1tpf1GX327fEMCQf83sXouGaDy4ryhm1g/view?usp=drivesdk",
           "mime_type": "application/zip",
-          "size_bytes": 977228,
-          "access": "Restricted"
+          "size_bytes": 981591,
+          "sha256": "35130ff56428a2e3f8e752052d0754724252b78fea57b270b3225489e28163da",
+          "access": "Anyone with link can read",
+          "original_name": "MH370_Stokes_Comparison.zip",
+          "original_size_bytes": 977228,
+          "original_sha256": "34ffa24164a14fd79aace70246fa3d1ff6bfc5dfdc6b2b961cc3b681bf6d4314",
+          "public_sha256": "35130ff56428a2e3f8e752052d0754724252b78fea57b270b3225489e28163da",
+          "release_type": "notes_only_packaging",
+          "release_note": "Notes-only packaging: every original research member is byte-identical; release notes and a fresh public manifest added.",
+          "release_scope": "Public result package. Original research members are retained except for the exact field/path changes listed in the manifest."
         }
       ],
-      "sha256": "34ffa24164a14fd79aace70246fa3d1ff6bfc5dfdc6b2b961cc3b681bf6d4314",
-      "sha256_basis": "Read archive_sha256.txt; archive bytes were not downloaded and rehashed in this inventory.",
+      "sha256": "35130ff56428a2e3f8e752052d0754724252b78fea57b270b3225489e28163da",
+      "sha256_basis": "Original and public archive hashes independently computed from bytes. The public hash identifies the linked derivative; unchanged historical checksum sidecars identify their named original archives.",
       "notes": [
         "Keep this comparison distinct from the later full trajectory wave-sensitivity repeat."
-      ]
+      ],
+      "public_release": true,
+      "public_release_date": "2026-11-29",
+      "release_file_count": 2,
+      "release_types": {
+        "historical_original_checksum_sidecar": 1,
+        "notes_only_packaging": 1
+      },
+      "release_scope": "Reviewed copies of the indexed files only. Original working folders, unlisted files and source-input snapshots are not released by this link.",
+      "archive_hashes": [
+        {
+          "original_name": "MH370_Stokes_Comparison.zip",
+          "original_sha256": "34ffa24164a14fd79aace70246fa3d1ff6bfc5dfdc6b2b961cc3b681bf6d4314",
+          "public_name": "MH370_Stokes_Comparison_PUBLIC_RESULTS_20261130.zip",
+          "public_sha256": "35130ff56428a2e3f8e752052d0754724252b78fea57b270b3225489e28163da"
+        }
+      ],
+      "public_sha256": "35130ff56428a2e3f8e752052d0754724252b78fea57b270b3225489e28163da",
+      "original_sha256": "34ffa24164a14fd79aace70246fa3d1ff6bfc5dfdc6b2b961cc3b681bf6d4314",
+      "folder_url": "https://drive.google.com/drive/folders/1awzbzuYhwJN1uGMMB0aJgr1ThVFdMgU8"
     },
     {
       "key": "explicit_wave",
       "name": "MH370_DENSE_ARC_WAVE_SENSITIVITY_20261128",
-      "folder_url": "https://drive.google.com/drive/folders/1wA_WnVM1RtkwtAN-SlpDlTC-MFz3rs5a",
-      "access": "Restricted",
+      "access": "Anyone with link can read",
       "purpose": "Repeat dense-arc drift trajectories using fixed explicit-wave variants V1–V3 and archived V0 baseline.",
       "scope": "Report read: 24 new integrations and eight V0 diagnostic replays.",
       "status": "Complete for declared wave variants; six-hour sensitivity study",
-      "results_folder_url": "https://drive.google.com/drive/folders/1r6bk5RBj41S0WSSKNeWGDfRsL5N3pFbN",
       "counts": {
         "new_integrations": 24,
         "baseline_diagnostic_replays": 8,
@@ -556,139 +1085,323 @@
       "files": [
         {
           "name": "archive_sha256.txt",
-          "url": "https://drive.google.com/file/d/1V-Bbm0GqAXwTjqrtLN8R_FhNJXHxFi6Z/view?usp=drivesdk",
+          "url": "https://drive.google.com/file/d/1NVIctZMxlkxxi16vzy_PjUo6vqgySsIm/view?usp=drivesdk",
           "mime_type": "text/plain",
           "size_bytes": 100,
-          "access": "Restricted"
+          "sha256": "2ef8ce93a2e37e432472f1eaa001a3d8040c0fbc754cdc6ab18bdcf6856f74b1",
+          "access": "Anyone with link can read",
+          "original_name": "archive_sha256.txt",
+          "original_size_bytes": 100,
+          "original_sha256": "2ef8ce93a2e37e432472f1eaa001a3d8040c0fbc754cdc6ab18bdcf6856f74b1",
+          "public_sha256": "2ef8ce93a2e37e432472f1eaa001a3d8040c0fbc754cdc6ab18bdcf6856f74b1",
+          "release_type": "historical_original_checksum_sidecar",
+          "release_note": "Historical original-checksum sidecar; unchanged. It identifies its named original ZIP, not a later public derivative.",
+          "release_scope": "Historical checksum text for the original archive in the explicit_wave collection. This file is not the checksum of the public ZIP."
         },
         {
-          "name": "MH370_dense_arc_explicit_wave.zip",
-          "url": "https://drive.google.com/file/d/1YOfTJuXmLHFK5Wdn1_024Fhho0uzV0-X/view?usp=drivesdk",
+          "name": "MH370_dense_arc_explicit_wave_PUBLIC_RESULTS_20261130.zip",
+          "url": "https://drive.google.com/file/d/1VXSJ5KNqHA-BdVMeRMuliyRpYuVDivWt/view?usp=drivesdk",
           "mime_type": "application/zip",
-          "size_bytes": 9901995,
-          "access": "Restricted"
+          "size_bytes": 9907891,
+          "sha256": "2a0485693724da11af131522fb421c5d18e6891561c259fbec432cfb7b1d9ae5",
+          "access": "Anyone with link can read",
+          "original_name": "MH370_dense_arc_explicit_wave.zip",
+          "original_size_bytes": 9901995,
+          "original_sha256": "9d31fb3d7f7f7fa2823054baa4a9d37e01e8fbb6ea53433bc84c6d3c30ff7ced",
+          "public_sha256": "2a0485693724da11af131522fb421c5d18e6891561c259fbec432cfb7b1d9ae5",
+          "release_type": "notes_only_packaging",
+          "release_note": "Notes-only packaging: every original research member is byte-identical; release notes and a fresh public manifest added.",
+          "release_scope": "Public result package. Original research members are retained except for the exact field/path changes listed in the manifest."
         },
         {
           "name": "HANDLING.md",
-          "url": "https://docs.google.com/document/d/1vmokJNCchG8gd_HpV2Cf3Ei5jYgeVCog/edit?usp=drivesdk",
+          "url": "https://docs.google.com/document/d/1rM6pO1IVRDayJT1KvvIARuQtmUEAfA3l/edit?usp=drivesdk&ouid=106335633532459237374&rtpof=true&sd=true",
           "mime_type": "text/markdown",
           "size_bytes": 4592,
-          "access": "Restricted"
+          "sha256": "42e35662414b0c25c5c11a42f2b94b513fad7c50180edf368d9db8279cadacaf",
+          "access": "Anyone with link can read",
+          "original_name": "HANDLING.md",
+          "original_size_bytes": 4592,
+          "original_sha256": "42e35662414b0c25c5c11a42f2b94b513fad7c50180edf368d9db8279cadacaf",
+          "public_sha256": "42e35662414b0c25c5c11a42f2b94b513fad7c50180edf368d9db8279cadacaf",
+          "release_type": "unchanged_file",
+          "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+          "release_scope": "Reviewed individual result or provenance file from the explicit_wave collection. This release does not alter its original scientific scope or historical status."
         },
         {
           "name": "REPORT.md",
-          "url": "https://docs.google.com/document/d/19az6kl3cW1sUMlt-dl-YjdQVTEoiyhsR/edit?usp=drivesdk",
+          "url": "https://docs.google.com/document/d/16GsrdEPkIyy4UuM4medxWIQ5DlRRnMeH/edit?usp=drivesdk&ouid=106335633532459237374&rtpof=true&sd=true",
           "mime_type": "text/markdown",
           "size_bytes": 4836,
-          "access": "Restricted"
+          "sha256": "3e132b037cfe2f1d9c620142375d1a7afc5fca3731742f8877e552d510822e9d",
+          "access": "Anyone with link can read",
+          "original_name": "REPORT.md",
+          "original_size_bytes": 4836,
+          "original_sha256": "3e132b037cfe2f1d9c620142375d1a7afc5fca3731742f8877e552d510822e9d",
+          "public_sha256": "3e132b037cfe2f1d9c620142375d1a7afc5fca3731742f8877e552d510822e9d",
+          "release_type": "unchanged_file",
+          "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+          "release_scope": "Reviewed individual result or provenance file from the explicit_wave collection. This release does not alter its original scientific scope or historical status."
         },
         {
           "name": "04_variants_vs_V0.csv",
-          "url": "https://drive.google.com/file/d/1GGB2FZ1cDkmfcrc5VWqcNgGXNKrVyuJ3/view?usp=drivesdk",
+          "url": "https://drive.google.com/file/d/1GamfJQx9PgXMFmPIHED1etmD-Oet-cTr/view?usp=drivesdk",
           "mime_type": "text/csv",
           "size_bytes": 1179648,
-          "access": "Restricted"
+          "sha256": "c140397fc7904ee46aa9a745941596ffe5ba70f05d09f39b39638bfcc258a4ed",
+          "access": "Anyone with link can read",
+          "original_name": "04_variants_vs_V0.csv",
+          "original_size_bytes": 1179648,
+          "original_sha256": "c140397fc7904ee46aa9a745941596ffe5ba70f05d09f39b39638bfcc258a4ed",
+          "public_sha256": "c140397fc7904ee46aa9a745941596ffe5ba70f05d09f39b39638bfcc258a4ed",
+          "release_type": "unchanged_file",
+          "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+          "release_scope": "Reviewed individual result or provenance file from the explicit_wave collection. This release does not alter its original scientific scope or historical status."
         },
         {
           "name": "05_destinations.csv",
-          "url": "https://drive.google.com/file/d/1MWrtIl1ITvsP5OSKShqoNkE2s7QOFhsf/view?usp=drivesdk",
+          "url": "https://drive.google.com/file/d/1pjxAUYfmmbTXOYh-1cCEL5_uNykTPj9d/view?usp=drivesdk",
           "mime_type": "text/csv",
           "size_bytes": 253915,
-          "access": "Restricted"
+          "sha256": "da947e5b18db20c0184aa525f8423e5f0f5f7b635c18ab6ad82fef951fa45d3f",
+          "access": "Anyone with link can read",
+          "original_name": "05_destinations.csv",
+          "original_size_bytes": 253915,
+          "original_sha256": "da947e5b18db20c0184aa525f8423e5f0f5f7b635c18ab6ad82fef951fa45d3f",
+          "public_sha256": "da947e5b18db20c0184aa525f8423e5f0f5f7b635c18ab6ad82fef951fa45d3f",
+          "release_type": "unchanged_file",
+          "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+          "release_scope": "Reviewed individual result or provenance file from the explicit_wave collection. This release does not alter its original scientific scope or historical status."
         },
         {
           "name": "03_first_arrival_days.csv",
-          "url": "https://drive.google.com/file/d/13kKQO-zWC6Jpsbgtl1DVTDNyf1H2vABP/view?usp=drivesdk",
+          "url": "https://drive.google.com/file/d/1vYLygvh2FtCrjF0fEtcf8cj9GehoRNw7/view?usp=drivesdk",
           "mime_type": "text/csv",
           "size_bytes": 3129235,
-          "access": "Restricted"
+          "sha256": "9d7ffbb98b1f4f1400f4ed3e1ce14af039aae87ff05e7ce7e3f195cb0613adcc",
+          "access": "Anyone with link can read",
+          "original_name": "03_first_arrival_days.csv",
+          "original_size_bytes": 3129235,
+          "original_sha256": "9d7ffbb98b1f4f1400f4ed3e1ce14af039aae87ff05e7ce7e3f195cb0613adcc",
+          "public_sha256": "9d7ffbb98b1f4f1400f4ed3e1ce14af039aae87ff05e7ce7e3f195cb0613adcc",
+          "release_type": "unchanged_file",
+          "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+          "release_scope": "Reviewed individual result or provenance file from the explicit_wave collection. This release does not alter its original scientific scope or historical status."
         },
         {
           "name": "02_region_arrivals.csv",
-          "url": "https://drive.google.com/file/d/1EqQ_DuERsRtmWaA7bTI94tlIFGcHJjJX/view?usp=drivesdk",
+          "url": "https://drive.google.com/file/d/1F4W9n57Qg4A6OM4n2OfENRqpGo4U987m/view?usp=drivesdk",
           "mime_type": "text/csv",
           "size_bytes": 2574320,
-          "access": "Restricted"
+          "sha256": "d501af60aa619ae6dbacd814bb08c45df1a3e5398899354a6e697b6f01b4935a",
+          "access": "Anyone with link can read",
+          "original_name": "02_region_arrivals.csv",
+          "original_size_bytes": 2574320,
+          "original_sha256": "d501af60aa619ae6dbacd814bb08c45df1a3e5398899354a6e697b6f01b4935a",
+          "public_sha256": "d501af60aa619ae6dbacd814bb08c45df1a3e5398899354a6e697b6f01b4935a",
+          "release_type": "unchanged_file",
+          "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+          "release_scope": "Reviewed individual result or provenance file from the explicit_wave collection. This release does not alter its original scientific scope or historical status."
         },
         {
           "name": "01_outcomes.csv",
-          "url": "https://drive.google.com/file/d/1rV6KwoVW-IelFhxXP2CuQAFpPnDFwjpb/view?usp=drivesdk",
+          "url": "https://drive.google.com/file/d/1ARYw0Mk6z0aGLDV2Hnz2Uj5PUZruPee9/view?usp=drivesdk",
           "mime_type": "text/csv",
           "size_bytes": 46619,
-          "access": "Restricted"
+          "sha256": "1b2784a17e8abbc061c76194a4ed26629489437709fcb87eb9ec502c393da402",
+          "access": "Anyone with link can read",
+          "original_name": "01_outcomes.csv",
+          "original_size_bytes": 46619,
+          "original_sha256": "1b2784a17e8abbc061c76194a4ed26629489437709fcb87eb9ec502c393da402",
+          "public_sha256": "1b2784a17e8abbc061c76194a4ed26629489437709fcb87eb9ec502c393da402",
+          "release_type": "unchanged_file",
+          "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+          "release_scope": "Reviewed individual result or provenance file from the explicit_wave collection. This release does not alter its original scientific scope or historical status."
         }
       ],
-      "sha256": "9d31fb3d7f7f7fa2823054baa4a9d37e01e8fbb6ea53433bc84c6d3c30ff7ced",
-      "sha256_basis": "Read archive_sha256.txt; archive bytes were not downloaded and rehashed in this inventory.",
+      "sha256": "2a0485693724da11af131522fb421c5d18e6891561c259fbec432cfb7b1d9ae5",
+      "sha256_basis": "Original and public archive hashes independently computed from bytes. The public hash identifies the linked derivative; unchanged historical checksum sidecars identify their named original archives.",
       "notes": [
         "Half-strength Stokes is a declared sensitivity case, not a fitted parameter.",
         "Common wave follow-up ends at day 1395; archived V0 outcomes retain native follow-up to day 1637.",
         "Ocean-field, wave-model, coverage and object-response sensitivity remain visible; this packet does not supply a combined source probability."
-      ]
+      ],
+      "public_release": true,
+      "public_release_date": "2026-11-29",
+      "release_file_count": 9,
+      "release_types": {
+        "historical_original_checksum_sidecar": 1,
+        "notes_only_packaging": 1,
+        "unchanged_file": 7
+      },
+      "release_scope": "Reviewed copies of the indexed files only. Original working folders, unlisted files and source-input snapshots are not released by this link.",
+      "archive_hashes": [
+        {
+          "original_name": "MH370_dense_arc_explicit_wave.zip",
+          "original_sha256": "9d31fb3d7f7f7fa2823054baa4a9d37e01e8fbb6ea53433bc84c6d3c30ff7ced",
+          "public_name": "MH370_dense_arc_explicit_wave_PUBLIC_RESULTS_20261130.zip",
+          "public_sha256": "2a0485693724da11af131522fb421c5d18e6891561c259fbec432cfb7b1d9ae5"
+        }
+      ],
+      "public_sha256": "2a0485693724da11af131522fb421c5d18e6891561c259fbec432cfb7b1d9ae5",
+      "original_sha256": "9d31fb3d7f7f7fa2823054baa4a9d37e01e8fbb6ea53433bc84c6d3c30ff7ced",
+      "folder_url": "https://drive.google.com/drive/folders/1xZLxHF7Ys2Wd-uWMb5ag5XPI7k-f1iVu"
     },
     {
       "key": "older_grid",
       "name": "MH370_3D_GRID_20261123",
-      "folder_url": "https://drive.google.com/drive/folders/1Oe5aPed2ra6A3A-rjN-iLwBeUlIhFsrL",
-      "access": "Restricted",
+      "access": "Anyone with link can read",
       "purpose": "Historical grid setup, runtime backups and source inputs.",
-      "scope": "Historical collection, including the successful separate Tier2 final-transmission subfolder.",
-      "status": "Mixed historical material; do not treat the collection as a single completed run",
-      "files": [],
+      "scope": "Scope documentation only. The historical grid working tree, runtime backups, source-input snapshots and unlisted children remain outside this public release. The separate Tier2 results are linked below.",
+      "status": "Historical scope note only; private working collection not released",
+      "files": [
+        {
+          "name": "README_HISTORICAL_GRID_SCOPE.md",
+          "mime_type": "text/markdown",
+          "size_bytes": 1232,
+          "sha256": "edc2f61146d0e88971862abc729c502bea0652c4f312f82ef01f3e5e132cb431",
+          "access": "Anyone with link can read",
+          "release_type": "scope_documentation",
+          "release_note": "Scope note only; no original historical-grid working-tree files are released.",
+          "url": "https://docs.google.com/document/d/1lIwGoEocCDu_p2RvGeW6rDpitYdy-gWw/edit?usp=drivesdk&ouid=106335633532459237374&rtpof=true&sd=true"
+        }
+      ],
       "notes": [
-        "Contains PRODUCTION_01 and large source-input snapshots.",
         "The snapshot/upgrade backup is not the finished solved-course priority batch.",
-        "Tier2 final-transmission results have their own entry."
-      ]
+        "Tier2 final-transmission results have their own reviewed collection and scientific status."
+      ],
+      "public_release": true,
+      "public_release_date": "2026-11-29",
+      "release_file_count": 0,
+      "release_types": {},
+      "release_scope": "One publication scope README; zero historical working-tree files released.",
+      "archive_hashes": [],
+      "related_public_results": [
+        {
+          "name": "Tier2 final-transmission results",
+          "url": "https://drive.google.com/drive/folders/1ZMI3MUeJbeeS97ME_RllDlCoa0KaWVB5",
+          "evidence_key": "tier2_final_transmissions"
+        }
+      ],
+      "publication_document_count": 1,
+      "folder_url": "https://drive.google.com/drive/folders/1FcEBW2Y3RKh36_Au17ZSJoTxajan3Ckc"
     },
     {
       "key": "terminal_candidates_30_33p5",
       "name": "MH370_Terminal_Candidates_30_33p5S_20261128.zip",
-      "access": "Restricted",
+      "access": "Anyone with link can read",
       "purpose": "Saved terminal-candidate extraction for the requested latitude slice.",
-      "scope": "Archive name and metadata observed; contents not inspected.",
-      "status": "Metadata only",
+      "scope": "Reviewed saved terminal-candidate package for the requested latitude slice. Original research members are unchanged; publication notes and a manifest are added. Coordinate meaning follows the saved report.",
+      "status": "Saved result package statically reviewed; original scientific scope retained",
       "files": [
         {
-          "name": "MH370_Terminal_Candidates_30_33p5S_20261128.zip",
-          "url": "https://drive.google.com/file/d/1mEfd0QnMSFlbxEx9xbdtMDTsXxiN_ED6/view?usp=drivesdk",
+          "name": "MH370_Terminal_Candidates_30_33p5S_20261128_PUBLIC_RESULTS_20261130.zip",
+          "url": "https://drive.google.com/file/d/1m-16yK9XjyqurqH5V2UUrWyngROb-E9s/view?usp=drivesdk",
           "mime_type": "application/zip",
-          "size_bytes": 1093877,
-          "access": "Restricted"
+          "size_bytes": 1159946,
+          "sha256": "50b5417d3fca5ae223b967320a5e83b2ab90bc2273fedca9e96a167213d20257",
+          "access": "Anyone with link can read",
+          "original_name": "MH370_Terminal_Candidates_30_33p5S_20261128.zip",
+          "original_size_bytes": 1093877,
+          "original_sha256": "756288c7f4627c6ae5c501c5d8a386962349cedb79a0d7501349394567766d1f",
+          "public_sha256": "50b5417d3fca5ae223b967320a5e83b2ab90bc2273fedca9e96a167213d20257",
+          "release_type": "notes_only_packaging",
+          "release_note": "Notes-only packaging: every original research member is byte-identical; release notes and a fresh public manifest added.",
+          "release_scope": "Public result package. Original research members are retained except for the exact field/path changes listed in the manifest."
         }
       ],
       "notes": [
         "Do not infer impact-coordinate status or completeness from the filename."
-      ]
+      ],
+      "public_release": true,
+      "public_release_date": "2026-11-29",
+      "release_file_count": 1,
+      "release_types": {
+        "notes_only_packaging": 1
+      },
+      "release_scope": "Reviewed copies of the indexed files only. Original working folders, unlisted files and source-input snapshots are not released by this link.",
+      "archive_hashes": [
+        {
+          "original_name": "MH370_Terminal_Candidates_30_33p5S_20261128.zip",
+          "original_sha256": "756288c7f4627c6ae5c501c5d8a386962349cedb79a0d7501349394567766d1f",
+          "public_name": "MH370_Terminal_Candidates_30_33p5S_20261128_PUBLIC_RESULTS_20261130.zip",
+          "public_sha256": "50b5417d3fca5ae223b967320a5e83b2ab90bc2273fedca9e96a167213d20257"
+        }
+      ],
+      "sha256": "50b5417d3fca5ae223b967320a5e83b2ab90bc2273fedca9e96a167213d20257",
+      "public_sha256": "50b5417d3fca5ae223b967320a5e83b2ab90bc2273fedca9e96a167213d20257",
+      "original_sha256": "756288c7f4627c6ae5c501c5d8a386962349cedb79a0d7501349394567766d1f",
+      "sha256_basis": "Original and public archive hashes independently computed from bytes. The public hash identifies the linked derivative; unchanged historical checksum sidecars identify their named original archives.",
+      "folder_url": "https://drive.google.com/drive/folders/14CXmz8VlmTk7TtL0TzKc8v-CmeYtVWsh"
     },
     {
       "key": "arc1_historical",
       "name": "ARC1_COLAB",
-      "folder_url": "https://drive.google.com/drive/folders/1h-cvtjmB2k-UZUuMvORudylmEfjF8dkQ",
-      "access": "Restricted",
+      "access": "Anyone with link can read",
       "purpose": "Earlier arc-one repair, review and stop records.",
-      "scope": "Folder contains stop handoffs and multiple historical gate/repair packets.",
-      "status": "Historical stopped / repair material",
+      "scope": "Two reviewed stopped-gate documentation subsets. Nested private working/control archives and working source/test tooling are omitted as declared in their manifests.",
+      "status": "Historical stopped / repair documentation; no completed production search claimed",
       "files": [
         {
-          "name": "MH370_ARC1_PREFIX_REPAIR_GATE_STOP_HANDOFF_20261123.zip",
-          "url": "https://drive.google.com/file/d/1zzKHgD0bEkqQO1T3M8p4c3H3MsrSfOpK/view?usp=drivesdk",
+          "name": "MH370_ARC1_PREFIX_REPAIR_GATE_STOP_HANDOFF_20261123_PUBLIC_RESULTS_20261130.zip",
+          "url": "https://drive.google.com/file/d/18CW3-wjCeYaic8Wdw22yAZrZ95MrAvkH/view?usp=drivesdk",
           "mime_type": "application/zip",
-          "size_bytes": 17913687,
-          "access": "Restricted"
+          "size_bytes": 242917,
+          "sha256": "754b60ee0fd941e9cf9a6fa00809fe5e8cc600edae055c9c65a2112f142c0b25",
+          "access": "Anyone with link can read",
+          "original_name": "MH370_ARC1_PREFIX_REPAIR_GATE_STOP_HANDOFF_20261123.zip",
+          "original_size_bytes": 17913687,
+          "original_sha256": "4a024db0300f9b9c6a34b347a160c3b1a963cf279db394a5032189abf1ceba01",
+          "public_sha256": "754b60ee0fd941e9cf9a6fa00809fe5e8cc600edae055c9c65a2112f142c0b25",
+          "release_type": "documentation_subset",
+          "release_note": "Documentation subset: 4 top-level working members omitted; scope and every omission are documented inside the ZIP.",
+          "release_scope": "Public handoff and stopped-gate documentation subset. The nested private working/control archives are excluded."
         },
         {
-          "name": "ARC1_PREFIX_REPAIR_STOP_DOCUMENTATION_20261123.zip",
-          "url": "https://drive.google.com/file/d/1x5CC-itblWRq3qVjf4RP8EE6YvC6sfoV/view?usp=drivesdk",
+          "name": "ARC1_PREFIX_REPAIR_STOP_DOCUMENTATION_20261123_PUBLIC_RESULTS_20261130.zip",
+          "url": "https://drive.google.com/file/d/1dj2lf0PpYpdFBaLgTOMf2RcULxIwF83M/view?usp=drivesdk",
           "mime_type": "application/zip",
-          "size_bytes": 639301,
-          "access": "Restricted"
+          "size_bytes": 248912,
+          "sha256": "22ce8a06c74840830a93b7597bf8b265c5c812ea3799cb22be1dbe9e4dab8c07",
+          "access": "Anyone with link can read",
+          "original_name": "ARC1_PREFIX_REPAIR_STOP_DOCUMENTATION_20261123.zip",
+          "original_size_bytes": 639301,
+          "original_sha256": "c04a2cbbdb16c11ece2ce4b52eb92663222779f10787e96e283e326383a04624",
+          "public_sha256": "22ce8a06c74840830a93b7597bf8b265c5c812ea3799cb22be1dbe9e4dab8c07",
+          "release_type": "documentation_subset",
+          "release_note": "Documentation subset: 62 top-level working members omitted; scope and every omission are documented inside the ZIP.",
+          "release_scope": "Public stopped-gate documentation and metadata subset. Working source/test tooling is excluded."
         }
       ],
       "notes": [
-        "Dedicated paginated folder listing returned all 195 direct children, with no continuation token. No child folders were present.",
         "Folder presence and stopped archives do not establish a completed scientific search."
-      ]
+      ],
+      "public_release": true,
+      "public_release_date": "2026-11-29",
+      "release_file_count": 2,
+      "release_types": {
+        "documentation_subset": 2
+      },
+      "release_scope": "Reviewed copies of the indexed files only. Original working folders, unlisted files and source-input snapshots are not released by this link.",
+      "documentation_subsets": [
+        "ARC1_PREFIX_REPAIR_STOP_DOCUMENTATION_20261123_PUBLIC_RESULTS_20261130.zip",
+        "MH370_ARC1_PREFIX_REPAIR_GATE_STOP_HANDOFF_20261123_PUBLIC_RESULTS_20261130.zip"
+      ],
+      "archive_hashes": [
+        {
+          "original_name": "ARC1_PREFIX_REPAIR_STOP_DOCUMENTATION_20261123.zip",
+          "original_sha256": "c04a2cbbdb16c11ece2ce4b52eb92663222779f10787e96e283e326383a04624",
+          "public_name": "ARC1_PREFIX_REPAIR_STOP_DOCUMENTATION_20261123_PUBLIC_RESULTS_20261130.zip",
+          "public_sha256": "22ce8a06c74840830a93b7597bf8b265c5c812ea3799cb22be1dbe9e4dab8c07"
+        },
+        {
+          "original_name": "MH370_ARC1_PREFIX_REPAIR_GATE_STOP_HANDOFF_20261123.zip",
+          "original_sha256": "4a024db0300f9b9c6a34b347a160c3b1a963cf279db394a5032189abf1ceba01",
+          "public_name": "MH370_ARC1_PREFIX_REPAIR_GATE_STOP_HANDOFF_20261123_PUBLIC_RESULTS_20261130.zip",
+          "public_sha256": "754b60ee0fd941e9cf9a6fa00809fe5e8cc600edae055c9c65a2112f142c0b25"
+        }
+      ],
+      "folder_url": "https://drive.google.com/drive/folders/1-EGVw-wcWnZRx_4gMev2UWncd3RHPIPd"
     },
     {
       "key": "ocean_transport_public",
@@ -735,7 +1448,7 @@
     {
       "key": "cruise_production_108_report",
       "name": "CRUISE_LEVEL_PRODUCTION_108 — saved findings and summary tables",
-      "access": "Restricted",
+      "access": "Anyone with link can read",
       "purpose": "Saved findings from the completed cruise-level continuation of the 108-arrival catalogue.",
       "scope": "Report and two summary CSVs located directly in My Drive; full result directory, flight ledgers and ZIP not located.",
       "status": "Report verified; full Drive package not located",
@@ -752,24 +1465,48 @@
       "files": [
         {
           "name": "PROD_SUMMARY_BY_GROUP_AND_LEVEL.csv",
-          "url": "https://drive.google.com/file/d/11sLhRB9ZpkuLF1-lRRCJRz8rs2Sa-8CE/view?usp=drivesdk",
+          "url": "https://drive.google.com/file/d/16YXuCKgN6K5LJM59iGGN8UbDj2s-eauH/view?usp=drivesdk",
           "mime_type": "text/comma-separated-values",
           "size_bytes": 1419,
-          "access": "Restricted"
+          "sha256": "1ffc12c31d6306896f1159e1ff0b5e687524e31ab91edf2986ab40e56f510d4b",
+          "access": "Anyone with link can read",
+          "original_name": "PROD_SUMMARY_BY_GROUP_AND_LEVEL.csv",
+          "original_size_bytes": 1419,
+          "original_sha256": "1ffc12c31d6306896f1159e1ff0b5e687524e31ab91edf2986ab40e56f510d4b",
+          "public_sha256": "1ffc12c31d6306896f1159e1ff0b5e687524e31ab91edf2986ab40e56f510d4b",
+          "release_type": "unchanged_file",
+          "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+          "release_scope": "Reviewed individual result or provenance file from the cruise_production_108_report collection. This release does not alter its original scientific scope or historical status."
         },
         {
           "name": "PROD_GROUPS_WITH_MIXED_OUTCOMES.csv",
-          "url": "https://drive.google.com/file/d/1CS5AAZy0F8q3HhKEyspuiaLTB2v8CT7c/view?usp=drivesdk",
+          "url": "https://drive.google.com/file/d/1sqp4lZoCq8n6fYqnRrOWPJnAPryeBtKG/view?usp=drivesdk",
           "mime_type": "text/comma-separated-values",
           "size_bytes": 13477,
-          "access": "Restricted"
+          "sha256": "8310fa93e292234a0fe616eb27f1a44a135d8018922908250b5fae15bd3f8e8e",
+          "access": "Anyone with link can read",
+          "original_name": "PROD_GROUPS_WITH_MIXED_OUTCOMES.csv",
+          "original_size_bytes": 13477,
+          "original_sha256": "8310fa93e292234a0fe616eb27f1a44a135d8018922908250b5fae15bd3f8e8e",
+          "public_sha256": "8310fa93e292234a0fe616eb27f1a44a135d8018922908250b5fae15bd3f8e8e",
+          "release_type": "unchanged_file",
+          "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+          "release_scope": "Reviewed individual result or provenance file from the cruise_production_108_report collection. This release does not alter its original scientific scope or historical status."
         },
         {
           "name": "FINDINGS.md",
-          "url": "https://docs.google.com/document/d/1mMAT50xoKKHAWE90ywukRuHMKZuGrPI2/edit?usp=drivesdk",
+          "url": "https://docs.google.com/document/d/1FyDDlzj0h2WqlqRledBd2Iq_9yqLpoH3/edit?usp=drivesdk&ouid=106335633532459237374&rtpof=true&sd=true",
           "mime_type": "text/markdown",
           "size_bytes": 22470,
-          "access": "Restricted"
+          "sha256": "ec02f879a70a9009fb8ccb985f4280fad55d7e0429eb1136d9ad9e97eb968882",
+          "access": "Anyone with link can read",
+          "original_name": "FINDINGS.md",
+          "original_size_bytes": 22470,
+          "original_sha256": "ec02f879a70a9009fb8ccb985f4280fad55d7e0429eb1136d9ad9e97eb968882",
+          "public_sha256": "ec02f879a70a9009fb8ccb985f4280fad55d7e0429eb1136d9ad9e97eb968882",
+          "release_type": "unchanged_file",
+          "release_note": "Unchanged file; reviewed source bytes are preserved exactly.",
+          "release_scope": "Reviewed individual result or provenance file from the cruise_production_108_report collection. This release does not alter its original scientific scope or historical status."
         }
       ],
       "notes": [
@@ -779,29 +1516,300 @@
         "218 numerical checks are checks of specific returned flights; they do not validate every trial flight or repeat the unsuccessful searches.",
         "The report explicitly points to the repository for search records and flight ledgers. Four historical input files were held on the computing machine outside the repository, with hashes recorded.",
         "Counts of related accepted flights are not probabilities; positions at 00:11 and fuel exhaustion are airborne states."
+      ],
+      "public_release": true,
+      "public_release_date": "2026-11-29",
+      "release_file_count": 3,
+      "release_types": {
+        "unchanged_file": 3
+      },
+      "release_scope": "Reviewed copies of the indexed files only. Original working folders, unlisted files and source-input snapshots are not released by this link.",
+      "archive_hashes": [],
+      "folder_url": "https://drive.google.com/drive/folders/1HB_g-n8zsz9TYmeVXU_FP-wE2-MM7AOR"
+    },
+    {
+      "key": "check_266_stage_b_recovered",
+      "name": "266-flight 22:41 Stage B results — recovered delivery",
+      "purpose": "Document the frozen 266-flight 22:41 comparison, independent Stage B arithmetic and reconciliation, and overlap with the terminal-response population.",
+      "scope": "Stage B result delivery with supporting Stage A exports, protocol, accounting, population states and terminal-overlap evidence. It is not the complete original runtime, all 532 target-result records, or the full 108-arrival flight ledger.",
+      "status": "Comparison completed 18 November 2026; delivery recovered and verified; public residual-only derivative prepared",
+      "counts": {
+        "flights": 266,
+        "timing_within_43_us": 215,
+        "timing_outside_43_us": 51,
+        "frequency_within_7_hz": 266,
+        "terminal_parent_flights": 90,
+        "terminal_parent_flights_within_timing_band": 90,
+        "terminal_response_rows": 12420
+      },
+      "notes": [
+        "Call this a withheld-measurement consistency check with disclosed prior exposure. All original flights and fixed consistency labels are retained.",
+        "The original delivery includes absolute observations and predictions. The public derivative omits those inputs and fields, including predictions embedded in native epoch tuples and absolute timing summaries.",
+        "Residual results, physical states, commands, compatibility decisions, spreads/differences, generic equations and provenance remain. The main Stage B and independent result CSVs are byte-identical to the original.",
+        "Original seals and historical reproduction instructions apply to the private original bytes. The derivative has its own manifest and SHA-256 and cannot run Stage B from the omitted observation inputs.",
+        "Recovery of this delivery does not resolve the separate missing full CRUISE_LEVEL_PRODUCTION_108 ledger or COMBINED_SURVIVORS_SEARCHED_SEABED package.",
+        "Public ZIP date 30 November 2026 is UTC; the Atlas local release label is 29 November 2026 in America/Chicago."
+      ],
+      "files": [
+        {
+          "name": "MH370_2241_Stage_B_Results_PUBLIC_20261130.zip",
+          "url": "https://drive.google.com/file/d/1K3vebHUj1R0qbh3vUo0k9eYXoK__o3O5/view?usp=drivesdk",
+          "mime_type": "application/zip",
+          "size_bytes": 1769053,
+          "sha256": "ba605db7037ef708d40ffb4499e899bd0cffa90db1976e8f14c6794ea4ab0672",
+          "access": "Anyone with link can read",
+          "original_name": "MH370_2241_Stage_B_Results_9a67641.zip",
+          "original_size_bytes": 1956450,
+          "original_sha256": "6271fbfaf94c8487d0847d833e1cb6edfbfd9aaa6862ccf1c9c9e8df1bb00c97",
+          "public_sha256": "ba605db7037ef708d40ffb4499e899bd0cffa90db1976e8f14c6794ea4ab0672",
+          "release_type": "content_redaction",
+          "release_note": "Content redaction: absolute observations and predictions removed from supporting inputs/fields; original residual findings and decisions retained. This is a Stage B delivery, not the full runtime.",
+          "release_scope": "266-flight Stage B result delivery with supporting Stage A accounting, original protocol and provenance, native population states with absolute signal predictions removed, terminal overlap results and independent arithmetic reconciliation. This is not the complete original runtime or 108-arrival ledger."
+        }
+      ],
+      "original_archive_filename": "MH370_2241_Stage_B_Results_9a67641.zip",
+      "original_archive_size_bytes": 1956450,
+      "original_sha256": "6271fbfaf94c8487d0847d833e1cb6edfbfd9aaa6862ccf1c9c9e8df1bb00c97",
+      "public_archive_filename": "MH370_2241_Stage_B_Results_PUBLIC_20261130.zip",
+      "public_sha256": "ba605db7037ef708d40ffb4499e899bd0cffa90db1976e8f14c6794ea4ab0672",
+      "sha256": "ba605db7037ef708d40ffb4499e899bd0cffa90db1976e8f14c6794ea4ab0672",
+      "sha256_basis": "Original and public archive hashes independently computed from bytes. The public hash identifies the linked derivative; unchanged historical checksum sidecars identify their named original archives.",
+      "folder_url": "https://drive.google.com/drive/folders/1fI3YT2HKTmGxKIXctVrFEDM51ehtdyYu",
+      "access": "Anyone with link can read",
+      "public_release": true,
+      "public_release_date": "2026-11-29",
+      "release_file_count": 1,
+      "release_types": {
+        "content_redaction": 1
+      },
+      "archive_hashes": [
+        {
+          "original_name": "MH370_2241_Stage_B_Results_9a67641.zip",
+          "original_sha256": "6271fbfaf94c8487d0847d833e1cb6edfbfd9aaa6862ccf1c9c9e8df1bb00c97",
+          "public_name": "MH370_2241_Stage_B_Results_PUBLIC_20261130.zip",
+          "public_sha256": "ba605db7037ef708d40ffb4499e899bd0cffa90db1976e8f14c6794ea4ab0672"
+        }
+      ]
+    },
+    {
+      "key": "check_89_recovered",
+      "name": "Continuation 89-flight 22:41 comparison — recovered completion packet",
+      "purpose": "Document the completed full/half-step 22:41 comparison for the 89 continuation flights, preserving earlier single-step results and their prior exposure.",
+      "scope": "Fixed 89-flight population, stored-command reproduction, fitted-contact decision checks, sealed comparison and residual-only results. The completed package is distinct from the earlier single-step withheld_2241 folder.",
+      "status": "Completed 28 November 2026; original package recovered and verified; public derivative prepared",
+      "counts": {
+        "flights": 89,
+        "full_step_replays": 89,
+        "half_step_replays": 89,
+        "timing_within_43_us": 66,
+        "timing_outside_43_us": 23,
+        "frequency_within_7_hz": 89,
+        "fitted_contact_comparison_rows": 267,
+        "fitted_contact_acceptance_changes_at_half_step": 0
+      },
+      "notes": [
+        "The full-step residuals agree exactly with the earlier single-step comparison. Largest 22:41 full/half differences: 0.00023989303736016154 microseconds in timing and 1.0792544742344035e-6 Hz in frequency.",
+        "Call this a withheld-measurement consistency check with disclosed prior exposure. No flight was refitted or removed.",
+        "Every original result CSV is unchanged. Ten identifying workstation username prefixes in two audit JSON records are redacted in the public derivative; generic runtime paths and source hashes remain.",
+        "This packet resolves the missing completion evidence for the two-step 22:41 comparison. It does not retroactively fill historical blank numerical_check cells or supply 23:14 diagnostics.",
+        "Public ZIP date 30 November 2026 is UTC; the Atlas local release label is 29 November 2026 in America/Chicago."
+      ],
+      "files": [
+        {
+          "name": "MH370_Continuation89_2241_Comparison_PUBLIC_20261130.zip",
+          "url": "https://drive.google.com/file/d/1xI0ncvfToKPorNrpJOa6L1ggVqJiAifU/view?usp=drivesdk",
+          "mime_type": "application/zip",
+          "size_bytes": 148324,
+          "sha256": "132b8cda759471b4977226b1dc76e875d5c4fa6d9752dbe9f2c6c3305b9120eb",
+          "access": "Anyone with link can read",
+          "original_name": "MH370_Continuation89_2241_Comparison_20261128.zip",
+          "original_size_bytes": 141923,
+          "original_sha256": "c8865d04a5db41e6430799ce0eeffaef1500c97736a9a12cdcbca4e0d70ba4d5",
+          "public_sha256": "132b8cda759471b4977226b1dc76e875d5c4fa6d9752dbe9f2c6c3305b9120eb",
+          "release_type": "content_redaction",
+          "release_note": "Content redaction: ten identifying workstation-user prefixes in two audit records replaced; every original result CSV is byte-identical.",
+          "release_scope": "89-flight continuation: completed full/half-step 22:41 comparison, saved-record reproduction, earlier single-step comparisons, residual tables, counts and provenance."
+        }
+      ],
+      "original_archive_filename": "MH370_Continuation89_2241_Comparison_20261128.zip",
+      "original_archive_size_bytes": 141923,
+      "original_sha256": "c8865d04a5db41e6430799ce0eeffaef1500c97736a9a12cdcbca4e0d70ba4d5",
+      "public_archive_filename": "MH370_Continuation89_2241_Comparison_PUBLIC_20261130.zip",
+      "public_sha256": "132b8cda759471b4977226b1dc76e875d5c4fa6d9752dbe9f2c6c3305b9120eb",
+      "sha256": "132b8cda759471b4977226b1dc76e875d5c4fa6d9752dbe9f2c6c3305b9120eb",
+      "sha256_basis": "Original and public archive hashes independently computed from bytes. The public hash identifies the linked derivative; unchanged historical checksum sidecars identify their named original archives.",
+      "folder_url": "https://drive.google.com/drive/folders/1fI3YT2HKTmGxKIXctVrFEDM51ehtdyYu",
+      "access": "Anyone with link can read",
+      "public_release": true,
+      "public_release_date": "2026-11-29",
+      "release_file_count": 1,
+      "release_types": {
+        "content_redaction": 1
+      },
+      "archive_hashes": [
+        {
+          "original_name": "MH370_Continuation89_2241_Comparison_20261128.zip",
+          "original_sha256": "c8865d04a5db41e6430799ce0eeffaef1500c97736a9a12cdcbca4e0d70ba4d5",
+          "public_name": "MH370_Continuation89_2241_Comparison_PUBLIC_20261130.zip",
+          "public_sha256": "132b8cda759471b4977226b1dc76e875d5c4fa6d9752dbe9f2c6c3305b9120eb"
+        }
+      ]
+    },
+    {
+      "key": "doppler_recovered",
+      "name": "Saved-state Doppler relationships — recovered original packet",
+      "purpose": "Show how frequency residuals depend on the saved aircraft velocity and position at six declared contacts, including flight sequences and paired terminal diagnostics.",
+      "scope": "Original 27 November saved-output analysis, with states, regressions, latitude bins, engine-equation comparisons, flight identifiers, terminal pairings and plots. No flight was rerun; 22:41 was excluded.",
+      "status": "Analysis completed 27 November 2026; original package recovered and verified; public wrapper prepared",
+      "counts": {
+        "exported_state_rows": 134168,
+        "primary_state_rows": 134000,
+        "control_rows": 8,
+        "lrc_lineage_only_rows": 160,
+        "accepted_fixed_mach_cruise_histories": 355,
+        "compatible_paired_terminal_sequences": 2328,
+        "terminal_parent_histories": 150,
+        "withheld_2241_rows": 0
+      },
+      "notes": [
+        "134,000 is the primary analysis-row count; 134,168 is the complete exported state-row count. These are not counts of independent flights.",
+        "The additional long-range-cruise rows provide lineage only; their presence does not turn this packet into the later corrected long-range-cruise misfit comparison.",
+        "All 37 original members are retained byte for byte. The public wrapper adds release notes and a manifest.",
+        "The relationship describes modelled candidate states partly selected using frequency. Seven hertz is the project band, and final-pair compatibility uses its existing separate rule.",
+        "Residual-model sensitivities and intercepts are retained. Residual-only export is not a guarantee against reconstructing observations with an exact model or information available elsewhere.",
+        "Public ZIP date 30 November 2026 is UTC; the Atlas local release label is 29 November 2026 in America/Chicago."
+      ],
+      "files": [
+        {
+          "name": "MH370_Doppler_Saved_States_PUBLIC_20261130.zip",
+          "url": "https://drive.google.com/file/d/12ItyA0i_EwrFZMcpXnw4jd1WrNiItMEb/view?usp=drivesdk",
+          "mime_type": "application/zip",
+          "size_bytes": 25589062,
+          "sha256": "88c02ab4d895ed03a93a2fc9b02680a2ed35b0e0b2ffb8a0a1c7680ff30677b7",
+          "access": "Anyone with link can read",
+          "original_name": "MH370_Doppler_Saved_States_20261127.zip",
+          "original_size_bytes": 25583966,
+          "original_sha256": "553c01c68183d7bd571bbc2883816ca53f8b7ca7ec61c6bbce4859dc84393aa5",
+          "public_sha256": "88c02ab4d895ed03a93a2fc9b02680a2ed35b0e0b2ffb8a0a1c7680ff30677b7",
+          "release_type": "notes_only_packaging",
+          "release_note": "Notes-only packaging: all 37 original research members are byte-identical; public-release notes and a manifest added.",
+          "release_scope": "Original saved-state Doppler analysis at six declared contacts, including cruise and paired terminal diagnostics, lineage, fit tables and plots. Every original scientific member is retained byte for byte."
+        }
+      ],
+      "original_archive_filename": "MH370_Doppler_Saved_States_20261127.zip",
+      "original_archive_size_bytes": 25583966,
+      "original_sha256": "553c01c68183d7bd571bbc2883816ca53f8b7ca7ec61c6bbce4859dc84393aa5",
+      "public_archive_filename": "MH370_Doppler_Saved_States_PUBLIC_20261130.zip",
+      "public_sha256": "88c02ab4d895ed03a93a2fc9b02680a2ed35b0e0b2ffb8a0a1c7680ff30677b7",
+      "sha256": "88c02ab4d895ed03a93a2fc9b02680a2ed35b0e0b2ffb8a0a1c7680ff30677b7",
+      "sha256_basis": "Original and public archive hashes independently computed from bytes. The public hash identifies the linked derivative; unchanged historical checksum sidecars identify their named original archives.",
+      "folder_url": "https://drive.google.com/drive/folders/1fI3YT2HKTmGxKIXctVrFEDM51ehtdyYu",
+      "access": "Anyone with link can read",
+      "public_release": true,
+      "public_release_date": "2026-11-29",
+      "release_file_count": 1,
+      "release_types": {
+        "notes_only_packaging": 1
+      },
+      "archive_hashes": [
+        {
+          "original_name": "MH370_Doppler_Saved_States_20261127.zip",
+          "original_sha256": "553c01c68183d7bd571bbc2883816ca53f8b7ca7ec61c6bbce4859dc84393aa5",
+          "public_name": "MH370_Doppler_Saved_States_PUBLIC_20261130.zip",
+          "public_sha256": "88c02ab4d895ed03a93a2fc9b02680a2ed35b0e0b2ffb8a0a1c7680ff30677b7"
+        }
+      ]
+    },
+    {
+      "key": "frequency_surface_recovered",
+      "name": "Four-contact frequency misfit surface — recovered original packet",
+      "purpose": "Map residual misfit across all saved complete histories from the two fixed-Mach campaigns and report constant-offset, horizontal-motion and vertical-motion explanations without choosing between them.",
+      "scope": "Original 27 November analysis of CRUISE_LEVEL_PRODUCTION_108 and CONTINUATION_74_TWO_TURN. Includes complete-history tables, summaries, plots, counterfactual diagnostics and earlier-contact inventory; 22:41 was excluded.",
+      "status": "Original analysis completed 27 November 2026; packet recovered and verified; later LRC correction remains separately sourced",
+      "counts": {
+        "complete_histories": 16740,
+        "cruise_108_complete_histories": 12815,
+        "continuation_74_complete_histories": 3925,
+        "all_three_timing_bands": 7197,
+        "published_accepted_histories": 355,
+        "published_accepted_meeting_four_frequency_bands": 345,
+        "four_contact_state_rows": 66960,
+        "earlier_contact_records": 241,
+        "stored_earlier_frequency_residuals": 187,
+        "withheld_2241_rows": 0
+      },
+      "notes": [
+        "This original packet omits the later long-range-cruise comparison. Preserve the corrected family-dependent interpretation and the separately sourced 40-flight LRC analysis.",
+        "The published accepted population remains 355; 345 meet all four tabulated cruise-frequency bands. Frequency-diagnostic counts must not silently replace the campaign acceptance definition.",
+        "A low residual region describes the sampled families and is not a crash-location probability or a global physical optimum. Latitudes in the surface are positions at 00:11, not final-transmission or impact positions.",
+        "All 36 original members are retained byte for byte. The public wrapper adds release notes and a manifest.",
+        "Public ZIP date 30 November 2026 is UTC; the Atlas local release label is 29 November 2026 in America/Chicago."
+      ],
+      "files": [
+        {
+          "name": "MH370_Frequency_Misfit_Surface_PUBLIC_20261130.zip",
+          "url": "https://drive.google.com/file/d/1eXiEdE0uB4S4pmidL-ri8buzMUX1Ka9P/view?usp=drivesdk",
+          "mime_type": "application/zip",
+          "size_bytes": 19395552,
+          "sha256": "5dc877dc4d52817165e41f1a160b0c8109efab5e1681d5564cbe573ef4711f38",
+          "access": "Anyone with link can read",
+          "original_name": "MH370_Frequency_Misfit_Surface_20261127.zip",
+          "original_size_bytes": 19390503,
+          "original_sha256": "d138d0d9b258ceb1df1ceede9a95e557d3767a7d28728cf264581cb277d4ebed",
+          "public_sha256": "5dc877dc4d52817165e41f1a160b0c8109efab5e1681d5564cbe573ef4711f38",
+          "release_type": "notes_only_packaging",
+          "release_note": "Notes-only packaging: all 36 original research members are byte-identical; public-release notes and a manifest added.",
+          "release_scope": "Original four-contact misfit surface for the two named fixed-Mach campaigns, saved-state counterfactual diagnostics and earlier-contact inventory. Every original scientific member is retained byte for byte."
+        }
+      ],
+      "original_archive_filename": "MH370_Frequency_Misfit_Surface_20261127.zip",
+      "original_archive_size_bytes": 19390503,
+      "original_sha256": "d138d0d9b258ceb1df1ceede9a95e557d3767a7d28728cf264581cb277d4ebed",
+      "public_archive_filename": "MH370_Frequency_Misfit_Surface_PUBLIC_20261130.zip",
+      "public_sha256": "5dc877dc4d52817165e41f1a160b0c8109efab5e1681d5564cbe573ef4711f38",
+      "sha256": "5dc877dc4d52817165e41f1a160b0c8109efab5e1681d5564cbe573ef4711f38",
+      "sha256_basis": "Original and public archive hashes independently computed from bytes. The public hash identifies the linked derivative; unchanged historical checksum sidecars identify their named original archives.",
+      "folder_url": "https://drive.google.com/drive/folders/1fI3YT2HKTmGxKIXctVrFEDM51ehtdyYu",
+      "access": "Anyone with link can read",
+      "public_release": true,
+      "public_release_date": "2026-11-29",
+      "release_file_count": 1,
+      "release_types": {
+        "notes_only_packaging": 1
+      },
+      "archive_hashes": [
+        {
+          "original_name": "MH370_Frequency_Misfit_Surface_20261127.zip",
+          "original_sha256": "d138d0d9b258ceb1df1ceede9a95e557d3767a7d28728cf264581cb277d4ebed",
+          "public_name": "MH370_Frequency_Misfit_Surface_PUBLIC_20261130.zip",
+          "public_sha256": "5dc877dc4d52817165e41f1a160b0c8109efab5e1681d5564cbe573ef4711f38"
+        }
       ]
     }
   ],
   "not_located": [
     {
-      "name": "CRUISE_LEVEL_PRODUCTION_108 full result directory or ZIP",
-      "scope": "FINDINGS.md and two summary CSVs now located and linked in cruise_production_108_report. Full flight-ledger package not located in Drive."
+      "name": "CRUISE_LEVEL_PRODUCTION_108 full flight-ledger package",
+      "scope": "The saved findings and two summary CSVs are released separately. The full flight-ledger package remains unlocated; the recovered 266-flight Stage B delivery is not a substitute."
     },
     {
-      "name": "CHECK_2241_CRUISE_266",
-      "scope": "Exact Drive result package not located."
-    },
-    {
-      "name": "Later sealed full/half-step comparison for the 89 continuation flights",
-      "scope": "Earlier retrospective withheld_2241 folder found, but it must not be mislabeled as the later completion."
-    },
-    {
-      "name": "27 November Doppler states, sequence and frequency-misfit surface full packets",
-      "scope": "Closing Doppler reuse/Part2 omission ZIP found; it is a different artifact."
-    },
-    {
-      "name": "COMBINED_SURVIVORS_SEARCHED_SEABED",
-      "scope": "Exact Drive folder not located; existing published repository evidence may be used."
+      "name": "COMBINED_SURVIVORS_SEARCHED_SEABED full result package",
+      "scope": "The full combined-coverage package remains unlocated in this release; existing published repository evidence retains its stated scope."
     }
-  ]
+  ],
+  "public_release": {
+    "date": "2026-11-29",
+    "timezone": "America/Chicago",
+    "zip_packaging_date_utc": "2026-11-30",
+    "root_folder_url": "https://drive.google.com/drive/folders/19ddvVwpIQNZVHWStLi2r2HZvrZ2zpbnE",
+    "reviewed_result_files": 67,
+    "indexed_drive_files": 63,
+    "recovered_packages": 4,
+    "publication_documents": 3,
+    "permissions_verified": true,
+    "access": "Anyone with link can read",
+    "manifest_url": "data/public-release-manifest.json",
+    "release_readme_url": "https://docs.google.com/document/d/1Q4cEZMtR4p_6OhbJ81XbnsM2TKNfbI0s/edit?usp=drivesdk&ouid=106335633532459237374&rtpof=true&sd=true",
+    "release_manifest_drive_url": "https://drive.google.com/file/d/1-n7DJo2RG-n2gkLJA_I_uRdrQ5wAfn5m/view?usp=drivesdk"
+  }
 }
