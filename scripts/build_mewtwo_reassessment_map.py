@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Plot the revised assessment from frozen saved records, without simulations.
+"""Plot the current assessment from frozen saved records, without simulations.
 
 GA geometry is a partial simplified display subset. Ocean Infinity footprints
 are not inferred from ship tracks or a band. Source IDs, URLs and hashes are in
@@ -29,7 +29,6 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/mewtwo-reassessment-20261130"
 R_KM = 6371.0088
 CHOSEN = (96.0, -33.46)
-WITHDRAWN = (93.3, -34.8)
 PURPLE, AMBER, TEAL = "#6B3D8D", "#B77811", "#176A77"
 INK, GRAY = "#172D38", "#747E84"
 COVER, COVER_EDGE = "#CADAE1", "#9AB3BE"
@@ -88,7 +87,7 @@ def main():
     coverage = json.loads((DATA / "ga_phase2_display_subset.geojson").read_text())
     arc = np.array(json.loads((ROOT / "data/arc7.json").read_text())["lonlat"])
     fig = plt.figure(figsize=(16.5, 11.5), facecolor="white")
-    fig.text(.06,.958,"An eastern candidate after reviewing searched seabed",fontsize=24,weight="bold")
+    fig.text(.06,.958,"MewTwo’s conditional candidate for MH370",fontsize=24,weight="bold")
     fig.text(.06,.922,"MewTwo assessment: 33.46°S, 96.00°E  ·  conditional on the saved recovery scenario  ·  30 November 2026",fontsize=13.2)
     ax = fig.add_axes([.065,.245,.56,.635])
     ax.set_facecolor("#F6F8FA")
@@ -101,11 +100,9 @@ def main():
     ax.plot(ring[:,0],ring[:,1],color=PURPLE,alpha=.85,lw=1.6,ls=(0,(4,3)),zorder=3)
     ax.scatter(*CHOSEN,s=135,c=PURPLE,edgecolors="white",lw=1.1,zorder=6)
     ax.scatter(*taco_floor,s=92,marker="D",c=AMBER,edgecolors="white",lw=1,zorder=6)
-    ax.scatter(*WITHDRAWN,s=150,marker="x",c=GRAY,lw=2.4,zorder=6)
     box={"facecolor":"white","edgecolor":"none","alpha":.94,"pad":4}
-    ax.annotate("Revised estimate\n33.46°S, 96.00°E",xy=CHOSEN,xytext=(95.73,-34.06),fontsize=13.5,color=PURPLE,weight="bold",ha="center",arrowprops={"arrowstyle":"-","color":PURPLE,"lw":1.3},bbox=box,zorder=7)
+    ax.annotate("Conditional candidate\n33.46°S, 96.00°E",xy=CHOSEN,xytext=(95.73,-34.06),fontsize=13.5,color=PURPLE,weight="bold",ha="center",arrowprops={"arrowstyle":"-","color":PURPLE,"lw":1.3},bbox=box,zorder=7)
     ax.annotate("TACO alternative\n33.2969°S, 96.0837°E\nAirborne, about 219 m",xy=taco_floor,xytext=(95.42,-32.93),fontsize=11.8,color="#8D5B0D",ha="left",arrowprops={"arrowstyle":"-","color":AMBER,"lw":1.2},bbox=box,zorder=7)
-    ax.annotate("Withdrawn estimate\n34.8°S, 93.3°E\nOn GoPhoenix sonar imagery",xy=WITHDRAWN,xytext=(93.6,-35.02),fontsize=11.4,color="#515B61",ha="left",arrowprops={"arrowstyle":"-","color":GRAY,"lw":1.1},bbox=box,zorder=7)
     ax.set(xlim=(92.95,96.65),ylim=(-35.18,-32.72),xlabel="Longitude",ylabel="Latitude")
     ax.set_aspect(1/math.cos(math.radians(-34)))
     ax.xaxis.set_major_locator(MultipleLocator(1))
@@ -147,7 +144,7 @@ def main():
     if args.png:
         args.png.parent.mkdir(parents=True,exist_ok=True);fig.savefig(args.png,dpi=150)
     plt.close(fig)
-    metadata={"chosen_longitude_latitude":CHOSEN,"chosen_status":"rounded conditional assessment, not a measured or fully force-integrated impact location","c191_saved_floor_longitude_latitude":c191_floor,"c191_A1_surface_suffix_longitude_latitude":c191_a1,"c191_A1_suffix_duration_seconds":6.828,"taco_saved_airborne_floor_longitude_latitude":taco_floor,"withdrawn_longitude_latitude":WITHDRAWN,"scale_circle_radius_km":40,"scale_circle_is_confidence_region":False,"full_OI_coverage_drawn":False,"raw_observations_or_predictions_in_map":False,"new_flight_or_drift_integrations":0,"inputs":{str(p.relative_to(ROOT)):sha256(p) for p in [DATA/"eastern_alternatives_points.csv",DATA/"ga_phase2_display_subset.geojson",DATA/"public_map_point_audit.csv",ROOT/"data/arc7.json"]},"output_svg_sha256":sha256(output)}
+    metadata={"chosen_longitude_latitude":CHOSEN,"chosen_status":"rounded conditional assessment, not a measured or fully force-integrated impact location","c191_saved_floor_longitude_latitude":c191_floor,"c191_A1_surface_suffix_longitude_latitude":c191_a1,"c191_A1_suffix_duration_seconds":6.828,"taco_saved_airborne_floor_longitude_latitude":taco_floor,"scale_circle_radius_km":40,"scale_circle_is_confidence_region":False,"full_OI_coverage_drawn":False,"raw_observations_or_predictions_in_map":False,"new_flight_or_drift_integrations":0,"inputs":{str(p.relative_to(ROOT)):sha256(p) for p in [DATA/"eastern_alternatives_points.csv",DATA/"ga_phase2_display_subset.geojson",DATA/"public_map_point_audit.csv",ROOT/"data/arc7.json"]},"output_svg_sha256":sha256(output)}
     (DATA/"map_calculations.json").write_text(json.dumps(metadata,indent=2)+"\n")
     print(json.dumps({"svg":str(output),"svg_sha256":metadata["output_svg_sha256"],"c191_floor":c191_floor,"c191_A1":c191_a1,"taco_floor":taco_floor},indent=2))
 

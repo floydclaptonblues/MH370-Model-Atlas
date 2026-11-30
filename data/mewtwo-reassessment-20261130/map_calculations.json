@@ -17,10 +17,6 @@
     96.083684,
     -33.296883
   ],
-  "withdrawn_longitude_latitude": [
-    93.3,
-    -34.8
-  ],
   "scale_circle_radius_km": 40,
   "scale_circle_is_confidence_region": false,
   "full_OI_coverage_drawn": false,
@@ -29,8 +25,8 @@
   "inputs": {
     "data/mewtwo-reassessment-20261130/eastern_alternatives_points.csv": "71fc9c709dd81e54792ad78dce8dd8b4c8b683101dad289fb348a5a70cfaf35b",
     "data/mewtwo-reassessment-20261130/ga_phase2_display_subset.geojson": "652cb27f880acdb7560ee5a39c5ed44de731d65a9e6fbb76f6e0c970b827346f",
-    "data/mewtwo-reassessment-20261130/public_map_point_audit.csv": "7999c295683f7e7a2417c933aa70bb0249a187c4e20e3580409e29a2e4033789",
+    "data/mewtwo-reassessment-20261130/public_map_point_audit.csv": "8f5a5e24e47c84136bde37cb71dc1847de450fd0ef7ff4ffb1e8f81cec67b82c",
     "data/arc7.json": "5b387bc9b20328bb2773f650afb51f4d09221b15e186b0be79d5bd9b9e2127ce"
   },
-  "output_svg_sha256": "d630997459a11c1aa93fc21a45f952103f5e3f061a9b111feb9869be223bd29d"
+  "output_svg_sha256": "59e05ab0cc8d648197fd6dc3428a7f66c18f2b4f99263acb3f2cef4f637837e3"
 }

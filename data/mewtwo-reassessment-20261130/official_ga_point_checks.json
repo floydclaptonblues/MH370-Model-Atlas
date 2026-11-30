@@ -64,21 +64,6 @@
       ],
       "data_pixel_present": false,
       "nearest_overview_outline_approx_km": 46.176246108758306
-    },
-    {
-      "point_id": "withdrawn",
-      "longitude_deg": 93.3,
-      "latitude_deg": -34.8,
-      "overview_pixel_x": 100,
-      "overview_pixel_y": 459,
-      "rgba": [
-        209,
-        127,
-        35,
-        255
-      ],
-      "data_pixel_present": true,
-      "nearest_overview_outline_approx_km": 20.390433326053124
     }
   ],
   "other_layers": "Both eastern candidates lie east of the official DeepTow,GoPhoenix andDHJ full layer bounding extents. AUV lookup returned a zero-valued pixel without independently established nodata semantics; no complete AUV exclusion is claimed.",

@@ -3027,18 +3027,6 @@ z
      <use xlink:href="#m887cf44526" x="637.318042" y="222.658189" style="fill: #b77811; stroke: #ffffff"/>
     </g>
    </g>
-   <g id="PathCollection_3">
-    <defs>
-     <path id="me76bb4553e" d="M -6.123724 6.123724 
-L 6.123724 -6.123724 
-M -6.123724 -6.123724 
-L 6.123724 6.123724 
-" style="stroke: #747e84; stroke-width: 2.4"/>
-    </defs>
-    <g clip-path="url(#pa75690df66)">
-     <use xlink:href="#me76bb4553e" x="144.072576" y="543.921951" style="fill: #747e84; stroke: #747e84; stroke-width: 2.4"/>
-    </g>
-   </g>
    <g id="patch_16">
     <path d="M 582.825611 354.486071 
 Q 602.279506 306.928494 621.733402 259.370917 
@@ -3046,14 +3034,14 @@ Q 602.279506 306.928494 621.733402 259.370917
    </g>
    <g id="text_15">
     <g id="patch_17">
-     <path d="M 504.801523 392.618066 
-L 644.494882 392.618066 
-L 644.494882 356.33555 
-L 504.801523 356.33555 
+     <path d="M 487.155546 392.618066 
+L 662.140859 392.618066 
+L 662.140859 356.33555 
+L 487.155546 356.33555 
 z
 " style="fill: #ffffff; opacity: 0.94"/>
     </g>
-    <text style="font-weight: 700; font-size: 13.5px; font-family: 'DejaVu Sans'; fill: #6b3d8d" transform="translate(508.851523 370.643441)">Revised estimate</text>
+    <text style="font-weight: 700; font-size: 13.5px; font-family: 'DejaVu Sans'; fill: #6b3d8d" transform="translate(491.205546 370.643441)">Conditional candidate</text>
     <text style="font-weight: 700; font-size: 13.5px; font-family: 'DejaVu Sans'; fill: #6b3d8d" transform="translate(510.812187 385.760488)">33.46°S, 96.00°E</text>
    </g>
    <g id="patch_18">
@@ -3074,27 +3062,9 @@ z
     <text style="font-size: 11.8px; font-family: 'DejaVu Sans'; fill: #8d5b0d" transform="translate(519.718802 131.03024)">33.2969°S, 96.0837°E</text>
     <text style="font-size: 11.8px; font-family: 'DejaVu Sans'; fill: #8d5b0d" transform="translate(519.718802 144.243659)">Airborne, about 219 m</text>
    </g>
-   <g id="patch_20">
-    <path d="M 191.290131 554.67649 
-Q 168.656887 549.521414 146.023643 544.366337 
-" style="fill: none; stroke: #747e84; stroke-width: 1.1; stroke-linecap: round"/>
-   </g>
-   <g id="text_17">
-    <g id="patch_21">
-     <path d="M 193.240061 597.303771 
-L 368.078655 597.303771 
-L 368.078655 552.759696 
-L 193.240061 552.759696 
-z
-" style="fill: #ffffff; opacity: 0.94"/>
-    </g>
-    <text style="font-size: 11.4px; font-family: 'DejaVu Sans'; fill: #515b61" transform="translate(197.230061 565.411914)">Withdrawn estimate</text>
-    <text style="font-size: 11.4px; font-family: 'DejaVu Sans'; fill: #515b61" transform="translate(197.230061 578.177421)">34.8°S, 93.3°E</text>
-    <text style="font-size: 11.4px; font-family: 'DejaVu Sans'; fill: #515b61" transform="translate(197.230061 590.942927)">On GoPhoenix sonar imagery</text>
-   </g>
   </g>
   <g id="axes_2">
-   <g id="patch_22">
+   <g id="patch_20">
     <path d="M 825.66 281.52 
 L 1134.54 281.52 
 L 1134.54 104.328 
@@ -3114,7 +3084,7 @@ L 861.998824 104.328
        <use xlink:href="#mb585bfa5de" x="861.998824" y="281.52" style="fill: #172d38; stroke: #172d38; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_18">
+     <g id="text_17">
       <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #172d38" x="861.998824" y="295.738516" transform="rotate(-0 861.998824 295.738516)">0.0</text>
      </g>
     </g>
@@ -3129,7 +3099,7 @@ L 922.563529 104.328
        <use xlink:href="#mb585bfa5de" x="922.563529" y="281.52" style="fill: #172d38; stroke: #172d38; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_19">
+     <g id="text_18">
       <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #172d38" x="922.563529" y="295.738516" transform="rotate(-0 922.563529 295.738516)">0.5</text>
      </g>
     </g>
@@ -3144,7 +3114,7 @@ L 983.128235 104.328
        <use xlink:href="#mb585bfa5de" x="983.128235" y="281.52" style="fill: #172d38; stroke: #172d38; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_20">
+     <g id="text_19">
       <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #172d38" x="983.128235" y="295.738516" transform="rotate(-0 983.128235 295.738516)">1.0</text>
      </g>
     </g>
@@ -3159,7 +3129,7 @@ L 1043.692941 104.328
        <use xlink:href="#mb585bfa5de" x="1043.692941" y="281.52" style="fill: #172d38; stroke: #172d38; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_21">
+     <g id="text_20">
       <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #172d38" x="1043.692941" y="295.738516" transform="rotate(-0 1043.692941 295.738516)">1.5</text>
      </g>
     </g>
@@ -3174,11 +3144,11 @@ L 1104.257647 104.328
        <use xlink:href="#mb585bfa5de" x="1104.257647" y="281.52" style="fill: #172d38; stroke: #172d38; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_22">
+     <g id="text_21">
       <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #172d38" x="1104.257647" y="295.738516" transform="rotate(-0 1104.257647 295.738516)">2.0</text>
      </g>
     </g>
-    <g id="text_23">
+    <g id="text_22">
      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #172d38" x="980.1" y="309.312656" transform="rotate(-0 980.1 309.312656)">East from saved floor (km)</text>
     </g>
    </g>
@@ -3194,7 +3164,7 @@ L 1134.54 281.52
        <use xlink:href="#m93fd0a960a" x="825.66" y="281.52" style="fill: #172d38; stroke: #172d38; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_24">
+     <g id="text_23">
       <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #172d38" x="818.66" y="285.129258" transform="rotate(-0 818.66 285.129258)">−1.25</text>
      </g>
     </g>
@@ -3209,7 +3179,7 @@ L 1134.54 257.045967
        <use xlink:href="#m93fd0a960a" x="825.66" y="257.045967" style="fill: #172d38; stroke: #172d38; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_25">
+     <g id="text_24">
       <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #172d38" x="818.66" y="260.655225" transform="rotate(-0 818.66 260.655225)">−1.00</text>
      </g>
     </g>
@@ -3224,7 +3194,7 @@ L 1134.54 232.571934
        <use xlink:href="#m93fd0a960a" x="825.66" y="232.571934" style="fill: #172d38; stroke: #172d38; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_26">
+     <g id="text_25">
       <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #172d38" x="818.66" y="236.181192" transform="rotate(-0 818.66 236.181192)">−0.75</text>
      </g>
     </g>
@@ -3239,7 +3209,7 @@ L 1134.54 208.097901
        <use xlink:href="#m93fd0a960a" x="825.66" y="208.097901" style="fill: #172d38; stroke: #172d38; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_27">
+     <g id="text_26">
       <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #172d38" x="818.66" y="211.707158" transform="rotate(-0 818.66 211.707158)">−0.50</text>
      </g>
     </g>
@@ -3254,7 +3224,7 @@ L 1134.54 183.623867
        <use xlink:href="#m93fd0a960a" x="825.66" y="183.623867" style="fill: #172d38; stroke: #172d38; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_28">
+     <g id="text_27">
       <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #172d38" x="818.66" y="187.233125" transform="rotate(-0 818.66 187.233125)">−0.25</text>
      </g>
     </g>
@@ -3269,7 +3239,7 @@ L 1134.54 159.149834
        <use xlink:href="#m93fd0a960a" x="825.66" y="159.149834" style="fill: #172d38; stroke: #172d38; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_29">
+     <g id="text_28">
       <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #172d38" x="818.66" y="162.759092" transform="rotate(-0 818.66 162.759092)">0.00</text>
      </g>
     </g>
@@ -3284,7 +3254,7 @@ L 1134.54 134.675801
        <use xlink:href="#m93fd0a960a" x="825.66" y="134.675801" style="fill: #172d38; stroke: #172d38; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_30">
+     <g id="text_29">
       <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #172d38" x="818.66" y="138.285059" transform="rotate(-0 818.66 138.285059)">0.25</text>
      </g>
     </g>
@@ -3299,11 +3269,11 @@ L 1134.54 110.201768
        <use xlink:href="#m93fd0a960a" x="825.66" y="110.201768" style="fill: #172d38; stroke: #172d38; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_31">
+     <g id="text_30">
       <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #172d38" x="818.66" y="113.811026" transform="rotate(-0 818.66 113.811026)">0.50</text>
      </g>
     </g>
-    <g id="text_32">
+    <g id="text_31">
      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #172d38" x="783.467266" y="192.924" transform="rotate(-90 783.467266 192.924)">North (km)</text>
     </g>
    </g>
@@ -3312,51 +3282,51 @@ L 1134.54 110.201768
 L 1002.095405 197.387862 
 " clip-path="url(#pf047def5f0)" style="fill: none; stroke-dasharray: 3.6,3.6; stroke-dashoffset: 0; stroke: #747e84; stroke-width: 1.8"/>
    </g>
-   <g id="patch_23">
+   <g id="patch_21">
     <path d="M 825.66 281.52 
 L 825.66 104.328 
 " style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="patch_24">
+   <g id="patch_22">
     <path d="M 1134.54 281.52 
 L 1134.54 104.328 
 " style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="patch_25">
+   <g id="patch_23">
     <path d="M 825.66 281.52 
 L 1134.54 281.52 
 " style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="patch_26">
+   <g id="patch_24">
     <path d="M 825.66 104.328 
 L 1134.54 104.328 
 " style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="text_33">
+   <g id="text_32">
     <text style="font-size: 10.4px; font-family: 'DejaVu Sans'; fill: #176a77" transform="translate(847.463294 120.093192)">Saved floor: 219 m</text>
     <text style="font-size: 10.4px; font-family: 'DejaVu Sans'; fill: #176a77" transform="translate(847.463294 131.738917)">00:26:45.961</text>
    </g>
-   <g id="patch_27">
+   <g id="patch_25">
     <path d="M 1023.183398 145.58448 
 Q 1013.015881 170.561336 1002.848363 195.538193 
 " style="fill: none; stroke: #6b3d8d; stroke-width: 0.8; stroke-linecap: round"/>
    </g>
-   <g id="text_34">
+   <g id="text_33">
     <text style="font-size: 10.4px; font-family: 'DejaVu Sans'; fill: #6b3d8d" transform="translate(977.071765 127.924883)">A1 tail to model sea</text>
     <text style="font-size: 10.4px; font-family: 'DejaVu Sans'; fill: #6b3d8d" transform="translate(977.071765 139.570608)">00:26:52.789</text>
    </g>
-   <g id="patch_28">
+   <g id="patch_26">
     <path d="M 1008.013177 258.818125 
 Q 1023.176919 249.434413 1038.340661 240.0507 
 " style="fill: none; stroke: #6b3d8d; stroke-width: 0.8; stroke-linecap: round"/>
    </g>
-   <g id="text_35">
+   <g id="text_34">
     <text style="font-size: 10.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #6b3d8d" x="939.521647" y="269.772464" transform="rotate(-0 939.521647 269.772464)">Rounded assessment</text>
    </g>
-   <g id="text_36">
+   <g id="text_35">
     <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d38" x="825.66" y="94.328" transform="rotate(-0 825.66 94.328)">C191: floor and short surface tail</text>
    </g>
-   <g id="PathCollection_4">
+   <g id="PathCollection_3">
     <defs>
      <path id="m1c376a18f7" d="M -4.301163 4.301163 
 L 4.301163 4.301163 
@@ -3369,7 +3339,7 @@ z
      <use xlink:href="#m1c376a18f7" x="861.998824" y="159.149834" style="fill: #176a77; stroke: #176a77"/>
     </g>
    </g>
-   <g id="PathCollection_5">
+   <g id="PathCollection_4">
     <defs>
      <path id="m71152a3adc" d="M -0 6.324555 
 L 6.324555 0 
@@ -3382,7 +3352,7 @@ z
      <use xlink:href="#m71152a3adc" x="1002.095405" y="197.387862" style="fill: #ffffff; stroke: #6b3d8d; stroke-width: 1.8"/>
     </g>
    </g>
-   <g id="PathCollection_6">
+   <g id="PathCollection_5">
     <defs>
      <path id="maa224cab0d" d="M 0 4.795832 
 C 1.271869 4.795832 2.491818 4.290512 3.391165 3.391165 
@@ -3402,49 +3372,49 @@ z
    </g>
   </g>
   <g id="axes_3">
-   <g id="text_37">
+   <g id="text_36">
     <text style="font-weight: 700; font-size: 14.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d38" x="813.78" y="384.293766" transform="rotate(-0 813.78 384.293766)">Comparison with public search maps</text>
    </g>
-   <g id="text_38">
+   <g id="text_37">
     <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #6b3d8d" x="813.78" y="414.52992" transform="rotate(-0 813.78 414.52992)">C191 A1 coordinate</text>
    </g>
-   <g id="text_39">
+   <g id="text_38">
     <text style="font-size: 11.1px; font-family: 'DejaVu Sans'; fill: #172d38" transform="translate(813.78 430.579235)">≈26 km outside the depicted 2018 outline</text>
     <text style="font-size: 11.1px; font-family: 'DejaVu Sans'; fill: #172d38" transform="translate(813.78 445.9608)">≈124 km from the proposed 2024 SE block</text>
    </g>
-   <g id="text_40">
+   <g id="text_39">
     <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #8d5b0d" x="813.78" y="499.15152" transform="rotate(-0 813.78 499.15152)">TACO airborne coordinate</text>
    </g>
-   <g id="text_41">
+   <g id="text_40">
     <text style="font-size: 11.1px; font-family: 'DejaVu Sans'; fill: #172d38" transform="translate(813.78 515.200835)">≈20 km outside the depicted 2018 outline</text>
     <text style="font-size: 11.1px; font-family: 'DejaVu Sans'; fill: #172d38" transform="translate(813.78 530.5824)">≈142 km from the proposed 2024 SE block</text>
    </g>
-   <g id="text_42">
+   <g id="text_41">
     <text style="font-size: 10.8px; font-family: 'DejaVu Sans'; fill: #4a5963" transform="translate(813.78 606.485993)">These are approximate map comparisons.</text>
     <text style="font-size: 10.8px; font-family: 'DejaVu Sans'; fill: #4a5963" transform="translate(813.78 620.220892)">Exact OI sonar footprints and gap quality</text>
     <text style="font-size: 10.8px; font-family: 'DejaVu Sans'; fill: #4a5963" transform="translate(813.78 633.955793)">remain unavailable. The 40 km circle shown</text>
     <text style="font-size: 10.8px; font-family: 'DejaVu Sans'; fill: #4a5963" transform="translate(813.78 647.690693)">crosses the depicted 2018 area.</text>
    </g>
   </g>
-  <g id="text_43">
-   <text style="font-weight: 700; font-size: 24px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d38" x="71.28" y="34.776" transform="rotate(-0 71.28 34.776)">An eastern candidate after reviewing searched seabed</text>
+  <g id="text_42">
+   <text style="font-weight: 700; font-size: 24px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d38" x="71.28" y="34.776" transform="rotate(-0 71.28 34.776)">MewTwo’s conditional candidate for MH370</text>
   </g>
-  <g id="text_44">
+  <g id="text_43">
    <text style="font-size: 13.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d38" x="71.28" y="64.584" transform="rotate(-0 71.28 64.584)">MewTwo assessment: 33.46°S, 96.00°E  ·  conditional on the saved recovery scenario  ·  30 November 2026</text>
   </g>
-  <g id="text_45">
+  <g id="text_44">
    <text style="font-size: 10.8px; font-family: 'DejaVu Sans'; fill: #59646d" transform="translate(825.66 327.386363)">The dotted 6.828 s suffix is kinematic.</text>
    <text style="font-size: 10.8px; font-family: 'DejaVu Sans'; fill: #59646d" transform="translate(825.66 339.48)">It is not a force-integrated water impact.</text>
   </g>
-  <g id="text_46">
+  <g id="text_45">
    <text style="font-weight: 700; font-size: 12.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d38" x="77.22" y="687.24" transform="rotate(-0 77.22 687.24)">How to read the coverage</text>
   </g>
-  <g id="text_47">
+  <g id="text_46">
    <text style="font-size: 11.4px; font-family: 'DejaVu Sans'; fill: #172d38" transform="translate(77.22 723.226219)">Blue-gray areas show only a partial GA 2014–17 data display. Ocean Infinity 2018 and 2025–26 scans are not shaded.</text>
    <text style="font-size: 11.4px; font-family: 'DejaVu Sans'; fill: #172d38" transform="translate(77.22 739.456613)">Unshaded water does not establish unsearched seabed. The 40 km circle is map scale, not a confidence region.</text>
    <text style="font-size: 11.4px; font-family: 'DejaVu Sans'; fill: #172d38" transform="translate(77.22 755.687006)">The C191 dot depends on a modelled recovery and a short kinematic tail; the TACO marker is still above the model sea surface.</text>
   </g>
-  <g id="text_48">
+  <g id="text_47">
    <text style="font-size: 9.4px; font-family: 'DejaVu Sans'; fill: #61717a" transform="translate(77.22 784.753517)">Sources: frozen project flight records; Geoscience Australia dataset 120969 (CC BY 4.0); CAPTION public-map point audit.</text>
    <text style="font-size: 9.4px; font-family: 'DejaVu Sans'; fill: #61717a" transform="translate(77.22 797.065094)">GA geometry is simplified for display; its small gaps cannot be assessed here. CAPTION outlines are not reproduced. No new flight or drift was run.</text>
   </g>
