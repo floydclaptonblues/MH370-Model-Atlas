@@ -1,0 +1,814 @@
+{
+  "title": "MewTwo provisional MH370 main-wreck assessment",
+  "date": "2026-11-30",
+  "source_atlas_revision": "06d01eced46d90ec0a0bdeab70d77fda6337e448",
+  "assessment_coordinate": {
+    "latitude": -34.8,
+    "longitude": 93.3,
+    "type": "retrospective interpretive judgment; not a joint likelihood maximum or a simulated impact",
+    "display_circle_radius_km": 40,
+    "circle_meaning": "geographical reading scale only; not confidence, coverage or validated reachability"
+  },
+  "selection_order": "Broad regional evidence considered first; a compatible saved flight then used to make the region concrete. Choice was made after inspecting results. No preregistration or optimization claim.",
+  "reference_flight": {
+    "flight_uid": "N020_TO300#L#0",
+    "parent": "H04_L_M0.67_C309_T0480_C160",
+    "Mach_1941": "0.72",
+    "latitude_1941": "-1.1044950995118687",
+    "longitude_1941": "93.59577823778125",
+    "height_1941_m": "8230.071481908257",
+    "fuel_1941_kg": "26319.671464223928",
+    "level_pressure_hPa": "300.0",
+    "first_turn_deg": "-10.1416015625",
+    "second_turn_start_s": "5783.603397459042",
+    "second_turn_deg": "-7.339825446849076",
+    "latitude_0011": "-33.77181189903334",
+    "longitude_0011": "93.16946815371378",
+    "geometric_height_0011_m": "9526.580102708553",
+    "fuel_0011_kg": "380.67496385275",
+    "engine_fuel_above_reserve_0011_kg": "373.87107830275",
+    "fuel_exhaustion_utc": "00:15:11",
+    "fuel_exhaustion_s_after_1941_03": "16448.684802102896",
+    "timing_residual_2041_us": "-0.05436606833245605",
+    "timing_residual_2141_us": "-6.7542423494160175e-06",
+    "timing_residual_0011_us": "-5.6219869293272495e-06"
+  },
+  "four_contact_frequency": {
+    "flight_uid": "N020_TO300#L#0",
+    "parent": "H04_L_M0.67_C309_T0480_C160",
+    "latitude_1941": -1.1044950995118687,
+    "longitude_1941": 93.59577823778125,
+    "arrival_reference": "part1/8c5df247ddf1817811b59daa38b830c9f9c67978efee2adc7bb3c96cae73e45b/flights/04a050a5383d6fc71c88a23a342f97db13d85911e16ad98ad98a64a65d02c1fc.json",
+    "latitude_0011": -33.77181189903334,
+    "longitude_0011": 93.16946815371378,
+    "frequency_residuals_Hz": [
+      3.046596005308239,
+      -3.8300823638456687,
+      -3.2183842968770544,
+      0.2867196756521298
+    ],
+    "rms_Hz": 2.932212636738365
+  },
+  "selected_response": {
+    "equivalence_group": "G007",
+    "representative_uid": "N020_TO300#L#0",
+    "bank_deg": "-60.0",
+    "onset_offset_s": "-14",
+    "compatible": "True",
+    "envelope_frozen_equations__warmup_feasible": "True",
+    "envelope_frozen_equations__no_warmup_feasible": "False",
+    "0019_29_latitude": "-34.71685137105883",
+    "0019_29_longitude": "93.22329977713436",
+    "0019_29_height_m": "7094.56267014239",
+    "0019_29_vertical_speed_mps": "-67.60122504976724",
+    "0019_37_latitude": "-34.72999070056833",
+    "0019_37_longitude": "93.23032862945799",
+    "0019_37_height_m": "6340.782714178786",
+    "0019_37_vertical_speed_mps": "-119.66314675426952",
+    "0019_37_ground_speed_mps": "206.4223236818594",
+    "0019_37_track_deg": "149.3487701009242",
+    "bto29_residual_us": "0.8174864065949805"
+  },
+  "comparison_2241": {
+    "flight_id": "CONT74::N020_TO300#L#0",
+    "timing_status": "MEETS_THE_2241_TIMING",
+    "frequency_diagnostic": "WITHIN_7_HZ",
+    "timing_residual_full_us": "-33.26307788887061",
+    "timing_residual_half_us": "-33.263077722047456",
+    "frequency_residual_centred_full_hz": "-0.7088034729257868",
+    "frequency_residual_centred_half_hz": "-0.7088034634196345"
+  },
+  "comparison_2241_absolute_step_difference": {
+    "timing_us": 1.668231561779976e-07,
+    "frequency_hz": 9.506152309768368e-09
+  },
+  "cruise_replay": {
+    "full_result_status": "STORED_AFTER_NATIVE_RECORD_REPRODUCTION",
+    "half_result_status": "STORED_AFTER_HALF_STEP_USABILITY_CHECK",
+    "full_vs_saved_timing_residual_us_max_abs_difference": "0.0",
+    "full_vs_saved_centred_frequency_residual_hz_max_abs_difference": "0.0",
+    "full_vs_saved_fuel_kg_max_abs_difference": "0.0",
+    "half_vs_saved_label_changed": "False",
+    "half_vs_saved_timing_within_43_us_any_contact_changed": "False",
+    "half_vs_saved_frequency_within_7_hz_any_contact_changed": "False",
+    "half_vs_saved_timing_residual_us_max_abs_difference": "0.00013765349285677075",
+    "half_vs_saved_centred_frequency_residual_hz_max_abs_difference": "4.501646344579058e-07",
+    "half_vs_saved_fuel_kg_max_abs_difference": "0.026295352072338574"
+  },
+  "frozen_velocity_illustration": {
+    "earth_radius_km": 6371.0088,
+    "formula_time": "height_m / abs(vertical_speed_mps)",
+    "formula_distance": "ground_speed_mps * time_s / 1000",
+    "position_method": "spherical forward geodesic at saved ground track",
+    "selected": {
+      "bank_deg": -60.0,
+      "onset_offset_s": -14.0,
+      "time_s": 52.98860080288295,
+      "distance_km": 10.938030106381541,
+      "latitude": -34.814600067770634,
+      "longitude": 93.29141120252793,
+      "no_warmup_feasible": false
+    },
+    "all_16_compatible_variants": [
+      {
+        "bank_deg": 60.0,
+        "onset_offset_s": -7.0,
+        "time_s": 93.47409889064191,
+        "distance_km": 17.31326067760948,
+        "latitude": -34.88152305224408,
+        "longitude": 93.17423106569252,
+        "no_warmup_feasible": true
+      },
+      {
+        "bank_deg": 60.0,
+        "onset_offset_s": -8.0,
+        "time_s": 84.85270848345093,
+        "distance_km": 15.766562859702558,
+        "latitude": -34.86697159568462,
+        "longitude": 93.17281070271234,
+        "no_warmup_feasible": true
+      },
+      {
+        "bank_deg": 60.0,
+        "onset_offset_s": -9.0,
+        "time_s": 77.5387467923935,
+        "distance_km": 14.462242451360398,
+        "latitude": -34.85455726534063,
+        "longitude": 93.17137361673959,
+        "no_warmup_feasible": false
+      },
+      {
+        "bank_deg": 60.0,
+        "onset_offset_s": -10.0,
+        "time_s": 71.24547105707742,
+        "distance_km": 13.34716529669094,
+        "latitude": -34.84379804020588,
+        "longitude": 93.1699062780511,
+        "no_warmup_feasible": false
+      },
+      {
+        "bank_deg": 60.0,
+        "onset_offset_s": -11.0,
+        "time_s": 65.76438330309924,
+        "distance_km": 12.38268473827222,
+        "latitude": -34.834341952464634,
+        "longitude": 93.16839946034808,
+        "no_warmup_feasible": false
+      },
+      {
+        "bank_deg": 60.0,
+        "onset_offset_s": -12.0,
+        "time_s": 60.94067688314328,
+        "distance_km": 11.540095389501852,
+        "latitude": -34.82592591594236,
+        "longitude": 93.16684592059559,
+        "no_warmup_feasible": false
+      },
+      {
+        "bank_deg": 60.0,
+        "onset_offset_s": -13.0,
+        "time_s": 56.658423319033176,
+        "distance_km": 10.797916695414777,
+        "latitude": -34.818350088090604,
+        "longitude": 93.16523604001526,
+        "no_warmup_feasible": false
+      },
+      {
+        "bank_deg": 60.0,
+        "onset_offset_s": -14.0,
+        "time_s": 52.82614173675272,
+        "distance_km": 10.139179028506193,
+        "latitude": -34.81145626313014,
+        "longitude": 93.16356759595304,
+        "no_warmup_feasible": false
+      },
+      {
+        "bank_deg": -60.0,
+        "onset_offset_s": -7.0,
+        "time_s": 93.6325367073287,
+        "distance_km": 18.149900267792106,
+        "latitude": -34.88460787574094,
+        "longitude": 93.2890696538783,
+        "no_warmup_feasible": true
+      },
+      {
+        "bank_deg": -60.0,
+        "onset_offset_s": -8.0,
+        "time_s": 85.00664917078323,
+        "distance_km": 16.595520623676986,
+        "latitude": -34.8700468109538,
+        "longitude": 93.2886850072724,
+        "no_warmup_feasible": true
+      },
+      {
+        "bank_deg": -60.0,
+        "onset_offset_s": -9.0,
+        "time_s": 77.69057676244573,
+        "distance_km": 15.284803135296288,
+        "latitude": -34.85763136713411,
+        "longitude": 93.28860117465416,
+        "no_warmup_feasible": false
+      },
+      {
+        "bank_deg": -60.0,
+        "onset_offset_s": -10.0,
+        "time_s": 71.39708621837397,
+        "distance_km": 14.164211180277688,
+        "latitude": -34.84687752662673,
+        "longitude": 93.28877062988434,
+        "no_warmup_feasible": false
+      },
+      {
+        "bank_deg": -60.0,
+        "onset_offset_s": -11.0,
+        "time_s": 65.91736005375107,
+        "distance_km": 13.194789172645102,
+        "latitude": -34.837431787298,
+        "longitude": 93.28915833610569,
+        "no_warmup_feasible": false
+      },
+      {
+        "bank_deg": -60.0,
+        "onset_offset_s": -12.0,
+        "time_s": 61.09625838844712,
+        "distance_km": 12.347598934407632,
+        "latitude": -34.82902998200841,
+        "longitude": 93.28973850340331,
+        "no_warmup_feasible": false
+      },
+      {
+        "bank_deg": -60.0,
+        "onset_offset_s": -13.0,
+        "time_s": 56.81717998991802,
+        "distance_km": 11.601058259435943,
+        "latitude": -34.821472347129045,
+        "longitude": 93.29049511721941,
+        "no_warmup_feasible": false
+      },
+      {
+        "bank_deg": -60.0,
+        "onset_offset_s": -14.0,
+        "time_s": 52.98860080288295,
+        "distance_km": 10.938030106381541,
+        "latitude": -34.814600067770634,
+        "longitude": 93.29141120252793,
+        "no_warmup_feasible": false
+      }
+    ],
+    "limits": [
+      "No individual terminal half-step check established by inspected records.",
+      "Terminal response is airborne at00:19:37; no impact or sinking trajectory in this CSV.",
+      "Constant-velocity projection is a scale illustration only and neglects changing bank, lift, drag, descent acceleration and a small height-datum offset.",
+      "No turning, changing lift/drag, acceleration, recovery, breakup or submerged motion is integrated.",
+      "Both bank signs are alternatives from one parent, not independent observations.",
+      "The coordinate chooses the eastern side descriptively; SATCOM does not select that side."
+    ]
+  },
+  "drift_selected_comparisons": {
+    "field_order": [
+      "GLORYS12V1",
+      "GLORYS2V4",
+      "ORAS5",
+      "C-GLORS"
+    ],
+    "rows": [
+      {
+        "source": "A06",
+        "lat": -31.8812,
+        "MAURITIUS": [
+          {
+            "n_le_bound": 89.0,
+            "n_unresolved_at_bound": 15.0
+          },
+          {
+            "n_le_bound": 152.0,
+            "n_unresolved_at_bound": 15.0
+          },
+          {
+            "n_le_bound": 21.0,
+            "n_unresolved_at_bound": 0.0
+          },
+          {
+            "n_le_bound": 93.0,
+            "n_unresolved_at_bound": 0.0
+          }
+        ],
+        "MADAGASCAR_NE": [
+          {
+            "n_le_bound": 205.0,
+            "n_unresolved_at_bound": 16.0
+          },
+          {
+            "n_le_bound": 291.0,
+            "n_unresolved_at_bound": 17.0
+          },
+          {
+            "n_le_bound": 123.0,
+            "n_unresolved_at_bound": 1.0
+          },
+          {
+            "n_le_bound": 115.0,
+            "n_unresolved_at_bound": 1.0
+          }
+        ],
+        "REUNION": [
+          {
+            "n_le_bound": 79.0,
+            "n_unresolved_at_bound": 7.0
+          },
+          {
+            "n_le_bound": 27.0,
+            "n_unresolved_at_bound": 10.0
+          },
+          {
+            "n_le_bound": 2.0,
+            "n_unresolved_at_bound": 0.0
+          },
+          {
+            "n_le_bound": 5.0,
+            "n_unresolved_at_bound": 0.0
+          }
+        ],
+        "AUSTRALIA_PERCENT": [
+          0.6,
+          1.2,
+          0.55,
+          0.0
+        ]
+      },
+      {
+        "source": "A07",
+        "lat": -32.8675,
+        "MAURITIUS": [
+          {
+            "n_le_bound": 73.0,
+            "n_unresolved_at_bound": 10.0
+          },
+          {
+            "n_le_bound": 156.0,
+            "n_unresolved_at_bound": 13.0
+          },
+          {
+            "n_le_bound": 20.0,
+            "n_unresolved_at_bound": 0.0
+          },
+          {
+            "n_le_bound": 64.0,
+            "n_unresolved_at_bound": 0.0
+          }
+        ],
+        "MADAGASCAR_NE": [
+          {
+            "n_le_bound": 159.0,
+            "n_unresolved_at_bound": 12.0
+          },
+          {
+            "n_le_bound": 303.0,
+            "n_unresolved_at_bound": 13.0
+          },
+          {
+            "n_le_bound": 34.0,
+            "n_unresolved_at_bound": 0.0
+          },
+          {
+            "n_le_bound": 85.0,
+            "n_unresolved_at_bound": 0.0
+          }
+        ],
+        "REUNION": [
+          {
+            "n_le_bound": 49.0,
+            "n_unresolved_at_bound": 32.0
+          },
+          {
+            "n_le_bound": 34.0,
+            "n_unresolved_at_bound": 15.0
+          },
+          {
+            "n_le_bound": 2.0,
+            "n_unresolved_at_bound": 0.0
+          },
+          {
+            "n_le_bound": 4.0,
+            "n_unresolved_at_bound": 0.0
+          }
+        ],
+        "AUSTRALIA_PERCENT": [
+          6.75,
+          0.05,
+          0.05,
+          0.0
+        ]
+      },
+      {
+        "source": "A08",
+        "lat": -33.8243,
+        "MAURITIUS": [
+          {
+            "n_le_bound": 44.0,
+            "n_unresolved_at_bound": 11.0
+          },
+          {
+            "n_le_bound": 172.0,
+            "n_unresolved_at_bound": 13.0
+          },
+          {
+            "n_le_bound": 5.0,
+            "n_unresolved_at_bound": 0.0
+          },
+          {
+            "n_le_bound": 31.0,
+            "n_unresolved_at_bound": 0.0
+          }
+        ],
+        "MADAGASCAR_NE": [
+          {
+            "n_le_bound": 145.0,
+            "n_unresolved_at_bound": 15.0
+          },
+          {
+            "n_le_bound": 279.0,
+            "n_unresolved_at_bound": 15.0
+          },
+          {
+            "n_le_bound": 9.0,
+            "n_unresolved_at_bound": 0.0
+          },
+          {
+            "n_le_bound": 51.0,
+            "n_unresolved_at_bound": 0.0
+          }
+        ],
+        "REUNION": [
+          {
+            "n_le_bound": 42.0,
+            "n_unresolved_at_bound": 2.0
+          },
+          {
+            "n_le_bound": 22.0,
+            "n_unresolved_at_bound": 4.0
+          },
+          {
+            "n_le_bound": 11.0,
+            "n_unresolved_at_bound": 0.0
+          },
+          {
+            "n_le_bound": 4.0,
+            "n_unresolved_at_bound": 0.0
+          }
+        ],
+        "AUSTRALIA_PERCENT": [
+          9.45,
+          0.15,
+          0.1,
+          0.5
+        ]
+      },
+      {
+        "source": "A09",
+        "lat": -34.7497,
+        "MAURITIUS": [
+          {
+            "n_le_bound": 33.0,
+            "n_unresolved_at_bound": 7.0
+          },
+          {
+            "n_le_bound": 153.0,
+            "n_unresolved_at_bound": 10.0
+          },
+          {
+            "n_le_bound": 6.0,
+            "n_unresolved_at_bound": 0.0
+          },
+          {
+            "n_le_bound": 32.0,
+            "n_unresolved_at_bound": 0.0
+          }
+        ],
+        "MADAGASCAR_NE": [
+          {
+            "n_le_bound": 142.0,
+            "n_unresolved_at_bound": 11.0
+          },
+          {
+            "n_le_bound": 311.0,
+            "n_unresolved_at_bound": 14.0
+          },
+          {
+            "n_le_bound": 1.0,
+            "n_unresolved_at_bound": 0.0
+          },
+          {
+            "n_le_bound": 40.0,
+            "n_unresolved_at_bound": 0.0
+          }
+        ],
+        "REUNION": [
+          {
+            "n_le_bound": 50.0,
+            "n_unresolved_at_bound": 6.0
+          },
+          {
+            "n_le_bound": 21.0,
+            "n_unresolved_at_bound": 1.0
+          },
+          {
+            "n_le_bound": 0.0,
+            "n_unresolved_at_bound": 0.0
+          },
+          {
+            "n_le_bound": 2.0,
+            "n_unresolved_at_bound": 0.0
+          }
+        ],
+        "AUSTRALIA_PERCENT": [
+          6.75,
+          0.35,
+          0.1,
+          0.45
+        ]
+      },
+      {
+        "source": "A10",
+        "lat": -35.6419,
+        "MAURITIUS": [
+          {
+            "n_le_bound": 39.0,
+            "n_unresolved_at_bound": 2.0
+          },
+          {
+            "n_le_bound": 129.0,
+            "n_unresolved_at_bound": 12.0
+          },
+          {
+            "n_le_bound": 1.0,
+            "n_unresolved_at_bound": 0.0
+          },
+          {
+            "n_le_bound": 12.0,
+            "n_unresolved_at_bound": 0.0
+          }
+        ],
+        "MADAGASCAR_NE": [
+          {
+            "n_le_bound": 136.0,
+            "n_unresolved_at_bound": 5.0
+          },
+          {
+            "n_le_bound": 283.0,
+            "n_unresolved_at_bound": 14.0
+          },
+          {
+            "n_le_bound": 1.0,
+            "n_unresolved_at_bound": 0.0
+          },
+          {
+            "n_le_bound": 15.0,
+            "n_unresolved_at_bound": 0.0
+          }
+        ],
+        "REUNION": [
+          {
+            "n_le_bound": 57.0,
+            "n_unresolved_at_bound": 2.0
+          },
+          {
+            "n_le_bound": 27.0,
+            "n_unresolved_at_bound": 0.0
+          },
+          {
+            "n_le_bound": 0.0,
+            "n_unresolved_at_bound": 0.0
+          },
+          {
+            "n_le_bound": 1.0,
+            "n_unresolved_at_bound": 0.0
+          }
+        ],
+        "AUSTRALIA_PERCENT": [
+          5.35,
+          0.3,
+          0.8,
+          1.55
+        ]
+      },
+      {
+        "source": "A11",
+        "lat": -36.499,
+        "MAURITIUS": [
+          {
+            "n_le_bound": 11.0,
+            "n_unresolved_at_bound": 34.0
+          },
+          {
+            "n_le_bound": 112.0,
+            "n_unresolved_at_bound": 3.0
+          },
+          {
+            "n_le_bound": 0.0,
+            "n_unresolved_at_bound": 0.0
+          },
+          {
+            "n_le_bound": 4.0,
+            "n_unresolved_at_bound": 0.0
+          }
+        ],
+        "MADAGASCAR_NE": [
+          {
+            "n_le_bound": 80.0,
+            "n_unresolved_at_bound": 43.0
+          },
+          {
+            "n_le_bound": 280.0,
+            "n_unresolved_at_bound": 4.0
+          },
+          {
+            "n_le_bound": 0.0,
+            "n_unresolved_at_bound": 0.0
+          },
+          {
+            "n_le_bound": 5.0,
+            "n_unresolved_at_bound": 0.0
+          }
+        ],
+        "REUNION": [
+          {
+            "n_le_bound": 71.0,
+            "n_unresolved_at_bound": 2.0
+          },
+          {
+            "n_le_bound": 10.0,
+            "n_unresolved_at_bound": 0.0
+          },
+          {
+            "n_le_bound": 0.0,
+            "n_unresolved_at_bound": 0.0
+          },
+          {
+            "n_le_bound": 3.0,
+            "n_unresolved_at_bound": 0.0
+          }
+        ],
+        "AUSTRALIA_PERCENT": [
+          17.2,
+          5.65,
+          10.9,
+          10.4
+        ]
+      },
+      {
+        "source": "A12",
+        "lat": -37.3191,
+        "MAURITIUS": [
+          {
+            "n_le_bound": 15.0,
+            "n_unresolved_at_bound": 35.0
+          },
+          {
+            "n_le_bound": 59.0,
+            "n_unresolved_at_bound": 4.0
+          },
+          {
+            "n_le_bound": 0.0,
+            "n_unresolved_at_bound": 0.0
+          },
+          {
+            "n_le_bound": 0.0,
+            "n_unresolved_at_bound": 0.0
+          }
+        ],
+        "MADAGASCAR_NE": [
+          {
+            "n_le_bound": 71.0,
+            "n_unresolved_at_bound": 39.0
+          },
+          {
+            "n_le_bound": 229.0,
+            "n_unresolved_at_bound": 5.0
+          },
+          {
+            "n_le_bound": 0.0,
+            "n_unresolved_at_bound": 0.0
+          },
+          {
+            "n_le_bound": 0.0,
+            "n_unresolved_at_bound": 0.0
+          }
+        ],
+        "REUNION": [
+          {
+            "n_le_bound": 72.0,
+            "n_unresolved_at_bound": 15.0
+          },
+          {
+            "n_le_bound": 26.0,
+            "n_unresolved_at_bound": 1.0
+          },
+          {
+            "n_le_bound": 0.0,
+            "n_unresolved_at_bound": 0.0
+          },
+          {
+            "n_le_bound": 30.0,
+            "n_unresolved_at_bound": 0.0
+          }
+        ],
+        "AUSTRALIA_PERCENT": [
+          25.2,
+          9.7,
+          16.7,
+          21.7
+        ]
+      }
+    ],
+    "step": {
+      "cases": 64,
+      "fine_overlaps": 63,
+      "fine_change_larger": 20,
+      "exception": [
+        {
+          "field": "GLORYS12V1",
+          "source_id": "A09",
+          "segment_latitude_deg": "-34.74967792394223",
+          "bound_day": "508.0",
+          "cls": "flap16",
+          "hour": "0",
+          "tier": "primary",
+          "region": "REUNION",
+          "radius_km": "250.0",
+          "n_seeded_6h": "2000",
+          "n_le_bound_6h": "50.0",
+          "n_unresolved_at_bound_6h": "6.0",
+          "n_observed_nonarrival_followed_at_bound_6h": "1569.0",
+          "n_other_coastal_end_before_bound_6h": "375.0",
+          "fraction_6h": "0.025",
+          "wilson_low_6h": "0.01901442350399248",
+          "wilson_high_6h": "0.03280677141319781",
+          "all_unresolved_arrive_fraction_6h": "0.028",
+          "n_seeded_3h": "2000.0",
+          "n_le_bound_3h": "54.0",
+          "n_unresolved_at_bound_3h": "5.0",
+          "n_observed_nonarrival_followed_at_bound_3h": "1570.0",
+          "n_other_coastal_end_before_bound_3h": "371.0",
+          "fraction_3h": "0.027",
+          "wilson_low_3h": "0.020752396241488003",
+          "wilson_high_3h": "0.03506113048657727",
+          "all_unresolved_arrive_fraction_3h": "0.0295",
+          "n_seeded_1p5h": "2000.0",
+          "n_le_bound_1p5h": "29.0",
+          "n_unresolved_at_bound_1p5h": "3.0",
+          "n_observed_nonarrival_followed_at_bound_1p5h": "1574.0",
+          "n_other_coastal_end_before_bound_1p5h": "394.0",
+          "fraction_1p5h": "0.0145",
+          "wilson_low_1p5h": "0.01011467734679028",
+          "wilson_high_1p5h": "0.020746775563306317",
+          "all_unresolved_arrive_fraction_1p5h": "0.016",
+          "three_hour_run_performed": "True",
+          "one_and_half_hour_run_performed": "True",
+          "abs_change_6h_to_3h": "0.002",
+          "abs_change_3h_to_1p5h": "0.0125",
+          "fine_change_vs_coarse_change": "larger",
+          "fine_intervals_overlap": "False",
+          "six_three_intervals_nonoverlap": "False"
+        }
+      ]
+    }
+  },
+  "scope": "No flight, satellite prediction, new fitting, integration replay, or drift campaign was run. Existing source classifications remain unchanged.",
+  "drift_selection": {
+    "australia": "b0,00 UTC,6h,all simulated time,each count/2000",
+    "regional_arrivals": "primary,250 km,6h,00 UTC,b0 for Mauritius/Madagascar; flap16 for Reunion; each count/2000",
+    "regional_bounds_days": {
+      "MAURITIUS": 794,
+      "MADAGASCAR_NE": 827,
+      "REUNION": 508
+    },
+    "step_check": "flap16,00UTC,primary,250 km,Reunion by day508 only",
+    "interval_meaning": "Wilson sampling intervals conditional on model; not ocean-field error",
+    "GLORYS_products_related": true
+  },
+  "historical_lowest_cruise_misfit_comparison": {
+    "flight_uid": "N060_CONTROL#L#0",
+    "parent": "H17_L_M0.78_C307_T0840_C180",
+    "latitude_1941": 0.05308539690894283,
+    "longitude_1941": 93.69907488711286,
+    "arrival_reference": "part1/b8c20f8c7cc3464b36dd0c11a03219ec0c9b96df19c2a086ceaa7f87b0f8ad2e/flights/0b2697013ce5672bbf0e583f861f7723468e0c9580a98d532356666ce59ff2bd.json",
+    "latitude_0011": -32.6453588124502,
+    "longitude_0011": 94.4958207971611,
+    "frequency_residuals_Hz": [
+      1.0669758998969814,
+      -3.0369797183713625,
+      -2.317463757628111,
+      1.8126985101338209
+    ],
+    "rms_Hz": 2.1804929223297855,
+    "fuel_exhaustion_utc": "00:22:49",
+    "fuel_0011_kg": 1065.0718080596164,
+    "interpretation": "Accepted cruise fit; fuel exhaustion after the final transmission makes it ineligible for the inspected fuel-exhaustion terminal campaign. Not a completed terminal candidate under these rules.",
+    "sources": [
+      "F1",
+      "F2",
+      "F4"
+    ]
+  }
+}

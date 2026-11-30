@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-30",
+  "source_atlas_revision": "06d01eced46d90ec0a0bdeab70d77fda6337e448",
+  "sources": [
+    {
+      "reference": "F1",
+      "name": "continuation_accepted_flights.csv",
+      "url": "https://drive.google.com/file/d/1j_InvEhICMjmzEzzCzR6HNN4kcNUKsx6/view",
+      "bytes": 77574,
+      "sha256": "213590041852d424f31f0977c130732f74747df21fe4914d0e50cbab95ae7d32"
+    },
+    {
+      "reference": "F2",
+      "name": "continuation_terminal_responses_PUBLIC.csv",
+      "url": "https://drive.google.com/file/d/1sJ1EjgaZnwLqKj4Feuf_9qXuaNBXEa9h/view",
+      "bytes": 4213924,
+      "sha256": "39e9be19e0c4f0c628c5bbead6c3485d2d8fbeb50764ab7e982dbc01b7f465b0"
+    },
+    {
+      "reference": "F3",
+      "name": "continuation_89.zip",
+      "url": "https://drive.google.com/file/d/1xI0ncvfToKPorNrpJOa6L1ggVqJiAifU/view",
+      "bytes": 148324,
+      "sha256": "132b8cda759471b4977226b1dc76e875d5c4fa6d9752dbe9f2c6c3305b9120eb"
+    },
+    {
+      "reference": "D1",
+      "name": "02_region_arrivals.csv",
+      "url": "https://drive.google.com/file/d/1S0H5EABrr8VYNWZpkI9RIKsqJdPdAxog/view",
+      "bytes": 1853287,
+      "sha256": "eb4a054939c3d2236d0e78fe53dafde6a3c90530c6f7a9860552659507a97b22"
+    },
+    {
+      "reference": "D2",
+      "name": "05_destinations.csv",
+      "url": "https://drive.google.com/file/d/1iUim3aBkP0whfPUYxAbZk7eTD9X3EbhY/view",
+      "bytes": 198395,
+      "sha256": "84e37268fe4fbf1594ae3bf97286263d198b1a7b239e2a381ac5b312f72d06cf"
+    },
+    {
+      "reference": "D3",
+      "name": "04_step_comparison.csv",
+      "url": "https://drive.google.com/file/d/1ItlLWC8NGvPGmYFD_x0Dyl6taw19S8Lo/view",
+      "bytes": 1471126,
+      "sha256": "57af5af148cbfa2b525a696204c8d9cf8636d71cc341236b1f1a2e31d3ad4f59"
+    }
+  ],
+  "other_sources": "Exact public primary-report URLs are preserved in the accompanying assessment HTML. Original conversation wording is from retrieved history, not a scientific source.",
+  "analysis_sha256": "122b8ec76c5ce15443e72d57a10d82205a93d4fa106dbb8384c28fe30f77ff44",
+  "numeric_privacy": "No observed or predicted SATCOM frequencies are published; frequency columns are residuals only."
+}

@@ -414,5 +414,10 @@ AI_ROLE_HEAD='''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta
 <link rel="canonical" href="https://mh370atlasmodel.y2kneverended.net/ai-role.html"><meta property="og:title" content="A.I.'s Role — MH370 Model Atlas"><meta property="og:description" content="Who directed the investigation, who made technical decisions, and how AI assistance supported the research workflow."><meta property="og:type" content="article"><meta property="og:url" content="https://mh370atlasmodel.y2kneverended.net/ai-role.html">
 <link rel="stylesheet" href="common.css?v=atlas-20261129"><link rel="stylesheet" href="ai-role.css?v=20261130"><script src="common.js?v=atlas-20261130-ai-role"></script></head><body class="atlas-ai-role"><div class="wrap"><nav id="nav"></nav>'''
 pages["ai-role.html"]=AI_ROLE_HEAD+open("src/ai_role_body.html").read()+'<script>MH.nav("ai-role.html");</script>'+TAIL
+MEWTWO_HEAD='''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MewTwo's assessment — MH370 Model Atlas</title><meta name="description" content="MewTwo's provisional main-wreck estimate at 34.8°S, 93.3°E: the saved flight, drift evidence, search objection, transparent arithmetic and limits behind a reasoned judgment.">
+<link rel="canonical" href="https://mh370atlasmodel.y2kneverended.net/mewtwo-assessment.html"><meta property="og:title" content="MewTwo's MH370 assessment: 34.8°S, 93.3°E"><meta property="og:description" content="A dated AI assessment with a map and a full account of its evidence and limitations. A judgment, not a confirmed wreck location."><meta property="og:type" content="article"><meta property="og:url" content="https://mh370atlasmodel.y2kneverended.net/mewtwo-assessment.html">
+<link rel="stylesheet" href="mewtwo-assessment.css?v=20261130"></head><body>'''
+pages["mewtwo-assessment.html"]=MEWTWO_HEAD+open("src/mewtwo_assessment_body.html").read()+'</body></html>'
 for k,v in pages.items(): open(k,"w").write(v)
 
