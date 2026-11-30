@@ -1,0 +1,173 @@
+{
+  "archive_comparisons_reproduced": 1152,
+  "rows": 6912,
+  "primary_cut_km": 60,
+  "secondary_cut_km": 42,
+  "circle": {
+    "radius_angle_degrees": 44.4701,
+    "center_latitude": 0.5345,
+    "center_longitude": 64.4641
+  },
+  "reference_points": [
+    {
+      "label": "C190",
+      "lat": -32.97,
+      "lon": 96.33,
+      "radial_offset_km": 56.22891668241755
+    },
+    {
+      "label": "C191",
+      "lat": -33.45618,
+      "lon": 95.99662,
+      "radial_offset_km": 69.40019230543749
+    }
+  ],
+  "date": "2026-11-30",
+  "method": "Read-only join of saved seeds and terminal records. The primary +/-60 km split was declared before subdivision; +/-42 km is a secondary sensitivity. These bands are not sonar coverage masks.",
+  "original_dense_package": {
+    "url": "https://drive.google.com/file/d/1N5aVlT_6MBeigKmW2Dy0QvqZARM5DYX4/view",
+    "sha256": "6e9bdb755b9b7cd0f45cd6a3a2abb7716cd2a419f672f8cf44faf6c05cf69203"
+  },
+  "raw_terminal_sources": {
+    "6h": [
+      {
+        "run": "C-GLORS_flap16_h00",
+        "source_url": "https://drive.google.com/file/d/1577n-KUAyImCTeMXYsthp6MF49cGwrJn/view?usp=drivesdk",
+        "source_id": "1577n-KUAyImCTeMXYsthp6MF49cGwrJn",
+        "sha256": "8666740c4689204df6c6173263e8c287dec91d602687a55538744add092c2d9d",
+        "size": 3416486
+      },
+      {
+        "run": "C-GLORS_b0_h00",
+        "source_url": "https://drive.google.com/file/d/1wXw7SGw9YbB8o5yTSbwZOQCS21-8HEhI/view?usp=drivesdk",
+        "source_id": "1wXw7SGw9YbB8o5yTSbwZOQCS21-8HEhI",
+        "sha256": "192c00c9accb54b658fdfd45d6dcf4405669bbeda7f534dbf4119d8af58a3f36",
+        "size": 3287406
+      },
+      {
+        "run": "ORAS5_flap16_h00",
+        "source_url": "https://drive.google.com/file/d/1lxNAdNG2zNbZM1C5E0NqAYGhDjv71YMu/view?usp=drivesdk",
+        "source_id": "1lxNAdNG2zNbZM1C5E0NqAYGhDjv71YMu",
+        "sha256": "17c1580798521af8341ceb16c7c7570874567c9a648780734baa7bd0a3a9bf14",
+        "size": 3207853
+      },
+      {
+        "run": "ORAS5_b0_h00",
+        "source_url": "https://drive.google.com/file/d/13JJc6gb6SXUcLC2J4ka8FdorKjB_9Hyg/view?usp=drivesdk",
+        "source_id": "13JJc6gb6SXUcLC2J4ka8FdorKjB_9Hyg",
+        "sha256": "aa8197c7d0a945fa160cd7f172065cf42a7fb5d005ef9d180ec57e41daaaa578",
+        "size": 3073203
+      },
+      {
+        "run": "GLORYS2V4_flap16_h00",
+        "source_url": "https://drive.google.com/file/d/14NHen9GUz34YJC7oBE5j38nAplBbACWP/view?usp=drivesdk",
+        "source_id": "14NHen9GUz34YJC7oBE5j38nAplBbACWP",
+        "sha256": "26919f4ad90293cf1efee6ba8d6c1cde062a38a9707810e5028bdcba08548afc",
+        "size": 3446070
+      },
+      {
+        "run": "GLORYS2V4_b0_h00",
+        "source_url": "https://drive.google.com/file/d/1ZEwEkXBXYGAIIA1OxLSwlRaS5Q7y_G0a/view?usp=drivesdk",
+        "source_id": "1ZEwEkXBXYGAIIA1OxLSwlRaS5Q7y_G0a",
+        "sha256": "5ed2d442d9908f7313fa167d46e45089cdd4eb52cfa35be72bf48d8e64acd367",
+        "size": 3755442
+      },
+      {
+        "run": "GLORYS12V1_flap16_h00",
+        "source_url": "https://drive.google.com/file/d/1j5hRJK9KoEKYT2fDX_tO-evFLC1Y7rsX/view?usp=drivesdk",
+        "source_id": "1j5hRJK9KoEKYT2fDX_tO-evFLC1Y7rsX",
+        "sha256": "47013b2be5ca431ae5978298abb2c0aca191cf8fda726aae62eb71653bbcef95",
+        "size": 3706949
+      },
+      {
+        "run": "GLORYS12V1_b0_h00",
+        "source_url": "https://drive.google.com/file/d/1RZb49YNopzKdV9vJ60LVUqSz_lWoXQcA/view?usp=drivesdk",
+        "source_id": "1RZb49YNopzKdV9vJ60LVUqSz_lWoXQcA",
+        "sha256": "256f7c445561458d0685939867dc08d8836e6fbd132534820eb02f6b76a9bbce",
+        "size": 3790748
+      }
+    ],
+    "3h": [
+      {
+        "run": "C-GLORS_flap16_h00",
+        "source_url": "https://drive.google.com/file/d/1BpUKdF8WKn6969rK8uNgm141PoslsjkS/view?usp=drivesdk",
+        "source_id": "1BpUKdF8WKn6969rK8uNgm141PoslsjkS",
+        "sha256": "56b2b0fa4326392cbbc865fec4fbe120be6bc9b359a99ee1011ac7d2a69d9db2",
+        "size": 3417359
+      },
+      {
+        "run": "C-GLORS_b0_h00",
+        "source_url": "https://drive.google.com/file/d/1UXmWns6P6RrAL-ipqD0kH37y0CZFcfYo/view?usp=drivesdk",
+        "source_id": "1UXmWns6P6RrAL-ipqD0kH37y0CZFcfYo",
+        "sha256": "36df0a98c2e64584edcc95308e5350fb662d2c724e0d3594eccf229db340574d",
+        "size": 3280596
+      },
+      {
+        "run": "ORAS5_flap16_h00",
+        "source_url": "https://drive.google.com/file/d/1BB7385FG3kwViQGb-8MevZ0DtVxmWnqP/view?usp=drivesdk",
+        "source_id": "1BB7385FG3kwViQGb-8MevZ0DtVxmWnqP",
+        "sha256": "68d049a4a5a4ef8ac7be406cda77d4f0db6d7d423b2d2f85b51f2f0ab2d42f85",
+        "size": 3207068
+      },
+      {
+        "run": "ORAS5_b0_h00",
+        "source_url": "https://drive.google.com/file/d/14iaQ2BSjlBDXHRk_9gPO-_9rYGVcPIsM/view?usp=drivesdk",
+        "source_id": "14iaQ2BSjlBDXHRk_9gPO-_9rYGVcPIsM",
+        "sha256": "ce70f4c7479d1f6bb2ac64d33267170b793506702b3c6ba3e74726272bccb8af",
+        "size": 3076092
+      },
+      {
+        "run": "GLORYS2V4_flap16_h00",
+        "source_url": "https://drive.google.com/file/d/16IA5xEWGlHtEZg4R-kdNyzadGqDS1ZCG/view?usp=drivesdk",
+        "source_id": "16IA5xEWGlHtEZg4R-kdNyzadGqDS1ZCG",
+        "sha256": "6b6435f2b538eeab3d5b1aaf0374deed7e5b307f7b2624012ed379cbb5222e65",
+        "size": 3447816
+      },
+      {
+        "run": "GLORYS2V4_b0_h00",
+        "source_url": "https://drive.google.com/file/d/1VC9kNJ6XxMKds_Ys81ZpgTZWfMuDvBUs/view?usp=drivesdk",
+        "source_id": "1VC9kNJ6XxMKds_Ys81ZpgTZWfMuDvBUs",
+        "sha256": "59dccc92f68e92d78159202466f43f3161af7daf7efe2cbe455b5442e3b389b8",
+        "size": 3761678
+      },
+      {
+        "run": "GLORYS12V1_flap16_h00",
+        "source_url": "https://drive.google.com/file/d/1lwlda5-C7Xsn-8Hjs-dpPnOiiAQpQvUI/view?usp=drivesdk",
+        "source_id": "1lwlda5-C7Xsn-8Hjs-dpPnOiiAQpQvUI",
+        "sha256": "8274cace3697891b1405bc5d0011195274ab08b9faaac2673abeecc9f6386995",
+        "size": 3697753
+      },
+      {
+        "run": "GLORYS12V1_b0_h00",
+        "source_url": "https://drive.google.com/file/d/1rjflZYlHo0KsqqM1OcSx77ajmkF8FVjN/view?usp=drivesdk",
+        "source_id": "1rjflZYlHo0KsqqM1OcSx77ajmkF8FVjN",
+        "sha256": "66e7a28d16c6a522b21bb54e1039e11c81971d4035e2e762f0ade224e92d90cb",
+        "size": 3778901
+      }
+    ]
+  },
+  "local_input_names": [
+    "dense_seeds.csv",
+    "dense_object_followup.csv",
+    "basin_provenance_evidence_regions.csv",
+    "02_region_arrivals.csv",
+    "05_destinations.csv",
+    "raw6/<field>_<class>_h00.csv",
+    "raw3/<field>_<class>_h00.csv"
+  ],
+  "outputs": {
+    "saved_endings_by_radial_band.csv": {
+      "sha256": "946e6a90f3cfccdbe691fa823e127f8de5140b94c81bcb257663f96d847bea9c",
+      "bytes": 1073499
+    },
+    "radial_band_geometry.csv": {
+      "sha256": "8535fa01e4a83f4dbcfacbaeaaaeaa52d879f3b5bc120ac5fc2c786e52c86e61",
+      "bytes": 4397
+    },
+    "rebin_saved_endings.py": {
+      "sha256": "599c421f4efc9af2bf07b0a3a5da466aee975e9fbd116143c0d1fb8004028f77",
+      "bytes": 6341
+    }
+  },
+  "interpretation": "Counts describe broad curved release strips, not the exact selected coordinate, its40kmcircle, a joint drift pass or a wreck-location probability. Raw loss states remain unresolved. No March-April daily aerial-search comparison was computed."
+}

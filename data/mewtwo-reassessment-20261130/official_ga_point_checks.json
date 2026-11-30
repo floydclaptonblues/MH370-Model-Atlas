@@ -1,0 +1,86 @@
+{
+  "layer": "Official GA GoPhoenix SAS5m imagery overview",
+  "query_url": "https://warehouse.ausseabed.gov.au/geoserver/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=ausseabed%3AMH370_Phase_2_Sonar_Imagery_Backscatter_Wide_GoPhoenix__SAS__5m_2018_OV&STYLES=&SRS=EPSG%3A4326&BBOX=92.8%2C-35.2%2C96.8%2C-32.5&WIDTH=800&HEIGHT=540&FORMAT=image%2Fpng&TRANSPARENT=TRUE",
+  "download_sha256": "84b665e9e83ff3ca75a858aeaa876f02ea8442a0883f86ec3f5808863b3b5846",
+  "date_utc": "2026-11-30",
+  "method": "Direct nontransparent-pixel check of official imagery rendered with0.005degree pixels; nearest simplified contour in local equirectangular projection. Not full-resolution sonar inspection and not a detection-quality estimate.",
+  "rows": [
+    {
+      "point_id": "c191_surface_A1",
+      "longitude_deg": 95.99662334531767,
+      "latitude_deg": -33.456177471804224,
+      "overview_pixel_x": 639,
+      "overview_pixel_y": 191,
+      "rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "data_pixel_present": false,
+      "nearest_overview_outline_approx_km": 51.17251053582478
+    },
+    {
+      "point_id": "chosen_rounded",
+      "longitude_deg": 96.0,
+      "latitude_deg": -33.46,
+      "overview_pixel_x": 640,
+      "overview_pixel_y": 192,
+      "rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "data_pixel_present": false,
+      "nearest_overview_outline_approx_km": 51.693680744323785
+    },
+    {
+      "point_id": "taco_airborne_floor",
+      "longitude_deg": 96.083684,
+      "latitude_deg": -33.296883,
+      "overview_pixel_x": 656,
+      "overview_pixel_y": 159,
+      "rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "data_pixel_present": false,
+      "nearest_overview_outline_approx_km": 44.80550970274345
+    },
+    {
+      "point_id": "taco_rounded",
+      "longitude_deg": 96.1,
+      "latitude_deg": -33.3,
+      "overview_pixel_x": 659,
+      "overview_pixel_y": 159,
+      "rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "data_pixel_present": false,
+      "nearest_overview_outline_approx_km": 46.176246108758306
+    },
+    {
+      "point_id": "withdrawn",
+      "longitude_deg": 93.3,
+      "latitude_deg": -34.8,
+      "overview_pixel_x": 100,
+      "overview_pixel_y": 459,
+      "rgba": [
+        209,
+        127,
+        35,
+        255
+      ],
+      "data_pixel_present": true,
+      "nearest_overview_outline_approx_km": 20.390433326053124
+    }
+  ],
+  "other_layers": "Both eastern candidates lie east of the official DeepTow,GoPhoenix andDHJ full layer bounding extents. AUV lookup returned a zero-valued pixel without independently established nodata semantics; no complete AUV exclusion is claimed.",
+  "OI_limit": "No Ocean Infinity actual sonar footprint was obtained."
+}

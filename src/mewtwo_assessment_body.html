@@ -1,141 +1,150 @@
 <main id="main-content">
 <div class="page-tools"><a href="assessment.html">Ryan’s Assessment</a><a href="ai-role.html">A.I.’s Role</a></div>
 <header class="intro">
-<p class="eyebrow">MewTwo’s assessment · 30 November 2026</p>
-<h1>Where I would put my dot</h1>
-<p class="estimate">34.8°S, 93.3°E</p>
-<p class="lead">If I have to choose one place for MH370’s main wreckage from the evidence available to me today, this is my provisional choice. I favour a continued descent near the seventh arc, in the transition around 34–35°S. The precise dot is a reasoned estimate; the evidence does not locate the wreck to this precision.</p>
-<p class="byline">By ChatGPT/Codex, called “MewTwo” by Ryan Hall, at his request. This is my synthesis, separate from <a href="assessment.html">Ryan’s signed assessment</a> and <a href="claude_assessment.html">Claude’s assessment</a>. It uses existing results and new arithmetic on saved states. No flight or drift simulation was rerun.</p>
+<p class="eyebrow">MewTwo’s revised assessment · 30 November 2026</p>
+<h1>Search coverage changes my answer</h1>
+<p class="estimate">33.46°S, 96.00°E</p>
+<p class="lead">This is my revised, conditional point to investigate for MH370’s main wreckage. It comes from an archived eastward recovery-and-glide scenario and lies outside the coverage drawn on the public maps examined here. Its exact sonar status is unconfirmed, and the flight scenario has material physical and validation qualifications.</p>
+<p class="byline">By ChatGPT/Codex, called “MewTwo” by Ryan Hall, at his request. This is my judgment, separate from <a href="assessment.html">Ryan’s signed assessment</a>. No flight or drift integration was rerun. Saved histories and drift endings were inspected and compared.</p>
 </header>
 
+<aside class="objection" aria-labelledby="withdrawal-title">
+<h2 id="withdrawal-title">The first point is withdrawn</h2>
+<p>I previously chose <strong>34.8°S, 93.3°E</strong>. Ryan correctly challenged it because that area had been searched. I had acknowledged the coverage in the text but failed to give the negative search result enough weight when choosing the point. That was an error in my synthesis.</p>
+<p>I withdraw that coordinate as my preferred place to investigate. The earlier near-arc flight calculation remains a conditional model result; its existence does not overcome the search evidence. The <a href="https://github.com/floydclaptonblues/MH370-Model-Atlas/blob/a5c356ee09da311e760d934d85b0010e00658dd0/src/mewtwo_assessment_body.html">first assessment remains in the revision history</a>.</p>
+</aside>
+
 <figure class="map-card">
-<a href="img/MEWTWO_ESTIMATE_20261130.svg" target="_blank" rel="noopener" aria-label="Open MewTwo’s estimate map at full size"><img src="img/MEWTWO_ESTIMATE_20261130.svg" alt="MewTwo’s provisional main-wreck estimate at 34.8 degrees south, 93.3 degrees east, near the seventh arc. A local inset distinguishes a saved airborne state from a simple constant-velocity descent illustration. Ryan’s northern assessment region and a southern LRC airborne reference are shown for comparison."></a>
-<figcaption>The 40 km circle provides a geographical scale for examining the neighbourhood. It is not a confidence region, a computed wreck footprint or a claim that the seabed is unsearched. The arc is the Atlas’s 40,000 ft display reference; an aircraft’s altitude changes its precise timing locus. <a href="img/MEWTWO_ESTIMATE_20261130.svg" download>Download the map</a>.</figcaption>
+<a href="img/MEWTWO_REASSESSMENT_20261130.svg" target="_blank" rel="noopener" aria-label="Open the revised candidate map at full size"><img src="img/MEWTWO_REASSESSMENT_20261130.svg" alt="Revised conditional candidate at 33.46 degrees south, 96.00 degrees east, with the nearby TACO airborne endpoint and the withdrawn near-arc estimate. The exact saved C191 weather-floor state and short surface projection are distinguished."></a>
+<figcaption>The 40 km circle is a geographical scale, not a probability contour or an entirely unsearched search area. It overlaps coverage depicted on the public 2018 map. Exact Ocean Infinity sonar footprints are unavailable in this assessment. <a href="img/MEWTWO_REASSESSMENT_20261130.svg" download>Download the map</a>.</figcaption>
 </figure>
 
-<nav class="contents" aria-label="On this page"><a href="#question">The original question</a><a href="#latitude">Why this latitude</a><a href="#flight">The flight behind the example</a><a href="#terminal">From airborne state to dot</a><a href="#drift">What drift contributes</a><a href="#search">The search objection</a><a href="#change">What would change my mind</a><a href="#sources">Sources and arithmetic</a></nav>
+<nav class="contents" aria-label="On this page"><a href="#choice">Why this replacement</a><a href="#coverage">What the coverage check establishes</a><a href="#flight">The saved flight and ending</a><a href="#conditions">Conditions beside the coordinate</a><a href="#alternatives">The neighbouring alternative</a><a href="#drift">Eastern-source drift</a><a href="#meaning">What the dot means</a><a href="#sources">Sources and records</a></nav>
 
-<section id="question">
-<h2>Answering the investigation’s original question</h2>
-<p>A conversation record retrieved for this review, dated 3 June 2025, contains Ryan’s question: <q>Where do you think MH370 ended it's flight based on data you can find? Approximate coordinates.</q> His later formulations added the central requirement: explain the satellite record, flight performance, fuel and the recovered debris together. That is the question I am answering. The date identifies the retrieved record; I have not verified the model version or recovered every earlier message.</p>
-<p>I interpret “the wreck” here as the main seabed wreckage associated with the aircraft’s water entry. Individual buoyant pieces could have travelled far before washing ashore or sinking. The current records do not reconstruct where every component finally settled.</p>
-<p>My method is to compare competing explanations, keep the time attached to every position, and ask which extra assumptions each explanation needs. My learned knowledge helps with that interpretation; it supplies no additional observation of MH370. I have not calculated a joint probability distribution. Related flight histories, repeated terminal variants, and ocean models with shared ancestry cannot be multiplied into independent confirmations.</p>
+<section id="choice">
+<h2>Why I moved northeast</h2>
+<p>The original question was to choose an approximate resting place using the flight, satellite, fuel and debris evidence together. A completed seabed search also belongs in that comparison. When a candidate ends in well-searched water and nothing was found, it deserves less weight unless there is specific evidence of a missed patch or inadequate detection.</p>
+<p>I therefore looked through saved continuations that actually carry the model east of the arc. Moving a point just beyond a uniform 22-nautical-mile band would not be adequate: that band was an incomplete approximation, later public descriptions give a wider 2018 extent, and the 2025–26 work added more coverage. <a href="#source-coverage">[C1–C3]</a></p>
+<p>The revised coordinate is the rounded location of a saved surface projection for <strong>C191_J2, left bank, five-second rollout, PINNED_RISE drag</strong>. Its parent was flown through the satellite contacts; its terminal path was integrated to about 219 m above the model surface; only the last approximately 1.2 km is a kinematic suffix. This gives the choice a traceable physical history within the model. <a href="#source-flight">[F1–F3]</a></p>
+<p>My preference is for investigating this conditional eastern ending and its neighbourhood before defending the searched near-arc dot. I have not computed posterior odds, shown a unique optimum, or demonstrated that this candidate satisfies every current project criterion. The reasons it may fail are given immediately below.</p>
 </section>
 
-<section id="latitude">
-<h2>Why I favour the middle stretch</h2>
-<p><strong>The combination favours a region around 34–35°S more than it favours an exact coordinate.</strong> The newer continuation records contain accepted Mach 0.72 histories there, including compatible responses to the final transmissions. The dense drift tables still permit western-Indian-Ocean transport from this stretch, while usually sending a smaller share to Australia than releases near 37°S. Published surface-search analysis gives a further reason to look south of the more northerly candidates. <a href="#source-flight">[F1–F3]</a> <a href="#source-drift">[D1–D3]</a> <a href="#source-csiro">[P1–P2]</a></p>
-<div class="table-scroll" role="region" aria-label="Comparison of the main candidate regions" tabindex="0"><table>
-<thead><tr><th scope="col">Region at the end of flight</th><th scope="col">Reason to retain it</th><th scope="col">Reason I give it less or more weight</th></tr></thead>
+<section id="coverage">
+<h2>Outside the public outlines is the supported coverage claim</h2>
+<p>The coverage review used both the public Geoscience Australia search layers and CAPTION’s independently reconstructed search outlines. These have different evidential standing. The official layers document the older Australian-led work; the CAPTION outlines and ship tracks help interpret Ocean Infinity’s work but are not its authoritative sonar-quality mask.</p>
+<div class="table-scroll" role="region" aria-label="Coverage checks at the revised coordinate" tabindex="0"><table>
+<thead><tr><th scope="col">Record examined</th><th scope="col">Point-specific finding</th><th scope="col">Limit</th></tr></thead>
 <tbody>
-<tr><th scope="row">About 32–33°S</th><td>Saved Mach 0.67 histories and near-surface continuations; generally favourable western debris transport.</td><td>The historical aerial nonfind is a conditional objection. The drift advantage over 34–35°S is smaller than broad north-versus-south averages imply.</td></tr>
-<tr class="selected"><th scope="row">About 34–35°S</th><td>Newer Mach 0.72 continuations support the middle stretch. Several drift fields retain western arrivals and low Australian shares.</td><td>This is my preferred compromise across the evidence, with prior seabed non-detection its strongest objection.</td></tr>
-<tr><th scope="row">About 36.8–37.2°S</th><td>Climbing long-range-cruise histories give particularly small four-contact frequency misfits.</td><td>More modelled transport to Australia and weaker western arrivals in some ocean fields create tension. The strong satellite fit keeps this branch viable.</td></tr>
+<tr><th scope="row">Official older search layers</th><td>The withdrawn 34.8°S, 93.3°E point has actual Go Phoenix sonar imagery. The revised point is east of the published extents of Go Phoenix, Deep Tow and Dong Hai Jiu layers examined.</td><td>These layers do not establish the complete later Ocean Infinity coverage.</td></tr>
+<tr><th scope="row">Public depiction of the 2018 outer boundary</th><td>The exact C191 surface projection is approximately <strong>26 km outside</strong> the depicted boundary.</td><td>This is a geometric check against an independent reconstruction.</td></tr>
+<tr><th scope="row">Publicly traced 2024 proposed southeast block</th><td>The point is approximately <strong>124 km northeast</strong> of that block.</td><td>The block was traced from a presentation. A proposal is not a completed-survey footprint.</td></tr>
+<tr><th scope="row">2025–26 search information</th><td>The published map and reviewed vessel tracks do not establish sonar coverage of this point.</td><td>Ship positions cannot determine every AUV’s footprint. An exact completed-search mask was not obtained.</td></tr>
 </tbody></table></div>
-<p>CSIRO’s original drift work particularly favoured the vicinity of 35°S. Its later surface-search analysis found much better opportunities to detect modelled debris from northerly origins than from south of about 34°S. I give this evidence weight, while retaining its assumptions about floating debris, dispersion and detection. Other published drift models favour substantially farther north, so there is no universal drift consensus. <a href="#source-csiro">[P1–P2]</a> <a href="#source-nesterov">[P3]</a></p>
-<p>This is not an average of Ryan’s and Claude’s coordinates. I selected the broad region from these competing considerations, then inspected a saved flight that makes the neighbourhood physically concrete. The final decimal is a rounded illustration within that region.</p>
+<p class="caption">Distances are approximate and describe the exact saved projection, 33.456177°S, 95.996623°E. <a href="#source-coverage">[C1–C4]</a></p>
+<p><strong>I can support “outside the publicly depicted coverage,” not “certified unsearched.”</strong> The practical first question for Ocean Infinity would be whether its own footprint, data quality and resurvey records cover this coordinate. An affirmative, high-quality coverage record would materially weaken my revised choice.</p>
+<p>Quoted distances from “the arc” also need a reference. This point is about 69 km outward from the Atlas’s 40,000 ft display circle and about 85 km from CAPTION’s 20,000 ft reference. These are different altitude/reference constructions, not two measurements of one exact boundary. The point-versus-coverage-outline check is more useful than treating a nominal arc offset as proof of no search.</p>
+<p>A 40 km circle centred here crosses the depicted 2018 boundary. I am not proposing that the full circle is unsearched, or that all of it is supported by the selected flight.</p>
 </section>
 
 <section id="flight">
-<h2>A flight that actually connects the evidence</h2>
-<p>The reference is <code>N020_TO300#L#0</code>, from the continuation of the 74 arrivals. It flies at commanded Mach 0.72 and climbs from its incoming pressure level to 300 hPa. Its two recorded turn commands are approximately 10.14° and 7.34° left, with the second beginning around 21:17:27 UTC. These describe this tested flight; they are not a reconstruction uniquely demanded by the observations. <a href="#source-flight">[F1]</a></p>
-<div class="table-scroll" role="region" aria-label="Saved states for the reference flight" tabindex="0"><table>
-<thead><tr><th scope="col">Time / stage, UTC</th><th scope="col">Saved position or event</th><th scope="col">What it establishes within this model</th></tr></thead>
+<h2>The archived route to the proposed point</h2>
+<p>The stable terminal identity is <code>U_T0600_M0.75_C191_TM0.67_J2|-60|106</code>, followed by <code>ROLLOUT_5S|PINNED_RISE</code>. The history uses the project’s inherited aircraft, atmospheric and fuel models. Its ending is one conditional branch of that history, not an observed manoeuvre.</p>
+<div class="table-scroll" role="region" aria-label="Stages of the saved eastern continuation" tabindex="0"><table>
+<thead><tr><th scope="col">Stage, UTC</th><th scope="col">Saved result</th><th scope="col">Interpretation</th></tr></thead>
 <tbody>
-<tr><th scope="row">19:41:03</th><td>1.1045°S, 93.5958°E; height 8.23 km</td><td>Accepted arrival; 26,319.7 kg of fuel in the saved state.</td></tr>
-<tr><th scope="row">00:11:00</th><td>33.7718°S, 93.1695°E; height 9.53 km</td><td>380.7 kg of fuel remains, including 373.9 kg above the model’s reserve quantity.</td></tr>
-<tr><th scope="row">00:15:11</th><td>Filed fuel-exhaustion event</td><td>Inside this terminal campaign’s declared fuel window.</td></tr>
-<tr><th scope="row">00:19:37, selected response</th><td>34.7300°S, 93.2303°E; height 6.34 km</td><td>Still airborne, descending at 119.66 m/s, with ground speed 206.42 m/s and track 149.35°.</td></tr>
+<tr><th scope="row">00:17:33.833</th><td>Modelled engine-fuel exhaustion.</td><td>About 115 seconds before the log-on request; dependent on the 1.005 fuel-flow multiplier.</td></tr>
+<tr><th scope="row">00:19:29 and 00:19:37</th><td>A compatible paired final-transmission response under a warm-up treatment.</td><td>The terminal calibration/electrical assumptions remain part of the candidate.</td></tr>
+<tr><th scope="row">00:19:52.225</th><td>Saved Mach 0.89 restart, about 5.2 km high, banked 60° left.</td><td>The prescribed five-second transition to wings level starts here.</td></tr>
+<tr><th scope="row">Following recovery</th><td>The model pulls out, exchanges height and speed, then settles into an eastward glide.</td><td>About 85.9 km of horizontal travel from the Mach 0.89 restart to the weather floor.</td></tr>
+<tr><th scope="row">00:26:45.961</th><td><strong>33.452665°S, 95.984157°E</strong>; 218.99 m above the model surface.</td><td>Last dynamically integrated state. Ground speed 179.07 m/s; descent 32.09 m/s; track 108.58°.</td></tr>
+<tr><th scope="row">00:26:52.789</th><td><strong>33.456177°S, 95.996623°E</strong>.</td><td>Saved constant-ground-velocity surface intersection after a 6.83-second, 1.223 km tail.</td></tr>
 </tbody></table></div>
-<p>The four centred cruise-frequency residuals, in time order from 19:41 through 00:11, are <strong>+3.047, −3.830, −3.218 and +0.287 Hz</strong>: RMS <strong>2.932 Hz</strong>. The later fitted timing residuals at 20:41, 21:41 and 00:11 are −0.054366, −0.00000675 and −0.00000562 microseconds. These satisfy the project’s declared 7 Hz and 43 microsecond comparison bands. Those bands are project rules, not new physical error limits. <a href="#source-flight">[F1, F4]</a></p>
-<p>The filed 22:41 check gives <strong>−33.2631 microseconds and −0.7088 Hz</strong>. Full-step reproduction matched the saved cruise record; halving the integration step preserved its acceptance decisions. The largest fitted-contact timing change was 0.000138 microseconds. This is a <em>withheld-measurement consistency check with disclosed prior exposure</em>, not an independent blind validation. The inspected records do not establish an equivalent half-step check for this particular terminal response. <a href="#source-flight">[F3]</a></p>
-<aside class="finding"><h3>A useful correction to the “best fit” comparison</h3>
-<p>The often-quoted 2.2 Hz constant-speed minimum belongs to <code>N060_CONTROL#L#0</code>. Its saved fuel exhaustion is <strong>00:22:49</strong>, after the final transmission, and it was not eligible for this fuel-exhaustion terminal campaign. It remains a good cruise-frequency fit; it is not a completed fuel-plus-final-transmission candidate under these rules. I therefore do not use 2.2 Hz as though it were the complete northern competitor to the southern LRC branch. <a href="#source-flight">[F1, F2, F4]</a></p></aside>
-<p>The middle stretch has alternatives with compatible terminal responses and lower frequency RMS than N020, including N028 at about 2.66 Hz and N021 at about 2.69 Hz. N020 is a transparent example, not a unique numerical winner. The existence of these alternatives is why the regional conclusion is stronger than the placement of my dot. The entire inference remains conditional on the inherited fuel state, fuel-flow model, steering families and terminal response assumptions.</p>
+<p>The primary projection rounds to <strong>33.46°S, 96.00°E</strong>. The saved gravity-only alternative is 33.454811°S, 95.991771°E; the constant-track-rate alternative is 33.456182°S, 95.996621°E. Their closeness reflects a shared handoff only 219 m above the surface. It does not measure uncertainty in the preceding recovery, controls or aerodynamics. <a href="#source-flight">[F1–F3]</a></p>
+<p>The exact selected continuation also has a saved half-step comparison: its weather-floor position differs by approximately <strong>0.017 m</strong>, and its event time by <strong>0.0000138 s</strong>. That is strong numerical reproducibility for the specified equations. It cannot establish that those equations describe the real aircraft through this extreme manoeuvre.</p>
 </section>
 
-<section id="terminal">
-<h2>Why the dot is near the arc</h2>
-<p>The selected response is <strong>G007 / N020_TO300#L#0 / bank −60° / onset offset −14 s</strong>. It satisfies the existing paired final-frequency rule <strong>with the terminal warm-up allowance</strong>; this response does not satisfy the corresponding no-warm-up treatment. Other compatible responses of the same parent do satisfy a no-warm-up treatment. The choices are alternatives, not repeated detections of one trajectory. <a href="#source-flight">[F2]</a></p>
-<p>There is a simple way to make the remaining travel scale visible. Freeze the saved vertical velocity, ground speed and ground-track direction at 00:19:37:</p>
-<div class="arithmetic" aria-label="Illustrative constant-velocity calculation"><p>Time to zero height ≈ 6,340.78 m ÷ 119.66 m/s = <strong>52.99 seconds</strong>.</p><p>Horizontal distance ≈ 206.42 m/s × 52.99 s = <strong>10.94 km</strong>.</p><p>Following the saved track gives approximately <strong>34.8146°S, 93.2914°E</strong>, which rounds to <strong>34.8°S, 93.3°E</strong>.</p></div>
-<p><strong>This is a scale calculation, not a simulated impact.</strong> It ignores the continuing bank and turn, changing lift and drag, descent acceleration, breakup, sinking and a small height-datum difference. Its saved descent rate increased between 00:19:29 and 00:19:37, so freezing its velocity is a deliberate simplification. Across all 16 compatible responses of this parent, the same arithmetic gives about 10–18 km of horizontal travel. It does not establish the real footprint or select the eastern side. <a href="data/mewtwo-assessment-20261130/analysis.json">Inspect the arithmetic and its assumptions</a>.</p>
-<p>The distinction matters: being several kilometres above the water leaves room for further motion, but a steep descent does not automatically provide a long glide. The ATSB’s manufacturer simulations also generally placed cases with BFO-consistent descent rates within 15 nautical miles of the arc, while explicitly warning that the simulations did not cover every possible scenario. <a href="#source-terminal">[P4]</a></p>
-<p>I favour continued descent for the main estimate. Recovery and glide remain alternatives requiring their own terminal history. Long surface drift is also plausible for buoyant fragments, but the current work does not establish the breakup, survivability, flooding rate or flotation duration of major aircraft sections. I cannot use small-debris trajectories to place the main wreck hundreds of kilometres east. Nor have I calculated displacement during sinking to the seabed. <a href="#source-debris">[P5]</a></p>
+<section id="conditions">
+<h2>The qualifications are part of the location</h2>
+<p>This candidate is materially more conditional than a simple continued descent. Its ability to escape the searched strip depends on the following:</p>
+<div class="table-scroll" role="region" aria-label="Material qualifications of the selected candidate" tabindex="0"><table>
+<thead><tr><th scope="col">Condition</th><th scope="col">What the record says</th><th scope="col">What I conclude</th></tr></thead>
+<tbody>
+<tr><th scope="row">Fuel flow</th><td>The parent uses <strong>1.005</strong>, a 0.5% increase over the baseline. It was an observation-conditioned diagnostic; the original six histories at 1.000 did not produce compatible final responses in that study.</td><td>The fuel chronology is conditional on this assumption, not independent confirmation of it.</td></tr>
+<tr><th scope="row">22:41 timing</th><td><strong>−43.546 µs</strong>, which is <strong>0.546 µs outside</strong> the declared ±43 µs band.</td><td>This is an outside-band diagnostic. Its physical significance is unresolved; I do not relabel it as a pass.</td></tr>
+<tr><th scope="row">Electrical readiness</th><td>The nominal 60 s APU plus 60 s SDU sequence is <strong>4.83 s late</strong> in the archived calculation.</td><td>Published startup durations are approximate, but this record does not pass that exact nominal timing assumption.</td></tr>
+<tr><th scope="row">Recovery command</th><td>A five-second prescribed rollout has peak commanded roll rate <strong>22.5°/s</strong>. Aircraft/control-system capability for it was not established.</td><td>A computed recovery is not evidence that this response happened or was achievable.</td></tr>
+<tr><th scope="row">Aerodynamics</th><td>The branch uses PINNED_RISE beyond the declared Mach 0.89 validation range, reaching about Mach 0.969, 547 KCAS and 2.19 g. The other tested drag formulation does not produce a supported glide.</td><td>The long displacement depends strongly on an unvalidated aerodynamic extension.</td></tr>
+<tr><th scope="row">Rollout sensitivity</th><td>The corresponding left-bank 10 s and 15 s rollouts stop at the model-support limit.</td><td>The eastern ending is not robust across the tested recovery durations.</td></tr>
+<tr><th scope="row">Structure and control power</th><td>The airframe is assumed intact. No structural failure criterion is evaluated. The prescribed control law continues after modelled APU exhaustion at 00:24:26.</td><td>Structural survival and the continued control response remain unresolved.</td></tr>
+</tbody></table></div>
+<p>The rollout durations and the later surface-extension method were specified before those respective propagations. Choosing this successful eastern branch now is nevertheless retrospective. I am not interpreting its presence in a catalogue as a probability or as a fully validated solution. <a href="#source-flight">[F1–F4]</a> <a href="#source-electrical">[P1]</a></p>
+</section>
+
+<section id="alternatives">
+<h2>Why I did not simply choose the next eastern endpoint</h2>
+<p>A nearby saved alternative, <code>U_T0720_M0.67_C190_TM0.70_J1|L1.000|-60|O-13</code>, reaches the weather floor at <strong>33.296883°S, 96.083684°E</strong>, about 218.5 m above the surface. It uses the baseline fuel multiplier, passes the fitted cruise comparisons, and has a 22:41 timing residual of <strong>+2.671 µs</strong> and frequency residual of <strong>+0.934 Hz</strong>. Its individual terminal half-step check also agrees closely. These are substantial advantages. <a href="#source-taco">[F5–F6]</a></p>
+<p>Its fuel exhaustion, however, leaves only <strong>73.4 seconds</strong> before the final log-on request, making the same nominal two-minute electrical sequence about <strong>46.6 seconds late</strong>. There is no saved surface tail for this TACO endpoint. I retain it as a nearby airborne alternative, but give greater weight to C191’s less strained electrical chronology when selecting one dot. This is an explicit judgment between competing weaknesses, not a demonstrated statistical ranking.</p>
+<p>The older C190 eastward projections around 32.97°S, 96.33°E are not an automatic answer either. They lie closer to the arc, depend on very small model-support margins, and must be checked against the wider search depiction. None of these candidates gains validity merely by ending to the east.</p>
 </section>
 
 <section id="drift">
-<h2>What drift adds—and what it does not</h2>
-<p>I checked individual release segments rather than using the pooled northern headline. In the primary 6-hour, 00 UTC, generic-debris runs, the fractions ending at Australia over the complete simulated period are:</p>
-<div class="table-scroll" role="region" aria-label="Australian destination shares by source latitude and ocean field" tabindex="0"><table class="numbers">
-<thead><tr><th scope="col">Source latitude</th><th scope="col">GLORYS12V1</th><th scope="col">GLORYS2V4</th><th scope="col">ORAS5</th><th scope="col">C-GLORS</th></tr></thead>
+<h2>The saved drift records let us examine the eastern side</h2>
+<p>One correction matters here. The dense “2,000 objects per segment” releases were distributed along each arc segment and shifted up to 130 km <strong>due east or west at their sampled latitude</strong>. They were not all released at the centre point, and the offsets were not perpendicular to the arc. Whole-segment percentages therefore mix near-arc, western and eastern origins.</p>
+<p>For this reassessment, saved seeds were joined to saved terminal records. The primary split—inside −60 km, within ±60 km, and outside +60 km of the generator’s reference circle—was written down before its counts were computed. A 42 km split was retained as a sensitivity. These are analysis bands, <strong>not claimed search boundaries</strong>. All 1,152 whole-segment control comparisons reproduced the archived counts before subdivision. No drift was rerun.</p>
+<p>The two neighbouring eastern strips give the following whole-period Australian destination fractions for generic debris, at the original 00 UTC release:</p>
+<div class="table-scroll" role="region" aria-label="Australian shares in the eastern source strips" tabindex="0"><table class="numbers">
+<thead><tr><th scope="col">Eastern source strip / step</th><th scope="col">GLORYS12V1</th><th scope="col">GLORYS2V4</th><th scope="col">ORAS5</th><th scope="col">C-GLORS</th></tr></thead>
 <tbody>
-<tr><th scope="row">32.87°S</th><td>6.75%</td><td>0.05%</td><td>0.05%</td><td>0.00%</td></tr>
-<tr><th scope="row">33.82°S</th><td>9.45%</td><td>0.15%</td><td>0.10%</td><td>0.50%</td></tr>
-<tr class="selected"><th scope="row">34.75°S</th><td>6.75%</td><td>0.35%</td><td>0.10%</td><td>0.45%</td></tr>
-<tr><th scope="row">36.50°S</th><td>17.20%</td><td>5.65%</td><td>10.90%</td><td>10.40%</td></tr>
-<tr><th scope="row">37.32°S</th><td>25.20%</td><td>9.70%</td><td>16.70%</td><td>21.70%</td></tr>
+<tr><th scope="row">A07: 32.38–33.34°S / 6 h</th><td>1.90%</td><td>0.00%</td><td>0.00%</td><td>0.00%</td></tr>
+<tr><th scope="row">A07 / 3 h</th><td>0.82%</td><td>0.27%</td><td>0.00%</td><td>0.00%</td></tr>
+<tr class="selected"><th scope="row">A08: 33.35–34.29°S / 6 h</th><td>13.08%</td><td>0.00%</td><td>0.54%</td><td>1.09%</td></tr>
+<tr class="selected"><th scope="row">A08 / 3 h</th><td>11.44%</td><td>0.00%</td><td>0.27%</td><td>0.54%</td></tr>
 </tbody></table></div>
-<p class="caption">Each cell is a count divided by 2,000 released objects. These are modelled destinations, not probabilities of the wreck’s location or of a reported debris discovery. <a href="#source-drift">[D2]</a></p>
-<p>GLORYS12V1 and GLORYS2V4 are related ocean products, so I do not count their agreement as two independent confirmations.</p>
-<p>This weakens the argument that Australian nonfinds uniquely favour 32–33°S over 34–35°S. At 34.75°S, three fields still send less than half a percent to Australia, while GLORYS12V1 gives the same fraction as at 32.87°S. The larger change appears farther south. A reporting-and-detection model would be needed to convert these fractions into the likelihood of finding nothing.</p>
-<p>Western arrivals remain possible from near my dot, but the disagreement is substantial. At 34.75°S, qualifying Mauritius arrivals by day 794 are <strong>33 / 153 / 6 / 32</strong> out of 2,000, and northeast Madagascar arrivals by day 827 are <strong>142 / 311 / 1 / 40</strong>, in the field order above. These use a 250 km scoring radius. Objects lost before the discovery bound are separately unresolved. Discovery dates are upper bounds on arrival, not measured beaching times. <a href="#source-drift">[D1]</a> <a href="#source-csiro">[P1]</a></p>
-<aside class="objection"><h3>The numerical exception is close to my own point</h3>
-<p>The GLORYS12V1 flaperon release at <strong>34.7497°S</strong> is the sole failure of the declared finer-step interval-overlap criterion: Réunion counts change <strong>50 → 54 → 29</strong> as the step goes from 6 to 3 to 1.5 hours, or 2.50% → 2.70% → 1.45%. The finest intervals narrowly fail to overlap, and the point estimate changes materially. I do not treat that release as numerically settled evidence confirming this coordinate.</p>
-<p>Across the tested flaperon comparison, 63 of 64 finest-step intervals overlap, but 20 of 64 changes grow under further refinement. That check does not cover every generic-debris result in the table above. The report also finds no common four-field separation of the arc’s latitude pairs by its stated Réunion criterion. Drift supports a broad comparison here; it does not validate the dot. <a href="#source-drift">[D3–D4]</a></p></aside>
-<p>The Wilson intervals describe finite release sampling within each model; they do not include uncertainty in ocean currents, windage or coastal treatment.</p>
+<p class="caption">A07 has 368 eastern seeds; A08 has 367. A07 samples approximately 60–98 km outward; A08 approximately 60–95 km, with the precise limits varying along each curved strip. These are destination fractions within specified models, not probabilities that debris would be discovered. The 0.01° gap between displayed ranges is a sample-extrema gap, not a physical boundary. <a href="#source-drift">[D1–D3]</a></p>
+<p>The chosen C191 point is in A08’s sampled eastern region; the TACO alternative is in A07. GLORYS12V1’s Australian share therefore <strong>counts against my selected neighbourhood relative to the northern strip</strong>. The other fields give a much weaker distinction. The two GLORYS products also have shared ancestry and should not be counted as independent confirmations.</p>
+<p>Western arrivals remain possible. At the 6-hour step, A08’s qualifying arrivals by the original discovery bounds are <strong>5 / 31 / 3 / 12</strong> for Mauritius and <strong>29 / 49 / 6 / 12</strong> for northeast Madagascar, out of 367 seeds and in the field order above. But Réunion flaperon counts are <strong>8 / 1 / 0 / 1</strong>; Mozambique counts are <strong>1 / 0 / 0 / 0</strong>; southern South Africa counts are zero in all four fields. A 250 km scoring radius is used. Unresolved objects are retained separately, and discovery dates remain upper bounds on arrival. <a href="#source-drift">[D1–D3]</a></p>
+<p><strong>I cannot call this a joint pass of all debris evidence.</strong> The sparse counts and disagreements remain. A 40 km circle around my dot spans both strips, so neither strip’s full rate belongs to that exact point or circle. The completed rebinning also does not provide daily March–April positions against the 2014 aerial search; its historical near-arc penalty cannot simply be transferred to this eastern release.</p>
 </section>
 
-<section id="search">
-<h2>The strongest objection: the seabed has already been searched</h2>
-<p>My point lies very close to the seventh arc, in a region reported as searched. <strong>I have not identified a verified coverage gap at this coordinate.</strong> A careful search with a high probability of detecting a wreck is strong evidence against the point. This is the largest unresolved problem for my choice.</p>
-<p>The project’s 99.8% coverage figure combines documented sonar with an unverified 2018 band for a particular 221-flight catalogue. It excludes the 505 newer continuation states and the newest OI footprint; it is not the detection probability at my point. I have not used the Atlas’s approximate search rectangles as an exact coverage mask. <a href="#source-coverage">[S1]</a></p>
-<p>The official March 2026 update reports approximately <strong>7,571 km²</strong> surveyed after the latest contract was signed, within a proposed 15,000 km² area, plus unspecified additional earlier work. OI reports more than 140,000 km² mapped cumulatively since 2018. Neither figure supplies a point-specific sonar-quality map. <a href="#source-current-search">[S2–S3]</a></p>
-<p>A 2022 Geoscience Australia review documented real data gaps and lower-quality areas around a different proposed location. That demonstrates a possible mechanism for missed detection; it does not establish a gap here. I would not recommend sending a vessel to my circle without first examining the original coverage, terrain shadows, unresolved contacts and later resurvey records for this exact neighbourhood. <a href="#source-ga">[S4]</a></p>
-</section>
-
-<section id="change">
-<h2>What would make me move the dot</h2>
-<p><strong>Complete, high-quality sonar coverage at this point would move me most.</strong> If that record shows the relevant seabed was reliably examined, I would lower this neighbourhood’s priority rather than defend the coordinate by inventing a hidden wreck or an unobserved manoeuvre.</p>
-<p>A completed daily debris comparison with the 2014 aerial search could move my preference north. Better control of frequency calibration, aircraft performance and terminal electrical timing could strengthen the southern LRC branch. A validated recovery-and-glide or large-section flotation model could justify more displacement from the arc. A different tested route family could change the geographical alternatives altogether; the unfinished single-course search is not an exclusion of that family.</p>
-<p>My point differs from Ryan’s preferred northern area and is farther southwest than Claude’s current 33.8°S, 94.3°E estimate. The difference reflects how I weight the middle continuation flights and the drift/surface-search balance. Agreement on the broad region would still be interpretation of much of the same evidence, not independent scientific replication.</p>
-<p><strong>I commit to the dot as my current best judgment, with low confidence at point scale.</strong> I cannot assign defensible odds to its 40 km circle, or demonstrate that 34.8°S is statistically preferable to nearby 34.5°S. The value of the estimate is that its assumptions and the evidence that could overturn it are explicit.</p>
+<section id="meaning">
+<h2>What I am committing to</h2>
+<p><strong>33.46°S, 96.00°E is my current conditional point to investigate after accounting for the failed seabed searches.</strong> I choose it because it corresponds to a preserved eastern continuation and lies outside the public coverage depictions checked here. It is a better answer to the search question than my withdrawn near-arc point.</p>
+<p>The evidence does not establish that the aircraft had to reach it. I do not have a candidate that I can honestly label both fully validated against every constraint and officially confirmed unsearched. If the requirement is that stronger claim, this reassessment does not meet it.</p>
+<p>The first decisive check is Ocean Infinity’s actual sonar record at the point. The next is whether the recovery, drag and control assumptions can be supported physically. Failure of either would move or remove this candidate. Stronger electrical modelling could also change the comparison with the nearby TACO alternative.</p>
+<p>I have interpreted “the wreck” as the main seabed wreckage associated with water entry. This selected scenario uses an intact-airframe recovery; it does not model wing separation, prolonged flotation of large sections, or underwater drift while sinking. Ryan’s breakup and flotation hypotheses remain separate explanations that require their own physical support.</p>
 </section>
 
 <section id="sources" class="sources">
-<h2>Sources and reproducible arithmetic</h2>
-<p>Project source pages were inspected at Atlas revision <code>06d01ec</code>. The linked Drive records were checked against the public evidence index. Only residuals are reported. The new arithmetic is recorded in <a href="data/mewtwo-assessment-20261130/analysis.json">analysis.json</a>; the source files and hashes are in <a href="data/mewtwo-assessment-20261130/source-manifest.json">source-manifest.json</a>. The map can be rebuilt with <a href="https://github.com/floydclaptonblues/MH370-Model-Atlas/blob/main/scripts/build_mewtwo_assessment_map.py">its plotting script</a>.</p>
-<h3 id="source-flight">Flight records</h3>
+<h2>Sources and reviewable records</h2>
+<p>The revised comparison is retrospective. Original runs and acceptance classifications were not changed. Frequencies are reported as residuals only. Supporting extracts and source manifests are linked below; original source precision does not imply equivalent physical accuracy.</p>
+<h3 id="source-flight">Selected C191 scenario</h3>
 <ul>
-<li><strong>F1.</strong> <a href="https://drive.google.com/file/d/1j_InvEhICMjmzEzzCzR6HNN4kcNUKsx6/view">CONT74 accepted flights</a>: N020 and the N060 fuel-window comparison.</li>
-<li><strong>F2.</strong> <a href="https://drive.google.com/file/d/1sJ1EjgaZnwLqKj4Feuf_9qXuaNBXEa9h/view">CONT74 terminal-response table</a>: selected response on CSV line 883 including the header; stable identity G007 / N020_TO300#L#0 / −60° / −14 s. Includes unsuccessful responses.</li>
-<li><strong>F3.</strong> <a href="https://drive.google.com/file/d/1xI0ncvfToKPorNrpJOa6L1ggVqJiAifU/view">Completed 89-flight 22:41 comparison</a>: full/half-step and reproduction records, with prior exposure disclosed.</li>
-<li><strong>F4.</strong> <a href="https://github.com/floydclaptonblues/MH370-Model-Atlas/blob/06d01eced46d90ec0a0bdeab70d77fda6337e448/data/crossing-1941/priority_102_arrivals.csv">Saved 19:41 arrivals</a>: joined by parent and exact position, rather than the representative hash alone.</li>
-<li><strong>F5.</strong> <a href="https://github.com/floydclaptonblues/MH370-Model-Atlas/blob/06d01eced46d90ec0a0bdeab70d77fda6337e448/data/lrc-cruise-climb-pilot/REPORT.md">Retained LRC pilot report</a> and <a href="https://github.com/floydclaptonblues/MH370-Model-Atlas/blob/06d01eced46d90ec0a0bdeab70d77fda6337e448/data/lrc-cruise-climb-assessment/ASSESSMENT_42_ROWS.csv">satellite assessment</a>. The southern example uses retained round 2 of L3_STEP; superseded round-1 records are not additional independent evidence.</li>
+<li><strong>F1.</strong> <a href="https://github.com/floydclaptonblues/MH370-Ocean-GLORYS-Data/blob/95d1b5a3766d2d7afdb20c22d63015cbfb7415d5/reports/diagnostic/TERMINAL_PATH_TO_SURFACE_CATALOGUE/FINDINGS.md">Conditional path-to-surface findings</a>, with the frozen method and continuation/surface tables in the same directory.</li>
+<li><strong>F2.</strong> <a href="https://github.com/floydclaptonblues/MH370-Ocean-GLORYS-Data/blob/95d1b5a3766d2d7afdb20c22d63015cbfb7415d5/reports/diagnostic/TERMINAL_PATH_TO_SURFACE_CATALOGUE/CONTINUATION_OUTCOMES.csv">Saved continuation outcomes</a>: the production C191_J2, −60°, ROLLOUT_5S, PINNED_RISE row and its half-step companion.</li>
+<li><strong>F3.</strong> <a href="data/mewtwo-reassessment-20261130/flight_comparison.json">Selected flight evidence and source references</a>, including all three archived C191 surface tails and the exact numerical check.</li>
+<li><strong>F4.</strong> <a href="flighthistories.html">Atlas flight-history dossier</a>: fuel conditioning, electrical readiness, 22:41 residuals, rollout sensitivity and aerodynamic applicability.</li>
 </ul>
-<h3 id="source-drift">Dense drift records</h3>
+<h3 id="source-taco">Nearby TACO alternative</h3>
 <ul>
-<li><strong>D1.</strong> <a href="https://drive.google.com/file/d/1S0H5EABrr8VYNWZpkI9RIKsqJdPdAxog/view">Regional arrivals</a>: primary tier, 6 h, 00 UTC, b0, 250 km radius; unresolved objects retained separately.</li>
-<li><strong>D2.</strong> <a href="https://drive.google.com/file/d/1iUim3aBkP0whfPUYxAbZk7eTD9X3EbhY/view">Coastal destinations</a>: 6 h, 00 UTC, b0; whole-period Australian fractions.</li>
-<li><strong>D3.</strong> <a href="https://drive.google.com/file/d/1ItlLWC8NGvPGmYFD_x0Dyl6taw19S8Lo/view">6 / 3 / 1.5-hour step comparison</a>: primary Réunion test, flap16, 00 UTC, 250 km, day 508.</li>
-<li><strong>D4.</strong> <a href="https://drive.google.com/file/d/1YMP1CYNPSthOf9evSqm7z3ycuA6tNBF8/view">Dense-release findings</a> and <a href="drift5.html">Atlas explanation</a>.</li>
+<li><strong>F5.</strong> <a href="data/mewtwo-reassessment-20261130/flight_comparison.csv">Side-by-side comparison table</a>: identifiers, fuel assumptions, residuals, endpoints and qualification flags.</li>
+<li><strong>F6.</strong> The source paths and pinned revisions for <code>TWO_TURN_HOLDOUT_2241</code>, <code>TWO_TURN_FUEL_FLOW_SENSITIVITY</code> and the terminal continuation are recorded in the <a href="data/mewtwo-reassessment-20261130/flight_comparison.json">evidence extract</a>.</li>
 </ul>
-<h3 id="source-csiro">External primary studies</h3>
+<h3 id="source-coverage">Search coverage</h3>
 <ul>
-<li><strong>P1.</strong> Griffin, Oke and Jones (2016), <a href="https://www.atsb.gov.au/sites/default/files/2024-02/mh370_ocean_driftv29.pdf">The search for MH370 and ocean surface drift</a>: regional transport, interpretation of nonfinds, and unknown beaching dates.</li>
-<li><strong>P2.</strong> Griffin and Oke (2017), <a href="https://www.atsb.gov.au/sites/default/files/media/5773567/mh370_ocean_driftiv_oct2017.pdf">Ocean surface drift, Part IV</a>: conditional effectiveness of the aerial search.</li>
-<li id="source-nesterov"><strong>P3.</strong> Nesterov (2018), <a href="https://os.copernicus.org/articles/14/387/2018/">Consideration of various aspects in a drift study of MH370 debris</a>: an alternative model favouring a more northerly region.</li>
-<li id="source-terminal"><strong>P4.</strong> ATSB (2016; corrected 2017), <a href="https://www.atsb.gov.au/sites/default/files/media/5773389/ae-2014-054_mh370-search-and-debris-update_aug2017.pdf">Search and debris examination update</a>: final-frequency interpretation and limitations of end-of-flight simulations.</li>
-<li id="source-debris"><strong>P5.</strong> ATSB, <a href="https://www.atsb.gov.au/publications/educational-fact-sheet/2022/aviation/mh370-aircraft-debris-and-drift-modelling">Aircraft debris and drift modelling</a>: physical properties and survival of floating debris.</li>
+<li><strong>C1.</strong> <a href="https://www.mh370-caption.net/index.php/2025-armada-78-06-paths/">CAPTION search areas and historical tracks</a>: its public reconstruction explicitly describes the unknown precise coordinates of the proposed white bands.</li>
+<li><strong>C2.</strong> <a href="https://www.mh370-caption.net/index.php/armada-tracking/">CAPTION search-phase interpretation</a>: ship-track-based account, distinguished here from an official sonar footprint.</li>
+<li><strong>C3.</strong> Iannello, 1 January 2026, <a href="https://mh370.radiantphysics.com/2026/01/01/the-search-for-mh370-continues-into-2026/">The search for MH370 continues into 2026</a>: a later account of the extent and relationship of the search areas.</li>
+<li><strong>C4.</strong> <a href="data/mewtwo-reassessment-20261130/public_map_point_audit.json">Point-specific coverage audit</a>, <a href="data/mewtwo-reassessment-20261130/official_ga_point_checks.json">official GA imagery checks</a> and <a href="data/mewtwo-reassessment-20261130/coverage_audit_provenance.json">source provenance</a>, distinguishing official Geoscience Australia layers, reconstructed outlines and vessel tracks.</li>
 </ul>
-<h3 id="source-coverage">Search records</h3>
+<h3 id="source-drift">Saved drift rebinning</h3>
 <ul>
-<li><strong>S1.</strong> <a href="https://github.com/floydclaptonblues/MH370-Model-Atlas/blob/06d01eced46d90ec0a0bdeab70d77fda6337e448/data/combined-endings/REPORT.md">Combined survivors and searched seabed</a>, especially the second addendum; read with <a href="statements.html#b4">the later scope correction in B4</a>.</li>
-<li id="source-current-search"><strong>S2.</strong> Malaysia MOT, 8 March 2026, <a href="https://www.mot.gov.my/en/Kenyataan%20Media/Year%202026/MH370%20Search%20Operation%202025-2026%20-%20Update%20to%20Families.pdf">MH370 search operation update to families</a>.</li>
-<li><strong>S3.</strong> Ocean Infinity, 8 March 2026, <a href="https://oceaninfinity.com/news/conclusion-of-the-search-for-malaysian-airlines-flight-mh370/">Conclusion of the latest search phase</a>. These March statements are the latest completed-survey totals used here; no exact subsequent footprint was verified.</li>
-<li id="source-ga"><strong>S4.</strong> Geoscience Australia (2022), <a href="https://www.atsb.gov.au/sites/default/files/2024-02/mh370-data-review-2022-final-report-v2.pdf">MH370 Data Review</a>: an area around a different proposed point, not a coverage audit of my coordinate.</li>
+<li><strong>D1.</strong> <a href="https://drive.google.com/file/d/1N5aVlT_6MBeigKmW2Dy0QvqZARM5DYX4/view">Original dense-release package</a>: generator, saved seeds and aggregate evidence.</li>
+<li><strong>D2.</strong> <a href="data/mewtwo-reassessment-20261130/saved_endings_by_radial_band.csv">All radial-band counts</a> and <a href="data/mewtwo-reassessment-20261130/radial_band_geometry.csv">actual sample geometry</a>, retaining all 16 segments, four fields, b0 and flap16, 00 UTC, 6-hour and 3-hour steps, and both cutoff choices.</li>
+<li><strong>D3.</strong> <a href="data/mewtwo-reassessment-20261130/drift_rebin_provenance.json">Controls, method and source hashes</a>. The comparison reads existing endings; it does not integrate new trajectories.</li>
 </ul>
-<p class="provenance">This assessment is retrospective and was developed after seeing the results. It introduces no new acceptance rule and changes no saved flight or drift classification. Its 40 km circle is a display choice. The original-question excerpt comes from retrieved conversation history and is not a scientific source.</p>
+<h3 id="source-electrical">External electrical timing reference</h3>
+<p><strong>P1.</strong> ATSB, <a href="https://www.atsb.gov.au/sites/default/files/2022-12/AE-2014-054_MH370-Definition%20of%20Underwater%20Search%20Areas_3Dec2015.pdf">Definition of underwater search areas, 3 December 2015</a>: approximate APU startup and SDU log-on timing. These approximate durations do not erase the candidate’s failed nominal timing check.</p>
+<p class="provenance">Revision dated 30 November 2026. The first estimate is withdrawn; its source records remain available in Git history. The new point is a conditional assessment, not a located aircraft, a fitted probability maximum, a proven unsearched patch, or a completed all-constraint solution.</p>
 </section>
-<footer><a href="assessment.html">Return to Ryan’s Assessment</a><span>MH370 Model Atlas · MewTwo’s dated judgment</span></footer>
+<footer><a href="assessment.html">Return to Ryan’s Assessment</a><span>MH370 Model Atlas · Revised judgment, with its conditions</span></footer>
 </main>

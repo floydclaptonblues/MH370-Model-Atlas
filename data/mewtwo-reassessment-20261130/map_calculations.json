@@ -1,0 +1,36 @@
+{
+  "chosen_longitude_latitude": [
+    96.0,
+    -33.46
+  ],
+  "chosen_status": "rounded conditional assessment, not a measured or fully force-integrated impact location",
+  "c191_saved_floor_longitude_latitude": [
+    95.98415673172565,
+    -33.452664745003595
+  ],
+  "c191_A1_surface_suffix_longitude_latitude": [
+    95.99662334531767,
+    -33.456177471804224
+  ],
+  "c191_A1_suffix_duration_seconds": 6.828,
+  "taco_saved_airborne_floor_longitude_latitude": [
+    96.083684,
+    -33.296883
+  ],
+  "withdrawn_longitude_latitude": [
+    93.3,
+    -34.8
+  ],
+  "scale_circle_radius_km": 40,
+  "scale_circle_is_confidence_region": false,
+  "full_OI_coverage_drawn": false,
+  "raw_observations_or_predictions_in_map": false,
+  "new_flight_or_drift_integrations": 0,
+  "inputs": {
+    "data/mewtwo-reassessment-20261130/eastern_alternatives_points.csv": "71fc9c709dd81e54792ad78dce8dd8b4c8b683101dad289fb348a5a70cfaf35b",
+    "data/mewtwo-reassessment-20261130/ga_phase2_display_subset.geojson": "652cb27f880acdb7560ee5a39c5ed44de731d65a9e6fbb76f6e0c970b827346f",
+    "data/mewtwo-reassessment-20261130/public_map_point_audit.csv": "7999c295683f7e7a2417c933aa70bb0249a187c4e20e3580409e29a2e4033789",
+    "data/arc7.json": "5b387bc9b20328bb2773f650afb51f4d09221b15e186b0be79d5bd9b9e2127ce"
+  },
+  "output_svg_sha256": "d630997459a11c1aa93fc21a45f952103f5e3f061a9b111feb9869be223bd29d"
+}

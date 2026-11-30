@@ -1,0 +1,3 @@
+candidate,flight_id,lambda_ff,fuel_0011_kg,fuel_event_utc,seconds_fuel_event_to_logon,nominal_readiness_late_s,timing_2241_residual_us,frequency_2241_centred_residual_hz,within_both_2241_with_support,near_surface_latitude_signed_deg,near_surface_longitude_deg,surface_suffix_present
+C191_J2_left_5s,U_T0600_M0.75_C191_TM0.67_J2,1.005,586.3251314574067,2014-03-08T00:17:33.833Z,115.16717478535793,4.832825214642071,-43.54595139884623,-0.7721451137449618,False,-33.452664745003595,95.98415673172565,True
+TACO_C190_J1_left_10s,U_T0720_M0.67_C190_TM0.70_J1,1.0,675.7967539882953,2014-03-08T00:18:15.600Z,73.39958505953837,46.60041494046163,2.670805460016709,0.93412283922725,True,-33.296883,96.083684,False

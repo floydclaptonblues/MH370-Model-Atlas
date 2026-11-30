@@ -1,0 +1,77 @@
+{
+  "created_utc_date": "2026-11-30",
+  "scope": "Read-only geographic audit of already saved states; no flight or drift integration.",
+  "point_audit_method": "Nearest line-segment distance in a local equirectangular projection at each point latitude; spherical radius6371.0088km. Unclosed source outlines are implicitly closed only for coarse inside/outside classification. Distances are approximate map checks, not survey boundary distances.",
+  "interpretation": "Outside a publicly depicted area is not verified unsearched. OI2018 and2025\u201326 authoritative AUV footprints, gaps and detection-quality masks were not obtained. A40km circle around either eastern candidate intersects the depicted2018 area.",
+  "caption_geometry_redistributed": false,
+  "caption_source_page": "https://www.mh370-caption.net/index.php/2025-armada-78-06-paths/",
+  "caption_map_note": "The source says exact coordinates of proposed2024 bands are unknown; bands were drawn from the anniversary presentation.",
+  "source_files": [
+    {
+      "filename": "caption_search_areas.zip",
+      "sha256": "946167093c4fadfe3fdbbf2d4c00794b16407092c316c7f0aef9ffb0ffdb3969",
+      "bytes": 210605,
+      "url": "https://www.mh370-caption.net/wp-content/uploads/Search-areas.kmz_.zip"
+    },
+    {
+      "filename": "caption_phase1.zip",
+      "sha256": "3bbff3012bfd158318747d5437495bdad2ed9653e48a5109e0b7ac380d3ae2d6",
+      "bytes": 15242,
+      "url": "https://www.mh370-caption.net/wp-content/uploads/Armada-78-06-2025-02-08-to-2025-03-06-Phase1.zip"
+    },
+    {
+      "filename": "caption_phase2.zip",
+      "sha256": "368eddd3c4be73a2d69c6b5406543cb480ded3cf8a9d5f8e9aac43a301b79fa8",
+      "bytes": 18311,
+      "url": "https://www.mh370-caption.net/wp-content/uploads/ARMADA-78-06-Phase-2-2025-03-06-to-2025-04-08-MH370-CAPTION.net_.kml_.zip"
+    },
+    {
+      "filename": "caption_phase3.zip",
+      "sha256": "d56421671fca553786319af76fc1aecd77d7399956ec3ea85b947bb3f9a7df62",
+      "bytes": 23855,
+      "url": "https://www.mh370-caption.net/wp-content/uploads/ARMADA-86-05-Phase-3-2025-12-30-to-2026-01-23-MH370-CAPTION.net_.kml_.zip"
+    },
+    {
+      "filename": "ga_capabilities.xml",
+      "sha256": "0bdeccbfdbe2d9fd3895a49d989b635231ec7597f5af146abbe95bdef778e0ea",
+      "bytes": 10160888,
+      "url": "https://warehouse.ausseabed.gov.au/geoserver/wms?SERVICE=WMS&REQUEST=GetCapabilities"
+    },
+    {
+      "filename": "ga_deeptow_footprint.geojson",
+      "sha256": "c77d20700814f8ca7791737824dea3f051b9f233f1b4cca179932fd138c4f1b6",
+      "bytes": 6600246,
+      "url": "https://warehouse.ausseabed.gov.au/geoserver/wfs?SERVICE=WFS&VERSION=1.0.0&REQUEST=GetFeature&typeName=ausseabed%3AMH370_Phase_2_Sonar_Imagery_Backscatter_Inverse_Deep_Tow__SSS__5m_2018_L0_Coverage&outputFormat=application%2Fjson&srsName=EPSG%3A4326"
+    },
+    {
+      "filename": "ga_gophoenix_footprint.geojson",
+      "sha256": "23670f93843231836f7d7921936103fb62eb4a3ffdd2e4a106c57a9243f755ff",
+      "bytes": 1718,
+      "url": "https://warehouse.ausseabed.gov.au/geoserver/wfs?SERVICE=WFS&VERSION=1.0.0&REQUEST=GetFeature&typeName=ausseabed%3AMH370_Phase_2_Sonar_Imagery_Backscatter_Wide_GoPhoenix__SAS__5m_2018_L0_Coverage&outputFormat=application%2Fjson&srsName=EPSG%3A4326"
+    },
+    {
+      "filename": "ga_dhj_footprint.geojson",
+      "sha256": "c4848d961065397a3ed528dddeaf012572d2061cd82cec3a2538736a778ddcef",
+      "bytes": 2924,
+      "url": "https://warehouse.ausseabed.gov.au/geoserver/wfs?SERVICE=WFS&VERSION=1.0.0&REQUEST=GetFeature&typeName=ausseabed%3AMH370_Phase_2_Sonar_Imagery_Backscatter_Wide_DHJ__SAS__5m_2018_L0_Coverage&outputFormat=application%2Fjson&srsName=EPSG%3A4326"
+    },
+    {
+      "filename": "ga_gophoenix_overview.png",
+      "sha256": "84b665e9e83ff3ca75a858aeaa876f02ea8442a0883f86ec3f5808863b3b5846",
+      "bytes": 58615,
+      "url": "https://warehouse.ausseabed.gov.au/geoserver/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=ausseabed%3AMH370_Phase_2_Sonar_Imagery_Backscatter_Wide_GoPhoenix__SAS__5m_2018_OV&STYLES=&SRS=EPSG%3A4326&BBOX=92.8%2C-35.2%2C96.8%2C-32.5&WIDTH=800&HEIGHT=540&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+    },
+    {
+      "filename": "ga_auv_candidate_info.json",
+      "sha256": "66f9f8c2e9346bd9626df8ea564cf58f123deebb824bdb14fd1cfb5ea49425cc",
+      "bytes": 208,
+      "url": "https://warehouse.ausseabed.gov.au/geoserver/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=ausseabed%3AMH370_Phase_2_Sonar_Imagery_Backscatter_Inverse_Autonomous_Underwater_Vehicle__SSS__5m_2018_OV&QUERY_LAYERS=ausseabed%3AMH370_Phase_2_Sonar_Imagery_Backscatter_Inverse_Autonomous_Underwater_Vehicle__SSS__5m_2018_OV&STYLES=&SRS=EPSG%3A4326&BBOX=95.99%2C-33.47%2C96.01%2C-33.45&WIDTH=10&HEIGHT=10&FORMAT=image%2Fpng&INFO_FORMAT=application%2Fjson&X=3&Y=3"
+    }
+  ],
+  "arc_note": "The existing Atlas arc7.json is a40,000ft display reference. CAPTION uses a different20,000ft arc. The discrepancy is not resolved here; do not turn display-arc offsets into certified search-boundary distances.",
+  "map_coverage_note": "Map shows a partial GA Phase2 display subset only: deep-tow official L0 geometry plus a contour of actual GoPhoenix overview pixels. It omits AUV and DHJ imagery and all Ocean Infinity scans. Unshaded does not mean unsearched. GoPhoenix catalogue rectangle is not used as searched coverage.",
+  "official_source": "https://pid.geoscience.gov.au/dataset/ga/120969",
+  "official_license": "Creative Commons Attribution4.0International, as in official service properties.",
+  "aerial_source_files_not_used": "No inference from monthly currents or historical aerial-search polygons is encoded by this map.",
+  "flight_map_input_sha256": "71fc9c709dd81e54792ad78dce8dd8b4c8b683101dad289fb348a5a70cfaf35b"
+}
