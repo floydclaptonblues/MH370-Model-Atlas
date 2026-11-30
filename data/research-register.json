@@ -338,7 +338,7 @@
         "data/combined-endings/METHOD.md",
         "data/combined-endings/REPORT.md"
       ],
-      "limits": "Coverage is not detection. The reported 2018 band has no held geometry; 2025–26 coverage is absent. The 298 northern-closing states are absent from the explicitly enumerated source sets and remain unreconciled.",
+      "limits": "Coverage is not detection. The reported 2018 band has no held geometry; 2025–26 coverage is absent. The coverage percentages apply to the 221 flights in this overlay. B2 reports the 505 continuation and 298 northern-closing responses separately.",
       "execution_status": "completed_scope"
     },
     {
@@ -357,9 +357,11 @@
         "combined-overlay"
       ],
       "evidence": [
+        "statements.html#b2",
+        "data/combined-endings/northern_closing_001937.csv",
         "https://github.com/floydclaptonblues/MH370-Ocean-GLORYS-Data/blob/2f6bcbbf351611e673e62d72c4996e7865331506/reports/diagnostic/POST1941_NORTHERN_CLOSING_WIDE/FINDINGS_NORTHERN_CLOSING.md"
       ],
-      "limits": "Separate unreconciled family, not included in combined catalogue. Completed grid is not a universal northern boundary; no impact computation. Stopping-rule amendment is disclosed but changed no acceptance rule.",
+      "limits": "B2 includes this run as a separate extension under its primary criteria. The additional ±7 Hz cruise-frequency screen retains 176 responses, reaching 29.4385°S, 98.7331°E. The bounds apply to this sampled grid and the aircraft was airborne at the final contact. The stopping-rule amendment preserved the acceptance criteria.",
       "execution_status": "completed_scope"
     },
     {
@@ -773,15 +775,17 @@
       "Numerical checks of extremes only; some southern checks unresolved",
       "Disclosed amendments to scope, input bounds and stopping account"
     ],
-    "conclusion": "An import-scope omission is established; scientific ineligibility is not established. Keep this family separate until source-row identities and exact rule versions are mapped. Do not merge its 298 states or change the combined range automatically.",
+    "conclusion": "The 298 closing-run responses from 19 representative flights meet B2’s primary scientific criteria. Their latitude range is disjoint from the original 3,750-state catalogue. Together the two inventories span 28.9531°S to 37.8841°S with 4,048 responses. The optional ±7 Hz screen retains 176 closing-run responses and places its northern endpoint at 29.4385°S.",
     "sources": [
       "https://github.com/floydclaptonblues/MH370-Model-Atlas/blob/41cf4c1323c8a815d49818dffc3f8ebc42a31f5a/data/combined-endings/METHOD.md",
       "https://github.com/floydclaptonblues/MH370-Model-Atlas/blob/41cf4c1323c8a815d49818dffc3f8ebc42a31f5a/data/combined-endings/REPORT.md",
-      "https://github.com/floydclaptonblues/MH370-Ocean-GLORYS-Data/blob/2f6bcbbf351611e673e62d72c4996e7865331506/reports/diagnostic/POST1941_NORTHERN_CLOSING_WIDE/FINDINGS_NORTHERN_CLOSING.md"
+      "https://github.com/floydclaptonblues/MH370-Ocean-GLORYS-Data/blob/2f6bcbbf351611e673e62d72c4996e7865331506/reports/diagnostic/POST1941_NORTHERN_CLOSING_WIDE/FINDINGS_NORTHERN_CLOSING.md",
+      "data/combined-endings/northern_closing_001937.csv",
+      "https://github.com/floydclaptonblues/MH370-Model-Atlas/blob/main/reports/B2_NORTHERN_CLOSING_ELIGIBILITY.md"
     ]
   },
   "unresolved": [
-    "No saved extension of the 221-flight, 3,245-state coverage overlay to the later 505 states has been identified. Do not apply its 99.8 per cent coverage to all 3,750 states.",
+    "The 99.8 per cent coverage figure applies to the 221-flight, 3,245-state overlay. Coverage of the 505 continuation responses and 298 northern-closing responses remains uncomputed in that overlay.",
     "The 40 LRC flights in the combined analysis, 42 pilot comparison records representing 41 recipes, and 35 climbing flights in B8 are differently defined populations. Preserve each denominator.",
     "The original saved-state Doppler and frequency-misfit packets are now recovered and linked. The full fuel-scaling package remains outside this publication review; its published summary does not imply independent validation.",
     "Old source reports retain original openings followed by later addenda. Link dated current summaries and the relevant addendum instead of silently rewriting source evidence."
