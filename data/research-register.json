@@ -351,7 +351,7 @@
       "varied": "Target Mach 0.625–0.590; climb start including the latest possible climb and no climb; second course-change range 0–32 degrees; fuel multiplier 1.000.",
       "execution": "Declared 25-case grid completed 13 November under disclosed amendments.",
       "numerical_checks": "Northern extreme passes the half-step comparison at 0.47 m and 0.029 Hz; the nearby response without warm-up passes at 0.40 m and 0.045 Hz. The southern witness remains unresolved at the 1 m criterion. Only the extremes and nearby responses were repeated.",
-      "acceptance_rule": "Inherited cruise timing and performance criteria; realised Mach floor 0.55; fuel exhaustion before the final transmissions; four terminal frequency treatments. 22:41 was unread.",
+      "acceptance_rule": "Inherited cruise timing and performance criteria; realised Mach floor 0.55; fuel exhaustion before the final transmissions; four terminal frequency treatments. 22:41 was unread in the run; compared on 1 December 2026, none of the 19 flights is within the 43-microsecond timing band (Statements B10).",
       "outcome": "Compatible down to target Mach 0.610. Cases at 0.605–0.590 retain fuel after the final pair. The northern state is 28.9531°S, 99.1357°E at 00:19:37, about 7,611 m above the surface.",
       "successor": [
         "combined-overlay"
