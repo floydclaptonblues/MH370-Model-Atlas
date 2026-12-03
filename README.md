@@ -4,7 +4,7 @@ A static research atlas of the project's satellite-measurement, aircraft-perform
 
 ## Reading the Atlas
 
-- `index.html`: a short introduction to the current interpretation, how to read model results, and the remaining questions. Its near-top “Watch the math ball fly” player animates six already-saved histories, with synchronized time, model height, Mach and fuel readouts, a scrubber, recorded event jumps, and 3D, map and height-profile views.
+- `index.html`: a short introduction to the current interpretation, how to read model results, and the remaining questions. Its near-top “A visual demonstration of the model” player animates six already-saved histories, with synchronized time, model height, Mach and fuel readouts, a scrubber, recorded event jumps, and 3D, map and height-profile views.
 - `runs.html`: the searchable experiment register. Each entry identifies what was varied, the tested population, execution status, validation scope, limitations and successor. A stopped search, a model-support limit and a flight failing a declared criterion are different outcomes.
 - `evidence.html`: verified links to selected Google Drive result collections and files, alongside the reports and tables already published here. Restricted sources are labelled; adding a link does not change its sharing permissions. Located reports are distinguished from full archives, and packages whose exact link has not been located are listed explicitly.
 - `experiments.html`: the preserved, detailed experiment record formerly on the Overview. Includes the 24 November lower bound on movement between the 22:41 and 00:11 exchanges, with its use of the 22:41 timing disclosed. Old Overview section bookmarks redirect here.
