@@ -1,0 +1,409 @@
+{
+  "schema_version": 1,
+  "extracted_date": "2026-12-03",
+  "source": {
+    "title": "Six connected flight histories — retained powered states",
+    "prepared_date": "2026-11-10",
+    "repository": "https://github.com/floydclaptonblues/MH370-Ocean-GLORYS-Data",
+    "commit": "95d1b5a3766d2d7afdb20c22d63015cbfb7415d5",
+    "repository_url": "https://github.com/floydclaptonblues/MH370-Ocean-GLORYS-Data/tree/95d1b5a3766d2d7afdb20c22d63015cbfb7415d5",
+    "atlas_page": "flighthistories.html#six-history-dossier",
+    "archive": {
+      "name": "MH370_Flight_Histories_Data.zip",
+      "bytes": 249256676,
+      "sha256": "3d3e5c3e0a4768c29abbed5baa3720cdf58fd0317a2420c068558a69eb8fe0ed"
+    },
+    "members": {
+      "upstream/extracted/ACCEPTED_BOUNDARIES.csv": {
+        "bytes": 24935653,
+        "sha256": "4d5bb60a5ea4e720046b9ed635180c6f6398a8758d10d6d355f8a72b276e9361"
+      },
+      "events/TURN_COMMANDS.csv": {
+        "bytes": 18377,
+        "sha256": "47ff9ed45b212ebf204f94e13c91de9dd4852f697ec313aa1f5c6a140c222bf7"
+      }
+    }
+  },
+  "columns": [
+    "t",
+    "lat",
+    "lon",
+    "alt_m",
+    "mach",
+    "fuel_kg",
+    "bank_deg",
+    "speed_kt",
+    "tas_kt",
+    "track_deg",
+    "up_mps"
+  ],
+  "source_powered_rows": 24217,
+  "display_rows": 5625,
+  "operations": [
+    "Verify archive SHA-256 and byte count",
+    "Verify the two allowlisted CSV hashes against the package manifest",
+    "Select complete individual histories without crossing case IDs",
+    "Copy saved values and change only the clock origin",
+    "Select existing sample rows for display; retain first and last states and all declared turn intervals"
+  ],
+  "not_performed": [
+    "No numerical flight integration",
+    "No new SATCOM prediction or residual",
+    "No atmosphere or performance calculation",
+    "No acceptance change or flight ranking",
+    "No terminal branch added",
+    "No observed SATCOM values read or emitted"
+  ],
+  "contact_markers": "Public contact timestamps are labels only. They do not assert a test outcome; no 22:41 prediction or comparison is made.",
+  "field_mapping": {
+    "t": "elapsed_since_1822_s + 66132",
+    "lat": "latitude_deg",
+    "lon": "longitude_deg",
+    "alt_m": "height_m",
+    "mach": "Mach_air_relative",
+    "fuel_kg": "fuel_total_kg",
+    "bank_deg": "bank_deg",
+    "speed_kt": "ground_speed_kt",
+    "tas_kt": "TAS_kt",
+    "track_deg": "track_deg",
+    "up_mps": "velocity_up_mps, or velocity_ENU_mps_2 where the former is absent"
+  },
+  "flights": [
+    {
+      "id": "C190_J1",
+      "case_id": "U_T0720_M0.75_C190_TM0.67_J1",
+      "source_rows": 4034,
+      "display_rows": 929,
+      "handoff_duplicate": {
+        "t": 70863.0,
+        "utc": "2014-03-07T19:41:03.000000Z",
+        "source_csv_data_row_numbers": [
+          1003,
+          1004
+        ],
+        "upstream_point": [
+          70863.0,
+          -0.655413835609762,
+          93.63251638055814,
+          8938.0890818019,
+          null,
+          26265.02104847644,
+          0.002647616406517294,
+          469.7766230615444,
+          460.03252338554466,
+          190.0,
+          null
+        ],
+        "downstream_point": [
+          70863.0,
+          -0.6554138356097619,
+          93.63251638055814,
+          8933.496696031652,
+          0.7499996319072986,
+          26265.02104847644,
+          0.001705926209792448,
+          null,
+          null,
+          null,
+          null
+        ],
+        "display_choice": "DOWNSTREAM",
+        "height_difference_m": -4.592385770247347
+      },
+      "max_sample_gap_s": 30.0,
+      "saved_field_counts": {
+        "t": 929,
+        "lat": 929,
+        "lon": 929,
+        "alt_m": 929,
+        "mach": 929,
+        "fuel_kg": 929,
+        "bank_deg": 929,
+        "speed_kt": 1,
+        "tas_kt": 208,
+        "track_deg": 208,
+        "up_mps": 208
+      }
+    },
+    {
+      "id": "C190_J2",
+      "case_id": "U_T0720_M0.75_C190_TM0.67_J2",
+      "source_rows": 4035,
+      "display_rows": 943,
+      "handoff_duplicate": {
+        "t": 70863.0,
+        "utc": "2014-03-07T19:41:03.000000Z",
+        "source_csv_data_row_numbers": [
+          5037,
+          5038
+        ],
+        "upstream_point": [
+          70863.0,
+          -0.655413835609762,
+          93.63251638055814,
+          8938.0890818019,
+          null,
+          26265.02104847644,
+          0.002647616406517294,
+          469.7766230615444,
+          460.03252338554466,
+          190.0,
+          null
+        ],
+        "downstream_point": [
+          70863.0,
+          -0.6554138356097619,
+          93.63251638055814,
+          8933.496696031652,
+          0.7499996319072986,
+          26265.02104847644,
+          0.001705926209792448,
+          null,
+          null,
+          null,
+          null
+        ],
+        "display_choice": "DOWNSTREAM",
+        "height_difference_m": -4.592385770247347
+      },
+      "max_sample_gap_s": 30.0,
+      "saved_field_counts": {
+        "t": 943,
+        "lat": 943,
+        "lon": 943,
+        "alt_m": 943,
+        "mach": 943,
+        "fuel_kg": 943,
+        "bank_deg": 943,
+        "speed_kt": 1,
+        "tas_kt": 208,
+        "track_deg": 208,
+        "up_mps": 208
+      }
+    },
+    {
+      "id": "C191_J1",
+      "case_id": "U_T0600_M0.75_C191_TM0.67_J1",
+      "source_rows": 4037,
+      "display_rows": 944,
+      "handoff_duplicate": {
+        "t": 70863.0,
+        "utc": "2014-03-07T19:41:03.000000Z",
+        "source_csv_data_row_numbers": [
+          9072,
+          9073
+        ],
+        "upstream_point": [
+          70863.0,
+          -1.0276942858215217,
+          93.67582210194749,
+          8937.660388492926,
+          null,
+          26263.558223194126,
+          0.003768107410245022,
+          470.48312963376213,
+          459.98384496578615,
+          191.0,
+          null
+        ],
+        "downstream_point": [
+          70863.0,
+          -1.027694285821522,
+          93.67582210194749,
+          8933.113113597035,
+          0.7499995721471232,
+          26263.558223194126,
+          0.002883491680407819,
+          null,
+          null,
+          null,
+          null
+        ],
+        "display_choice": "DOWNSTREAM",
+        "height_difference_m": -4.547274895890951
+      },
+      "max_sample_gap_s": 30.0,
+      "saved_field_counts": {
+        "t": 944,
+        "lat": 944,
+        "lon": 944,
+        "alt_m": 944,
+        "mach": 944,
+        "fuel_kg": 944,
+        "bank_deg": 944,
+        "speed_kt": 1,
+        "tas_kt": 206,
+        "track_deg": 206,
+        "up_mps": 206
+      }
+    },
+    {
+      "id": "C191_J2",
+      "case_id": "U_T0600_M0.75_C191_TM0.67_J2",
+      "source_rows": 4038,
+      "display_rows": 946,
+      "handoff_duplicate": {
+        "t": 70863.0,
+        "utc": "2014-03-07T19:41:03.000000Z",
+        "source_csv_data_row_numbers": [
+          13109,
+          13110
+        ],
+        "upstream_point": [
+          70863.0,
+          -1.0276942858215217,
+          93.67582210194749,
+          8937.660388492926,
+          null,
+          26263.558223194126,
+          0.003768107410245022,
+          470.48312963376213,
+          459.98384496578615,
+          191.0,
+          null
+        ],
+        "downstream_point": [
+          70863.0,
+          -1.027694285821522,
+          93.67582210194749,
+          8933.113113597035,
+          0.7499995721471232,
+          26263.558223194126,
+          0.002883491680407819,
+          null,
+          null,
+          null,
+          null
+        ],
+        "display_choice": "DOWNSTREAM",
+        "height_difference_m": -4.547274895890951
+      },
+      "max_sample_gap_s": 30.0,
+      "saved_field_counts": {
+        "t": 946,
+        "lat": 946,
+        "lon": 946,
+        "alt_m": 946,
+        "mach": 946,
+        "fuel_kg": 946,
+        "bank_deg": 946,
+        "speed_kt": 1,
+        "tas_kt": 206,
+        "track_deg": 206,
+        "up_mps": 206
+      }
+    },
+    {
+      "id": "C192_J1",
+      "case_id": "U_T0600_M0.75_C192_TM0.67_J1",
+      "source_rows": 4038,
+      "display_rows": 932,
+      "handoff_duplicate": {
+        "t": 70863.0,
+        "utc": "2014-03-07T19:41:03.000000Z",
+        "source_csv_data_row_numbers": [
+          17147,
+          17148
+        ],
+        "upstream_point": [
+          70863.0,
+          -1.0032824579247548,
+          93.54609140981124,
+          8936.959680215197,
+          null,
+          26262.644971640373,
+          0.003595719557476603,
+          470.88586887044414,
+          460.0218627667355,
+          192.0,
+          null
+        ],
+        "downstream_point": [
+          70863.0,
+          -1.0032824579247546,
+          93.54609140981124,
+          8932.393393404782,
+          0.7499995535212327,
+          26262.644971640373,
+          0.0027456714717972435,
+          null,
+          null,
+          null,
+          null
+        ],
+        "display_choice": "DOWNSTREAM",
+        "height_difference_m": -4.566286810415477
+      },
+      "max_sample_gap_s": 30.0,
+      "saved_field_counts": {
+        "t": 932,
+        "lat": 932,
+        "lon": 932,
+        "alt_m": 932,
+        "mach": 932,
+        "fuel_kg": 932,
+        "bank_deg": 932,
+        "speed_kt": 1,
+        "tas_kt": 206,
+        "track_deg": 206,
+        "up_mps": 206
+      }
+    },
+    {
+      "id": "C192_J2",
+      "case_id": "U_T0600_M0.75_C192_TM0.67_J2",
+      "source_rows": 4035,
+      "display_rows": 931,
+      "handoff_duplicate": {
+        "t": 70863.0,
+        "utc": "2014-03-07T19:41:03.000000Z",
+        "source_csv_data_row_numbers": [
+          21185,
+          21186
+        ],
+        "upstream_point": [
+          70863.0,
+          -1.0032824579247548,
+          93.54609140981124,
+          8936.959680215197,
+          null,
+          26262.644971640373,
+          0.003595719557476603,
+          470.88586887044414,
+          460.0218627667355,
+          192.0,
+          null
+        ],
+        "downstream_point": [
+          70863.0,
+          -1.0032824579247546,
+          93.54609140981124,
+          8932.393393404782,
+          0.7499995535212327,
+          26262.644971640373,
+          0.0027456714717972435,
+          null,
+          null,
+          null,
+          null
+        ],
+        "display_choice": "DOWNSTREAM",
+        "height_difference_m": -4.566286810415477
+      },
+      "max_sample_gap_s": 30.0,
+      "saved_field_counts": {
+        "t": 931,
+        "lat": 931,
+        "lon": 931,
+        "alt_m": 931,
+        "mach": 931,
+        "fuel_kg": 931,
+        "bank_deg": 931,
+        "speed_kt": 1,
+        "tas_kt": 206,
+        "track_deg": 206,
+        "up_mps": 206
+      }
+    }
+  ]
+}

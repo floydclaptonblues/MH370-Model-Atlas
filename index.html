@@ -6,9 +6,50 @@
 <meta property="og:type" content="website"><meta property="og:url" content="https://mh370atlasmodel.y2kneverended.net/">
 <link rel="canonical" href="https://mh370atlasmodel.y2kneverended.net/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=atlas-20261129"><script src="common.js?v=atlas-20261129"></script></head><body><div class="wrap"><nav id="nav"></nav><p class="ix-eyebrow">Independent research · Updated 29 November 2026 · Times are UTC</p>
+<link rel="stylesheet" href="common.css?v=atlas-20261129"><script src="common.js?v=atlas-20261129"></script><link rel="stylesheet" href="mathball-playback.css?v=20261203"><script defer src="src/mathball_scene.js?v=20261203"></script><script defer src="src/mathball_playback.js?v=20261203"></script></head><body><div class="wrap"><nav id="nav"></nav><p class="ix-eyebrow">Independent research · Updated 29 November 2026 · Times are UTC</p>
 <h1>MH370 Model Atlas</h1>
 <p class="lead">What can the satellite contacts, aircraft performance and drifting debris tell us about the end of MH370’s flight? This Atlas brings the saved calculations together and shows which assumptions each result depends on.</p>
+
+<section class="mb-player" id="math-ball" aria-labelledby="mb-title">
+<header class="mb-titlebar"><h2 id="mb-title">Watch the math ball fly</h2><span id="mb-count">SAVED FLIGHT PLAYBACK</span></header>
+<div class="mb-intro"><p>The flight model treats the aircraft as a moving mass. The ball shows where that mathematical aircraft goes. Press <b>Play</b> to follow a saved flight, with its time, height, speed and remaining fuel changing together.</p><p class="mb-source-line">Six historical examples from the 10 November dossier, all near Mach 0.67 in late cruise.</p></div>
+<div class="mb-toolbar">
+ <label class="mb-field mb-flight-field" for="mb-flight">Choose a saved flight<select id="mb-flight" disabled><option>Loading saved histories…</option></select></label>
+ <button id="mb-play" type="button" aria-pressed="false" disabled>Play</button><button id="mb-restart" type="button" disabled>Restart</button>
+ <label class="mb-field mb-speed-field" for="mb-rate">Playback speed<select id="mb-rate" disabled><option value="1">1× real time</option><option value="60">60×</option><option value="300">300×</option><option value="600" selected>600×</option></select></label>
+</div>
+<div class="mb-stage">
+ <canvas id="mb-canvas" tabindex="0" role="img" aria-label="A three-dimensional view of the selected saved flight. An amber ball marks the aircraft, with its route and projection on a reference surface." aria-describedby="mb-canvas-caption mb-view-help">The animation needs a browser with Canvas support. The same histories are available on the Flight Histories page and as downloadable saved states below.</canvas>
+ <div class="mb-viewbar"><div class="mb-view-buttons" role="group" aria-label="Flight view"><button type="button" data-mb-view="oblique" aria-pressed="true">3D view</button><button type="button" data-mb-view="map" aria-pressed="false">Map</button><button type="button" data-mb-view="profile" aria-pressed="false">Height profile</button><button type="button" id="mb-reset-view">Reset view</button></div><p id="mb-view-help">Drag to rotate · Arrow keys when focused</p></div>
+</div>
+<dl class="mb-readouts" aria-label="State of the selected flight">
+ <div><dt>Flight clock</dt><dd><span id="mb-clock">—</span><span class="mb-secondary" id="mb-date">7–8 March 2014 · UTC</span></dd></div>
+ <div><dt>Model height</dt><dd><span id="mb-height">—</span><small>ft</small><span class="mb-secondary" id="mb-height-m">Recorded WGS-84 height</span></dd></div>
+ <div><dt>Speed · Mach</dt><dd><span id="mb-mach">—</span><span class="mb-secondary" id="mb-mach-note">Speed / local speed of sound</span></dd></div>
+ <div><dt>Fuel remaining</dt><dd><span id="mb-fuel">—</span><small>t</small><span class="mb-secondary" id="mb-fuel-kg">Recorded fuel mass</span></dd></div>
+</dl>
+<p class="mb-location" id="mb-location">The position and bank angle appear here when a flight loads.</p>
+<div class="mb-timeline">
+ <div class="mb-timeline-head"><label for="mb-scrub">Move through the flight</label><span id="mb-interpolation">Saved states</span></div>
+ <input id="mb-scrub" type="range" min="0" max="1" value="0" step="any" aria-label="Flight time" disabled>
+ <div class="mb-timeline-labels"><span id="mb-start">18:22:12 UTC</span><span id="mb-end">Last saved powered state</span></div>
+ <p class="mb-contact-label">Jump to a marked event</p><div class="mb-contacts" id="mb-contacts" role="group" aria-label="Saved flight events"></div>
+</div>
+<p class="mb-status"><strong id="mb-status-title">Ready to load</strong><span id="mb-status-text">These are retained flight histories from the project’s six-flight dossier.</span><button id="mb-retry" type="button" hidden>Retry loading</button></p>
+<p class="mb-history" id="mb-history">Six individual histories. Each playback stays with one flight from the radar handoff to its recorded fuel event.</p>
+<div class="mb-scope">
+ <p id="mb-canvas-caption"><b>How to read the scene.</b> Height is magnified <b>40×</b> in the 3D view so the climb and altitude are visible; the height readout gives the recorded value. The reference surface is zero WGS-84 height. This playback ends with the aircraft <b>still airborne</b>, before the final transmissions.</p>
+ <details><summary>Saved results, display interpolation and scope</summary>
+ <p>The six histories are C190_J1, C190_J2, C191_J1, C191_J2, C192_J1 and C192_J2 from the existing <a href="flighthistories.html">six-flight dossier</a>. They illustrate how the model moves an aircraft; they are a separately dated set, with the acceptance and limitations recorded in that dossier.</p>
+ <p>The display reads retained positions, heights, Mach numbers, bank angles and fuel. Movement between displayed time steps is interpolation for the animation. No flight is integrated again, no satellite value is predicted, and no acceptance decision changes. A missing saved quantity stays unavailable.</p>
+ <p>Each history stops at its last saved powered state near 00:17:30. The player does not add a terminal descent, impact or debris path. The later seventh-arc reach demonstration remains on <a href="assessment.html#terminal-reach-demo">Ryan’s Assessment</a>.</p>
+ <p><a href="data/mathball-playback/README.md">Playback source and display method</a> · <a href="data/mathball-playback/provenance.json">Source identities and checks</a></p>
+ </details>
+</div>
+<footer class="mb-footer"><span>Playback added <time datetime="2026-12-03">3 December 2026</time> · Existing research results preserved</span><span><a href="flight-lab.html">Open Flight Lab</a> · <a href="data/mathball-playback/six-histories.json" download>Download displayed states</a></span></footer>
+<span class="mb-sr" id="mb-announce" aria-live="polite" aria-atomic="true"></span>
+<noscript><p class="mb-intro">Enable JavaScript to play the animation, or <a href="flighthistories.html">read the saved flight histories</a>.</p></noscript>
+</section>
 
 <section class="card" id="current-position" aria-labelledby="current-position-title">
 <h2 id="current-position-title">The current position: two branches remain unresolved</h2>
@@ -50,4 +91,5 @@
 <p><a href="experiments.html">The detailed experiment record</a> preserves the former long Overview, including its dated results and source links. <a href="archive.html">Archive of attempts</a> records unsuccessful, withdrawn and superseded work. The <a href="runs.html">run register</a> connects those records to the current result.</p>
 </section>
 <p class="sub">This website presents saved research outputs. Source records, comparison populations and access labels are listed in <a href="evidence.html">Results and evidence</a>. The original result files and scientific criteria are preserved.</p>
+
 <script>MH.nav("index.html")</script><script src="src/overview.js"></script></div></body></html>

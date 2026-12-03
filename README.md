@@ -4,7 +4,7 @@ A static research atlas of the project's satellite-measurement, aircraft-perform
 
 ## Reading the Atlas
 
-- `index.html`: a short introduction to the current interpretation, how to read model results, and the remaining questions.
+- `index.html`: a short introduction to the current interpretation, how to read model results, and the remaining questions. Its near-top “Watch the math ball fly” player animates six already-saved histories, with synchronized time, model height, Mach and fuel readouts, a scrubber, recorded event jumps, and 3D, map and height-profile views.
 - `runs.html`: the searchable experiment register. Each entry identifies what was varied, the tested population, execution status, validation scope, limitations and successor. A stopped search, a model-support limit and a flight failing a declared criterion are different outcomes.
 - `evidence.html`: verified links to selected Google Drive result collections and files, alongside the reports and tables already published here. Restricted sources are labelled; adding a link does not change its sharing permissions. Located reports are distinguished from full archives, and packages whose exact link has not been located are listed explicitly.
 - `experiments.html`: the preserved, detailed experiment record formerly on the Overview. Includes the 24 November lower bound on movement between the 22:41 and 00:11 exchanges, with its use of the 22:41 timing disclosed. Old Overview section bookmarks redirect here.
@@ -41,6 +41,10 @@ The terminal responses of the cruise catalogue (`terminal.html`) are compiled fr
 
 ## Build
 
+The Overview playback reads `data/mathball-playback/six-histories.json`, extracted from the verified 10 November six-history dossier. The six historical traces remain individually identified and end at their saved engine-fuel-exhaustion events while still airborne. They are not a new flight calculation or a ranking of the later catalogues. `src/mathball_playback.js` controls playback and display interpolation; `src/mathball_scene.js` draws the scene; `mathball-playback.css` contains styles scoped to this player. Height is magnified 40× only in its oblique view. Source checksums, missing-field handling and the 19:41 evaluator boundary are documented in `data/mathball-playback/README.md` and `provenance.json`.
+
+To reproduce the display data from the existing archive, run `python3 scripts/build_mathball_playback.py /path/to/MH370_Flight_Histories_Data.zip`. This reads saved rows and commands only; it does not run a model, predict a satellite value, or alter the dated results. Run `node tests/mathball_playback.cjs` to check display identity, chronology, interpolation, missing values and the UTC date rollover.
+
 The separate starting-Mach publication uses byte-identical saved report, CSV, audit and figure files in `data/task042-mach080-084/`, plus a labelled compact extraction of the comparison record. `python3 scripts/build_task042_mach.py --check` verifies source hashes, reconciles the selected CSV rows and checks the generated table values. Run without `--check` to regenerate its display export before `gen.py`. This reads saved results only; it imports no model and computes no flight. The full run archive is hash-identified rather than duplicated in the site repository.
 
 The LRC pilot publication uses byte-identical saved report, CSV and figure files in `data/lrc-cruise-climb-pilot/`, copied from the private source repository at report commit `be1c59f`. `python3 scripts/build_lrc_pilot.py --check` verifies their hashes against `source_manifest.json` and recomputes every displayed count from the CSVs. Run without `--check` to regenerate `display.json` before `gen.py`. This reads saved results only; it imports no model and computes no flight.
@@ -61,3 +65,4 @@ Serve the checkout through local HTTP for browser checks; pages that fetch JSON 
 Editorial and interface maintenance must preserve numeric datasets, source identities, scientific acceptance criteria and the signed assessment unless a separate authorized scientific change requires otherwise. Preserve meaningful corrections and superseded results with their dated scope. Do not infer physical exclusion from a model-support stop, a finite search failure or a policy boundary. Distinguish fitted measurements, diagnostics and independent tests, and preserve each experiment's holdout policy.
 
 `directives/` contains historical task briefs and amendments. Those records document their original scope; they are not fresh execution instructions.
+
