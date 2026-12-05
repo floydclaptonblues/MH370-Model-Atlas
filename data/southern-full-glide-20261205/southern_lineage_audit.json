@@ -1,0 +1,243 @@
+{
+  "audit_scope": "Saved-output lineage join only. No flight, drift or satellite prediction was rerun. Original scenario coordinates and formulas were not altered.",
+  "atlas_reference_commit": "249844ba04f49f51a756f249292181b58fbb5b68",
+  "rows": 921,
+  "parent_flights": 60,
+  "unique_response_ids": 921,
+  "full_original_source_rows": 12420,
+  "lineage_export_rows_checked_against_original_source": 1375,
+  "coordinate_only_uniquely_matched_rows": 901,
+  "rounded_state_duplicate_rows": 20,
+  "rounded_state_duplicate_groups": [
+    {
+      "group": "GE001",
+      "scenario_rows": [
+        106,
+        120
+      ],
+      "response_ids": [
+        "A012_TO250.F1|L1.000|-60|O-12",
+        "A012_TO250.F2|L1.000|-60|O-12"
+      ],
+      "reason": "Distinct source records share the rounded scenario input; original export order preserved. No unique spatial match is claimed."
+    },
+    {
+      "group": "GE002",
+      "scenario_rows": [
+        108,
+        122
+      ],
+      "response_ids": [
+        "A012_TO250.F1|L1.000|-60|O-10",
+        "A012_TO250.F2|L1.000|-60|O-10"
+      ],
+      "reason": "Distinct source records share the rounded scenario input; original export order preserved. No unique spatial match is claimed."
+    },
+    {
+      "group": "GE003",
+      "scenario_rows": [
+        109,
+        123
+      ],
+      "response_ids": [
+        "A012_TO250.F1|L1.000|-60|O-9",
+        "A012_TO250.F2|L1.000|-60|O-9"
+      ],
+      "reason": "Distinct source records share the rounded scenario input; original export order preserved. No unique spatial match is claimed."
+    },
+    {
+      "group": "GE004",
+      "scenario_rows": [
+        110,
+        124
+      ],
+      "response_ids": [
+        "A012_TO250.F1|L1.000|-60|O-8",
+        "A012_TO250.F2|L1.000|-60|O-8"
+      ],
+      "reason": "Distinct source records share the rounded scenario input; original export order preserved. No unique spatial match is claimed."
+    },
+    {
+      "group": "GE005",
+      "scenario_rows": [
+        111,
+        125
+      ],
+      "response_ids": [
+        "A012_TO250.F1|L1.000|-60|O-7",
+        "A012_TO250.F2|L1.000|-60|O-7"
+      ],
+      "reason": "Distinct source records share the rounded scenario input; original export order preserved. No unique spatial match is claimed."
+    },
+    {
+      "group": "GE006",
+      "scenario_rows": [
+        112,
+        126
+      ],
+      "response_ids": [
+        "A012_TO250.F1|L1.000|-60|O-6",
+        "A012_TO250.F2|L1.000|-60|O-6"
+      ],
+      "reason": "Distinct source records share the rounded scenario input; original export order preserved. No unique spatial match is claimed."
+    },
+    {
+      "group": "GE007",
+      "scenario_rows": [
+        115,
+        129
+      ],
+      "response_ids": [
+        "A012_TO250.F1|L1.000|+60|O-10",
+        "A012_TO250.F2|L1.000|+60|O-10"
+      ],
+      "reason": "Distinct source records share the rounded scenario input; original export order preserved. No unique spatial match is claimed."
+    },
+    {
+      "group": "GE008",
+      "scenario_rows": [
+        116,
+        130
+      ],
+      "response_ids": [
+        "A012_TO250.F1|L1.000|+60|O-9",
+        "A012_TO250.F2|L1.000|+60|O-9"
+      ],
+      "reason": "Distinct source records share the rounded scenario input; original export order preserved. No unique spatial match is claimed."
+    },
+    {
+      "group": "GE009",
+      "scenario_rows": [
+        119,
+        133
+      ],
+      "response_ids": [
+        "A012_TO250.F1|L1.000|+60|O-6",
+        "A012_TO250.F2|L1.000|+60|O-6"
+      ],
+      "reason": "Distinct source records share the rounded scenario input; original export order preserved. No unique spatial match is claimed."
+    },
+    {
+      "group": "GE010",
+      "scenario_rows": [
+        131,
+        145
+      ],
+      "response_ids": [
+        "A012_TO250.F2|L1.000|+60|O-8",
+        "A012_TO250.F3|L1.000|+60|O-8"
+      ],
+      "reason": "Distinct source records share the rounded scenario input; original export order preserved. No unique spatial match is claimed."
+    }
+  ],
+  "duplicate_handling": "All 921 source records retained. The preserved export order is verified across every rounded latitude, longitude, height, descent and track value. The20 ambiguous rounded rows retain distinct original response IDs; they are explicitly labelled ordered-export joins and list both possible IDs under a coordinate-only match.",
+  "original_vs_uploaded_max_abs_differences": {
+    "latitude_degrees": 4.9863650346537725e-06,
+    "longitude_degrees": 4.9977849272409e-06,
+    "height_m": 0.49971993919461966,
+    "descent_m_s": 0.04977649340864332,
+    "track_degrees": 0.049993569228718115
+  },
+  "continuation_response_crosscheck": {
+    "original_rows": 5500,
+    "southern_rows": 3684,
+    "unique_southern_responses": 921,
+    "all_treatment_flags_agree": true,
+    "all_electrical_classifications_agree": true,
+    "all_final_contact_coordinates_agree": true,
+    "all_001929_timing_residuals_agree": true
+  },
+  "membership": {
+    "all_selected_original_terminal_rows_continued": true,
+    "all_frequency_any_declared_treatment": true,
+    "all_joint_62_us_and_frequency_any_treatment": true,
+    "parent_flights_with_stored_2241_timing_within_43_us_both_steps": 60
+  },
+  "electrical_status_counts": {
+    "CONDITIONAL": 518,
+    "MODEL_APU_FUEL_EXHAUSTED_BEFORE_A_FINAL_TRANSMISSION": 403
+  },
+  "frequency_treatment_response_counts": {
+    "frequency_frozen_equations_no_warmup": 238,
+    "frequency_frozen_equations_warmup": 804,
+    "frequency_historical_offset_no_warmup": 237,
+    "frequency_historical_offset_warmup": 803
+  },
+  "B_clock_limited_count": 518,
+  "B_height_limited_count": 403,
+  "source_height_datum_note": "Claude's height_m uses the original ellipsoidal height. The enriched file separately carries the saved height above the model surface, which is approximately11\u201317m larger in this subset. Scenario outputs are preserved, not recomputed using the alternative height datum.",
+  "residual_conventions": "Residuals are copied unchanged from their saved sources. The22:41 package documents timing residuals as recorded minus predicted. No measured values, predicted values, calibration observations or new frequency calculations are included.",
+  "sources": [
+    {
+      "name": "south_cruise_terminal_scenarios_by_state.csv",
+      "bytes": 130168,
+      "sha256": "18acd95a4d718fc3082072cd47e09ad0b71b754f8d9d67e5077a78bdb0d1a5d9",
+      "role": "Unmodified scenario coordinates and kinematic outputs supplied by Claude"
+    },
+    {
+      "name": "RESPONSES.csv",
+      "bytes": 8375027,
+      "sha256": "ef8f3931bc8a9b20de00703e3c2e28b84937d4f22385cd22781137808ab26af3",
+      "role": "Original terminal records; full source is not redistributed in this review bundle",
+      "url": "https://raw.githubusercontent.com/floydclaptonblues/MH370-Model-Atlas/249844ba04f49f51a756f249292181b58fbb5b68/data/terminal-responses-266/sources/RESPONSES.csv"
+    },
+    {
+      "name": "MH370_2241_and_Arc7_Positions.zip",
+      "bytes": 192437,
+      "sha256": "6016b37e52bc094e44cc6b68af99f398f2f8b12e3f562b4cbf3cc124f3e2ea64",
+      "role": "Previously delivered saved-state lineage package"
+    },
+    {
+      "name": "joint_pass_responses_1375.csv",
+      "bytes": 449696,
+      "sha256": "6972cd04a6cb1d3888049c733e646c81b2904a487ef9c1ae4c82e2184e668ded",
+      "role": "Stable response IDs and original source-line pointers",
+      "container": "MH370_2241_and_Arc7_Positions.zip"
+    },
+    {
+      "name": "flights_90_common_response.csv",
+      "bytes": 43802,
+      "sha256": "b5cfb51163298e323d5b25d59cd8d85b3cc0f77634bb7ce255499d1d97f2fe2e",
+      "role": "Parent flight metadata and stored fuel-event times",
+      "container": "MH370_2241_and_Arc7_Positions.zip"
+    },
+    {
+      "name": "22h41_thresholds_266.csv",
+      "bytes": 28758,
+      "sha256": "9757ca7694771b03a3e81af41b828e16bd6aedea3134eb69809e79fef904b464",
+      "role": "Previously filed full- and half-step timing residuals",
+      "container": "MH370_2241_and_Arc7_Positions.zip"
+    },
+    {
+      "name": "CONTINUATION_ENDINGS.csv",
+      "bytes": 3461901,
+      "sha256": "4ef8995acc4c46086d620a50e8376aa9dcd7e68cc3660e3ddff822e212c3fe8c",
+      "role": "Independent saved-output cross-check of response keys, treatment flags, and electrical classifications",
+      "url": "https://raw.githubusercontent.com/floydclaptonblues/MH370-Model-Atlas/249844ba04f49f51a756f249292181b58fbb5b68/data/terminal-responses-266/sources/CONTINUATION_ENDINGS.csv"
+    },
+    {
+      "name": "all_tested_end_states.csv",
+      "bytes": 369361,
+      "sha256": "8f095f3d5ec4abc3f7abc6a777330859ae3924ef1143cda98e5345c7b0b1a8d3",
+      "role": "Combined catalogue export used to select the 921 southern states",
+      "url": "https://raw.githubusercontent.com/floydclaptonblues/MH370-Model-Atlas/249844ba04f49f51a756f249292181b58fbb5b68/data/combined-endings/all_tested_end_states.csv"
+    }
+  ],
+  "deliverable_files": [
+    {
+      "name": "southern_terminal_scenarios_enriched.csv",
+      "bytes": 751145,
+      "sha256": "eace2a984bff53b0aa5d1429d7b72cb375aaaca1b65ae2802d02e79ade9495b8"
+    },
+    {
+      "name": "southern_parent_flights.csv",
+      "bytes": 17525,
+      "sha256": "480a268fe4e2fe0716ff80d43bef5dd6676585ebd4082b673fff2284ac048fdf"
+    },
+    {
+      "name": "southern_population_summary.csv",
+      "bytes": 289,
+      "sha256": "48a68da3d750b25019fdc227221765f9840f10bb6f8d3f5765ea13816b5cc352"
+    }
+  ]
+}

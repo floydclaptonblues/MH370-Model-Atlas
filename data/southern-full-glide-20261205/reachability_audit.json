@@ -1,0 +1,65 @@
+{
+  "scope": "Spherical distance-screen/strip intersection only; no flight, wind, satellite or dynamics integration.",
+  "source_file": "south_cruise_terminal_scenarios_by_state.csv",
+  "source_sha256": "18acd95a4d718fc3082072cd47e09ad0b71b754f8d9d67e5077a78bdb0d1a5d9",
+  "sphere_radius_km": 6371.0,
+  "arc_centre_lat_lon_deg": [
+    0.5345,
+    64.4641
+  ],
+  "arc_radius_deg": 44.4701,
+  "strip_inside_arc_km": [
+    64.0,
+    85.0
+  ],
+  "strip_latitude_deg": [
+    -35.6,
+    -33.3
+  ],
+  "strip_branch": "East of arc centre, the branch shown in the supplied map.",
+  "method": "Minimise geodesic distance separately on four strip boundaries, including corners; interior distance is zero. Compare with 10,001 samples per boundary.",
+  "sensitivity_note": "Input centres are rounded to 0.0001 degree and radii to 0.1 km. No claim of an exact geodetic survey boundary; classifications are assessed against those printed values.",
+  "turn_angle_note": "No turn-angle calculation or dynamic feasibility test was performed.",
+  "results": {
+    "C": {
+      "count": 921,
+      "reachable_count": 739,
+      "unreachable_count": 182,
+      "reachable_minimum_margin_km": 29.71877689729584,
+      "unreachable_minimum_shortfall_km": 14.758088933968438,
+      "minimum_distance_km_range": [
+        43.61467034703412,
+        122.91344537183636
+      ],
+      "margin_km_range": [
+        -18.613445371836363,
+        52.34624409285051
+      ],
+      "maximum_dense_minus_optimised_km": 4.220067935989391e-06,
+      "minimum_dense_minus_optimised_km": -6.0467186813184526e-12,
+      "dense_classification_disagreements": 0,
+      "classification_stable_with_0p1_km_boundary_or_radius_perturbation": true,
+      "nearest_classification_boundary_data_row": 256
+    },
+    "D2": {
+      "count": 921,
+      "reachable_count": 921,
+      "unreachable_count": 0,
+      "reachable_minimum_margin_km": 17.369843149254592,
+      "unreachable_minimum_shortfall_km": null,
+      "minimum_distance_km_range": [
+        43.57681954562952,
+        117.93015685074542
+      ],
+      "margin_km_range": [
+        17.369843149254592,
+        83.07163290127058
+      ],
+      "maximum_dense_minus_optimised_km": 4.206597289169167e-06,
+      "minimum_dense_minus_optimised_km": 0.0,
+      "dense_classification_disagreements": 0,
+      "classification_stable_with_0p1_km_boundary_or_radius_perturbation": true,
+      "nearest_classification_boundary_data_row": 303
+    }
+  }
+}

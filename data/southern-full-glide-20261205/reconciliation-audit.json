@@ -1,0 +1,58 @@
+{
+  "angles": {
+    "D2": [
+      921,
+      52.7,
+      105.6,
+      170.5,
+      817,
+      104
+    ],
+    "C": [
+      739,
+      52.7,
+      82.8,
+      131.3,
+      739,
+      0
+    ]
+  },
+  "areas": {
+    "D2": {
+      "area_km2": 122161.71196995552,
+      "inside_deep_tow": 0.38499328595290344,
+      "inside_strip": 0.037533160842367276,
+      "strip_area_inside": 0.5830696122854186,
+      "grid_points": 30533
+    },
+    "C": {
+      "area_km2": 75606.54147834463,
+      "inside_deep_tow": 0.5348184993120966,
+      "inside_strip": 0.04905280982114509,
+      "strip_area_inside": 0.4706964408669391,
+      "grid_points": 18898
+    },
+    "strip_km2": 7891.897223501282,
+    "GA_deep_tow_km2": 103946.40683241887
+  },
+  "D1_km_outside": [
+    0.8553222084676124,
+    60.53513801337226,
+    127.91382986114478
+  ],
+  "source_files_sha256": {
+    "reconcile_for_codex/scenario_geometry.geojson": "db82702281aadafa5098eaa500e57e000ed3e227f9471bec22fde060291a5543",
+    "reconcile_for_codex/min_direction_change_by_response.csv": "94abe050bd71c9ac971f7caaf7ae0231551dd63fab9212f633ab6784b911400f",
+    "atlas/data/mewtwo-reassessment-20261130/ga_phase2_display_subset.geojson": "652cb27f880acdb7560ee5a39c5ed44de731d65a9e6fbb76f6e0c970b827346f"
+  },
+  "population": {
+    "responses": 921,
+    "parents": 60,
+    "groups": [
+      182,
+      336,
+      403
+    ]
+  },
+  "new_flights_run": 0
+}

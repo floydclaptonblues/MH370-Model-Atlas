@@ -1,0 +1,46 @@
+{
+  "kind": "Saved-column visualization; no new flight integration",
+  "rows": 921,
+  "D1_outside_nominal_arc": 921,
+  "elapsed_time_cutoff": null,
+  "glide_km_range": [
+    74.5,
+    153.4
+  ],
+  "assigned_duration_min_range": [
+    8.3,
+    17.0
+  ],
+  "height_m_min": 4871,
+  "height_m_max": 9215,
+  "parent_flights": 60,
+  "model_apu_reserve_exhausted_responses": 403,
+  "parent_and_apu_count_source": "Original terminal catalogue groups; joined lineage supplied separately in review package",
+  "sonar_coverage_drawn": false,
+  "any_direction_envelopes_drawn": true,
+  "D2_screen": {
+    "construction": "Union membership of supplied geodesic circles on the declared sphere, displayed by a sampled zero contour",
+    "grid_spacing_degrees": 0.005,
+    "unique_circles": 894,
+    "circles_not_contained_by_another_circle": 51,
+    "area_recomputed": false,
+    "D1_points_outside_union": 6,
+    "minimum_D1_margin_km": -0.3206073603176378,
+    "original_D1_points_adjusted": false
+  },
+  "arc": {
+    "sphere_radius_km": 6371.0,
+    "centre_latitude": 0.5345,
+    "centre_longitude": 64.4641,
+    "angular_radius_degrees": 44.4701
+  },
+  "strip": {
+    "latitude_south_min": 33.3,
+    "latitude_south_max": 35.6,
+    "inward_offset_km": [
+      64,
+      85
+    ],
+    "status": "Approximate comparison geometry from declaration, not an official search boundary"
+  }
+}
