@@ -2,10 +2,10 @@
 <header>
   <p class="kicker">MH370 Model Atlas · Saved-output analysis</p>
   <h1>Offset-free Doppler and terminal reach</h1>
-  <p class="sub">Southern cruise-climb fits, saved ground tracks and conditional northbound glides</p>
+  <p class="sub">Southern cruise-climb fits, saved ground tracks and no-turn terminal projections</p>
   <p><a href="#doppler">Cruise comparison</a> · <a href="#tracks">Saved tracks</a> · <a href="#climb-terminal">Climb terminal states</a> · <a href="#reach">Terminal scenarios</a> · <a href="#method">Methods and limits</a></p>
 </header>
-<div class="note"><b>What the comparison shows.</b> Both sampled groups have small frequency-change residuals; the sampled cruise climbs have the lower score, but that does not distinguish the groups. With all four contacts, the best constant-speed fit is at 32.65°S at 00:11; omitting 19:41 moves it to 36.01°S. Climb rate also affects Doppler, and matched climbs were not tested in the northern bands. Both leading climbs have 16 saved compatible airborne responses at 00:19:37. The separate Mach 0.78 fixed-speed turns below are geometry only: the specified turn exceeds the aircraft model’s lift limit. Their projected endpoints are not search bounds.</div>
+<div class="note"><b>What the comparison shows.</b> Both sampled groups have small frequency-change residuals; the sampled cruise climbs have the lower score, but that does not distinguish the groups. With all four contacts, the best constant-speed fit is at 32.65°S at 00:11; omitting 19:41 moves it to 36.01°S. Climb rate also affects Doppler, and matched climbs were not tested in the northern bands. Both leading climbs have 16 saved compatible airborne responses at 00:19:37. The earlier fixed-speed turn results are withdrawn; see the <a href="archive.html#doppler-fixed-speed-turns">Archive of Attempts</a>.</div>
 
 <section class="card" id="doppler">
 <h2>What survives removal of the frequency offset?</h2>
@@ -39,23 +39,20 @@
 </tbody>
 </table></div>
 <p>These ranges are coordinate and state extrema across compatible responses, not impact coordinates or a filled area. Track describes ground motion, not nose heading. No pullout, reversal or glide was verified for either climb. The Mach 0.78 projections below do not apply to these states.</p>
-<p class="sub">In the separate <a href="lrc-cruise-climb.html#satellite-assessment">published 22:41 assessment</a>, the step climb is flagged just outside the ±43 µs timing band (+43.21 µs), a borderline result, not an exclusion. The continuous climb meets the band (+36.64 µs). Both meet the descriptive frequency band. The project had prior exposure to that comparison. The 22:41 observation was not used in this Doppler ranking or the terminal fit. No new flight or observation comparison was run for this update.</p>
+<p class="sub">In the separate <a href="lrc-cruise-climb.html#satellite-assessment">published 22:41 assessment</a>, the step climb is flagged just outside the ±43 µs timing band (+43.21 µs), a borderline result classified as possible, not an exclusion. The continuous climb meets the band (+36.64 µs). Both meet the descriptive frequency band. The project had prior exposure to that comparison. The 22:41 observation was not used in this Doppler ranking or the terminal fit. No new flight or observation comparison was run for this update.</p>
 </section>
 
 <section class="card" id="reach">
-<h2>After 00:19:37: turn back north or continue?</h2>
-<p>For <code>N010_TO250#R#0</code> only, the 14 saved responses are at 37.0212–37.0231°S, 90.0149–90.0291°E, 8.74–9.24 km in geometric height, descending at 76–116 m/s, with ground tracks of 161.6–207.2°. The following are <b>idealized projections</b>, not integrated aircraft trajectories. Ranges describe coordinate extrema, not a filled rectangle. <b>The three turn rows show geometry only.</b> Across the post-allowance height envelope (8.28–9.04 km), the assumed 150 m/s true airspeed and 30° bank require a lift coefficient of about 0.808–0.884 in a standard atmosphere, above the model’s corresponding limit of about 0.740–0.744. No replacement turn has been computed. This check rules out the specified turn in this screen, not every possible northbound recovery.</p>
+<h2>After 00:19:37: no-turn scenarios</h2>
+<p>For <code>N010_TO250#R#0</code> only, the 14 saved responses are at 37.0212–37.0231°S, 90.0149–90.0291°E, 8.74–9.24 km in geometric height, descending at 76–116 m/s, with ground tracks of 161.6–207.2°. The following are <b>idealized projections</b>, not integrated aircraft trajectories. Ranges describe coordinate extrema, not a filled rectangle.</p>
 <div class="scroll"><table>
 <thead><tr><th scope="col">Scenario</th><th scope="col">Projected latitude</th><th scope="col">Projected longitude</th><th scope="col">Relative to the nominal surface arc</th></tr></thead>
 <tbody>
 <tr><th scope="row">Continue at the saved descent rate and ground motion</th><td>37.14–37.25°S</td><td>89.94–90.09°E</td><td>3 km inside to 13 km outside</td></tr>
 <tr><th scope="row">Assumed recovery, straight glide at 17:1</th><td>38.15–38.39°S</td><td>89.28–90.54°E</td><td>50–127 km outside</td></tr>
-<tr><th scope="row">Geometry only: shortest turn to true north, 17:1 glide</th><td>35.75–35.86°S</td><td>89.93–90.12°E</td><td>105–125 km inside</td></tr>
-<tr><th scope="row">Geometry only: same northbound turn, 12:1 glide</th><td>36.15–36.24°S</td><td>89.93–90.12°E</td><td>73–90 km inside</td></tr>
-<tr><th scope="row">Geometry only: 180° reversal either way, 17:1 glide</th><td>35.78–36.04°S</td><td>89.50–90.74°E</td><td>54–135 km inside</td></tr>
 </tbody>
 </table></div>
-<p>The shortest geometric turn toward true north spans 153–170°. A literal 180° turn reverses the starting track, which is not always due south. The fixed-speed calculation does not establish feasible turn times, altitude costs, or water-contact points. Recovery from the initial descent is a separate, unverified step. The separate Mach 0.78 recovery study shows how quickly the assumed dive-speed limit can close the recovery window. Its validated numerical repeats do not validate recovery for these 14 states.</p>
+<p>A northbound glide is not ruled out, but it has not been computed from these states at a speed supported by the aircraft model.</p>
 </section>
 
 <section class="card" id="method">
@@ -63,8 +60,8 @@
 <h3>Cruise-frequency comparison</h3>
 <p>Use observed-minus-predicted residuals at 19:41:03, 20:41:05, 21:41:27 and 00:11:00 UTC. Form adjacent differences with matrix <i>D</i>, which cancels any constant common bias. Score the differences using covariance <i>DΣD</i><sup>T</sup>, not as independent differences. The reference model uses independent 4.3 Hz errors before differencing. A sensitivity model uses the same marginal noise with correlation 0.5 raised to the time separation in hours. Where stated, fit a linear drift versus elapsed time and subtract it before scoring; drift bounds are sensitivity assumptions, not a new calibration. With the four contacts, the minimum constant-speed score remains near 32.65°S for both tested covariance models and the tested drift sensitivities; the three-contact ordering is different. No flight was refit or discarded. Neither the 22:41 nor the 23:14 observation enters the calculation.</p>
 <h3>Terminal screen</h3>
-<p>For the no-recovery case, hold the saved vertical and horizontal speeds and track to the reference surface; this does not model further acceleration. For the recovery cases, deduct the same kinematic pullout allowance used in the southern full-glide screen, <i>w</i><sup>2</sup>/(3<i>g</i>), then use the saved position and track as glide initial geometry. This does not compute a roll-out, pullout heading or pullout displacement. The archived geometry assumed a circular coordinated turn at 150 m/s and 30° bank, with radius <i>V</i><sup>2</sup>/(<i>g</i> tan φ). Debit the curved path length divided by the glide ratio, multiplied by 1 + 0.5 tan²φ for the assumed incremental bank drag. Spend the remaining height on the outgoing straight glide. Map the geometry onto a 6,371 km sphere. Signed surface-arc distances use a 44.4701° circle centred at 0.5345°N, 64.4641°E; these are not satellite timing residuals.</p>
-<p>No elapsed-time cutoff, wind, windmilling drag or emergency-system performance is modeled in these projections. No search footprint is inferred. The screen does not establish the actual controls, recoverability, flight path or impact site. The unsupported fixed-speed turn endpoints are retained for comparison only and must not be used as search boundaries.</p>
+<p>For the no-recovery case, hold the saved vertical and horizontal speeds and track to the reference surface; this does not model further acceleration. For the straight-glide case, deduct the kinematic pullout allowance used in the southern full-glide screen, <i>w</i><sup>2</sup>/(3<i>g</i>), then project the remaining height at 17:1 along the saved track. This does not compute a roll-out or pullout trajectory. Map the geometry onto a 6,371 km sphere. Signed surface-arc distances use a 44.4701° circle centred at 0.5345°N, 64.4641°E; these are not satellite timing residuals.</p>
+<p>No elapsed-time cutoff, wind, windmilling drag or emergency-system performance is modeled in these projections. No search footprint is inferred. The screen does not establish the actual controls, recoverability, flight path or impact site.</p>
 <h3>Source records</h3>
 <ul>
 <li><a href="statements.html">Atlas statements, B8 cruise residuals</a>; saved-state Doppler archive SHA-256 <code style="overflow-wrap:anywhere">553c01c68183d7bd571bbc2883816ca53f8b7ca7ec61c6bbce4859dc84393aa5</code>.</li>
