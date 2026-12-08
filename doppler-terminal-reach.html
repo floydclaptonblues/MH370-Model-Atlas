@@ -5,9 +5,9 @@
   <p class="kicker">MH370 Model Atlas · Saved-output analysis</p>
   <h1>Offset-free Doppler and terminal reach</h1>
   <p class="sub">Southern cruise-climb fits, saved ground tracks and conditional northbound glides</p>
-  <p><a href="#doppler">Cruise comparison</a> · <a href="#tracks">Saved tracks</a> · <a href="#reach">Terminal scenarios</a> · <a href="#method">Methods and limits</a></p>
+  <p><a href="#doppler">Cruise comparison</a> · <a href="#tracks">Saved tracks</a> · <a href="#climb-terminal">Climb terminal states</a> · <a href="#reach">Terminal scenarios</a> · <a href="#method">Methods and limits</a></p>
 </header>
-<div class="note"><b>What the comparison shows.</b> The sampled southern cruise-climb flights fit the changes in frequency better than the sampled constant-speed flights. Neither leading climb has a verified state at the final transmissions. A separate Mach 0.78 flight has 14 compatible terminal responses; an idealized northward turn from those responses reaches well inside the reference arc <em>if</em> the airplane can first recover from the descent. None of the coordinates below is an established crash location.</div>
+<div class="note"><b>What the comparison shows.</b> The sampled southern cruise-climb flights fit the changes in frequency better than the sampled constant-speed flights. The two leading climbs each have 16 compatible airborne responses at 00:19:37 in the later terminal archive. A separate Mach 0.78 flight has 14 compatible terminal responses; an idealized northward turn from those responses reaches well inside the reference arc <em>if</em> the airplane can first recover from the descent. None of the coordinates below is an established crash location.</div>
 
 <section class="card" id="doppler">
 <h2>What survives removal of the frequency offset?</h2>
@@ -22,12 +22,26 @@
 <div class="scroll"><table>
 <thead><tr><th scope="col">Saved flight</th><th scope="col">00:11 position</th><th scope="col">True ground track</th><th scope="col">Engine fuel exhausted, UTC</th><th scope="col">State at the last transmission</th></tr></thead>
 <tbody>
-<tr><th scope="row">Step climb <code>L3_STEP:L:r2:i2</code></th><td>35.7742°S, 90.4862°E</td><td>185.0°</td><td>00:17:05</td><td>No verified state</td></tr>
-<tr><th scope="row">Continuous climb <code>L1_CC:L:r1:i0</code></th><td>36.2053°S, 89.8483°E</td><td>186.2°</td><td>00:13:43</td><td>No verified state</td></tr>
+<tr><th scope="row">Step climb <code>L3_STEP:L:r2:i2</code></th><td>35.7742°S, 90.4862°E</td><td>185.0°</td><td>00:17:05</td><td><a href="#climb-terminal">16 saved compatible responses</a></td></tr>
+<tr><th scope="row">Continuous climb <code>L1_CC:L:r1:i0</code></th><td>36.2053°S, 89.8483°E</td><td>186.2°</td><td>00:13:43</td><td><a href="#climb-terminal">16 saved compatible responses</a></td></tr>
 <tr><th scope="row">Mach 0.78 <code>N010_TO250#R#0</code></th><td>36.0080°S, 90.1153°E</td><td>184.3°</td><td>00:17:15</td><td>14 saved compatible responses</td></tr>
 <tr><th scope="row">Mach 0.72 <code>N060_CONTROL#L#0</code></th><td>32.6454°S, 94.4958°E</td><td>175.4°</td><td>00:22:49</td><td>Still powered in this history; no fuel-exhaustion terminal fit</td></tr>
 </tbody>
 </table></div>
+</section>
+
+<section class="card" id="climb-terminal">
+<h2>Saved cruise-climb states at 00:19:37 UTC</h2>
+<p>The cruise pilot stopped at modeled engine fuel exhaustion. A later terminal archive continued these same two histories. The match was checked against the saved turn commands, states at the four fitted cruise contacts, and fuel-exhaustion time and position. Each history has 16 of 138 responses compatible under at least one of the four archived terminal treatments; two per history pass all four.</p>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Saved history</th><th scope="col">Latitude</th><th scope="col">Longitude</th><th scope="col">Height (km)</th><th scope="col">True ground track</th><th scope="col">Descent rate (m/s)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Step climb <code>L3_STEP:L:r2:i2</code></th><td>36.842138–36.844442°S</td><td>90.363485–90.379881°E</td><td>9.776–10.393</td><td>161.26–208.96°</td><td>73.59–120.75</td></tr>
+<tr><th scope="row">Continuous climb <code>L1_CC:L:r1:i0</code></th><td>37.213838–37.216708°S</td><td>89.709700–89.728004°E</td><td>8.646–9.303</td><td>157.96–214.32°</td><td>74.54–120.32</td></tr>
+</tbody>
+</table></div>
+<p>These ranges are coordinate and state extrema across compatible responses, not impact coordinates or a filled area. Track describes ground motion, not nose heading. No pullout, reversal or glide was verified for either climb. The Mach 0.78 projections below do not apply to these states.</p>
+<p class="sub">In the separate <a href="lrc-cruise-climb.html#satellite-assessment">published 22:41 assessment</a>, the step climb just misses the ±43 µs timing band (+43.21 µs); the continuous climb meets it (+36.64 µs). Both meet the descriptive frequency band. The project had prior exposure to that comparison. The 22:41 observation was not used in this Doppler ranking or the terminal fit. No new flight or observation comparison was run for this update.</p>
 </section>
 
 <section class="card" id="reach">
