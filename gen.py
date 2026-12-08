@@ -420,5 +420,6 @@ MEWTWO_HEAD='''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta 
 <link rel="canonical" href="https://mh370atlasmodel.y2kneverended.net/mewtwo-assessment.html"><meta property="og:title" content="MewTwo's MH370 candidate: 33.46°S, 96.00°E"><meta property="og:description" content="A conditional eastern candidate assessed against search coverage, with saved flight records and explicit physical qualifications."><meta property="og:type" content="article"><meta property="og:url" content="https://mh370atlasmodel.y2kneverended.net/mewtwo-assessment.html">
 <link rel="stylesheet" href="mewtwo-assessment.css?v=20261130"></head><body>'''
 pages["mewtwo-assessment.html"]=MEWTWO_HEAD+open("src/mewtwo_assessment_body.html").read()+'</body></html>'
+pages["doppler-terminal-reach.html"]=HEAD%"Offset-free Doppler and terminal reach | MH370 Model Atlas"+open("src/doppler_terminal_reach_body.html").read()+'<script>MH.nav("doppler-terminal-reach.html");</script>'+TAIL
 for k,v in pages.items(): open(k,"w").write(v)
 
