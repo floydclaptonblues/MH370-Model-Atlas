@@ -28,7 +28,7 @@
 <tr><th scope="row">Mach 0.76 at 31,946 ft</th><td class="n">9</td><td>35.12–35.15°S, 91.37–91.41°E</td><td class="n">422–453 kg</td><td>00:15:44–00:16:04</td></tr>
 <tr><th scope="row">Mach 0.76 at 33,985 ft</th><td class="n">10</td><td>34.73–34.75°S, 91.92–91.95°E</td><td class="n">1,367–1,397 kg</td><td>00:27:01–00:27:23</td></tr>
 <tr><th scope="row">Mach 0.77 at 33,985 ft</th><td class="n">8</td><td>35.21–35.24°S, 91.25–91.29°E</td><td class="n">956–986 kg</td><td>00:22:04–00:22:25</td></tr>
-<tr><th scope="row">Mach 0.77 at 31,946 ft</th><td class="n">0</td><td colspan="3">Engine fuel ends before 00:11, by less than one second in the closest trial. Possible; see below.</td></tr>
+<tr><th scope="row">Mach 0.77 at 31,946 ft</th><td class="n">0</td><td colspan="3">Engine fuel ends before 00:11 in all but one trial, by less than one second in the closest. Possible; see below.</td></tr>
 <tr><th scope="row">Either speed at 29,987 ft</th><td class="n">0</td><td colspan="3">Engine fuel ends 7 to 13 minutes before 00:11.</td></tr>
 </tbody></table></div>
 <p class="sub">Source: <a href="data/cruise-mach-076-077/flights_27.csv">all 27 flights (CSV)</a>. The largest timing residual at the three accepting contacts is 26 µs. All 24 numerical repeat checks were resolved.</p>
@@ -36,8 +36,8 @@
 
 <section class="card" id="fuel" aria-labelledby="fuel-title">
 <h2 id="fuel-title">Fuel sets the fastest cruise at each level</h2>
-<p>At a fixed cruise level, each additional 0.01 of Mach costs about 410 kg of fuel by 00:11. That puts the fastest speed that still has engine fuel at 00:11 near Mach 0.77 at 31,946 ft and near Mach 0.79 at 33,985 ft.</p>
-<p><b>Mach 0.77 at 31,946 ft sits on that limit.</b> Its closest trial flights run out of engine fuel less than one second before 00:11, which is far inside what the fuel model can resolve. That combination is therefore possible, not excluded. No flight from it is counted among the 27.</p>
+<p>At a fixed cruise level, each additional 0.01 of Mach costs about 410 kg of fuel by 00:11. At 31,946 ft that puts the fastest speed that still has engine fuel at 00:11 at about Mach 0.77, which the flown trials bear out. At 33,985 ft the same rate, carried beyond the speeds flown, would put it near Mach 0.79. No flight was computed there, so that figure is an extrapolation and not a result.</p>
+<p><b>Mach 0.77 at 31,946 ft sits on that limit.</b> Its closest trial flights run out of engine fuel less than one second before 00:11, which is far inside what the fuel model can resolve. One trial of the 201 still had engine fuel at 00:11 but did not meet the earlier timing checks. That combination is therefore possible, not excluded. No flight from it is counted among the 27.</p>
 </section>
 
 <section class="card" id="check2241" aria-labelledby="c2241-title">
@@ -70,16 +70,18 @@
 
 <section class="card" id="reach" aria-labelledby="reach-title">
 <h2 id="reach-title">Glide reach, recovery and wind from the 144 states</h2>
-<p>These figures apply only if the aircraft was recovered from the descent and flown to a glide. Nothing in the measurements says whether that happened.</p>
+<p>These figures apply only if the aircraft was recovered from the descent and flown to a glide. Nothing in the measurements says whether that happened. The table is fixed-allowance geometry: each state at 00:19:37 loses a fixed height for a 2.5&nbsp;g pull-out and then glides at the clean aircraft&rsquo;s selected speed. Drag from windmilling engines is not modelled.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Glide reach from the compatible states"><table>
-<thead><tr><th scope="col">Case (clean aircraft)</th><th scope="col" class="n">Reach</th></tr></thead>
+<thead><tr><th scope="col">Case (clean aircraft, fixed allowance)</th><th scope="col" class="n">Reach</th></tr></thead>
 <tbody>
 <tr><th scope="row">Straight glide, still air</th><td class="n">132–151 km</td></tr>
 <tr><th scope="row">After a 180° turn at 30° bank, still air</th><td class="n">116–133 km</td></tr>
-<tr><th scope="row">With the archived wind, median by heading</th><td class="n">124 km (south-west) to 146 km (east)</td></tr>
+<tr><th scope="row">With the archived wind, median by heading, to the lowest level of the wind data (221 to 239 m above the surface)</th><td class="n">124 km (west-south-west) to 146 km (east)</td></tr>
+<tr><th scope="row">Glide remaining below the wind data, to the surface</th><td class="n">3.5–4.3 km more</td></tr>
+<tr><th scope="row">Starting from an integrated recovery instead of the allowance (46 states, one example: 5 s delay, 15° per second roll, 2.5 g limit)</th><td class="n">median 13.5 km shorter</td></tr>
 </tbody></table></div>
-<p><b>Recovery has to begin almost at once.</b> When the roll-out and pull-up are integrated instead of assumed, a recovery begun at 00:19:37 completes in 65% of the tested combinations of roll rate and pull limit (90% at a 2.5 g limit). Begun 5 seconds later, 11% complete. Begun 15 seconds later, none do: the aircraft reaches the model's operating speed limit first. That limit marks where the model stops being valid; it is not a finding that recovery was impossible. Every sampled state is at 60° of bank.</p>
-<p><b>Wind is a minor term.</b> The average wind over the glide blows toward the north-east at about 15 m/s. It shortens reach to the south-west by about 13 km and lengthens it to the north-east by about 12 km. Added drag (about 22 km) and height used in the recovery (about 16 km per 1,000 m) matter more.</p>
+<p><b>Longer delays sharply reduced the number of cases that reached level flight within the model&rsquo;s limits.</b> When the roll-out and pull-up are integrated instead of assumed, a recovery begun at 00:19:37 first reaches level flight in 65% of the tested combinations of roll rate and pull limit (90% at a 2.5 g limit). Begun 5 seconds later, 11% do. Begun 15 seconds later, none do: the aircraft reaches the model&rsquo;s operating speed limit first. That limit marks where the model stops being valid; it is not a finding that recovery was impossible. &ldquo;Reached level&rdquo; is the first instant the flight path is level, not an established glide: 154 of the 986 cases that reached it were still banked, by up to 11°. Every sampled state starts at 60° of bank.</p>
+<p><b>Wind is a minor term.</b> The average wind over the glide blows toward the north-east at about 15 m/s. At the same height, it shortens reach to the south-west by about 13 km and lengthens it to the north-east by about 12 km. Added drag (about 22 km) and height used in the recovery (about 16 km per 1,000 m) matter more.</p>
 </section>
 
 <section class="card" id="record" aria-labelledby="record-title">
