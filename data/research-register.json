@@ -43,7 +43,8 @@
         "terminal-266",
         "check-266",
         "continuation-74",
-        "lrc-pilot"
+        "lrc-pilot",
+        "cruise-mach-076-077"
       ],
       "evidence": [
         "https://github.com/floydclaptonblues/MH370-Ocean-GLORYS-Data/blob/24655869cf3fe2452615157cf59c1ed3f28c3677/reports/diagnostic/CRUISE_LEVEL_PRODUCTION_108/FINDINGS.md",
@@ -68,9 +69,11 @@
       "successor": [],
       "evidence": [
         "mach076-077.html",
-        "data/cruise-mach-076-077/flights_27.csv"
+        "flight-lab.html",
+        "data/cruise-mach-076-077/flights_27.csv",
+        "data/cruise-production-108/sources-mach-076-077/PROD_SOLUTIONS.csv"
       ],
-      "limits": "Saved samples from finite searches. Airborne positions, not impact positions. The 22:41 measurement had prior exposure in this project and did not select these flights. The 266-flight catalogue is unchanged.",
+      "limits": "Saved samples from finite searches. Airborne positions, not impact positions. The 22:41 measurement had prior exposure in this project and did not select these flights. Shown with the 108-arrival run in the Flight Dynamics Lab; the two runs keep their own counts.",
       "execution_status": "completed_scope"
     },
     {

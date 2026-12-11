@@ -7,7 +7,7 @@
   if (!canvas || !D || !lab || typeof global.Scene3D !== 'function') return;
 
   var levels = [25661, 27830, 29987, 30053, 31946, 33985];
-  var machs = [.67, .75, .78];
+  var machs = [.67, .75, .76, .77, .78];
   var arrivals = D.arrivals.map(function (a) { return a.id; });
   var byId = new Map(D.configurations.map(function (c) { return [c.id, c]; }));
   var categories = {
@@ -89,10 +89,10 @@
       var x = (mach - .67) / .11 * 12;
       line([x,0,0], [x,0,14]);
       line([x,0,14], [x,10,14]);
-      label([x,0,0], mach.toFixed(2), {dy:19});
+      if (mach !== .76 && mach !== .77) label([x,0,0], mach.toFixed(2), {dy:19});
     });
-    [0,27,54,81,107].forEach(function (index) {
-      var z = index / 107 * 14;
+    [0,27,54,81,108].forEach(function (index) {
+      var z = index / (arrivals.length - 1) * 14;
       line([0,0,z], [12,0,z]);
       label([12,0,z], arrivals[index], {align:'left', dx:9, dy:8});
     });

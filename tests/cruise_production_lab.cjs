@@ -38,12 +38,12 @@ check('opens current catalogue', () => {
   assert.equal(events[0], 'cruise');
 });
 check('all source population is present', () => {
-  assert.equal(w.CRUISE_LAB.getState().filteredConfigurations, 424);
-  assert.equal(w.CRUISE_LAB.getState().plottedFlights, 266);
-  assert.equal($$('#cp-arrival option').length, 109);
-  assert.equal($$('#cp-group option').length, 7);
-  assert.match($('#cp-filter-count').textContent, /208 with an accepted flight/);
-  assert.match($('#cp-filter-count').textContent, /216 without/);
+  assert.equal(w.CRUISE_LAB.getState().filteredConfigurations, 448);
+  assert.equal(w.CRUISE_LAB.getState().plottedFlights, 293);
+  assert.equal($$('#cp-arrival option').length, 117);
+  assert.equal($$('#cp-group option').length, 9);
+  assert.match($('#cp-filter-count').textContent, /220 with an accepted flight/);
+  assert.match($('#cp-filter-count').textContent, /228 without/);
 });
 check('every configuration reachable by pagination', () => {
   const ids = [];
@@ -52,8 +52,8 @@ check('every configuration reachable by pagination', () => {
     if ($('#cp-next').disabled) break;
     click('#cp-next');
   }
-  assert.equal(ids.length, 424);
-  assert.equal(new Set(ids).size, 424);
+  assert.equal(ids.length, 448);
+  assert.equal(new Set(ids).size, 448);
   assert.deepEqual(ids, Array.from(D.configurations, c => c.id));
   reset();
 });

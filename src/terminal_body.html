@@ -30,6 +30,26 @@
 </details>
 </section>
 
+<section class="card" id="mach076" aria-labelledby="mach076-title">
+<h2 id="mach076-title">A fifth group: Mach 0.76 at 31,946 ft <span class="tag ok">10 December 2026</span></h2>
+<p>The cruise program was later run at Mach 0.76 and 0.77, the speeds between the sampled Mach 0.75 and 0.78, with its checks unchanged (<a href="mach076-077.html">results</a>). Of its 27 accepted flights, nine have engine fuel running out before 00:19:29, all at Mach 0.76 and 31,946&nbsp;ft. They were carried through the final transmissions by the method of this page, unchanged, after two flights of the original study were reproduced exactly.</p>
+<div class="scroll"><table>
+<thead><tr><th>Quantity</th><th>Mach 0.76 at 31,946 ft, arriving at 29,987 ft</th></tr></thead><tbody>
+<tr><td>Flights</td><td>9</td></tr>
+<tr><td>Engine fuel runs out before 00:19:29</td><td>205 to 225 s</td></tr>
+<tr><td>Responses sampled</td><td>1,242 (138 for each flight)</td></tr>
+<tr><td>Continued responses</td><td>144 (16 for each flight; onset 13 to 6 s before 00:19:29)</td></tr>
+<tr><td>Timing residual of the continued responses at 00:19:29</td><td>&minus;2.5 to &minus;0.1&nbsp;&micro;s; all 144 are within 62&nbsp;&micro;s</td></tr>
+<tr><td>Position at 00:19:29</td><td>36.10 to 36.12&deg;S, 91.33 to 91.37&deg;E</td></tr>
+<tr><td>Height above the surface at 00:19:29 and 00:19:37</td><td>7.9 to 8.4&nbsp;km; 7.1 to 8.0&nbsp;km</td></tr>
+<tr><td>Vertical speed at 00:19:29 and 00:19:37</td><td>&minus;20 to &minus;69&nbsp;m/s; &minus;74 to &minus;122&nbsp;m/s</td></tr>
+<tr><td>How the 576 continued paths end</td><td>504 at the lift-support limit of the model, still airborne 4.0 to 4.9&nbsp;km up and 3.5 to 5.3&nbsp;km from their position at 00:19:37; 72 at the lowest level of the weather record, 73 to 75&nbsp;km away near 36.4&deg;S, 90.6&deg;E (roll to wings level with one of the two drag formulations)</td></tr>
+</tbody></table></div>
+<p>This group lies between the Mach 0.75 groups near 35.6&deg;S and the Mach 0.78 group near 36.7&deg;S. Its fuel event, 205 to 225&nbsp;s before the log-on, is later than the Mach 0.75 group arriving at 25,661&nbsp;ft and earlier than the other two southern groups. As for the other groups, every compatible response is a rapid descent, and no path reaches the sea surface.</p>
+<p><b>With this group, 99 of the 293 accepted cruise flights have terminal responses.</b> The other 194 are kept and not propagated: 157 whose engine fuel runs out after both final transmissions and 37 still running at 00:40. The 18 flights of the 10 December run among them are the ten at Mach 0.76 and 33,985&nbsp;ft and the eight at Mach 0.77, with fuel running out about 00:27 and 00:22. The counts, tables and figures elsewhere on this page are those of the 16&ndash;17 November study and do not include this group.</p>
+<p class="sub">Source: <a href="data/cruise-mach-076-077/flights_27.csv">the 27 flights with their terminal counts (CSV)</a>. No satellite value at 22:41 was used. The states are conditional model states, not impact positions.</p>
+</section>
+
 <section class="card" id="response" aria-labelledby="response-title">
 <h2 id="response-title">The response that was tested</h2>
 <p><b>Before the response.</b> From the fuel event the model has no thrust and holds the lift coefficient and bank angle it had at that moment.</p>
@@ -112,7 +132,7 @@
 </tbody></table></div>
 <p>The largest separation between two model positions at 00:19:29 within a group is {{g1_sep_km}}, {{g2_sep_km}}, {{g3_sep_km}} and {{g4_sep_km}}&nbsp;km in the order of the table. That spread comes from the different cruise flights of the group; one flight&rsquo;s responses lie within a few kilometres of each other. The two Mach 0.75 groups overlap, with centres about {{centres_g2_g4_km}}&nbsp;km apart. The Mach {{g1_mach}} group is about {{g1_from_mid_km}}&nbsp;km to their south-west, and the Mach {{g3_mach}} group about {{g3_from_mid_km}}&nbsp;km to their north-east.</p>
 <img src="{{local_base}}MAP_OVERVIEW.png" alt="Map of the four groups of model positions between 32 and 37 degrees south and 90 and 96 degrees east. Three clusters lie in the south-west near 35.5 to 36.7 degrees south; one lies in the north-east near 32.4 degrees south, 95.8 degrees east, inside a dashed query rectangle.">
-<p class="sub" style="margin-top:6px">All four groups: model positions at 00:19:29 (grey) and last propagated positions of the continued paths (blue). Nothing is implied between the clusters: cruise levels and speeds between the tested ones have not been computed. The dashed rectangle is the query described below; it was used in no calculation.</p>
+<p class="sub" style="margin-top:6px">All four groups: model positions at 00:19:29 (grey) and last propagated positions of the continued paths (blue). The map shows the four groups of the 16&ndash;17 November study. A fifth group at Mach 0.76, computed on 10 December, lies between the south-western clusters near 36.1&deg;S, 91.3&deg;E and is <a href="#mach076">described above</a>; other cruise levels and speeds between the tested ones have not been computed. The dashed rectangle is the query described below; it was used in no calculation.</p>
 <details><summary>Positions at 00:19:29 for each group</summary>
 <img src="{{local_base}}MAP_POSITIONS_AT_0019_29.png" alt="Four panels, one for each group, showing the model position at 00:19:29 of every sampled response that reaches that time. Continued responses are blue; the others are grey.">
 <p class="sub" style="margin-top:6px">Model position at 00:19:29 of every sampled response that reaches it. Blue: continued. Grey: stopped at a model limit before 00:19:37, or no frequency treatment met.</p>

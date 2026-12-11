@@ -1,0 +1,40 @@
+{
+  "repository": "floydclaptonblues/MH370-Ocean-GLORYS-Data",
+  "commit": "04716386844a438fe103e093a024d8a0cea53bd2",
+  "path": "reports/diagnostic/CRUISE_MACH_076_077_001",
+  "runner_revision": "2a016b1294fa",
+  "imported_on": "2026-12-10",
+  "files": [
+    {
+      "name": "ARRIVALS_076_077.csv",
+      "bytes": 2300,
+      "git_blob_sha": "ad5c27b9fb1f2c3aaf6aeedbcf00bbfc4611f3ab",
+      "sha256": "54e4ae0f50d9f32d45750bb330710ae0b2843a97e372a2954608b8b32b63d890"
+    },
+    {
+      "name": "PROD_CONFIGURATIONS.csv",
+      "bytes": 12901,
+      "git_blob_sha": "3d4376822af980380e78722562761a4bafa778e3",
+      "sha256": "e14dc2239774bded1e9939f2d2e787327c683de2a9a34779b10c70d5086ede28"
+    },
+    {
+      "name": "PROD_DIRECTIONS.csv",
+      "bytes": 19386,
+      "git_blob_sha": "94d17b8d7b6eafd046135253b3b63f729243dc6a",
+      "sha256": "644df3c0020869896a0cd1a8d2ee45cf0048f5952222cfe1468ee807e5ac05e4"
+    },
+    {
+      "name": "PROD_SOLUTIONS.csv",
+      "bytes": 76475,
+      "git_blob_sha": "d28b36dbacd1ee6b9f2c34767b9d61a40944a8be",
+      "sha256": "27e35b051e2be2935a5b06c432a7101284aff0aa881e2a70b8b8dc20adef21ef"
+    },
+    {
+      "name": "PROD_NUMERICAL_CHECKS.csv",
+      "bytes": 8653,
+      "git_blob_sha": "be711071cd9a3109d54601048ca651664ce52bba",
+      "sha256": "39f5c561b16053e8bcd7429b71d15b21e839c48dada63718ebe1f2d8ef5288c9"
+    }
+  ],
+  "runner_note": "The archived cruise runner. Before this run it reproduced two published configurations of the 108-arrival run and four of its starting states exactly; the revision string is the catalogue's and is not written in this run's own files."
+}

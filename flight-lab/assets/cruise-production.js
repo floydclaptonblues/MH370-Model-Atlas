@@ -229,7 +229,7 @@
     var ids = new Set(filtered().flatMap(function (c) { return c.flightIds; }));
     mapFlights = D.flights.filter(function (f) { return ids.has(f.id); });
     $('#cp-map-count').textContent = mapFlights.length + ' distinct flights';
-    var h = '<svg viewBox="0 0 640 600" role="img" aria-labelledby="cp-plot-title cp-plot-desc"><title id="cp-plot-title">Recorded aircraft positions at 00:11 UTC</title><desc id="cp-plot-desc">All points are airborne saved model states. Blue circles mark Mach 0.67, orange squares Mach 0.75 and purple diamonds Mach 0.78. Use the configuration table and flight selector for every exact record.</desc><rect x="78" y="35" width="481.25" height="492" fill="#f8fbfb"/>';
+    var h = '<svg viewBox="0 0 640 600" role="img" aria-labelledby="cp-plot-title cp-plot-desc"><title id="cp-plot-title">Recorded aircraft positions at 00:11 UTC</title><desc id="cp-plot-desc">All points are airborne saved model states. Blue circles mark Mach 0.67, orange squares Mach 0.75, green upward triangles Mach 0.76, red downward triangles Mach 0.77 and purple diamonds Mach 0.78. Use the configuration table and flight selector for every exact record.</desc><rect x="78" y="35" width="481.25" height="492" fill="#f8fbfb"/>';
     for (var lon = 90; lon <= 97; lon++) h += '<line class="cp-plot-grid" x1="' + mapX(lon) + '" y1="35" x2="' + mapX(lon) + '" y2="527"/><text x="' + mapX(lon) + '" y="549" text-anchor="middle">' + lon + '°E</text>';
     for (var lat = -30; lat >= -36; lat--) h += '<line class="cp-plot-grid" x1="78" y1="' + mapY(lat) + '" x2="559.25" y2="' + mapY(lat) + '"/><text x="66" y="' + (mapY(lat) + 4) + '" text-anchor="end">' + Math.abs(lat) + '°S</text>';
     h += '<text x="320" y="582" text-anchor="middle">Longitude · latitude positions at 00:11</text>';
@@ -237,6 +237,8 @@
       var x = mapX(f.position0011.longitude), y = mapY(f.position0011.latitude), title = '<title>' + esc(f.id) + ' · ' + position(f.position0011) + '</title>';
       if (f.mach === .67) h += '<circle cx="' + x + '" cy="' + y + '" r="4" fill="#165d91" stroke="#fff" stroke-width=".6">' + title + '</circle>';
       else if (f.mach === .75) h += '<rect class="cp-marker" x="' + (x - 3.7) + '" y="' + (y - 3.7) + '" width="7.4" height="7.4" fill="#a36516" stroke="#fff" stroke-width=".6">' + title + '</rect>';
+      else if (f.mach === .76) h += '<path class="cp-marker" d="M' + x + ' ' + (y - 5.4) + 'L' + (x + 5) + ' ' + (y + 3.8) + 'L' + (x - 5) + ' ' + (y + 3.8) + 'Z" fill="#1f7a4d" stroke="#fff" stroke-width=".6">' + title + '</path>';
+      else if (f.mach === .77) h += '<path class="cp-marker" d="M' + x + ' ' + (y + 5.4) + 'L' + (x + 5) + ' ' + (y - 3.8) + 'L' + (x - 5) + ' ' + (y - 3.8) + 'Z" fill="#b23a48" stroke="#fff" stroke-width=".6">' + title + '</path>';
       else h += '<path class="cp-marker" d="M' + x + ' ' + (y - 5) + 'L' + (x + 5) + ' ' + y + 'L' + x + ' ' + (y + 5) + 'L' + (x - 5) + ' ' + y + 'Z" fill="#735696" stroke="#fff" stroke-width=".6">' + title + '</path>';
     });
     var selected = byFlight.get(state.flightId);
@@ -256,16 +258,26 @@
     $('#cp-overlap-flight').addEventListener('change', function () { var f = byFlight.get(this.value); if (f) selectConfig(f.configId, f.id, true); });
   });
   var sourceNames = [
-    ['PROD_CONFIGURATIONS.csv', 'All 424 configurations · CSV'],
-    ['PROD_DIRECTIONS.csv', 'All 848 directional searches · CSV'],
-    ['PROD_SOLUTIONS.csv', 'All returned records · CSV'],
+    ['PROD_CONFIGURATIONS.csv', '424 configurations · CSV'],
+    ['PROD_DIRECTIONS.csv', '848 directional searches · CSV'],
+    ['PROD_SOLUTIONS.csv', 'Returned records · CSV'],
     ['PROD_NUMERICAL_CHECKS.csv', 'Numerical checks · CSV'],
-    ['ARRIVALS_108.csv', 'All starting states · CSV'],
+    ['ARRIVALS_108.csv', '108 starting states · CSV'],
     ['FINDINGS.md', 'Final findings · text']
   ];
-  $('#cp-downloads').innerHTML = '<div class="cp-downloads"><a href="data/cruise-production-108/catalogue.json" download>266-flight viewer catalogue · JSON ↓</a>' +
+  var extensionNames = [
+    ['PROD_CONFIGURATIONS.csv', '24 configurations · CSV'],
+    ['PROD_DIRECTIONS.csv', '48 directional searches · CSV'],
+    ['PROD_SOLUTIONS.csv', 'Returned records · CSV'],
+    ['PROD_NUMERICAL_CHECKS.csv', 'Numerical checks · CSV'],
+    ['ARRIVALS_076_077.csv', '8 starting states · CSV']
+  ];
+  $('#cp-downloads').innerHTML = '<div class="cp-downloads"><a href="data/cruise-production-108/catalogue.json" download>293-flight viewer catalogue · JSON ↓</a></div><p class="cp-source-id"><b>108-arrival run, 16 November 2026</b></p><div class="cp-downloads">' +
     sourceNames.map(function (p) { return '<a href="data/cruise-production-108/sources/' + p[0] + '" download>' + esc(p[1]) + ' ↓</a>'; }).join('') +
-    '<a href="data/cruise-production-108/source_manifest.json" download>Source hashes · JSON ↓</a></div><p class="cp-source-id">Source commit <code>' + esc(D.provenance.commit) + '</code> · Runner revision <code>' + esc(D.provenance.runnerRevision) + '</code>. <a href="' + esc(D.provenance.sourceBaseUrl.replace(/\/$/, '') + '/FINDINGS.md') + '" target="_blank" rel="noopener">Pinned findings ↗</a>. One flight returned by both directions is counted once here: 266 distinct flights, 267 directional solution records. The source CSV also retains duplicate return entries.</p>';
+    '<a href="data/cruise-production-108/source_manifest.json" download>Source hashes · JSON ↓</a></div><p class="cp-source-id">Source commit <code>' + esc(D.provenance.commit) + '</code> · Runner revision <code>' + esc(D.provenance.runnerRevision) + '</code>. <a href="' + esc(D.provenance.sourceBaseUrl.replace(/\/$/, '') + '/FINDINGS.md') + '" target="_blank" rel="noopener">Pinned findings ↗</a>. One flight returned by both directions is counted once here: 266 distinct flights, 267 directional solution records. The source CSV also retains duplicate return entries.</p>' +
+    '<p class="cp-source-id"><b>Mach 0.76 and 0.77 run, 10 December 2026</b></p><div class="cp-downloads">' +
+    extensionNames.map(function (p) { return '<a href="data/cruise-production-108/sources-mach-076-077/' + p[0] + '" download>' + esc(p[1]) + ' ↓</a>'; }).join('') +
+    '<a href="data/cruise-production-108/source_manifest_mach_076_077.json" download>Source hashes · JSON ↓</a></div><p class="cp-source-id">Source commit <code>' + esc(D.provenance.extensions[0].commit) + '</code> · the same runner. 27 distinct flights, none returned by both directions. <a href="mach076-077.html">Results page</a>.</p>';
   window.CRUISE_LAB = {
     version:'1.1',
     getState:function () { return Object.assign({}, state, {catalogue:catalogue, filteredConfigurations:filtered().length, plottedFlights:mapFlights.length}); },

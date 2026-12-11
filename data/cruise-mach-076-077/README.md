@@ -13,6 +13,7 @@ acceptance checks and tolerances unchanged.
 - `build_public_extract.py`: the script that compiled the two files above from the run's
   result tables. It computes no flight.
 
-Residuals are model minus measurement. No measured value is included. Positions are those
-of an airborne model aircraft and are not impact positions. The 266-flight catalogue is
-unchanged.
+Residuals are measurement minus model. No measured value is included. Positions are those
+of an airborne model aircraft and are not impact positions. The run's own source tables
+are in `data/cruise-production-108/sources-mach-076-077/`, from which the Flight Dynamics
+Lab compiles these flights together with the 266 of the 16 November run.

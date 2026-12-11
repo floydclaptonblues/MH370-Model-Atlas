@@ -9,6 +9,7 @@ This directory publishes the completed cruise-level study in the Flight Dynamics
 - Source directory: `reports/diagnostic/CRUISE_LEVEL_PRODUCTION_108/`
 - Frozen flight runner: `2a016b1294fa`
 - Results date: 16 November 2026
+- `sources-mach-076-077/` contains five tables of the Mach 0.76 and 0.77 run of 10 December 2026, copied byte for byte from commit `04716386844a438fe103e093a024d8a0cea53bd2`; `source_manifest_mach_076_077.json` records their identities. That run used the same runner, checks and tolerances. It adds 8 arrivals (N001 to N008), 24 configurations, 48 searches and 27 distinct flights, so the compiled catalogue holds 116 arrivals, 448 configurations, 896 searches and 293 flights. Every record carries a `run` field naming its run, and `summary.byRun` keeps each run's own counts. The counts in the rest of this file are those of the 108-arrival run.
 - `sources/` contains nine original published files, copied byte for byte. `source_manifest.json` records their byte lengths, Git blob SHA-1 identities and SHA-256 hashes.
 
 The source commit includes the final wording corrections following review. The results tables are unchanged by those corrections.

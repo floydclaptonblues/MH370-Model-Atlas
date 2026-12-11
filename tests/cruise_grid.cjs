@@ -66,9 +66,9 @@ try {
     assert.equal($('#cp-table-panel').hidden, true);
     assert.equal(w.CRUISE_LAB.getState().catalogue, 'cruise');
     assert.deepEqual(gridIds(), sourceIds(D.configurations));
-    assert.equal(gridIds().length, 424);
-    assert.equal(D.configurations.filter(c => c.accepted).length, 208);
-    assert.match($('#cp-grid-count').textContent, /424/);
+    assert.equal(gridIds().length, 448);
+    assert.equal(D.configurations.filter(c => c.accepted).length, 220);
+    assert.match($('#cp-grid-count').textContent, /448/);
   });
 
   check('The three parameter axes and sampled-level spacing are explained', () => {
@@ -79,14 +79,14 @@ try {
     assert.match($('#cp-grid-caption').textContent, /categorical|equally spaced|evenly spaced/i);
     assert.match($('#cp-grid-caption').textContent, /starting states, not time or distance/i);
     assert.match($('#cp-grid-caption').textContent, /stopped climb may not have reached that target/i);
-    assert.deepEqual(Array.from(w.CRUISE_GRID.getState().axes.mach), [.67,.75,.78]);
+    assert.deepEqual(Array.from(w.CRUISE_GRID.getState().axes.mach), [.67,.75,.76,.77,.78]);
     assert.deepEqual(Array.from(w.CRUISE_GRID.getState().axes.levels), [25661,27830,29987,30053,31946,33985]);
   });
 
   check('Outcome glyphs distinguish model stops, exhausted searches and mixed timing/fuel failures', () => {
     const state = w.CRUISE_GRID.getState();
     assert.deepEqual(JSON.parse(JSON.stringify(state.counts)), {
-      accepted:208, 'lift-stop':100, 'fuel-exhausted':113, 'no-joint-match':3
+      accepted:220, 'lift-stop':100, 'fuel-exhausted':124, 'no-joint-match':4
     });
     assert.equal(state.categories.A001_TO275, 'lift-stop');
     assert.equal(state.categories.A078_TO275, 'accepted');
@@ -98,7 +98,7 @@ try {
     const markers = grid().scene.points.filter(p => p.id && !p.selected);
     const distinctShapes = new Set(markers.map(p => p.shape));
     assert.equal(distinctShapes.size, 4, 'outcomes remain distinct without colour perception');
-    assert.equal(markers.length, 424, 'one scientific marker per configuration');
+    assert.equal(markers.length, 448, 'one scientific marker per configuration');
   });
 
   check('Default projection keeps every configuration in frame at desktop and narrow widths', () => {
@@ -112,7 +112,7 @@ try {
   });
 
   check('Each Mach filter draws exactly the corresponding saved configurations', () => {
-    for (const mach of ['0.67','0.75','0.78']) {
+    for (const mach of ['0.67','0.75','0.76','0.77','0.78']) {
       reset(); input('#cp-mach', mach);
       assert.deepEqual(gridIds(), sourceIds(D.configurations.filter(c => c.mach === +mach)));
       assert.deepEqual(gridIds(), filteredIds());
