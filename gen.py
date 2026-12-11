@@ -393,7 +393,7 @@ MACH_HEAD='''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta na
 <link rel="canonical" href="https://mh370atlasmodel.y2kneverended.net/mach080-084.html"><link rel="stylesheet" href="common.css?v=atlas-20261129"><script src="common.js?v=atlas-20261210"></script></head><body><div class="wrap"><nav id="nav"></nav>'''
 pages["mach080-084.html"]=MACH_HEAD+fill(open("src/mach080_084_body.html").read())+'<script>MH.nav("mach080-084.html");</script>'+TAIL
 M7677_HEAD='''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mach 0.76 and 0.77 cruise flights — MH370 Model Atlas</title><meta name="description" content="Cruise flights at Mach 0.76 and 0.77, between the catalogue's sampled speeds: 27 accepted flights, their 22:41 comparison, final-transmission states and conditional glide reach. Airborne model positions, not aircraft locations.">
+<title>Mach 0.76 and 0.77 cruise flights — MH370 Model Atlas</title><meta name="description" content="Cruise flights at Mach 0.76 and 0.77: 27 accepted flights, their 22:41 comparison, final-transmission states and conditional glide reach. Airborne model positions, not aircraft locations.">
 <link rel="canonical" href="https://mh370atlasmodel.y2kneverended.net/mach076-077.html"><link rel="stylesheet" href="common.css?v=atlas-20261129"><script src="common.js?v=atlas-20261210"></script></head><body><div class="wrap"><nav id="nav"></nav>'''
 pages["mach076-077.html"]=M7677_HEAD+open("src/mach076_077_body.html").read()+'<script>MH.nav("mach076-077.html");</script>'+TAIL
 LRC_HEAD='''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
