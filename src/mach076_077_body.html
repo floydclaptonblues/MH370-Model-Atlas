@@ -1,0 +1,97 @@
+<p class="ix-eyebrow">CRUISE FLIGHTS · MACH 0.76 AND 0.77 · 10 DECEMBER 2026</p>
+<h1>Cruise flights at Mach 0.76 and 0.77: 27 accepted flights between the sampled speeds</h1>
+<p class="sub">The cruise catalogue sampled three speeds: Mach 0.67, 0.75 and 0.78. These flights fill the interval between Mach 0.75 and 0.78, using the same program, starting histories, acceptance checks and tolerances as the catalogue, unchanged.</p>
+
+<div class="note"><b>What this establishes.</b> Flights at Mach 0.76 and 0.77 meet the same satellite-timing and fuel checks as the rest of the catalogue, and their saved airborne positions lie between those of the Mach 0.75 and Mach 0.78 flights. These are conditional positions of an airborne model aircraft. They are not impact positions, and counts of flights are not probabilities.</div>
+
+<div class="grid readouts" aria-label="Summary counts">
+  <div class="card"><h2>27</h2><p>Accepted flights from 24 configurations of 8 starting states</p></div>
+  <div class="card"><h2>27 of 27</h2><p>Meet the 22:41 timing measurement, which played no part in accepting them</p></div>
+  <div class="card"><h2>9</h2><p>Flights whose engine fuel ends before the final transmissions</p></div>
+  <div class="card"><h2>144 of 1,242</h2><p>Sampled descents of those nine that are compatible with both final transmissions</p></div>
+</div>
+
+<p><a href="#results">Flights and positions</a> · <a href="#fuel">Fuel limit by cruise level</a> · <a href="#check2241">22:41 comparison</a> · <a href="#final">Final transmissions</a> · <a href="#reach">Glide reach, recovery and wind</a> · <a href="#record">Method and downloads</a></p>
+
+<section class="card" id="results" aria-labelledby="results-title">
+<h2 id="results-title">Where the accepted flights are at 00:11 UTC</h2>
+<p>Each flight leaves the 19:41 ring from a saved starting history, climbs from 29,987 ft to its cruise level, and makes two turns. A flight is accepted when its timing residual is within 43 µs at 20:41, 21:41 and 00:11 and it still has engine fuel at 00:11. Frequency residuals are reported and do not decide acceptance.</p>
+<figure style="margin:12px 0">
+  <a href="data/cruise-mach-076-077/positions_0011.png"><img src="data/cruise-mach-076-077/positions_0011.png" alt="Map of saved airborne positions at 00:11 UTC between 33.6 and 37 degrees south. Mach 0.75 flights of the original catalogue lie along a line from 34.1 to 34.9 south; Mach 0.78 flights lie near 35.7 south, 90.6 east. The new Mach 0.76 and 0.77 flights lie between them. Stars mark the airborne positions at 00:19:37 of the nine Mach 0.76 flights at 31,946 ft, near 36.1 south, just inside the 7th arc." width="1920" height="1440" style="max-width:100%;height:auto"></a>
+  <figcaption class="sub">Saved airborne positions at 00:11 UTC, with the original catalogue's southern flights for comparison. The Mach 0.76 flights at 33,985 ft fall on top of the Mach 0.75 line. Marker density reflects how the runs were sampled.</figcaption>
+</figure>
+<div class="scroll" tabindex="0" role="region" aria-label="Accepted flights by speed and cruise level; scroll horizontally on a narrow screen"><table>
+<thead><tr><th scope="col">Cruise speed and level</th><th scope="col" class="n">Accepted flights</th><th scope="col">Position at 00:11</th><th scope="col" class="n">Engine fuel above reserve at 00:11</th><th scope="col">Engine fuel ends (UTC)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Mach 0.76 at 31,946 ft</th><td class="n">9</td><td>35.12–35.15°S, 91.37–91.41°E</td><td class="n">422–453 kg</td><td>00:15:44–00:16:04</td></tr>
+<tr><th scope="row">Mach 0.76 at 33,985 ft</th><td class="n">10</td><td>34.73–34.75°S, 91.92–91.95°E</td><td class="n">1,367–1,397 kg</td><td>00:27:01–00:27:23</td></tr>
+<tr><th scope="row">Mach 0.77 at 33,985 ft</th><td class="n">8</td><td>35.21–35.24°S, 91.25–91.29°E</td><td class="n">956–986 kg</td><td>00:22:04–00:22:25</td></tr>
+<tr><th scope="row">Mach 0.77 at 31,946 ft</th><td class="n">0</td><td colspan="3">Engine fuel ends before 00:11, by less than one second in the closest trial. Possible; see below.</td></tr>
+<tr><th scope="row">Either speed at 29,987 ft</th><td class="n">0</td><td colspan="3">Engine fuel ends 7 to 13 minutes before 00:11.</td></tr>
+</tbody></table></div>
+<p class="sub">Source: <a href="data/cruise-mach-076-077/flights_27.csv">all 27 flights (CSV)</a>. The largest timing residual at the three accepting contacts is 26 µs. All 24 numerical repeat checks were resolved.</p>
+</section>
+
+<section class="card" id="fuel" aria-labelledby="fuel-title">
+<h2 id="fuel-title">Fuel sets the fastest cruise at each level</h2>
+<p>At a fixed cruise level, each additional 0.01 of Mach costs about 410 kg of fuel by 00:11. That puts the fastest speed that still has engine fuel at 00:11 near Mach 0.77 at 31,946 ft and near Mach 0.79 at 33,985 ft.</p>
+<p><b>Mach 0.77 at 31,946 ft sits on that limit.</b> Its closest trial flights run out of engine fuel less than one second before 00:11, which is far inside what the fuel model can resolve. That combination is therefore possible, not excluded. No flight from it is counted among the 27.</p>
+</section>
+
+<section class="card" id="check2241" aria-labelledby="c2241-title">
+<h2 id="c2241-title">Comparison with the 22:41 measurement</h2>
+<p>All 27 flights were compared with the 22:41 timing and frequency after their recipes were fixed, by the same sealed two-stage procedure as the <a href="check2241.html">266-flight comparison</a>. <b>All 27 meet the ±43 µs timing criterion</b>, and all lie within the ±7 Hz frequency diagnostic. None is near the edge of the band.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="22:41 residuals by group"><table>
+<thead><tr><th scope="col">Cruise speed and level</th><th scope="col" class="n">Flights</th><th scope="col" class="n">Timing residual at 22:41</th><th scope="col" class="n">Centred frequency residual</th></tr></thead>
+<tbody>
+<tr><th scope="row">Mach 0.76 at 31,946 ft</th><td class="n">9</td><td class="n">−7.9 to −7.7 µs</td><td class="n">−0.74 to −0.70 Hz</td></tr>
+<tr><th scope="row">Mach 0.77 at 33,985 ft</th><td class="n">8</td><td class="n">−11.4 to −11.1 µs</td><td class="n">−0.85 to −0.80 Hz</td></tr>
+<tr><th scope="row">Mach 0.76 at 33,985 ft</th><td class="n">10</td><td class="n">−18.0 to −17.7 µs</td><td class="n">−0.60 to −0.56 Hz</td></tr>
+</tbody></table></div>
+<p class="sub">This comparison does not separate the three groups or rank them. The 22:41 measurement had been compared with earlier flights of this project, so it is not an unseen measurement; it was not used to accept or select these flights.</p>
+</section>
+
+<section class="card" id="final" aria-labelledby="final-title">
+<h2 id="final-title">The final transmissions at 00:19:29 and 00:19:37</h2>
+<p>The <a href="terminal.html">terminal study's</a> rule was applied unchanged: a flight is carried through the final transmissions only if its engine fuel ends before 00:19:29. Nine flights meet it, all at Mach 0.76 and 31,946 ft. The other 18 still have engine fuel at that time; they are listed and not carried further, which is not a rejection.</p>
+<p>For each of the nine, 138 descents were sampled (start of the descent from 60 s before to 8 s after 00:19:29, banking left or right). <b>144 of the 1,242 are compatible with both final transmissions, 16 for every flight.</b></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Airborne states of the compatible descents"><table>
+<thead><tr><th scope="col">Quantity</th><th scope="col">At 00:19:29</th><th scope="col">At 00:19:37</th></tr></thead>
+<tbody>
+<tr><th scope="row">Position</th><td>36.10–36.12°S, 91.33–91.37°E</td><td>36.11–36.13°S, 91.32–91.38°E</td></tr>
+<tr><th scope="row">Height</th><td>7.9–8.4 km</td><td>7.1–8.0 km</td></tr>
+<tr><th scope="row">Descent rate</th><td>20–69 m/s</td><td>74–122 m/s</td></tr>
+<tr><th scope="row">Distance inside the 7th arc</th><td>about 13 km</td><td>11–13 km</td></tr>
+</tbody></table></div>
+<p class="sub">These are airborne states, 7 to 8 km above the sea. What happened after 00:19:37 is not measured.</p>
+</section>
+
+<section class="card" id="reach" aria-labelledby="reach-title">
+<h2 id="reach-title">Glide reach, recovery and wind from the 144 states</h2>
+<p>These figures apply only if the aircraft was recovered from the descent and flown to a glide. Nothing in the measurements says whether that happened.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Glide reach from the compatible states"><table>
+<thead><tr><th scope="col">Case (clean aircraft)</th><th scope="col" class="n">Reach</th></tr></thead>
+<tbody>
+<tr><th scope="row">Straight glide, still air</th><td class="n">132–151 km</td></tr>
+<tr><th scope="row">After a 180° turn at 30° bank, still air</th><td class="n">116–133 km</td></tr>
+<tr><th scope="row">With the archived wind, median by heading</th><td class="n">124 km (south-west) to 146 km (east)</td></tr>
+</tbody></table></div>
+<p><b>Recovery has to begin almost at once.</b> When the roll-out and pull-up are integrated instead of assumed, a recovery begun at 00:19:37 completes in 65% of the tested combinations of roll rate and pull limit (90% at a 2.5 g limit). Begun 5 seconds later, 11% complete. Begun 15 seconds later, none do: the aircraft reaches the model's operating speed limit first. That limit marks where the model stops being valid; it is not a finding that recovery was impossible. Every sampled state is at 60° of bank.</p>
+<p><b>Wind is a minor term.</b> The average wind over the glide blows toward the north-east at about 15 m/s. It shortens reach to the south-west by about 13 km and lengthens it to the north-east by about 12 km. Added drag (about 22 km) and height used in the recovery (about 16 km per 1,000 m) matter more.</p>
+</section>
+
+<section class="card" id="record" aria-labelledby="record-title">
+<h2 id="record-title">Method, scope and downloads</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Part</th><th scope="col">Scope</th></tr></thead><tbody>
+<tr><td>Program and checks</td><td>The cruise catalogue's runner, revision <code>2a016b1294fa</code>, with its acceptance checks and tolerances unchanged. Before any new flight, four Mach 0.75 starting states and two published configurations were reproduced exactly.</td></tr>
+<tr><td>Population</td><td>Four saved starting histories, each at Mach 0.76 and 0.77 from 29,987 ft, giving 8 starting states; three cruise levels each, giving 24 configurations and 48 searches.</td></tr>
+<tr><td>Relation to the catalogue</td><td>The <a href="flight-lab.html">266-flight catalogue</a> and every count derived from it are unchanged. These 27 flights are reported here beside it.</td></tr>
+<tr><td>Interpretation</td><td>Saved samples from finite searches. No continuous family of flights, ranking or impact position is established.</td></tr>
+</tbody></table></div>
+<ul>
+<li><a href="data/cruise-mach-076-077/flights_27.csv">All 27 flights: positions, fuel, residuals and terminal counts (CSV)</a></li>
+<li><a href="data/cruise-mach-076-077/positions_0011.png">Position figure (PNG)</a> · <a href="data/cruise-mach-076-077/README.md">What the files contain</a></li>
+</ul>
+<p><a href="flight-lab.html">Flight Dynamics Lab</a> · <a href="terminal.html">Terminal responses</a> · <a href="check2241.html">22:41 comparison</a> · <a href="experiments.html#mach076-077">Experiment record</a></p>
+</section>

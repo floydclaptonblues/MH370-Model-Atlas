@@ -5,7 +5,7 @@ MH.sections=[
  ["index.html","Overview"],["statements.html","Statements and scope"],["assessment.html","Ryan’s assessment"],
  ["runs.html","Runs and models"],["evidence.html","Results and evidence"],["flight-lab.html","Flight Dynamics Lab"],
  ["canonical.html","Canonical data"],["drift.html","Drift"],["drift2.html","Drift diagnostics"],["drift5.html","Debris source on arc 7"],
- ["flighthistories.html","Flight histories"],["mach080-084.html","Mach 0.80–0.84"],["lrc-cruise-climb.html","LRC cruise climb"],
+ ["flighthistories.html","Flight histories"],["mach076-077.html","Mach 0.76–0.77"],["mach080-084.html","Mach 0.80–0.84"],["lrc-cruise-climb.html","LRC cruise climb"],
  ["crossing-and-endings.html","Crossing and endings"],["methods.html","Methods"],["ai-role.html","A.I.'s Role"],["experiments.html","Experiment record"],
  ["archive.html","Archive of attempts"],["drift3.html","Forward transport"],["drift4.html","Four years"]
 ];

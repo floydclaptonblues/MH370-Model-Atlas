@@ -54,6 +54,26 @@
       "execution_status": "completed_scope"
     },
     {
+      "id": "cruise-mach-076-077",
+      "title": "Cruise flights at Mach 0.76 and 0.77",
+      "category": "Cruise flights",
+      "run_id": "CRUISE_MACH_076_077_001",
+      "question": "Do flights at the cruise speeds between the sampled Mach 0.75 and 0.78 meet the same checks, and where are they?",
+      "population": "8 starting states from four saved histories; 24 configurations and 48 searches; 27 accepted flights.",
+      "varied": "Cruise Mach (0.76, 0.77) and cruise level (29,987, 31,946 and 33,985 ft). Program, checks and tolerances unchanged.",
+      "execution": "Completed 9–10 December 2026. Cruise to 00:11, then the 22:41 comparison for all 27 and the final-transmission responses for the nine flights whose engine fuel ends before 00:19:29.",
+      "numerical_checks": "Two published configurations and four starting states reproduced exactly beforehand. All 24 repeat checks resolved. 22:41 predictions repeated at half step.",
+      "acceptance_rule": "Timing within 43 microseconds at 20:41, 21:41 and 00:11, with engine fuel at 00:11. Frequency reported only.",
+      "outcome": "27 accepted flights at 34.7–35.2°S at 00:11; 27 of 27 meet the 22:41 timing; 144 of 1,242 sampled descents of nine flights are compatible with both final transmissions. Mach 0.77 at 31,946 ft is at the fuel limit and is possible.",
+      "successor": [],
+      "evidence": [
+        "mach076-077.html",
+        "data/cruise-mach-076-077/flights_27.csv"
+      ],
+      "limits": "Saved samples from finite searches. Airborne positions, not impact positions. The 22:41 measurement had prior exposure in this project and did not select these flights. The 266-flight catalogue is unchanged.",
+      "execution_status": "completed_scope"
+    },
+    {
       "id": "terminal-266",
       "title": "Terminal responses of the 108-arrival catalogue",
       "category": "Final transmissions",

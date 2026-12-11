@@ -19,7 +19,7 @@ def a(url, label):
 PAGE_NAMES = {
     'flight-lab.html': 'Flight Lab', 'terminal.html': 'Terminal responses',
     'check2241.html': '22:41 comparison', 'lrc-cruise-climb.html': 'LRC pilot and comparison',
-    'mach080-084.html': 'Starting-Mach study', 'archive.html': 'Archive of attempts',
+    'mach076-077.html': 'Mach 0.76 and 0.77 flights', 'mach080-084.html': 'Starting-Mach study', 'archive.html': 'Archive of attempts',
     'crossing-and-endings.html': 'Crossing and endings', 'statements.html': 'Statements and scope',
     'drift5.html': 'Dense arc and wave results', 'drift4.html': 'Four-year drift record',
     'drift2.html': 'Drift Diagnostics', 'experiments.html': 'Dated experiment record'
