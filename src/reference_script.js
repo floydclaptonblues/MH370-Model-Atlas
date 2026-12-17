@@ -66,14 +66,14 @@ const ringLayer=(G)=>({on:true,draw(x,m){const r=Math.PI/180;
   x.strokeStyle=MH.css(last?"--c3":"--c1");x.globalAlpha=last?1:.5;
   x.lineWidth=last?2:1.1;x.setLineDash(last?[]:[3,3]);x.beginPath();
   let st=false,pv=null;
-  for(let b=0;b<=360;b+=0.5){const d=g.theta*r,p0=g.clat*r,br=b*r;
+  for(let b=0;b<=360;b+=0.5){const d=(g.th?g.th[Math.round(b*2)]:g.theta)*r,p0=g.clat*r,br=b*r;
    const p1=Math.asin(Math.sin(p0)*Math.cos(d)+Math.cos(p0)*Math.sin(d)*Math.cos(br));
    const l1=g.clon*r+Math.atan2(Math.sin(br)*Math.sin(d)*Math.cos(p0),Math.cos(d)-Math.sin(p0)*Math.sin(p1));
    const P=m.pt(l1/r,p1/r);
    if(pv&&Math.abs(P[0]-pv[0])>m.W/2)st=false;
    if(!st){x.moveTo(P[0],P[1]);st=true}else x.lineTo(P[0],P[1]);pv=P}
   x.stroke();
-  const d=g.theta*r,p0=g.clat*r,br=(i%2?168:192)*r;
+  const d=(g.th?g.th[(i%2?168:192)*2]:g.theta)*r,p0=g.clat*r,br=(i%2?168:192)*r;
   const p1=Math.asin(Math.sin(p0)*Math.cos(d)+Math.cos(p0)*Math.sin(d)*Math.cos(br));
   const l1=g.clon*r+Math.atan2(Math.sin(br)*Math.sin(d)*Math.cos(p0),Math.cos(d)-Math.sin(p0)*Math.sin(p1));
   const P=m.pt(l1/r,p1/r);
@@ -108,7 +108,7 @@ map.layers.sat=satLayer(sat);
 map.layers.finds=findLayer(fnd);
 map.layers.radar=MH.L.radar(rpts);
 
-const names={cur:"Ocean currents",wind:"Surface winds",rings:"Rings 1–7 (derived)",arc:"7th arc (published)",
+const names={cur:"Ocean currents",wind:"Surface winds",rings:"Timing rings (derived)",arc:"7th arc (published)",
  sat:"Satellite track",finds:"Debris finds",radar:"Last radar fix",search:"Search areas"};
 const tg=document.getElementById("tg");
 tg.innerHTML=Object.keys(names).map(k=>`<label><input type="checkbox" data-k="${k}"${map.layers[k].on?" checked":""}> ${names[k]}</label>`).join("");
@@ -123,7 +123,7 @@ document.getElementById("dn").onchange=()=>map.draw();
 
 document.getElementById("lg").innerHTML=MH.legend([
  [MH.css("--accent"),"ocean current"],[MH.css("--c4"),"wind"],[MH.css("--c3"),"7th arc, published"],
- [MH.css("--c1"),"rings 1–6, derived"],[MH.css("--c2"),"satellite track"],[MH.css("--ok"),"debris finds, 100 km nominal"]]);
+ [MH.css("--c1"),"timing rings, derived"],[MH.css("--c2"),"satellite track"],[MH.css("--ok"),"debris finds, 100 km nominal"]]);
 
 const vw=document.getElementById("vw");
 vw.innerHTML=Object.keys(VIEWS).map(k=>`<button data-v="${k}">${k}</button>`).join(" ");

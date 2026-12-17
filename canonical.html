@@ -172,20 +172,20 @@ INMARSAT 3-F1
 <div class="note" style="margin-top:8px"><b>Scope of the source verification.</b> The measurement layer matches the source, with no transcription error, mis-assigned channel or timestamp drift found. The check does <b>not</b> validate the corrections, the uncertainties, or any model built on these numbers; those require separate evaluation. It excludes a data-entry error as an explanation for the held-out 22:41 BTO residual.</div></div>
 </div>
 
-<div class="card"><h2>All ten BTO rings, derived from canonical data <span class="tag ok">corrected 8 Oct</span></h2>
-<p class="sub">Ten handshakes carry a canonical BTO, so there are ten rings. All ten are drawn. The construction includes the time-varying ground-station–satellite leg; the earlier omission and its correction are documented below.</p>
-<details class="note"><summary>Correction history · timing-ring construction</summary><p>An earlier calculation omitted the time-varying ground-station–satellite leg when comparing the first and seventh rings. The resulting constants differed by 573&nbsp;&micro;s, equivalent to 86&nbsp;km of range. The leg is computable from the published satellite states; the discrepancy did not show that timing rings were underivable.</p></details>
-<p class="sub"><b>Contribution of the time-varying station leg.</b> The satellite&rsquo;s range to the ground station falls by 82.3&nbsp;km between 19:41 and 00:19 as it drifts south, which moves the BTO term by &minus;549&nbsp;&micro;s. The disagreement was &minus;573&nbsp;&micro;s. The moving station leg accounts for <b>95.8%</b> of it, leaving 24&nbsp;&micro;s &mdash; 3.6&nbsp;km, comparable to the published arc&rsquo;s own scatter about a circle.</p>
+<div class="card"><h2>All ten BTO rings, derived from canonical data <span class="tag ok">recomputed 17 Dec</span></h2>
+<p class="sub">Ten handshakes carry a canonical BTO, so there are ten rings. All ten are drawn, each for an aircraft at 40,000&nbsp;ft.</p>
 <h3>Method and assumptions</h3>
-<p class="sub">Each ring is solved from the canonical BTO, the published satellite state at that moment, and the station leg, with a single bias calibrated <b>on the published 7th arc alone</b>. Every other ring, including the first, is then a free prediction. Aircraft altitude is taken as 40,000&nbsp;ft, the published arc&rsquo;s own reference; altitude sensitivity is about 5.5&nbsp;&micro;s per km, so even a 2&nbsp;km error moves a ring by under 2&nbsp;km.</p>
+<p class="sub">Each ring is computed with Inmarsat&rsquo;s published relation: the aircraft&ndash;satellite two-way time is the canonical BTO, minus the bias of &minus;495,679&nbsp;&micro;s, minus twice the satellite-to-Perth travel time. The satellite&rsquo;s position is interpolated to the second of each transmission from the published states, the Earth is the WGS84 ellipsoid, and nothing is fitted. This is the calculation the flight engine applies to each modelled aircraft position. The method, its checks and the coordinates of every ring are on the <a href="reference.html#timing-arcs">Reference map</a>.</p>
+<p class="sub"><b>The station leg changes with time.</b> The satellite&rsquo;s range to the ground station falls by 82.1&nbsp;km between 19:41 and 00:19 as it drifts south, which moves the timing by &minus;548&nbsp;&micro;s. Every ring includes its own station leg.</p>
 <div class="scroll"><table>
 <tr><th>Check</th><th class="n">Result</th><th>Meaning</th></tr>
-<tr><td>Derived ring 7 against the 200 published arc points</td><td class="n">&minus;9.1 km mean, 4.6 km sd, 15.6 km max</td><td>The derivation reproduces the published arc without fitting its shape.</td></tr>
-<tr><td><b>Derived ring 1 against this project&rsquo;s own fitted arc-1 radius (29.4182&deg;)</b></td><td class="n"><b>6.4 km</b></td><td>A free prediction. Nothing about arc 1 entered the calibration.</td></tr>
-<tr><td>Recovered BTO bias constant</td><td class="n">&minus;495,858 &micro;s</td><td>Against the value of &minus;495,679&nbsp;&micro;s in the public literature &mdash; 179&nbsp;&micro;s apart, or 27&nbsp;km, within the uncertainty attributed here to the station coordinate and the interpolated ephemeris.</td></tr>
+<tr><td>Published 40,000&nbsp;ft reference arc against the 00:19:29 ring at 40,000&nbsp;ft</td><td class="n">3.86&nbsp;km farther from the satellite, constant to 0.07&nbsp;km over its 200 points</td><td>Same shape, constant offset, equal to 20&nbsp;&micro;s of timing. The source of the constant is not documented here.</td></tr>
+<tr><td>Ground-station vector with the DSTG book&rsquo;s nominal satellite position</td><td class="n">499,962.5&nbsp;&micro;s</td><td>The book states a nominal delay of 499,962&nbsp;&micro;s.</td></tr>
+<tr><td>DSTG nominal delay plus channel term against Inmarsat&rsquo;s bias</td><td class="n">499,962 &minus; 4,283 = 495,679&nbsp;&micro;s</td><td>The two publications describe the same calculation for ordinary messages.</td></tr>
+<tr><td>19:41:03 ring at 40,000&nbsp;ft against the radius used in the earlier arc-1 sweep (29.4182&deg;)</td><td class="n">29.3071&deg; mean, 12.4&nbsp;km smaller</td><td>The earlier sweep placed its starts on a ring this far outside the line computed here for 40,000&nbsp;ft.</td></tr>
 </table></div>
-<div class="note ok"><b>Role in the arc-1 sweep.</b> Every candidate start in that sweep is placed on the arc-1 ring. The 19:41 BTO is deliberately <b>not scored</b>, on the stated grounds that a start constrained to the ring satisfies it by construction. This assumes an accurate ring; excluding that measurement also removes its ability to detect an error in the ring. <b>The comparison with published data checks that assumption to 6.4&nbsp;km.</b> A 130&nbsp;km discrepancy &mdash; as implied by the single-constant calculation &mdash; would have systematically displaced every start in the sweep without detection by the score.</div>
-<div class="note"><b>Ground-station coordinate provenance.</b> The ground station is taken as Perth at 31.80&deg;S, 115.887&deg;E, supplied from general knowledge, not from any project file. It is the only external input on this page and directly affects the rings. A station 2&deg; further south would make this residual vanish, but that sensitivity does not establish the true station position or justify tuning it. An authoritative ground-station coordinate is required for a calibrated derivation. The rings are therefore labelled as <b>derived</b>, not canonical.</div></div>
+<div class="note"><b>Ground-station coordinate.</b> The Perth station is taken at (&minus;2368.8, 4881.1, &minus;3342.0)&nbsp;km in Earth-centred coordinates. It was not transcribed from a project file. Its support is the check above: combined with the nominal satellite position, it reproduces the published nominal delay to within one microsecond.</div>
+<div class="note"><b>Altitude.</b> Sea level to 40,000&nbsp;ft moves the 18:25:27 ring by 16.2&nbsp;km and the 00:19:29 ring by 9.8&nbsp;km. The rings are reference geometry at one altitude; a modelled flight is tested at its own altitude.</div></div>
 
 <div class="card"><h2>Surface currents, March 2014 &ndash; July 2015 <span class="tag prov">reanalysis</span></h2>
 <p class="sub">All 17 months, monthly mean and mid-month snapshot, with a floating-object drift mode. March 2014 starts on the 8th. This is the forcing field as published, with no trajectory computed on it.</p>
@@ -399,14 +399,14 @@ const btoRings=(G)=>({on:true,draw(x,m){
   x.lineWidth=last?2:1.2;x.setLineDash(last?[]:[3,3]);x.beginPath();
   let st=false,pv=null;
   for(let b=0;b<=360;b+=0.5){
-   const d=g.theta*r,p0=g.clat*r,br=b*r;
+   const d=(g.th?g.th[Math.round(b*2)]:g.theta)*r,p0=g.clat*r,br=b*r;
    const p1=Math.asin(Math.sin(p0)*Math.cos(d)+Math.cos(p0)*Math.sin(d)*Math.cos(br));
    const l1=g.clon*r+Math.atan2(Math.sin(br)*Math.sin(d)*Math.cos(p0),Math.cos(d)-Math.sin(p0)*Math.sin(p1));
    const P=m.pt(l1/r,p1/r);
    if(pv&&Math.abs(P[0]-pv[0])>m.W/2){st=false}
    if(!st){x.moveTo(P[0],P[1]);st=true}else x.lineTo(P[0],P[1]);pv=P}
   x.stroke();
-  const d=g.theta*r,p0=g.clat*r,br=(i%2?168:192)*r;
+  const d=(g.th?g.th[(i%2?168:192)*2]:g.theta)*r,p0=g.clat*r,br=(i%2?168:192)*r;
   const p1=Math.asin(Math.sin(p0)*Math.cos(d)+Math.cos(p0)*Math.sin(d)*Math.cos(br));
   const l1=g.clon*r+Math.atan2(Math.sin(br)*Math.sin(d)*Math.cos(p0),Math.cos(d)-Math.sin(p0)*Math.sin(p1));
   const P=m.pt(l1/r,p1/r);

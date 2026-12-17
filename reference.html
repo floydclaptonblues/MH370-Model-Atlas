@@ -26,7 +26,7 @@
 <tr><td><b>Surface currents</b></td><td>Horizontal velocity at 0.494&nbsp;m depth, daily means aggregated to monthly mean and a mid-month snapshot, 1/3&deg; grid, 17 months</td><td><span class="tag prov">reanalysis</span></td><td>Copernicus Marine Service &mdash; GLORYS12V1 global ocean physics reanalysis</td></tr>
 <tr><td><b>Surface winds</b></td><td>10&nbsp;m wind components, T62 Gaussian grid, about 1.9&deg;, monthly</td><td><span class="tag prov">reanalysis</span></td><td>NOAA Physical Sciences Laboratory &mdash; NCEP/NCAR Reanalysis 1</td></tr>
 <tr><td><b>7th arc</b></td><td>200-point polyline, both arms, drawn for an aircraft at 40,000&nbsp;ft</td><td><span class="tag ok">published</span></td><td>ATSB search reports</td></tr>
-<tr><td><b>Rings 1&ndash;7</b></td><td>Ten circles, one per handshake carrying a timing value</td><td><span class="tag prov">derived</span></td><td>Computed here from the three rows above and below &mdash; see <a href="methods.html" style="color:var(--accent)">Methods &sect;1</a></td></tr>
+<tr><td><b>Timing rings</b></td><td>Ten rings, one per handshake carrying a timing value, each drawn for an aircraft at 40,000&nbsp;ft</td><td><span class="tag prov">derived</span></td><td>Computed here from the signalling log and the satellite states, the way the flight engine tests a position &mdash; see <a href="#timing-arcs" style="color:var(--accent)">Timing arcs</a> below</td></tr>
 <tr><td><b>Satellite states</b></td><td>Position and velocity, 15-minute steps, 16:30&ndash;00:20 UTC</td><td><span class="tag ok">published</span></td><td>Inmarsat satellite state table, released with the signalling log</td></tr>
 <tr><td><b>Signalling log</b></td><td>Timing and frequency values per handshake &mdash; the only direct observation of the aircraft after radar</td><td><span class="tag ok">measurement</span></td><td>Malaysian Ministry of Transport / ATSB, released 2014</td></tr>
 <tr><td><b>Last radar fix</b></td><td>17:21:13Z, 6.9478&deg;N 103.5772&deg;E, 10,668&nbsp;m, secondary radar</td><td><span class="tag ok">measured</span></td><td>Malaysian Preliminary Report on MH370</td></tr>
@@ -36,6 +36,41 @@
 </table></div>
 <div class="note bad" style="margin-top:8px"><b>Coordinate and coverage limitations.</b> The debris <b>coordinates</b> are place-name geocodes drafted for this project and never independently verified, with a nominal 100&nbsp;km radius represented by a circle. The search boxes are rectangles: the actual swaths are curved along the arc and narrower, so a point inside a displayed box was not necessarily searched.</div></div>
 
+<div class="card" id="timing-arcs"><h2>Timing arcs: how they are computed, and the coordinates <span class="tag ok">17 December 2026</span></h2>
+<p class="sub">A handshake&rsquo;s timing value gives the distance between the aircraft and the satellite. A timing arc is the set of points consistent with that distance for a stated aircraft altitude. It is not a flight path and not an impact location.</p>
+<p class="sub">The rings on this map are computed with Inmarsat&rsquo;s published relation, which is also the calculation the flight engine applies to every modelled aircraft position:</p>
+<p class="sub" style="font-family:var(--font-mono)">aircraft&ndash;satellite two-way time = timing value &minus; bias &minus; 2 &times; (satellite to Perth) &divide; c</p>
+<ul class="sub">
+<li><b>Bias:</b> &minus;495,679&nbsp;&micro;s, as published by Inmarsat. The DSTG book&rsquo;s nominal delay plus its channel term (499,962 &minus; 4,283&nbsp;&micro;s) is the same number.</li>
+<li><b>Satellite:</b> its position at the second of each transmission, interpolated from the published state table using the tabulated velocities.</li>
+<li><b>Ground station:</b> Perth, at (&minus;2368.8, 4881.1, &minus;3342.0)&nbsp;km in Earth-centred coordinates. With the nominal satellite position stated in the DSTG book this vector gives a nominal round-trip delay of 499,962.5&nbsp;&micro;s; the book states 499,962.</li>
+<li><b>Earth:</b> the WGS84 ellipsoid, with altitude measured above it.</li>
+</ul>
+<p class="sub">Nothing is fitted. A ring is where the predicted and logged times agree. The flight engine accepts a modelled position within 43&nbsp;&micro;s, about 8&nbsp;km on the ground at the 7th arc.</p>
+<div class="scroll"><table>
+<tr><th>Check</th><th class="n">Result</th><th>Meaning</th></tr>
+<tr><td>Published 40,000&nbsp;ft reference arc against the 00:19:29 ring computed here at 40,000&nbsp;ft</td><td class="n">3.86&nbsp;km farther from the satellite (3.79 to 3.93&nbsp;km over its 200 points)</td><td>The two have the same shape and differ by a constant. Adding 20&nbsp;&micro;s to the timing puts the computed ring on the published arc to within 0.1&nbsp;km. The source of that constant is not documented here.</td></tr>
+<tr><td>Altitude, sea level to 40,000&nbsp;ft</td><td class="n">16.2&nbsp;km at 18:25:27; 9.8&nbsp;km at 00:19:29</td><td>The assumed altitude moves a ring by more than the engine&rsquo;s tolerance. Each modelled flight is tested at its own altitude.</td></tr>
+<tr><td>16:42:32 ring at sea level</td><td class="n">9.1&nbsp;km from Kuala Lumpur International Airport</td><td>The aircraft had just taken off from there. A consistency check on the convention, not a calibration.</td></tr>
+</table></div>
+<p class="sub" style="margin-top:8px"><b>Coordinates to download.</b> Each line is a full ring, one point every half degree of bearing from the point under the satellite.</p>
+<div class="scroll"><table>
+<tr><th>File</th><th>Contents</th></tr>
+<tr><td><a href="data/timing-arcs/MH370_timing_arcs.csv" download style="color:var(--accent)">MH370_timing_arcs.csv</a></td><td>Coordinates of 35 lines, one row per point</td></tr>
+<tr><td><a href="data/timing-arcs/MH370_timing_arcs.kml" download style="color:var(--accent)">MH370_timing_arcs.kml</a></td><td>The same lines for Google Earth, in five folders</td></tr>
+<tr><td><a href="data/timing-arcs/MH370_timing_arcs_line_index.csv" download style="color:var(--accent)">MH370_timing_arcs_line_index.csv</a></td><td>What each line is</td></tr>
+<tr><td><a href="data/timing-arcs/README.txt" style="color:var(--accent)">README.txt</a></td><td>Method, checks, limits and sources</td></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>Set</th><th>Lines</th></tr>
+<tr><td><b>A</b></td><td>Arcs 1 to 7 (18:25:27, 19:41:03, 20:41:05, 21:41:27, 22:41:22, 00:11:00, 00:19:29), each at sea level, 10,000&nbsp;m and 40,000&nbsp;ft</td></tr>
+<tr><td><b>P</b></td><td>The three handshakes before the diversion (16:42:32, 16:55:53, 17:07:19), same altitudes</td></tr>
+<tr><td><b>B</b></td><td>The 7th arc at 40,000&nbsp;ft with the timing lengthened by 20 and by 40&nbsp;&micro;s</td></tr>
+<tr><td><b>C</b></td><td>The 7th arc at 40,000&nbsp;ft with the satellite drawn at its nominal position, and with a spherical Earth. For comparison only; the engine uses neither</td></tr>
+<tr><td><b>E</b></td><td>The published 40,000&nbsp;ft reference 7th arc</td></tr>
+</table></div>
+<p class="sub" style="margin-top:8px">The 22:41 ring is drawn from the published timing value. That measurement is withheld from the fitting of flights in this project and used only as a <a href="check2241.html" style="color:var(--accent)">check</a>. The files are rebuilt from this repository alone by <code>scripts/build_timing_arcs.py</code>. The rings shown here before 17 December 2026 were circles on a sphere and are recorded in the <a href="archive.html#spherical-rings" style="color:var(--accent)">Archive of Attempts</a>.</p></div>
+
 <div class="card"><h2>Using the data directly</h2>
 <p class="sub">Every layer on this map reads a file in this repository. The files are also available for direct use in the documented formats below:</p>
 <div class="scroll"><table>
@@ -43,7 +78,8 @@
 <tr><td><code>data/events_canon.json</code></td><td>19 rows, each tagged <code>canonical_observation</code>: timestamp, message type, observed frequency value, raw and corrected timing value, and inclusion flags</td></tr>
 <tr><td><code>data/satstate.json</code></td><td>11 rows: time, ECEF position <code>x,y,z</code> in km, velocity <code>vx,vy,vz</code> in km/s, subsatellite latitude and longitude</td></tr>
 <tr><td><code>data/arc7.json</code></td><td><code>lonlat</code>: 200 <code>[lon, lat]</code> pairs, plus the published caption</td></tr>
-<tr><td><code>data/rings.json</code></td><td>Ten rings: timestamp, timing value, angular radius in degrees, and the ring centre, with the derivation method and its checks in the header</td></tr>
+<tr><td><code>data/rings.json</code></td><td>Ten rings at 40,000&nbsp;ft: timestamp, timing value, the point under the satellite, and the angular radius in degrees at every half degree of bearing, with the method and its checks in the header</td></tr>
+<tr><td><code>data/timing-arcs/</code></td><td>The same rings and their variants as coordinates: CSV, KML, a line index and a README (see Timing arcs above)</td></tr>
 <tr><td><code>data/finds.json</code></td><td>21 sites, each with coordinates, place name and an item list carrying id, description, find date, region and leeway class</td></tr>
 <tr><td><code>fields/index.json</code></td><td>17 months: file name, label, snapshot date, first and last day covered</td></tr>
 <tr><td><code>fields/YYYYMM.txt</code></td><td>Base64 of four concatenated Int16 planes &mdash; mean <i>u</i>, mean <i>v</i>, snapshot <i>u</i>, snapshot <i>v</i> &mdash; each 345&times;225 on a 1/3&deg; grid from 15.125&deg;E, 59.875&deg;S. Divide by 1000 for m/s; <code>-32768</code> is land or missing</td></tr>
@@ -120,14 +156,14 @@ const ringLayer=(G)=>({on:true,draw(x,m){const r=Math.PI/180;
   x.strokeStyle=MH.css(last?"--c3":"--c1");x.globalAlpha=last?1:.5;
   x.lineWidth=last?2:1.1;x.setLineDash(last?[]:[3,3]);x.beginPath();
   let st=false,pv=null;
-  for(let b=0;b<=360;b+=0.5){const d=g.theta*r,p0=g.clat*r,br=b*r;
+  for(let b=0;b<=360;b+=0.5){const d=(g.th?g.th[Math.round(b*2)]:g.theta)*r,p0=g.clat*r,br=b*r;
    const p1=Math.asin(Math.sin(p0)*Math.cos(d)+Math.cos(p0)*Math.sin(d)*Math.cos(br));
    const l1=g.clon*r+Math.atan2(Math.sin(br)*Math.sin(d)*Math.cos(p0),Math.cos(d)-Math.sin(p0)*Math.sin(p1));
    const P=m.pt(l1/r,p1/r);
    if(pv&&Math.abs(P[0]-pv[0])>m.W/2)st=false;
    if(!st){x.moveTo(P[0],P[1]);st=true}else x.lineTo(P[0],P[1]);pv=P}
   x.stroke();
-  const d=g.theta*r,p0=g.clat*r,br=(i%2?168:192)*r;
+  const d=(g.th?g.th[(i%2?168:192)*2]:g.theta)*r,p0=g.clat*r,br=(i%2?168:192)*r;
   const p1=Math.asin(Math.sin(p0)*Math.cos(d)+Math.cos(p0)*Math.sin(d)*Math.cos(br));
   const l1=g.clon*r+Math.atan2(Math.sin(br)*Math.sin(d)*Math.cos(p0),Math.cos(d)-Math.sin(p0)*Math.sin(p1));
   const P=m.pt(l1/r,p1/r);
@@ -162,7 +198,7 @@ map.layers.sat=satLayer(sat);
 map.layers.finds=findLayer(fnd);
 map.layers.radar=MH.L.radar(rpts);
 
-const names={cur:"Ocean currents",wind:"Surface winds",rings:"Rings 1–7 (derived)",arc:"7th arc (published)",
+const names={cur:"Ocean currents",wind:"Surface winds",rings:"Timing rings (derived)",arc:"7th arc (published)",
  sat:"Satellite track",finds:"Debris finds",radar:"Last radar fix",search:"Search areas"};
 const tg=document.getElementById("tg");
 tg.innerHTML=Object.keys(names).map(k=>`<label><input type="checkbox" data-k="${k}"${map.layers[k].on?" checked":""}> ${names[k]}</label>`).join("");
@@ -177,7 +213,7 @@ document.getElementById("dn").onchange=()=>map.draw();
 
 document.getElementById("lg").innerHTML=MH.legend([
  [MH.css("--accent"),"ocean current"],[MH.css("--c4"),"wind"],[MH.css("--c3"),"7th arc, published"],
- [MH.css("--c1"),"rings 1–6, derived"],[MH.css("--c2"),"satellite track"],[MH.css("--ok"),"debris finds, 100 km nominal"]]);
+ [MH.css("--c1"),"timing rings, derived"],[MH.css("--c2"),"satellite track"],[MH.css("--ok"),"debris finds, 100 km nominal"]]);
 
 const vw=document.getElementById("vw");
 vw.innerHTML=Object.keys(VIEWS).map(k=>`<button data-v="${k}">${k}</button>`).join(" ");

@@ -39,14 +39,14 @@ const btoRings=(G)=>({on:true,draw(x,m){
   x.lineWidth=last?2:1.2;x.setLineDash(last?[]:[3,3]);x.beginPath();
   let st=false,pv=null;
   for(let b=0;b<=360;b+=0.5){
-   const d=g.theta*r,p0=g.clat*r,br=b*r;
+   const d=(g.th?g.th[Math.round(b*2)]:g.theta)*r,p0=g.clat*r,br=b*r;
    const p1=Math.asin(Math.sin(p0)*Math.cos(d)+Math.cos(p0)*Math.sin(d)*Math.cos(br));
    const l1=g.clon*r+Math.atan2(Math.sin(br)*Math.sin(d)*Math.cos(p0),Math.cos(d)-Math.sin(p0)*Math.sin(p1));
    const P=m.pt(l1/r,p1/r);
    if(pv&&Math.abs(P[0]-pv[0])>m.W/2){st=false}
    if(!st){x.moveTo(P[0],P[1]);st=true}else x.lineTo(P[0],P[1]);pv=P}
   x.stroke();
-  const d=g.theta*r,p0=g.clat*r,br=(i%2?168:192)*r;
+  const d=(g.th?g.th[(i%2?168:192)*2]:g.theta)*r,p0=g.clat*r,br=(i%2?168:192)*r;
   const p1=Math.asin(Math.sin(p0)*Math.cos(d)+Math.cos(p0)*Math.sin(d)*Math.cos(br));
   const l1=g.clon*r+Math.atan2(Math.sin(br)*Math.sin(d)*Math.cos(p0),Math.cos(d)-Math.sin(p0)*Math.sin(p1));
   const P=m.pt(l1/r,p1/r);
