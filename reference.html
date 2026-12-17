@@ -41,7 +41,7 @@
 <p class="sub">The rings on this map are computed with Inmarsat&rsquo;s published relation, which is also the calculation the flight engine applies to every modelled aircraft position:</p>
 <p class="sub" style="font-family:var(--font-mono)">aircraft&ndash;satellite two-way time = timing value &minus; bias &minus; 2 &times; (satellite to Perth) &divide; c</p>
 <ul class="sub">
-<li><b>Bias:</b> &minus;495,679&nbsp;&micro;s, as published by Inmarsat. The DSTG book&rsquo;s nominal delay plus its channel term (499,962 &minus; 4,283&nbsp;&micro;s) is the same number.</li>
+<li><b>Bias:</b> &minus;495,679&nbsp;&micro;s, as published by Inmarsat. The DSTG book&rsquo;s nominal delay and channel term (499,962 and 4,283&nbsp;&micro;s) differ by the same amount, but the signs in the book&rsquo;s printed equation do not establish that the two calibrations are the same. The rings use Inmarsat&rsquo;s bias directly.</li>
 <li><b>Satellite:</b> its position at the second of each transmission, interpolated from the published state table using the tabulated velocities.</li>
 <li><b>Ground station:</b> Perth, at (&minus;2368.8, 4881.1, &minus;3342.0)&nbsp;km in Earth-centred coordinates. With the nominal satellite position stated in the DSTG book this vector gives a nominal round-trip delay of 499,962.5&nbsp;&micro;s; the book states 499,962.</li>
 <li><b>Earth:</b> the WGS84 ellipsoid, with altitude measured above it.</li>

@@ -40,7 +40,9 @@ CHECKS
   Altitude: sea level to 40,000 ft moves the first arc by 16.2 km and the 7th arc by 9.8 km.
   Perth vector: with the nominal satellite position stated in the DSTG book it gives a nominal
     round-trip delay of 499962.5 microseconds; the book states 499,962.
-  The DSTG book's nominal delay plus its channel term (499,962 - 4,283) equals Inmarsat's bias.
+  The DSTG book's nominal delay and channel term (499,962 and 4,283) differ by 495,679 microseconds,
+    the magnitude of Inmarsat's bias. The signs in the book's printed equation do not establish
+    that the two calibrations are the same. The lines here use Inmarsat's bias directly.
   The 16:42:32 line at sea level passes 9.1 km from Kuala Lumpur International Airport, where
     the aircraft had just taken off. A consistency check, not a calibration.
 

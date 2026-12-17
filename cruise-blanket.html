@@ -10,14 +10,14 @@
   <div class="card"><h2>21,788</h2><p>Combinations with a timing solution, of 21,953 on the grid</p></div>
   <div class="card"><h2>5,449</h2><p>Accepted or possible, from starts inside the published 19:41 range at Mach 0.67 to 0.78</p></div>
   <div class="card"><h2>29.4&deg;S – 36.2&deg;S</h2><p>Where those are at 00:11 UTC, still airborne, with no gap wider than 0.08&deg;</p></div>
-  <div class="card"><h2>0 of 383</h2><p>Later engine flights that went against the classing this model had filed for them</p></div>
+  <div class="card"><h2>337 of 337</h2><p>Later engine flights with a definite classing filed beforehand that came out as classed; 6 of 46 borderline cases passed</p></div>
 </div>
 
 <p><a href="#result">Result</a> · <a href="#speed">By cruise speed</a> · <a href="#model">The fast model and its checks</a> · <a href="#limits">Limits</a> · <a href="#record">Method and downloads</a></p>
 
 <section class="card" id="result" aria-labelledby="result-title">
 <h2 id="result-title">Where the solutions are at 00:11 UTC</h2>
-<p>Each case starts on the 19:41 arc, holds one Mach number, and makes two turns: the first between 19:46 and 19:51, the second between 20:41 and 21:41. For each case the two turns are solved so that the timing agrees at 20:41:05, 21:41:27 and 00:11:00. That is three measurements and three unknowns, so each case has one solution. The solution is then screened by fuel at 00:11 and by the lift limit, as in the catalogue.</p>
+<p>Each case starts on the 19:41 arc, holds one Mach number, and makes two turns: the first between 19:46 and 19:51, the second between 20:41 and 21:41. For each case the two turns are solved so that the timing agrees at 20:41:05, 21:41:27 and 00:11:00. That is three measurements and three unknowns. Within the turn ranges searched, the solver found one solution for each case it solved. The solution is then screened by fuel at 00:11 and by the lift limit, as in the catalogue.</p>
 <figure style="margin:12px 0">
   <a href="data/cruise-blanket-20261215/blanket_overview.png"><img src="data/cruise-blanket-20261215/blanket_overview.png" alt="Two panels. Left: latitude at 00:11 UTC against cruise Mach number. A continuous band slopes from about 29 to 32 degrees south at Mach 0.67 to about 34 to 36 degrees south at Mach 0.78. The 293 catalogue flights sit inside it as four groups at Mach 0.67, 0.75, 0.76 to 0.77 and 0.78. Right: the same solutions as positions, a continuous line of points about 110 km short of the published 7th arc, from 29 to 36.5 degrees south, coloured by Mach number, with the catalogue flights on top." width="2312" height="1122" style="max-width:100%;height:auto"></a>
   <figcaption class="sub">Left: latitude at 00:11 against cruise speed. The darker band is for starts inside the published 19:41 arrival range for each speed; the lighter band is every start on the grid. Right: the positions themselves, 110 to 117 km short of the published 7th arc along their tracks, eight and a half minutes before the last log-on. Open circles are the 293 flights of the catalogue, computed by the flight engine.</figcaption>
@@ -83,15 +83,15 @@
 <tr><th scope="row">Inside or outside 43&nbsp;&micro;s at all three contacts, the same flights</th><td>The same answer as the engine on all 12,597</td></tr>
 <tr><th scope="row">89 accepted engine flights from later runs, at speeds the fields were not built from</th><td>Within 0.02 km and 0.07&nbsp;&micro;s</td></tr>
 <tr><th scope="row">Accepted or not, 535 engine configurations</th><td>237 classed accepted: the engine accepted all 237. 256 classed not accepted (118 lift, 138 fuel): the engine accepted none. 42 classed possible: the engine accepted 26.</td></tr>
-<tr><th scope="row">Outcomes filed before the engine flew them: 383 cruise flights at fourteen speeds, Mach 0.67 to 0.80</th><td>296 classed accepted: all 296 accepted. 41 classed not accepted: none accepted. 46 classed possible: 6 accepted. Positions at 00:11 within 26&nbsp;m.</td></tr>
+<tr><th scope="row">Outcomes filed before the engine flew them: 383 cruise flights at fourteen speeds, Mach 0.67 to 0.80</th><td>337 had a definite classing and all 337 came out as classed: 296 accepted, 41 not accepted. 46 were classed possible, and 6 of those were accepted. Positions at 00:11 within 26&nbsp;m.</td></tr>
 </tbody></table></div>
-<p class="sub">The last row is the strongest test. The fast model solved the turn commands for 19:41 arrival states outside the catalogue, the outcomes were filed, and the engine then flew each command set once with no search. No flight went against its classing. Those flights are not part of the published catalogue. In that test, every case classed possible that the engine accepted had its margin on the passing side of the limit.</p>
+<p class="sub">The last row is the strongest test. The fast model solved the turn commands for 19:41 arrival states outside the catalogue, the outcomes were filed, and the engine then flew each command set once with no search. Those flights are not part of the published catalogue. In that test, every case classed possible that the engine accepted had its margin on the passing side of the limit.</p>
 </section>
 
 <section class="card" id="limits" aria-labelledby="limits-title">
 <h2 id="limits-title">Limits</h2>
 <ol>
-<li><b>One family of routes.</b> A first turn at 19:46, a second turn between 20:41 and 21:41, one Mach number held throughout, and one climb at 19:41 or none. The solver looked for first turns up to 46&deg; either side and second turns from 70&deg; left to 40&deg; right. Routes with larger turns, more turns, speed changes or later climbs are outside the family, and timing alone does not rule them out.</li>
+<li><b>One family of routes.</b> A first turn between 19:46 and 19:51, a second turn between 20:41 and 21:41, one Mach number held throughout, and one climb at 19:41 or none. The solver looked for first turns up to 46&deg; either side and second turns from 70&deg; left to 40&deg; right. Routes with larger turns, more turns, speed changes or later climbs are outside the family, and timing alone does not rule them out.</li>
 <li><b>Frequency is not used.</b> It is the measurement that could narrow the band, and it is not modelled here.</li>
 <li><b>The 22:41 measurement is not used.</b> No solution has been compared with it.</li>
 <li><b>Fuel and lift are fitted to the engine.</b> At 00:11 the fuel estimate was within 26&nbsp;kg of the engine for accepted flights, and ran about 50&nbsp;kg high for one group in the later test. Cases within 80&nbsp;kg of the reserve are classed possible for that reason.</li>

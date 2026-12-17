@@ -24,4 +24,4 @@ Public extract. The page is [cruise-blanket.html](../../cruise-blanket.html).
 
 ## Scope
 
-One route family: a first turn at 19:46, a second turn between 20:41 and 21:41, one Mach number, one climb at 19:41 or none. Timing at 20:41:05, 21:41:27 and 00:11:00 only. Frequency and the 22:41 measurement are not used. Positions are those of an airborne model aircraft; they are not impact positions, and counts are not probabilities.
+One route family: a first turn between 19:46 and 19:51, a second turn between 20:41 and 21:41, one Mach number, one climb at 19:41 or none. Timing at 20:41:05, 21:41:27 and 00:11:00 only. Frequency and the 22:41 measurement are not used. Positions are those of an airborne model aircraft; they are not impact positions, and counts are not probabilities.

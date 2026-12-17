@@ -150,7 +150,7 @@ checks = {
     "sea_level_to_40000ft_shift_km": {"arc1_18:25:27": round(shift_km(("18:25:27", 40000), ("18:25:27", 0)), 1), "arc7_00:19:29": round(shift_km(("00:19:29", 40000), ("00:19:29", 0)), 1),
         "note": "mean over the whole ring"},
     "nominal_delay_from_perth_vector_us": round(float(tnom), 1), "nominal_delay_dstg_us": T_NOM_DSTG,
-    "dstg_nominal_plus_channel_equals_bias": (499962 - 4283 == -int(BIAS)),
+    "dstg_nominal_delay_minus_channel_term_us": 499962 - 4283, "dstg_note": "equal in magnitude to the bias used here; the signs in the book's printed equation do not establish that the two calibrations are the same",
     "ring_16:42:32_sea_level_distance_from_kuala_lumpur_airport_km": round(float(miss_km(np.array([KLIA[0]]), np.array([KLIA[1]]), th1, sla1, slo1)[0]), 1),
 }
 # the rings previously published here (circles on a sphere, bias calibrated on the published 7th arc), for the record
@@ -244,7 +244,9 @@ CHECKS
   Altitude: sea level to 40,000 ft moves the first arc by %.1f km and the 7th arc by %.1f km.
   Perth vector: with the nominal satellite position stated in the DSTG book it gives a nominal
     round-trip delay of %.1f microseconds; the book states 499,962.
-  The DSTG book's nominal delay plus its channel term (499,962 - 4,283) equals Inmarsat's bias.
+  The DSTG book's nominal delay and channel term (499,962 and 4,283) differ by 495,679 microseconds,
+    the magnitude of Inmarsat's bias. The signs in the book's printed equation do not establish
+    that the two calibrations are the same. The lines here use Inmarsat's bias directly.
   The 16:42:32 line at sea level passes %.1f km from Kuala Lumpur International Airport, where
     the aircraft had just taken off. A consistency check, not a calibration.
 
