@@ -47,21 +47,21 @@
 <li><b>Earth:</b> the WGS84 ellipsoid, with altitude measured above it.</li>
 </ul>
 <p class="sub">Nothing is fitted. A ring is where the predicted and logged times agree. The flight engine accepts a modelled position within 43&nbsp;&micro;s, about 8&nbsp;km on the ground at the 7th arc.</p>
-<div class="scroll"><table>
+<div class="scroll" style="max-height:none"><table>
 <tr><th>Check</th><th class="n">Result</th><th>Meaning</th></tr>
 <tr><td>Published 40,000&nbsp;ft reference arc against the 00:19:29 ring computed here at 40,000&nbsp;ft</td><td class="n">3.86&nbsp;km farther from the satellite (3.79 to 3.93&nbsp;km over its 200 points)</td><td>The two have the same shape and differ by a constant. Adding 20&nbsp;&micro;s to the timing puts the computed ring on the published arc to within 0.1&nbsp;km. The source of that constant is not documented here.</td></tr>
 <tr><td>Altitude, sea level to 40,000&nbsp;ft</td><td class="n">16.2&nbsp;km at 18:25:27; 9.8&nbsp;km at 00:19:29</td><td>The assumed altitude moves a ring by more than the engine&rsquo;s tolerance. Each modelled flight is tested at its own altitude.</td></tr>
 <tr><td>16:42:32 ring at sea level</td><td class="n">9.1&nbsp;km from Kuala Lumpur International Airport</td><td>The aircraft had just taken off from there. A consistency check on the convention, not a calibration.</td></tr>
 </table></div>
 <p class="sub" style="margin-top:8px"><b>Coordinates to download.</b> Each line is a full ring, one point every half degree of bearing from the point under the satellite.</p>
-<div class="scroll"><table>
+<div class="scroll" style="max-height:none"><table>
 <tr><th>File</th><th>Contents</th></tr>
 <tr><td><a href="data/timing-arcs/MH370_timing_arcs.csv" download style="color:var(--accent)">MH370_timing_arcs.csv</a></td><td>Coordinates of 35 lines, one row per point</td></tr>
 <tr><td><a href="data/timing-arcs/MH370_timing_arcs.kml" download style="color:var(--accent)">MH370_timing_arcs.kml</a></td><td>The same lines for Google Earth, in five folders</td></tr>
 <tr><td><a href="data/timing-arcs/MH370_timing_arcs_line_index.csv" download style="color:var(--accent)">MH370_timing_arcs_line_index.csv</a></td><td>What each line is</td></tr>
 <tr><td><a href="data/timing-arcs/README.txt" style="color:var(--accent)">README.txt</a></td><td>Method, checks, limits and sources</td></tr>
 </table></div>
-<div class="scroll"><table>
+<div class="scroll" style="max-height:none"><table>
 <tr><th>Set</th><th>Lines</th></tr>
 <tr><td><b>A</b></td><td>Arcs 1 to 7 (18:25:27, 19:41:03, 20:41:05, 21:41:27, 22:41:22, 00:11:00, 00:19:29), each at sea level, 10,000&nbsp;m and 40,000&nbsp;ft</td></tr>
 <tr><td><b>P</b></td><td>The three handshakes before the diversion (16:42:32, 16:55:53, 17:07:19), same altitudes</td></tr>

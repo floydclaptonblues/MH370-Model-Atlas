@@ -55,6 +55,28 @@
       "execution_status": "completed_scope"
     },
     {
+      "id": "cruise-blanket-20261215",
+      "title": "Cruise blanket solve",
+      "category": "Cruise flights",
+      "run_id": null,
+      "question": "Which positions do the timing, the fuel and the lift limit allow when the cruise is solved for every start, speed and level, instead of sampled?",
+      "population": "21,953 combinations: starts from 2.5°S to 1.5°N on the 19:41 arc, Mach 0.66 to 0.80, three incoming levels and up to eleven cruise levels.",
+      "varied": "Start latitude on the 19:41 arc, cruise Mach, incoming level and cruise level. The two turns are solved, not sampled.",
+      "execution": "Completed 15 December 2026 with a fast model of the flight engine's cruise on the engine's own temperature and wind fields. Fuel flow and the lift limit are fitted to the engine's recorded flights.",
+      "numerical_checks": "Position at 00:11 within 0.019 km of the engine on 12,597 trial flights, with the same timing decision on all of them; no disagreement on 535 configurations; 383 later engine flights on its commands, none against the classing filed beforehand.",
+      "acceptance_rule": "Timing met at 20:41, 21:41 and 00:11, engine fuel above the reserve at 00:11, lift within the limit. Frequency and 22:41 not used.",
+      "outcome": "21,788 timing solutions; 8,983 accepted and 980 possible. From starts inside the published 19:41 range at Mach 0.67 to 0.78: 5,449 accepted or possible at 29.37–36.17°S at 00:11, continuous to 0.08°. All 293 catalogue flights lie inside the band.",
+      "successor": [],
+      "evidence": [
+        "cruise-blanket.html",
+        "data/cruise-blanket-20261215/blanket_solutions.csv.gz",
+        "data/cruise-blanket-20261215/by_speed.csv",
+        "statements.html#b12"
+      ],
+      "limits": "One route family. Airborne positions, not impact positions. Counts reflect the grid and are not probabilities. Speeds outside Mach 0.67 to 0.78 and levels the engine has not run are flagged.",
+      "execution_status": "completed_scope"
+    },
+    {
       "id": "cruise-mach-076-077",
       "title": "Cruise flights at Mach 0.76 and 0.77",
       "category": "Cruise flights",

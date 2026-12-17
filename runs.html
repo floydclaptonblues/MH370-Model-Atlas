@@ -39,6 +39,20 @@
 <dt>Evidence</dt><dd class="source-links"><a href="https://github.com/floydclaptonblues/MH370-Ocean-GLORYS-Data/blob/24655869cf3fe2452615157cf59c1ed3f28c3677/reports/diagnostic/CRUISE_LEVEL_PRODUCTION_108/FINDINGS.md">Pinned source report · repository access may be required</a> · <a href="flight-lab.html#cruise-production-108">Flight Lab · CRUISE-PRODUCTION-108</a> · <a href="data/cruise-production-108/source_manifest.json">source manifest.json</a> · <a href="evidence.html#cruise_production_108_report">Reviewed result collection · access labelled</a></dd>
 <dt>Later or related work</dt><dd><a href="#terminal-266">Terminal responses of the 108-arrival catalogue</a> · <a href="#check-266">22:41 comparison of 266 cruise flights</a> · <a href="#continuation-74">Two-turn continuation of 74 arrivals</a> · <a href="#lrc-pilot">Long-range cruise with climbs</a> · <a href="#cruise-mach-076-077">Cruise flights at Mach 0.76 and 0.77</a></dd>
 </dl></details></article>
+<article class="card research-entry" id="cruise-blanket-20261215" data-research-entry data-category="Cruise flights">
+<p class="entry-kicker">Cruise flights · <span class="record-label">Completed within scope</span></p>
+<h2>Cruise blanket solve</h2><p><b>Question.</b> Which positions do the timing, the fuel and the lift limit allow when the cruise is solved for every start, speed and level, instead of sampled?</p>
+<p><b>Population.</b> 21,953 combinations: starts from 2.5°S to 1.5°N on the 19:41 arc, Mach 0.66 to 0.80, three incoming levels and up to eleven cruise levels.</p><p><b>Recorded outcome.</b> 21,788 timing solutions; 8,983 accepted and 980 possible. From starts inside the published 19:41 range at Mach 0.67 to 0.78: 5,449 accepted or possible at 29.37–36.17°S at 00:11, continuous to 0.08°. All 293 catalogue flights lie inside the band.</p>
+<details><summary>Model, criteria, checks and sources</summary><dl class="record-fields">
+<dt>Run identity</dt><dd>Cruise blanket solve</dd>
+<dt>What varied</dt><dd>Start latitude on the 19:41 arc, cruise Mach, incoming level and cruise level. The two turns are solved, not sampled.</dd>
+<dt>Execution</dt><dd>Completed 15 December 2026 with a fast model of the flight engine&#x27;s cruise on the engine&#x27;s own temperature and wind fields. Fuel flow and the lift limit are fitted to the engine&#x27;s recorded flights.</dd>
+<dt>Numerical checks</dt><dd>Position at 00:11 within 0.019 km of the engine on 12,597 trial flights, with the same timing decision on all of them; no disagreement on 535 configurations; 383 later engine flights on its commands, none against the classing filed beforehand.</dd>
+<dt>Criteria used</dt><dd>Timing met at 20:41, 21:41 and 00:11, engine fuel above the reserve at 00:11, lift within the limit. Frequency and 22:41 not used.</dd>
+<dt>Interpretation limit</dt><dd>One route family. Airborne positions, not impact positions. Counts reflect the grid and are not probabilities. Speeds outside Mach 0.67 to 0.78 and levels the engine has not run are flagged.</dd>
+<dt>Evidence</dt><dd class="source-links"><a href="cruise-blanket.html">cruise-blanket.html</a> · <a href="data/cruise-blanket-20261215/blanket_solutions.csv.gz">blanket solutions.csv.gz</a> · <a href="data/cruise-blanket-20261215/by_speed.csv">by speed.csv</a> · <a href="statements.html#b12">Statements and scope · B12</a></dd>
+<dt>Later or related work</dt><dd>No single successor is assigned; use the linked evidence and current synthesis.</dd>
+</dl></details></article>
 <article class="card research-entry" id="cruise-mach-076-077" data-research-entry data-category="Cruise flights">
 <p class="entry-kicker">Cruise flights · <span class="record-label">Completed within scope</span></p>
 <h2>Cruise flights at Mach 0.76 and 0.77</h2><p><b>Question.</b> Which flights at Mach 0.76 and 0.77 meet the cruise catalogue&#x27;s checks, and where are they?</p>

@@ -1,0 +1,122 @@
+<p class="ix-eyebrow">CRUISE FLIGHTS · BLANKET SOLVE · 15 DECEMBER 2026</p>
+<h1>The cruise solved for every start, speed and level</h1>
+<p class="sub">The cruise catalogue was built one search at a time, at the speeds that were chosen for it. Here the same cruise is solved on a grid: every start position on the 19:41 arc, every cruise speed and every cruise level, 21,953 combinations in all.</p>
+
+<div class="note"><b>What this establishes.</b> For the route family of the cruise catalogue, the timing measurements, the fuel and the lift limit do not pick out a stretch of the 7th arc. They allow a continuous run of positions, and tie each one to a combination of start position, cruise speed and cruise level. The groups of flights in the catalogue mark the speeds that were sampled. These are positions of an airborne model aircraft at 00:11 UTC. They are not impact positions, and the number of solutions in a place is not a probability.</div>
+
+<div class="grid readouts" aria-label="Summary counts">
+  <div class="card"><h2>21,788</h2><p>Combinations with a timing solution, of 21,953 on the grid</p></div>
+  <div class="card"><h2>5,449</h2><p>Accepted or possible, from starts inside the published 19:41 range at Mach 0.67 to 0.78</p></div>
+  <div class="card"><h2>29.4&deg;S – 36.2&deg;S</h2><p>Where those are at 00:11 UTC, still airborne, with no gap wider than 0.08&deg;</p></div>
+  <div class="card"><h2>0 of 383</h2><p>Later engine flights that went against the classing this model had filed for them</p></div>
+</div>
+
+<p><a href="#result">Result</a> · <a href="#speed">By cruise speed</a> · <a href="#model">The fast model and its checks</a> · <a href="#limits">Limits</a> · <a href="#record">Method and downloads</a></p>
+
+<section class="card" id="result" aria-labelledby="result-title">
+<h2 id="result-title">Where the solutions are at 00:11 UTC</h2>
+<p>Each case starts on the 19:41 arc, holds one Mach number, and makes two turns: the first between 19:46 and 19:51, the second between 20:41 and 21:41. For each case the two turns are solved so that the timing agrees at 20:41:05, 21:41:27 and 00:11:00. That is three measurements and three unknowns, so each case has one solution. The solution is then screened by fuel at 00:11 and by the lift limit, as in the catalogue.</p>
+<figure style="margin:12px 0">
+  <a href="data/cruise-blanket-20261215/blanket_overview.png"><img src="data/cruise-blanket-20261215/blanket_overview.png" alt="Two panels. Left: latitude at 00:11 UTC against cruise Mach number. A continuous band slopes from about 29 to 32 degrees south at Mach 0.67 to about 34 to 36 degrees south at Mach 0.78. The 293 catalogue flights sit inside it as four groups at Mach 0.67, 0.75, 0.76 to 0.77 and 0.78. Right: the same solutions as positions, a continuous line of points about 110 km short of the published 7th arc, from 29 to 36.5 degrees south, coloured by Mach number, with the catalogue flights on top." width="2312" height="1122" style="max-width:100%;height:auto"></a>
+  <figcaption class="sub">Left: latitude at 00:11 against cruise speed. The darker band is for starts inside the published 19:41 arrival range for each speed; the lighter band is every start on the grid. Right: the positions themselves, 110 to 117 km short of the published 7th arc along their tracks, eight and a half minutes before the last log-on. Open circles are the 293 flights of the catalogue, computed by the flight engine.</figcaption>
+</figure>
+<div class="scroll" style="max-height:none" tabindex="0" role="region" aria-label="Solutions by starting range; scroll horizontally on a narrow screen"><table>
+<thead><tr><th scope="col">Starts and speeds</th><th scope="col" class="n">Accepted</th><th scope="col" class="n">Possible</th><th scope="col">Position at 00:11</th><th scope="col">Cruise track, continued, meets the reference 7th arc at</th></tr></thead>
+<tbody>
+<tr><th scope="row">Starts inside the published 19:41 range for the speed, Mach 0.67 to 0.78</th><td class="n">4,904</td><td class="n">545</td><td>29.37–36.17&deg;S, 89.86–97.73&deg;E</td><td>30.34–37.22&deg;S</td></tr>
+<tr><th scope="row">The same, at cruise levels the engine has run</th><td class="n">2,932</td><td class="n">322</td><td>29.37–36.17&deg;S</td><td>30.34–37.21&deg;S</td></tr>
+<tr><th scope="row">Starts inside the published range, all speeds on the grid (Mach 0.66 to 0.80)</th><td class="n">5,147</td><td class="n">578</td><td>28.72–36.51&deg;S</td><td>29.67–37.56&deg;S</td></tr>
+<tr><th scope="row">Every start on the grid (2.5&deg;S to 1.5&deg;N on the 19:41 arc)</th><td class="n">8,983</td><td class="n">980</td><td>28.15–37.17&deg;S</td><td>29.10–38.21&deg;S</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>The band is continuous.</b> Among the 5,449 solutions of the first row, no two neighbouring latitudes at 00:11 are more than 0.08&deg; apart.</li>
+<li><b>Start position matters as much as speed.</b> Latitude at 00:11 moves about 0.95&deg; for every degree of start latitude on the 19:41 arc, and about 0.44&deg; south for every 0.01 of Mach.</li>
+<li><b>The timing tolerance adds little.</b> Allowing 43&nbsp;&micro;s either side at each contact widens a solution by 0.02&deg; of latitude (median).</li>
+<li><b>The turns are small.</b> First turns run from 8.5&deg; left to 2.9&deg; right, and second turns from 16.8&deg; left to 1.4&deg; right.</li>
+<li><b>The catalogue lies inside the band.</b> All 293 catalogue flights are within the band at their own speed.</li>
+<li><b>Fuel after 00:11.</b> In 1,652 of the 5,449, engine fuel ends between 00:11 and the 00:19:29 log-on. In the other 3,797 it lasts beyond the log-on. The final-transmission criteria of the <a href="terminal.html">terminal study</a> were not applied here.</li>
+</ul>
+<p class="sub">The published 19:41 range is the stretch of the 19:41 ring crossed by the accepted arrivals on the <a href="crossing-and-endings.html#crossing">Crossing and endings</a> page, taken speed by speed. &ldquo;Possible&rdquo; means the case is within the fast model&rsquo;s resolution of a limit: 80&nbsp;kg of fuel, or 0.003 in lift coefficient. The reference 7th arc is the circle fitted to the published 40,000&nbsp;ft arc and used on the Atlas maps; the continued track is the cruise track carried on from 00:11 and says nothing about the descent.</p>
+</section>
+
+<section class="card" id="speed" aria-labelledby="speed-title">
+<h2 id="speed-title">By cruise speed</h2>
+<p>Starts inside the published 19:41 arrival range for each speed. Each row is every cruise level that passes at that speed.</p>
+<div class="scroll" style="max-height:none" tabindex="0" role="region" aria-label="Solutions by cruise Mach number; scroll horizontally on a narrow screen"><table>
+<thead><tr><th scope="col">Cruise Mach</th><th scope="col" class="n">Accepted</th><th scope="col" class="n">Possible</th><th scope="col">Latitude at 00:11</th><th scope="col">Longitude at 00:11</th><th scope="col">Cruise levels (ft)</th></tr></thead>
+<tbody>
+<tr><th scope="row">0.66 <span class="tag prov">extrapolated</span></th><td class="n">78</td><td class="n">18</td><td>28.72–31.38&deg;S</td><td>95.83–98.29&deg;E</td><td>25,661–30,053</td></tr>
+<tr><th scope="row">0.67</th><td class="n">132</td><td class="n">7</td><td>29.37–31.98&deg;S</td><td>95.21–97.73&deg;E</td><td>25,661–30,794</td></tr>
+<tr><th scope="row">0.68</th><td class="n">152</td><td class="n">24</td><td>29.52–32.29&deg;S</td><td>94.87–97.60&deg;E</td><td>26,620–31,364</td></tr>
+<tr><th scope="row">0.69</th><td class="n">209</td><td class="n">44</td><td>29.82–32.87&deg;S</td><td>94.23–97.35&deg;E</td><td>27,273–31,946</td></tr>
+<tr><th scope="row">0.70</th><td class="n">260</td><td class="n">18</td><td>30.30–33.31&deg;S</td><td>93.72–96.91&deg;E</td><td>27,830–32,541</td></tr>
+<tr><th scope="row">0.71</th><td class="n">285</td><td class="n">50</td><td>30.66–33.84&deg;S</td><td>93.08–96.57&deg;E</td><td>27,830–33,150</td></tr>
+<tr><th scope="row">0.72</th><td class="n">299</td><td class="n">48</td><td>30.82–34.17&deg;S</td><td>92.67–96.41&deg;E</td><td>28,628–33,985</td></tr>
+<tr><th scope="row">0.73</th><td class="n">328</td><td class="n">21</td><td>31.32–34.48&deg;S</td><td>92.26–95.92&deg;E</td><td>29,331–33,985</td></tr>
+<tr><th scope="row">0.74</th><td class="n">302</td><td class="n">7</td><td>31.87–34.97&deg;S</td><td>91.60–95.36&deg;E</td><td>29,987–33,985</td></tr>
+<tr><th scope="row">0.75</th><td class="n">220</td><td class="n">21</td><td>32.41–35.23&deg;S</td><td>91.25–94.78&deg;E</td><td>30,794–33,985</td></tr>
+<tr><th scope="row">0.76</th><td class="n">151</td><td class="n">39</td><td>32.93–35.60&deg;S</td><td>90.71–94.19&deg;E</td><td>31,364–33,985</td></tr>
+<tr><th scope="row">0.77</th><td class="n">84</td><td class="n">41</td><td>33.35–36.06&deg;S</td><td>90.03–93.69&deg;E</td><td>31,946–33,985</td></tr>
+<tr><th scope="row">0.78</th><td class="n">40</td><td class="n">24</td><td>33.86–36.17&deg;S</td><td>89.86–93.08&deg;E</td><td>33,150–33,985</td></tr>
+<tr><th scope="row">0.79 <span class="tag prov">extrapolated</span></th><td class="n">12</td><td class="n">13</td><td>34.44–36.51&deg;S</td><td>89.33–92.34&deg;E</td><td>33,985–33,985</td></tr>
+</tbody></table></div>
+<p class="sub">Mach 0.66, 0.665, 0.785 and 0.79 are outside the speeds the flight engine has run for this cruise and are extrapolations. No case at Mach 0.795 or 0.80 is accepted: the fuel ends before 00:11. The table gives every second speed step; the <a href="data/cruise-blanket-20261215/by_speed.csv">full table</a> has all of them.</p>
+</section>
+
+<section class="card" id="model" aria-labelledby="model-title">
+<h2 id="model-title">The fast model and its checks</h2>
+<p>The flight engine integrates a flight second by second, and its searches try about 220 flights to find one that meets the timing. The fast model computes the same cruise directly, so the turns can be solved instead of searched for.</p>
+<ul>
+<li><b>Steering</b> is the engine&rsquo;s: a great circle toward a point 80&deg; away, with each turn a 300-second blend of bearing.</li>
+<li><b>Ground speed</b> is Mach number times the speed of sound, combined with the wind, on the engine&rsquo;s own temperature and wind fields. Nothing is fitted.</li>
+<li><b>Timing</b> is the distance to the satellite, computed as on the <a href="reference.html#timing-arcs">Reference map</a>.</li>
+<li><b>Fuel flow and the lift limit</b> are fitted to what the engine recorded on its own flights. They are the two parts that are not computed from first principles.</li>
+</ul>
+<div class="scroll" style="max-height:none" tabindex="0" role="region" aria-label="Checks of the fast model against the flight engine; scroll horizontally on a narrow screen"><table>
+<thead><tr><th scope="col">Check against the flight engine</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><th scope="row">Ground speed at 76,885 saved engine states</th><td>Within 0.001 m/s at every state</td></tr>
+<tr><th scope="row">Position at 00:11, 12,597 complete engine trial flights</th><td>0.017 km (rms), 0.019 km at most, after four and a half hours of flight</td></tr>
+<tr><th scope="row">Timing difference at 00:11, the same flights</th><td>0.07&nbsp;&micro;s (rms), 0.10&nbsp;&micro;s at most</td></tr>
+<tr><th scope="row">Inside or outside 43&nbsp;&micro;s at all three contacts, the same flights</th><td>The same answer as the engine on all 12,597</td></tr>
+<tr><th scope="row">89 accepted engine flights from later runs, at speeds the fields were not built from</th><td>Within 0.02 km and 0.07&nbsp;&micro;s</td></tr>
+<tr><th scope="row">Accepted or not, 535 engine configurations</th><td>237 classed accepted: the engine accepted all 237. 256 classed not accepted (118 lift, 138 fuel): the engine accepted none. 42 classed possible: the engine accepted 26.</td></tr>
+<tr><th scope="row">Outcomes filed before the engine flew them: 383 cruise flights at fourteen speeds, Mach 0.67 to 0.80</th><td>296 classed accepted: all 296 accepted. 41 classed not accepted: none accepted. 46 classed possible: 6 accepted. Positions at 00:11 within 26&nbsp;m.</td></tr>
+</tbody></table></div>
+<p class="sub">The last row is the strongest test. The fast model solved the turn commands for 19:41 arrival states outside the catalogue, the outcomes were filed, and the engine then flew each command set once with no search. No flight went against its classing. Those flights are not part of the published catalogue. In that test, every case classed possible that the engine accepted had its margin on the passing side of the limit.</p>
+</section>
+
+<section class="card" id="limits" aria-labelledby="limits-title">
+<h2 id="limits-title">Limits</h2>
+<ol>
+<li><b>One family of routes.</b> A first turn at 19:46, a second turn between 20:41 and 21:41, one Mach number held throughout, and one climb at 19:41 or none. The solver looked for first turns up to 46&deg; either side and second turns from 70&deg; left to 40&deg; right. Routes with larger turns, more turns, speed changes or later climbs are outside the family, and timing alone does not rule them out.</li>
+<li><b>Frequency is not used.</b> It is the measurement that could narrow the band, and it is not modelled here.</li>
+<li><b>The 22:41 measurement is not used.</b> No solution has been compared with it.</li>
+<li><b>Fuel and lift are fitted to the engine.</b> At 00:11 the fuel estimate was within 26&nbsp;kg of the engine for accepted flights, and ran about 50&nbsp;kg high for one group in the later test. Cases within 80&nbsp;kg of the reserve are classed possible for that reason.</li>
+<li><b>Extrapolations are flagged.</b> Speeds below Mach 0.67 or above 0.78, and starts outside the published 19:41 range, lie outside what the engine has run.</li>
+<li><b>Eight cruise levels between the engine&rsquo;s</b> (26,620 to 33,150&nbsp;ft) are computed on the engine&rsquo;s weather but have not been run by the engine.</li>
+<li><b>Fuel at 19:41</b> comes from the saved arrivals, as a function of speed and level. A different history before 19:41 would move the time the fuel ends.</li>
+<li><b>The course before the first turn</b> is fixed at 188&deg;. At 170&deg; or 205&deg; the latitude at 00:11 changes by at most 0.09&deg;.</li>
+<li><b>The last eight minutes are not modelled.</b> Positions are at 00:11, airborne. Nothing here describes the descent.</li>
+<li><b>Not an outer bound, and not a likelihood.</b> The band is what one route family allows. How many solutions fall in a place reflects the grid.</li>
+</ol>
+</section>
+
+<section class="card" id="record" aria-labelledby="record-title">
+<h2 id="record-title">Method, scope and downloads</h2>
+<div class="scroll" style="max-height:none"><table>
+<thead><tr><th scope="col">Part</th><th scope="col">Scope</th></tr></thead><tbody>
+<tr><td>Grid</td><td>Start latitude on the 19:41 arc from 2.5&deg;S to 1.5&deg;N, in steps of 0.1&deg; at the levels the engine has run and 0.25&deg; at the others. Cruise Mach 0.66 to 0.80 in steps of 0.005. Incoming level 25,661, 27,830 or 29,987&nbsp;ft. Cruise at the incoming level, or one climb at 19:41 to 30,053, 31,946 or 33,985&nbsp;ft, or to one of eight levels between.</td></tr>
+<tr><td>Acceptance</td><td>Timing solved at 20:41:05, 21:41:27 and 00:11:00; engine fuel above the reserve at 00:11; lift within the limit. The catalogue&rsquo;s rule, with the timing met exactly instead of within 43&nbsp;&micro;s.</td></tr>
+<tr><td>Cases with no solution</td><td>165 of 21,953, all at Mach 0.785 and above at the lower levels, where the fuel ends before 00:11 in any case.</td></tr>
+<tr><td>Weather</td><td>The flight engine&rsquo;s temperature and wind fields, interpolated in time, position and pressure as the engine does.</td></tr>
+<tr><td>Relation to the catalogue</td><td>The <a href="flight-lab.html">Flight Dynamics Lab</a> shows the 293 flights the engine computed. This page adds no flights to it. It shows what lies between them.</td></tr>
+<tr><td>Interpretation</td><td>Conditional positions of a model aircraft under a stated route family. No impact position and no ranking is established.</td></tr>
+</tbody></table></div>
+<ul>
+<li><a href="data/cruise-blanket-20261215/blanket_solutions.csv.gz">All 21,788 solutions: commands, positions, fuel, lift margin and flags (CSV, gzip)</a></li>
+<li><a href="data/cruise-blanket-20261215/by_speed.csv">Accepted and possible solutions by cruise speed (CSV)</a> · <a href="data/cruise-blanket-20261215/SUMMARY.json">Summary figures (JSON)</a></li>
+<li><a href="data/cruise-blanket-20261215/blanket_overview.png">Figure (PNG)</a> · <a href="data/cruise-blanket-20261215/README.md">What the files contain</a></li>
+</ul>
+<p><a href="flight-lab.html">Flight Dynamics Lab</a> · <a href="mach076-077.html">Mach 0.76 and 0.77</a> · <a href="terminal.html">Terminal responses</a> · <a href="statements.html#b12">Statement B12</a> · <a href="experiments.html#cruise-blanket">Experiment record</a></p>
+</section>

@@ -1,0 +1,127 @@
+{
+ "cases_on_the_grid": 21953,
+ "timing_solutions": 21788,
+ "status": {
+  "accepted": 8983,
+  "fuel ends before 00:11": 8223,
+  "beyond the lift limit": 3602,
+  "possible": 980
+ },
+ "accepted": {
+  "whole_grid": {
+   "solutions": 8983,
+   "latitude_0011_S": [
+    28.31,
+    36.99
+   ],
+   "longitude_0011_E": [
+    88.53,
+    98.62
+   ],
+   "latitude_track_meets_reference_arc7_S": [
+    29.28,
+    38.04
+   ]
+  },
+  "starts_within_published_1941_range_for_speed": {
+   "solutions": 5147,
+   "latitude_0011_S": [
+    28.88,
+    36.51
+   ],
+   "longitude_0011_E": [
+    89.33,
+    98.15
+   ],
+   "latitude_track_meets_reference_arc7_S": [
+    29.85,
+    37.56
+   ]
+  }
+ },
+ "accepted_or_possible": {
+  "whole_grid": {
+   "solutions": 9963,
+   "latitude_0011_S": [
+    28.15,
+    37.17
+   ],
+   "longitude_0011_E": [
+    88.23,
+    98.76
+   ],
+   "latitude_track_meets_reference_arc7_S": [
+    29.1,
+    38.21
+   ]
+  },
+  "starts_within_published_1941_range_for_speed": {
+   "solutions": 5725,
+   "latitude_0011_S": [
+    28.72,
+    36.51
+   ],
+   "longitude_0011_E": [
+    89.33,
+    98.29
+   ],
+   "latitude_track_meets_reference_arc7_S": [
+    29.67,
+    37.56
+   ]
+  }
+ },
+ "largest_gap_between_neighbouring_solutions_deg": {
+  "latitude_0011": 0.113,
+  "at_S": 28.83,
+  "latitude_on_reference_arc7": 0.114
+ },
+ "sensitivity_of_latitude_0011": {
+  "deg_per_deg_of_start_latitude_on_1941_arc": 0.95,
+  "deg_south_per_0.01_Mach": 0.44
+ },
+ "latitude_half_width_of_43us_band_deg": {
+  "median": 0.022,
+  "p95": 0.046
+ },
+ "turns": {
+  "first_turn_deg": [
+   -8.5,
+   2.9
+  ],
+  "second_turn_deg": [
+   -16.8,
+   1.4
+  ],
+  "second_turn_start_utc": [
+   "20:41",
+   "21:35"
+  ],
+  "accepted_or_possible_first_turn_deg": [
+   -8.0,
+   2.2
+  ],
+  "accepted_or_possible_second_turn_deg": [
+   -15.2,
+   -2.5
+  ]
+ },
+ "fuel_event_before_001929_among_published_range_starts": {
+  "solutions": 1740,
+  "of": 5725,
+  "seconds_before_001929": [
+   1,
+   559
+  ]
+ },
+ "height_0011_km": {
+  "min": 8.15,
+  "max": 10.8,
+  "km_per_deg_south": 0.19
+ },
+ "catalogue_flights_inside_the_band_at_their_speed": {
+  "inside": 293,
+  "of": 293,
+  "largest_excess_deg": 0.0
+ }
+}
