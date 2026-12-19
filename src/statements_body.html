@@ -24,6 +24,7 @@
 <p class="sub"><b>Scope.</b> The line is computed the way the flight engine tests a position: Inmarsat's published timing convention (bias &minus;495,679&nbsp;&micro;s), the satellite's position interpolated from the published state table to the second of the transmission, and the WGS84 ellipsoid. It is not a circle, and it moves with the aircraft's height (about 10&nbsp;km between sea level and 40,000&nbsp;ft), so a distance from the arc means nothing until its height is stated. The engine's own timing constant gives the same four coordinates. The line fixes a set of positions, not a point on it. Coordinates for every height drawn are in the <a href="data/timing-arcs/MH370_timing_arcs.csv">timing-arc file</a>.</p>
 <p class="sub"><b>Would be overturned by.</b> An error in the published satellite ephemeris or in the timing bias calibration. The calibration's largest benchmark residual is 59&nbsp;&micro;s against a 60&nbsp;&micro;s tolerance, so it is not a comfortable margin.</p>
 <p class="sub"><b>Record.</b> <a href="satcom.html">Satcom</a>, <a href="canonical.html">Canonical data</a>.</p>
+<p class="sub"><b>Correction (18 December 2026).</b> This calculation replaces the earlier circle approximation. See the <a href="archive.html#arc7-circle">Archive of Attempts for the correction and affected distances</a>.</p>
 </section>
 
 <section class="card" id="a2" aria-labelledby="a2-t">
