@@ -17,3 +17,4 @@ Residuals are measurement minus model. No measured value is included. Positions 
 of an airborne model aircraft and are not impact positions. The run's own source tables
 are in `data/cruise-production-108/sources-mach-076-077/`, from which the Flight Dynamics
 Lab compiles these flights together with the 266 of the 16 November run.
+- `replot_positions_20261218.py`: redraws `positions_0011.png` with the 7th arc from the Atlas timing-arc file (40,000 ft line, engine geometry), replacing a circle withdrawn on 18 December 2026 (see the Archive of Attempts).
