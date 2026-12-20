@@ -1,0 +1,2 @@
+seed,stop,tries,Rhat,seconds,retained,all_six_islands_exact_at_stored_precision
+31,islands,10200,15.25056649165507,405.069,510,True

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MH370 SDU system: power, oscillator and unit</title>
+<style>
+:root{color-scheme:light;--desk:#008080;--face:#c0c0c0;--hi:#fff;--sh:#808080;--dk:#000;--navy:#000080;--ink:#000;--red:#b00000;--grn:#006b00;--amb:#b06000}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--desk);color:var(--ink);font:15px/1.45 Tahoma,"Segoe UI",Verdana,sans-serif;overflow-x:clip;padding:16px 12px 64px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.win{background:var(--face);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);box-shadow:inset -1px -1px var(--sh),inset 1px 1px #dfdfdf;max-width:1240px;margin:0 auto 18px;padding:3px}
+.bar{background:linear-gradient(90deg,var(--navy),#1084d0);color:#fff;font-weight:700;padding:4px 6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bar span:last-child{display:flex;gap:2px}.bar i{width:20px;height:18px;background:var(--face);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);font:700 11px/12px Tahoma;color:#000;text-align:center;font-style:normal}
+.body{padding:12px}
+.sunk{background:#fff;border:2px solid;border-color:var(--sh) var(--hi) var(--hi) var(--sh)}
+h1{font-size:clamp(24px,4vw,36px);line-height:1.1;margin:4px 0 8px}h2{font-size:18px;margin:12px 0 6px}
+button,select,input{font:inherit;font-size:16px}
+button{background:var(--face);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);padding:6px 12px;min-height:40px;cursor:pointer}
+button:active,button[aria-pressed=true]{border-color:var(--dk) var(--hi) var(--hi) var(--dk)}
+:focus-visible{outline:2px dotted #000;outline-offset:2px}
+a{color:var(--navy)}
+.cap{font-size:13px;margin:4px 0 10px}
+</style>
+<style>
+body{padding:12px 10px 70px}
+.link{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:8px 0}
+.link .sunk{padding:6px 8px}.link b{display:block;font-size:20px}.link span{font-size:13px}
+.on{color:var(--grn)}.off{color:var(--red)}.wait{color:var(--amb)}
+.frames{max-width:1260px;margin:0 auto;position:relative}
+.frames iframe{display:block;width:100%;border:0;min-height:600px}
+.frames iframe.hid{position:absolute;left:-20000px;top:0;width:1240px}
+.task{position:fixed;left:0;right:0;bottom:0;height:46px;background:var(--face);border-top:2px solid var(--hi);display:flex;align-items:center;gap:6px;padding:0 6px;z-index:5;overflow-x:auto}
+.task button{flex:none;min-height:36px;padding:3px 12px;font-size:14px}
+.task .start{font-weight:700}
+#hist{max-height:150px;overflow:auto;padding:6px;font:13px/1.4 "Courier New",monospace}
+label.ck{display:flex;gap:8px;align-items:flex-start;font-size:14px}
+label.ck input{width:20px;height:20px;flex:none}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:6px 10px;margin:8px 0}.dgrid label{display:flex;flex-direction:column;font-size:13px;gap:2px}.dgrid select,.dgrid input{min-height:34px}
+</style>
+</head>
+<body>
+
+<div class="win">
+<div class="bar"><span>SDU system — linked</span><span><i>_</i><i>□</i><i>×</i></span></div>
+<div class="body">
+<h1>MH370 satellite data unit: one system</h1>
+<p class="cap">The aircraft's power routing decides when the SDU loses and regains 115 V AC. The time it was off sets how far the oven and crystal cooled; the oscillator model then gives the oven-ready time (when the Log-On Request goes out) and the frequency offset carried in that burst. The cutaway follows the unit through each stage. Each tool is the same model as its stand-alone page; only the links between them are new.</p>
+<div class="link" aria-live="polite">
+ <div class="sunk"><b id="kPow">—</b><span>SDU power (left main AC + SATCOM breakers)</span></div>
+ <div class="sunk"><b id="kOut">—</b><span>Last outage (unit unpowered)</span></div>
+ <div class="sunk"><b id="kReq">—</b><span id="lReq">Power-on → Log-On Request</span></div>
+ <div class="sunk"><b id="kOff">—</b><span id="lOff">Offset at the request vs settled (2,244 retained settings)</span></div>
+ <div class="sunk"><b id="kAck">—</b><span>Request − acknowledge (oscillator drift)</span></div>
+</div>
+<div class="sunk" id="isl" style="padding:6px 8px;margin:0 0 8px;font-size:13px">After a power event, the boxes above show the range over the retained oscillator settings: 2,244 from three independent searches (seeds 31, 33 and 34), or seed 31&rsquo;s 510 alone. Each search stopped on separate islands, not a converged sample, so the range is a sampled range, not a physical bound. For a 2-minute outage at 25&nbsp;&deg;C with the slow term in full, the offset at the request spans about &minus;69 to +367&nbsp;Hz across the three searches (seed 31 alone: &minus;49 to +225&nbsp;Hz). A fourth search (seed 32) stopped on its time limit and is not included. Per-island medians appear here.</div>
+<label class="ck" style="margin-bottom:6px">Retained set: <select id="retSet"><option value="all" selected>Seeds 31 + 33 + 34, 2,244 settings (several seconds)</option><option value="s31">Seed 31 only, 510 settings</option></select></label>
+<label class="ck"><input type="checkbox" id="useOsc" checked><span>Log-on time comes from the oscillator model's oven-ready flag (physical clock). Untick to use the power model's fixed ~60 s manufacturer figure instead.</span></label>
+<p class="cap">Assumptions: crown air temperature and pressure are read from the oscillator window (the power model has no thermal state) and passed to both the retained-setting ranges and the window's own setting. The acknowledge delay is the oscillator window's ack setting (8 s by default, the 00:19 value in Holland §V), an assumption for other restarts; the power model does not simulate the ground station. An outage shorter than the power model's 1-second step counts as no outage. The oscillator starts each outage from thermal equilibrium. A starting state that would need negative heater power is rejected (a heater-only oven cannot cool). No MH370 measurement sets any value here. The boxes give the range over the oscillator settings retained against Holland&rsquo;s Fig. 8 ground log-ons (&plusmn;6.3 Hz; 2,244 settings from seeds 31, 33 and 34, or 510 from seed 31; each search stopped as separate islands), with the slow term restarted in full, removed, or grown with outage length; which of those is physical is not known. The oscillator window&rsquo;s own setting is logged below as a demonstration only: its v3.3 defaults are ruled out by Fig. 8 (post-acknowledge decay 10&ndash;60&times; too large).</p>
+<div class="sunk" id="hist"><div>Waiting for a power event. Open "Power routing" and cut the SDU's power (e.g. preset "Play: 18:25-type restart").</div></div>
+</div></div>
+
+<div class="win" id="dep">
+<div class="bar"><span>Depressurised cabin — night timeline</span><span><i>_</i><i>□</i><i>×</i></span></div>
+<div class="body">
+<p class="cap">Tests whether a cold, thin-air equipment bay could, through the oven alone, give a large negative offset at the final restart while the cruise values stay steady. Timeline: from the onset the air cools toward a floor temperature and the pressure drops to the chosen value. The first outage ends at 18:24:30, the second at 00:19:30. Offsets are relative to the modeled 00:11 value, read 8 s after the modeled Log-On Request (the modeled request, not necessarily the real 00:19:37). Cruise drift is 00:11 minus 19:41. A case counts as cruise-consistent when that drift stays within the tolerance. This screens an offset at one moment; it is not a fit to both final transmissions.</p>
+<div class="dgrid">
+<label>Floor air °C <select id="dTend"><option value="-30" selected>-30</option><option value="-20">-20</option><option value="-10">-10</option><option value="0">0</option></select></label>
+<label>Cooling time (h) <select id="dTau"><option value="0.5">0.5</option><option value="1" selected>1</option><option value="2">2</option><option value="4">4</option></select></label>
+<label>Cabin pressure (hPa) <select id="dPr"><option value="200">200</option><option value="250" selected>250</option><option value="300">300</option></select></label>
+<label>Onset (UTC) <select id="dOn"><option value="62460">17:21</option><option value="63000" selected>17:30</option><option value="64800">18:00</option><option value="65700">18:15</option></select></label>
+<label>First outage (min) <select id="dEarly"><option value="20">20</option><option value="49" selected>49</option><option value="78">78</option></select></label>
+<label>Final outage (min) <select id="dLate"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></label>
+<label>Slow term <select id="dSlow"><option value="full" selected>in full</option><option value="off">removed</option><option value="scaled">grows with outage</option></select></label>
+<label>Case-to-air path (K/W) <select id="dCase"><option value="0.25">0.25</option><option value="0.5" selected>0.5</option><option value="1.0">1.0</option></select></label>
+<label>Electronics heat (W) <select id="dElec"><option value="20">20</option><option value="40" selected>40</option><option value="60">60</option></select></label>
+<label>Convection exponent <select id="dConv"><option value="0.3">0.3</option><option value="0.5" selected>0.5</option><option value="0.8">0.8</option></select></label>
+<label>Threshold (Hz) <input id="dThr" type="number" value="-180" step="10"></label>
+<label>Drift tolerance (± Hz) <input id="dTol" type="number" value="10" min="1" step="1"></label>
+</div>
+<p style="display:flex;gap:6px;flex-wrap:wrap"><button id="dRun">Run over retained settings</button><button id="dNear">Load the closest case found</button><button id="dCentral">Central case</button></p>
+<div class="link" aria-live="polite">
+ <div class="sunk"><b id="dN">—</b><span>Settings run / starting states rejected</span></div>
+ <div class="sunk"><b id="dAll">—</b><span>Offset 8 s after the request, all cases</span></div>
+ <div class="sunk"><b id="dOk">—</b><span>Same, cruise-consistent cases only</span></div>
+ <div class="sunk"><b id="dHit">—</b><span id="dHitL">At or below the threshold</span></div>
+ <div class="sunk"><b id="dHeat">—</b><span>Oven vs set point before the final outage (K; + = above)</span></div>
+</div>
+<div class="sunk" id="dOut" style="padding:6px 8px;font-size:13px">Choose inputs and press Run. This test uses seed 31&rsquo;s 510 settings, the same set as the full sweep below, whatever set is chosen above. The 2,244-setting set has not been run through the cold-cabin test. One run takes about 3 s.</div>
+<h2>Full sweep (19 December 2026)</h2>
+<p class="cap">8,925,510 cases, all on seed 31&rsquo;s 510 retained settings: floor −30 and −20 °C at a 17:30 onset over every other listed input, plus one-factor cases around the central case. The rows above reproduce that sweep's values (an independent rerun of three cases agreed to within 0.000001&nbsp;Hz). The full grid (334&nbsp;MB, gzip CSV, SHA-256 0df7870b2cbb12838b49f619eafdb5a1bc1e8ac61b6e5806d28b6dbae5e85557) is on <a href="https://drive.google.com/drive/folders/1d58ILRb5oSp2neGXjqmvEF2pxlkBBwU1" target="_blank" rel="noopener">Google Drive</a>, with the code that produced it in the Atlas data folder.</p>
+<ul class="cap">
+<li>Lowest cruise-consistent offset (drift within ±10 Hz): <b>−135.5 Hz</b> (island 4; −20 °C, 1 h, 200 hPa, 49/3 min outages, 0.5 K/W, 60 W, exponent 0.8). It requested 26 s after power-on with +1.5 Hz cruise drift.</li>
+<li>No case reached −180 Hz while keeping drift within ±10 Hz. 138,020 cases reached −180 Hz with no drift condition; all of those drifted far more.</li>
+<li>Mechanism: in thin air the case sheds heat poorly, and with the heater at zero the oven runs above its set point (more than 1 K in 1,071,927 cases before the final outage). A steady overheat is absorbed into the cruise offset; after a short outage the oven restarts below that level and the offset comes out low. Cold sag is the smaller effect.</li>
+<li>Kilohertz-scale offsets come from crystals driven tens of kelvin from turnover. The cubic frequency curve is not valid there.</li>
+<li>991,440 cases started from a state that needs negative heater power. A heater-only oven cannot cool, so the model now rejects those starts.</li>
+<li>The margin (about 45 Hz) depends on the case's heat path to the air, which has not been measured. Reading: not reached within the tested ranges, not excluded.</li>
+</ul>
+</div></div>
+<div class="frames">
+<iframe id="f_power" src="power.html" title="777 power routing to the SDU"></iframe>
+<iframe id="f_osc" class="hid" src="osc.html" title="SDU oscillator model"></iframe>
+<iframe id="f_scene" class="hid" src="scene.html" title="SDU in action"></iframe>
+<iframe id="f_brute" class="hid" src="brute.html" title="Brute-force tests"></iframe>
+</div>
+<nav class="task" aria-label="Windows">
+<button class="start" aria-pressed="true" data-f="f_power">⚡ Power routing</button>
+<button data-f="f_osc">〰 Oscillator</button>
+<button data-f="f_scene">📡 SDU in action</button>
+<button data-f="f_brute">🔨 Brute force</button>
+</nav>
+<script>
+{
+const $ = id => document.getElementById(id);
+const F = { power: $("f_power"), osc: $("f_osc"), scene: $("f_scene"), brute: $("f_brute") };
+const fmt = (v, d = 0) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d);
+const tt = s => { s = Math.round(s); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ":" : "") + String(m).padStart(h ? 2 : 1, "0") + ":" + String(x).padStart(2, "0"); };
+let timers = [];
+const hist = m => { const h = $("hist"); if (h.dataset.n !== "1") { h.innerHTML = ""; h.dataset.n = "1"; } const d = document.createElement("div"); d.textContent = m; h.prepend(d); };
+const set = (id, txt, cls = "") => { const e = $(id); e.textContent = txt; e.className = cls; };
+const send = (k, m) => F[k].contentWindow.postMessage(m, "*");
+const stage = k => send("scene", { cmd: "stage", k });
+function show(id) {
+  for (const b of document.querySelectorAll(".task button")) b.setAttribute("aria-pressed", String(b.dataset.f === id));
+  for (const f of Object.values(F)) f.classList.toggle("hid", f.id !== id);
+  scrollTo({ top: document.querySelector(".frames").offsetTop - 8 });
+}
+document.querySelectorAll(".task button").forEach(b => b.addEventListener("click", () => show(b.dataset.f)));
+$("useOsc").addEventListener("change", () => { if (!$("useOsc").checked) send("power", { cmd: "setBoot", s: 60 }); });
+
+let RET = null;
+function retainedEngine() {
+  if (RET) return RET;
+  try {
+    const d = F.brute.contentDocument, g = id => d.getElementById(id).textContent;
+    RET = new Function(g("s_mod") + "\n" + g("s_bru") + "\n" + g("s_set") + "\nreturn {DEFAULTS, RETAINED, RETAINED_SETS, sim, settled, crystalPpb, integrate};")();
+  } catch (e) { RET = null; }
+  return RET;
+}
+const med = a => { const b = [...a].sort((x, y) => x - y); return b.length ? b[Math.floor(b.length / 2)] : NaN; };
+function retainedRange(offMin, air, ack, fixedS, pres) {
+  const E = retainedEngine(); if (!E) return null;
+  const { DEFAULTS: D, sim, settled, crystalPpb } = E, R = ($("retSet").value === "all" && E.RETAINED_SETS ? E.RETAINED_SETS.all : E.RETAINED);
+  const req = [], off = [], dif = [], isl = {}; let pre = 0, tot = 0;
+  for (const v of ["full", "off", "scaled"]) for (const row of R.rows) {
+    const q = {}; R.keys.forEach((k, i) => q[k] = row[i + 1]);
+    if (v === "off") q.slow_mode_ppb = 0;
+    if (v === "scaled") q.slow_mode_ppb *= (1 - Math.exp(-offMin * 60 / q.slow_mode_tau_s));
+    const p = { ...D, ...q }, eq = settled(air, pres, p), r = sim(D, q, offMin * 60, air, 1200, pres);
+    if (!r || !eq.ok || r.req < 0) continue;
+    tot++;
+    if (fixedS != null && Math.round(fixedS) < r.req) { pre++; continue; }   // timer fires before the ready flag: no transmission allowed
+    const i = fixedS == null ? r.req : Math.round(fixedS);
+    if (i + ack >= r.hz.length) continue;
+    const ref = crystalPpb(eq.s[1], p) * 1e-9 * p.carrier_hz, o = r.hz[i] - ref, dd = r.hz[i] - r.hz[i + ack];
+    req.push(r.req); off.push(o); dif.push(dd);
+    if (v === "full") (isl[row[0]] = isl[row[0]] || []).push(o);
+  }
+  if (!off.length) return { n: 0, pre, tot };
+  const mn = a => Math.min(...a), mx = a => Math.max(...a);
+  return { n: R.rows.length, pre, tot, req: [mn(req), mx(req)], off: [mn(off), mx(off)], dif: [mn(dif), mx(dif)],
+    islands: Object.entries(isl).map(([k, a]) => [k, med(a)]) };
+}
+window.__oscRestart = (offMin, bootS) => { const use = $("useOsc").checked; const r = F.osc.contentWindow.__oscRestart(offMin, use ? null : bootS); r.useOsc = use; return r; };
+addEventListener("message", e => {
+  const m = e.data || {}, from = Object.entries(F).find(([, f]) => f.contentWindow === e.source)?.[0];
+  if (!from) return;
+  if (m.h) { F[from].style.height = (m.h + 4) + "px"; return; }
+  if (from !== "power") return;
+  if (m.ev === "reset") { timers.forEach(clearTimeout); set("kPow", "Powered (cruise)", "on"); stage("steady"); return; }
+  if (m.ev === "off") { timers.forEach(clearTimeout); set("kPow", "No power", "off"); stage("off"); hist(`T+${tt(m.t)}  SDU loses power`); return; }
+  if (m.ev === "on") {
+    set("kPow", "Powered, warming", "wait"); stage("on");
+    if (m.outS === null) { hist(`T+${tt(m.t)}  SDU powered`); return; }
+    set("kOut", tt(m.outS));
+    hist(`T+${tt(m.t)}  SDU power restored after ${tt(m.outS)}`);
+    const o = m.osc;
+    if (!o) { set("kReq", "—"); set("kOff", "oscillator not reachable", "off"); set("kAck", "—"); hist("Oscillator window not reachable; power model's fixed log-on time used"); return; }
+    if (!o.ok) { set("kReq", "—"); set("kOff", "oven can't regulate", "off"); set("kAck", "—"); hist("Oscillator: oven cannot regulate at this air temperature"); }
+    else if (o.reqS === null) { set("kReq", "none in 15 min", "off"); set("kOff", "—"); set("kAck", "—"); hist("Oscillator: no ready flag within 15 min"); }
+    else {
+      const clock = o.useOsc ? "oven-ready flag" : "fixed " + o.reqS + " s timer";
+      $("lReq").textContent = "Power-on → Log-On Request (" + clock + ")";
+      $("lOff").textContent = "Offset at the request vs settled, " + ($("retSet").value === "all" ? "2,244 settings, seeds 31+33+34" : "510 settings, seed 31") + " (" + clock + ")";
+      const rr = retainedRange(o.offMin, o.air, o.ack, o.useOsc ? null : o.reqS, o.pres || 1013.25);
+      if (rr && rr.n) {
+        set("kReq", o.useOsc ? rr.req[0] + "–" + rr.req[1] + " s" : o.reqS + " s");
+        set("kOff", fmt(rr.off[0]) + " to " + fmt(rr.off[1]) + " Hz" + (rr.pre ? " (" + rr.pre + " of " + rr.tot + " pre-ready, left out)" : "")); set("kAck", fmt(rr.dif[0]) + " to " + fmt(rr.dif[1]) + " Hz (" + o.ack + " s)");
+        $("isl").textContent = "Retained settings (" + rr.n + " per slow-term variant; " + o.offMin.toFixed(1) + " min off, crown air " + o.air + " °C). Offset at the request, slow term in full, median by island: " + rr.islands.map(([k, v]) => "island " + k + " " + fmt(v) + " Hz").join(" · ") + ". The islands disagree, so no single value is implied. Pressure " + (o.pres || 1013.25) + " hPa. Numbers from the fast restart path (the brute-force worker's code), not the oscillator window's detailed path." + (rr.pre ? " Fixed-timer mode: " + rr.pre + " of " + rr.tot + " setting-variants are not oven-ready at " + o.reqS + " s, so the ready flag would block that transmission; they are left out of the ranges, and any value at that time would be a frequency sample, not a modelled transmission." : "");
+        hist(`  Retained settings (fast restart path, ${o.pres || 1013.25} hPa${rr.pre ? ", " + rr.pre + "/" + rr.tot + " pre-ready left out" : ""}): request ${o.useOsc ? rr.req[0] + "–" + rr.req[1] + " s (oven-ready)" : o.reqS + " s (fixed timer)"}; offset at request ${fmt(rr.off[0])} to ${fmt(rr.off[1])} Hz; request−ack ${fmt(rr.dif[0])} to ${fmt(rr.dif[1])} Hz`);
+      } else if (rr && !rr.n && rr.pre) { set("kReq", o.reqS + " s"); set("kOff", "all " + rr.tot + " pre-ready", "off"); set("kAck", "—"); $("isl").textContent = "Fixed-timer mode: none of the retained settings is oven-ready at " + o.reqS + " s, so the ready flag would block every such transmission."; }
+      else { set("kReq", o.reqS + " s"); set("kOff", fmt(o.offsetHz) + " Hz (window setting)", "wait"); set("kAck", fmt(o.ackDiff) + " Hz (" + o.ack + " s)"); $("isl").textContent = "Retained settings not reachable; boxes show the oscillator window's setting (demonstration only)."; }
+      const early = !o.useOsc && o.readyS !== null && o.reqS < o.readyS;
+      hist(`  Oscillator window setting, detailed restart path, demonstration only (${o.offMin.toFixed(1)} min off, crown air ${o.air} °C): oven-ready at ${o.readyS} s; request at ${o.reqS} s (${clock}); offset at request ${fmt(o.offsetHz)} Hz; request−ack ${fmt(o.ackDiff)} Hz` + (early ? "  [request precedes oven-ready: a frequency sample, not a transmission the ready flag would allow]" : ""));
+    }
+    return;
+  }
+  if (m.ev === "logon") {
+    set("kPow", "Request sent, awaiting ack", "wait");
+    hist(`T+${tt(m.t)}  Log-On Request sent, ${Math.round(m.after)} s after power`);
+    timers.forEach(clearTimeout); stage("req");
+  }
+  if (m.ev === "ack") {
+    set("kPow", "Log-on acknowledged", "on");
+    hist(`T+${tt(m.t)}  Log-On Acknowledge received, ${m.after} s after the request (assumed delay, from the oscillator window's ack setting)`);
+    timers.forEach(clearTimeout); stage("ack"); timers = [setTimeout(() => stage("steady"), 3000)];
+  }
+});
+set("kPow", "Powered (cruise)", "on");
+
+// ---- Depressurised cabin panel ----
+// Depressurised-cabin night timeline: same physics, integrator and time steps as the cold-cabin grid (grid.js, in the Atlas data folder),
+// which reproduces the archived night.js rows byte for byte. Before onset the unit sits at 25 °C and 1013.25 hPa;
+// from onset the cabin is at pressure pr and the air decays toward Tend with time constant tau.
+// E = {DEFAULTS, settled, integrate, crystalPpb}; q = one retained setting; o = scenario inputs.
+function nightCase(E, q, o) {
+  const { DEFAULTS: D, settled, integrate, crystalPpb } = E;
+  const T = (h, m, s = 0) => h * 3600 + m * 60 + s;
+  const p = { ...D, ...q, case_to_air_k_per_w: o.caseK, electronics_dissipation_w: o.elec, convection_pressure_exponent: o.conv };
+  const t0 = o.onset, tOn1 = T(18, 24, 30), tOff1 = tOn1 - o.early * 60, tOn2 = T(24, 19, 30), tOff2 = tOn2 - o.late * 60;
+  const marks = [T(19, 41, 3), T(24, 11, 0)];
+  const Cx = p.crystal_heat_capacity_j_per_k, Co = p.oven_heat_capacity_j_per_k;
+  const tauX = Cx / (1 / p.crystal_to_oven_k_per_w + 1 / p.crystal_to_case_k_per_w),
+        tauO = Co / (1 / p.oven_to_case_k_per_w + 1 / p.crystal_to_oven_k_per_w + p.ctrl_kp_w_per_k);
+  const hOn = Math.min(1, 0.4 * Math.min(tauX, tauO)), hOff = Math.min(20, 0.4 * tauX);
+  const st = settled(25, 1013.25, p);
+  if (!st.ok) return { bad: st.Ph < 0 ? "cool" : "limit" };
+  let t = Math.min(t0, tOff1), s = { s: st.s.slice(), integ: st.Ph }, minTo = 1e9;
+  const air = x => x < t0 ? 25 : o.Tend + (25 - o.Tend) * Math.exp(-(x - t0) / (o.tau * 3600));
+  const press = x => x < t0 ? 1013.25 : o.pr;
+  const step = (dt, on, ta, pp, h) => { const sv = p.step_s; p.step_s = h; s = integrate(s, dt, on, ta, pp, p); p.step_s = sv; };
+  const adv = (to, on, h) => { while (t < to - 1e-9) { const d = Math.min(30, to - t, t < t0 ? t0 - t : Infinity); step(d, on, air(t + d / 2), press(t + d / 2), h); t += d; if (on && t > tOn1 + 600) minTo = Math.min(minTo, s.s[0]); } };
+  const amp = d => o.slow === "off" ? 0 : o.slow === "scaled" ? p.slow_mode_ppb * (1 - Math.exp(-d / p.slow_mode_tau_s)) : p.slow_mode_ppb;
+  const hz = (tx, age, a) => (crystalPpb(tx, p) + (a ? a * Math.exp(-age / p.slow_mode_tau_s) : 0)) * 1e-9 * p.carrier_hz;
+  adv(tOff1, true, hOn); adv(tOn1, false, hOff); s.integ = 0;
+  const tx = marks.map(tm => { adv(tm, true, hOn); return s.s[1]; });
+  adv(tOff2, true, hOn); const sagPre = p.oven_setpoint_c - s.s[0];
+  adv(tOn2, false, hOff); s.integ = 0;
+  let req = -1, txReq, txAck;
+  for (let i = 0; i <= 1200; i++) {
+    if (req < 0 && i >= p.boot_s && s.s[0] >= p.oven_setpoint_c - p.oven_ready_band_c) { req = i; txReq = s.s[1]; }
+    if (req >= 0 && i >= req + 8) { txAck = s.s[1]; break; }
+    step(1, true, air(t), press(t), hOn); t++;
+  }
+  const a = amp(o.early * 60), al = amp(o.late * 60), x0 = hz(tx[0], marks[0] - tOn1, a), x1 = hz(tx[1], marks[1] - tOn1, a);
+  return { sag: p.oven_setpoint_c - minTo, sagPre, drift: x1 - x0, req,
+    atReq: req >= 0 ? hz(txReq, req, al) - x1 : NaN, atAck: txAck === undefined ? NaN : hz(txAck, req + 8, al) - x1 };
+}
+
+{
+const dv = id => $(id).value, num = id => +$(id).value;
+const D0 = { dTend: -30, dTau: 1, dPr: 250, dOn: 63000, dEarly: 49, dLate: 2, dSlow: "full", dCase: 0.5, dElec: 40, dConv: 0.5 };
+const NEAR = { dTend: -20, dTau: 1, dPr: 200, dOn: 63000, dEarly: 49, dLate: 3, dSlow: "full", dCase: 0.5, dElec: 60, dConv: 0.8 };
+const put = o => { for (const [k, v] of Object.entries(o)) $(k).value = String(v); };
+$("dCentral").onclick = () => put(D0);
+$("dNear").onclick = () => put(NEAR);
+let busy = false;
+$("dRun").onclick = () => {
+  if (busy) return; const E = retainedEngine();
+  if (!E || !E.integrate) { $("dOut").textContent = "Model engine not reachable yet; wait for the page to finish loading and try again."; return; }
+  const R = E.RETAINED;   // the cold-cabin test uses seed 31's 510 settings only
+  const o = { Tend: num("dTend"), tau: num("dTau"), pr: num("dPr"), onset: num("dOn"), early: num("dEarly"), late: num("dLate"), slow: dv("dSlow"), caseK: num("dCase"), elec: num("dElec"), conv: num("dConv") };
+  const thr = num("dThr"), tol = Math.abs(num("dTol"));
+  busy = true; $("dRun").disabled = true;
+  const res = []; let i = 0, cool = 0, lim = 0;
+  const tick = () => {
+    const end = Math.min(R.rows.length, i + 25);
+    for (; i < end; i++) {
+      const row = R.rows[i], q = {}; R.keys.forEach((k, j) => q[k] = row[j + 1]);
+      const x = nightCase(E, q, o);
+      if (x.bad) { x.bad === "cool" ? cool++ : lim++; continue; }
+      x.isl = row[0]; x.i = i; res.push(x);
+    }
+    $("dOut").textContent = "Running… " + i + " of " + R.rows.length;
+    if (i < R.rows.length) return setTimeout(tick, 0);
+    busy = false; $("dRun").disabled = false; report(R, res, cool, lim, thr, tol, o);
+  };
+  tick();
+};
+function report(R, res, cool, lim, thr, tol, o) {
+  const has = res.filter(x => !isNaN(x.atAck)), ok = has.filter(x => Math.abs(x.drift) <= tol);
+  const rng = a => a.length ? fmt(Math.min(...a)) + " to " + fmt(Math.max(...a)) + " Hz" : "none";
+  set("dN", res.length + " / " + (cool + lim));
+  set("dAll", rng(has.map(x => x.atAck)));
+  set("dOk", ok.length ? rng(ok.map(x => x.atAck)) + " (" + ok.length + ")" : "none", ok.length ? "" : "wait");
+  const hitAll = has.filter(x => x.atAck <= thr).length, hitOk = ok.filter(x => x.atAck <= thr).length;
+  set("dHit", hitOk + " consistent · " + hitAll + " any", hitOk ? "on" : "");
+  $("dHitL").textContent = "At or below " + fmt(thr) + " Hz (cruise-consistent · any drift)";
+  const heat = res.map(x => -x.sagPre);
+  set("dHeat", res.length ? fmt(Math.min(...heat), 1) + " to " + fmt(Math.max(...heat), 1) : "—");
+  const noReq = res.filter(x => x.req < 0).length, low = ok.length ? ok.reduce((a, b) => b.atAck < a.atAck ? b : a) : null;
+  const isl = {}; for (const x of ok) (isl[x.isl] = isl[x.isl] || []).push(x.atAck);
+  $("dOut").textContent = res.length + " settings ran (" + (R.rows.length === 510 ? "seed 31" : "seeds 31+33+34") + "). " +
+    (cool ? cool + " rejected: starting state would need the heater to cool. " : "") + (lim ? lim + " rejected: heater at its limit at the start. " : "") +
+    noReq + " gave no request within 20 min. " + ok.length + " of " + has.length + " with an eight-second sample stayed within ±" + tol + " Hz of cruise drift." +
+    (low ? " Lowest of those: " + fmt(low.atAck, 1) + " Hz (island " + low.isl + ", row " + low.i + ", request at " + low.req + " s, drift " + fmt(low.drift, 1) + " Hz, oven " + fmt(-low.sagPre, 1) + " K vs set point before the final outage)." : "") +
+    (Object.keys(isl).length ? " Median by island, cruise-consistent: " + Object.entries(isl).map(([k, a]) => "island " + k + " " + fmt(med(a)) + " Hz").join(" · ") + "." : "") +
+    " Hypothetical thermal histories for a sensitivity test; no MH370 measurement sets any input.";
+}
+}
+}
+</script>
+</body></html>

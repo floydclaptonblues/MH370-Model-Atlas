@@ -1,0 +1,9 @@
+scenario,count,n_simulated_states
+"SDU dark at 180 s, both engines running",3284,16384
+"SDU dark at 180 s, both engines running, SATCOM breakers in (cockpit switches only)",1236,16384
+"SDU dark at 180 s, CVR powered, SATCOM breakers in",2474,16384
+"SDU dark at 180 s, CVR powered",7520,16384
+"SDU dark at 180 s, CVR powered, captain's instruments on a TRU",7520,16384
+SDU dark at once but powered again by 180 s (APU auto-start),484,16384
+"SDU powered, CVR dark at 180 s",0,16384
+SDU and CVR both dark at 180 s,6292,16384

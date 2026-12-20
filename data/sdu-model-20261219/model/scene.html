@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SDU in action</title>
+<style>
+:root{color-scheme:light;--desk:#008080;--face:#c0c0c0;--hi:#fff;--sh:#808080;--dk:#000;--navy:#000080;--ink:#000;--red:#b00000;--grn:#006b00;--amb:#b06000}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--desk);color:var(--ink);font:15px/1.45 Tahoma,"Segoe UI",Verdana,sans-serif;overflow-x:clip;padding:16px 12px 64px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.win{background:var(--face);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);box-shadow:inset -1px -1px var(--sh),inset 1px 1px #dfdfdf;max-width:1240px;margin:0 auto 18px;padding:3px}
+.bar{background:linear-gradient(90deg,var(--navy),#1084d0);color:#fff;font-weight:700;padding:4px 6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bar span:last-child{display:flex;gap:2px}.bar i{width:20px;height:18px;background:var(--face);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);font:700 11px/12px Tahoma;color:#000;text-align:center;font-style:normal}
+.body{padding:12px}
+.sunk{background:#fff;border:2px solid;border-color:var(--sh) var(--hi) var(--hi) var(--sh)}
+h1{font-size:clamp(24px,4vw,36px);line-height:1.1;margin:4px 0 8px}h2{font-size:18px;margin:12px 0 6px}
+button,select,input{font:inherit;font-size:16px}
+button{background:var(--face);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);padding:6px 12px;min-height:40px;cursor:pointer}
+button:active,button[aria-pressed=true]{border-color:var(--dk) var(--hi) var(--hi) var(--dk)}
+:focus-visible{outline:2px dotted #000;outline-offset:2px}
+a{color:var(--navy)}
+.cap{font-size:13px;margin:4px 0 10px}
+</style>
+</head>
+<body>
+<style>
+.intro{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;align-items:start}
+.intro p{margin:0 0 8px;max-width:70ch}
+.key{padding:10px 12px;font-size:14px}
+.key div{display:flex;gap:8px;align-items:center;margin:3px 0}
+.key s{display:inline-block;width:34px;height:0;border-top:4px dashed;text-decoration:none;flex:none}
+@media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="win" id="top">
+  <div class="bar"><span>SDU in action — 9M-MRO SATCOM, Classic Aero</span><span><i>_</i><i>□</i><i>×</i></span></div>
+  <div class="body intro">
+    <div>
+      <h1>One unit in the crown, two invisible fingerprints on the ground</h1>
+      <p>The satellite data unit sits on the E11 rack in the crown, aft of doors 3. It takes 115 V AC from the left main bus, and navigation and message data from the AIMS cabinet. It sends L-band bursts through a steered high-gain antenna to the satellite. The Perth ground station times every burst (BTO) and measures its frequency (BFO).</p>
+      <p>Step through a power-up below. Each step lights the feeds that are live and shows what is happening inside the unit and outside the aircraft.</p>
+    </div>
+    <div class="sunk key">
+      <div><s style="color:#c89600"></s>Electrical power</div>
+      <div><s style="color:#006b00"></s>Aircraft data (AIMS, CDU, cabin)</div>
+      <div><s style="color:#b00000"></s>Transmit: aircraft → satellite → ground (R-channel)</div>
+      <div><s style="color:#000080"></s>Receive: ground → satellite → aircraft (P-channel)</div>
+      <div><s style="color:#7a3fa0"></s>Inside the unit: frequency reference and control</div>
+    </div>
+  </div>
+</div>
+
+<style>
+.ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.steps{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.steps button{font-size:14px;padding:4px 8px;min-height:40px}
+svg{display:block;width:100%;height:auto}
+.flow{fill:none;stroke-width:3.5;stroke-dasharray:9 7;opacity:.13;transition:opacity .3s}
+.flow.on{opacity:1;animation:run 0.9s linear infinite}
+@keyframes run{to{stroke-dashoffset:-32}}
+.lab{font:13px Tahoma,sans-serif;fill:#000}
+.lab.s{font-size:11.5px}.lab.b{font-weight:700}
+.tag{opacity:.25;transition:opacity .3s}.tag.on{opacity:1}
+.blk{fill:#d4d0c8;stroke:#000;stroke-width:1.2}
+.blk.hot{fill:#ffffe1}
+.glow{opacity:0}.glow.on{opacity:1;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.stepnote{padding:10px 12px;font-size:15px;min-height:72px}
+.stepnote b{display:block;font-size:18px;margin-bottom:2px}
+</style>
+<div class="win" id="scene">
+  <div class="bar"><span>Aircraft, satellite and ground.exe</span><span><i>_</i><i>□</i><i>×</i></span></div>
+  <div class="body">
+    <div class="ctl">
+      <button id="prev" type="button">◀ Back</button>
+      <button id="play" type="button" aria-pressed="false">▶ Play</button>
+      <button id="next" type="button">Next ▶</button>
+    </div>
+    <div class="steps" id="steps"></div>
+    <div class="sunk stepnote" id="note"></div>
+    <div class="sunk" style="margin-top:8px">
+<svg viewBox="0 0 1000 640" role="img" aria-labelledby="sceneT">
+<title id="sceneT">Cutaway of the aircraft with the SDU in the crown, feeds to and from the AIMS cabinet and power bus, the antenna path to the satellite, and the ground station.</title>
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1f5c"/><stop offset=".55" stop-color="#3f7fc9"/><stop offset="1" stop-color="#a9cfee"/></linearGradient>
+  <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d5d8a"/><stop offset="1" stop-color="#0d3352"/></linearGradient>
+</defs>
+<rect width="1000" height="640" fill="url(#sky)"/>
+<rect y="575" width="1000" height="65" fill="url(#sea)"/>
+<path d="M0 588 Q60 570 150 578 L230 580 L230 640 L0 640Z" fill="#7a6a3a"/>
+<!-- stars -->
+<g fill="#fff" opacity=".7"><circle cx="60" cy="30" r="1.2"/><circle cx="140" cy="70" r="1"/><circle cx="520" cy="40" r="1.3"/><circle cx="700" cy="25" r="1"/><circle cx="860" cy="60" r="1.2"/><circle cx="950" cy="20" r="1"/><circle cx="420" cy="95" r="1"/></g>
+
+<!-- satellite -->
+<g id="sat" transform="translate(300 70)">
+  <rect x="-70" y="-10" width="52" height="20" fill="#2a3f8f" stroke="#cfd8ff"/><rect x="18" y="-10" width="52" height="20" fill="#2a3f8f" stroke="#cfd8ff"/>
+  <line x1="-70" y1="0" x2="70" y2="0" stroke="#cfd8ff" stroke-width=".8"/>
+  <rect x="-16" y="-18" width="32" height="36" fill="#d9b44a" stroke="#000"/>
+  <ellipse cx="0" cy="24" rx="14" ry="6" fill="#eee" stroke="#000"/>
+  <circle id="satglow" class="glow" cx="0" cy="0" r="30" fill="none" stroke="#ffd34d" stroke-width="3"/>
+</g>
+<text class="lab b" x="380" y="62" fill="#fff" style="fill:#fff">Inmarsat-3 F1 (Indian Ocean Region)</text>
+<text class="lab s" x="380" y="80" style="fill:#e8f0ff">Nominal 64.5°E over the equator; inclined orbit drifts north–south daily.</text>
+<text class="lab s" x="380" y="96" style="fill:#e8f0ff">Translates L-band from aircraft to C-band for the ground, and back.</text>
+
+<!-- ground station -->
+<g transform="translate(110 560)">
+  <rect x="-40" y="0" width="80" height="22" fill="#d4d0c8" stroke="#000"/>
+  <path d="M-30 -2 L0 -40 L30 -2" fill="none" stroke="#000" stroke-width="2"/>
+  <ellipse cx="0" cy="-44" rx="30" ry="12" fill="#eee" stroke="#000" transform="rotate(-30 0 -44)"/>
+  <circle id="gesglow" class="glow" cx="0" cy="-20" r="46" fill="none" stroke="#ffd34d" stroke-width="3"/>
+</g>
+<text class="lab b" x="40" y="620" style="fill:#fff">Perth ground earth station</text>
+<g id="gesTag" class="tag"><rect x="150" y="486" width="216" height="62" fill="#ffffe1" stroke="#000"/>
+<text class="lab s" x="158" y="503">Logs each burst:</text>
+<text class="lab s" x="158" y="519">BTO = timing → distance ring</text>
+<text class="lab s" x="158" y="535">BFO = frequency → speed/direction clue</text></g>
+
+<!-- links -->
+<path id="f_up" class="flow" stroke="#ff5a5a" d="M612 322 L300 98"/>
+<path id="f_down" class="flow" stroke="#ff5a5a" d="M300 98 L118 515"/>
+<path id="f_gup" class="flow" stroke="#9fb6ff" d="M104 515 L286 98"/>
+<path id="f_sdn" class="flow" stroke="#9fb6ff" d="M286 98 L600 322"/>
+<g id="upTag" class="tag"><rect x="458" y="168" width="240" height="40" fill="#ffffe1" stroke="#000"/><text class="lab s" x="465" y="184">L-band up 1646.6525 MHz</text><text class="lab s" x="465" y="200">R-channel burst, Doppler pre-compensated</text></g>
+<g id="dnTag" class="tag"><rect x="16" y="300" width="180" height="40" fill="#ffffe1" stroke="#000"/><text class="lab s" x="23" y="316">C-band down 3615.1525 MHz</text><text class="lab s" x="23" y="332">satellite → Perth</text></g>
+<g id="pTag" class="tag"><rect x="320" y="250" width="168" height="40" fill="#ffffe1" stroke="#000"/><text class="lab s" x="327" y="266">P-channel from ground:</text><text class="lab s" x="327" y="282" id="pTagTxt">Log-On Acknowledge</text></g>
+
+<!-- aircraft cutaway (nose right) -->
+<path d="M300 400 Q300 338 360 336 L900 336 Q975 340 992 392 Q975 446 900 452 L360 452 Q300 452 300 400Z" fill="#e9e9e9" stroke="#000" stroke-width="2"/>
+<path d="M300 370 L250 322 L292 322 L360 360Z" fill="#d6d6d6" stroke="#000"/>
+<line x1="330" y1="420" x2="975" y2="420" stroke="#888"/>
+<text class="lab s" x="700" y="438" style="fill:#555">cabin floor</text>
+<!-- doors -->
+<g fill="#cfd9e6" stroke="#000"><rect x="884" y="352" width="14" height="40"/><rect x="760" y="352" width="14" height="40"/><rect x="600" y="352" width="14" height="40"/><rect x="420" y="352" width="14" height="40"/></g>
+<text class="lab s" x="592" y="408">door 3</text>
+<!-- windows -->
+<g fill="#9fb8d6">
+  <circle cx="460" cy="372" r="4"/><circle cx="480" cy="372" r="4"/><circle cx="500" cy="372" r="4"/><circle cx="640" cy="372" r="4"/><circle cx="660" cy="372" r="4"/><circle cx="680" cy="372" r="4"/><circle cx="700" cy="372" r="4"/><circle cx="800" cy="372" r="4"/><circle cx="820" cy="372" r="4"/><circle cx="840" cy="372" r="4"/>
+</g>
+<path d="M940 360 L968 364 L976 392" fill="#9fb8d6" stroke="#000"/>
+<!-- antennas -->
+<path d="M596 336 Q612 318 628 336Z" fill="#fff" stroke="#000"/>
+<rect x="650" y="330" width="16" height="6" fill="#fff" stroke="#000"/>
+<text class="lab s" x="560" y="314" style="fill:#fff">HGA above door 3 (L &amp; R)</text>
+<text class="lab s" x="672" y="328" style="fill:#fff">LGA</text>
+<!-- E11 rack -->
+<rect id="rack" x="486" y="340" width="106" height="24" fill="#5a5a5a" stroke="#000"/>
+<rect id="sduBox" class="blk" x="490" y="343" width="36" height="18"/><text class="lab s" x="494" y="356">SDU</text>
+<rect class="blk" x="529" y="343" width="29" height="18"/><text class="lab s" x="531" y="356" style="font-size:10px">RFU</text>
+<rect class="blk" x="561" y="343" width="29" height="18"/><text class="lab s" x="563" y="356" style="font-size:10px">HPA</text>
+<text class="lab s" x="455" y="392">E11 rack, crown,</text><text class="lab s" x="455" y="406">aft of doors 3</text>
+<circle id="sduglow" class="glow" cx="508" cy="352" r="22" fill="none" stroke="#ffd34d" stroke-width="3"/>
+<!-- MEC + flight deck -->
+<rect class="blk" x="848" y="424" width="96" height="24"/><text class="lab s" x="853" y="440">MEC: AIMS · CBs</text>
+<rect class="blk" x="900" y="372" width="44" height="18"/><text class="lab s" x="904" y="385" style="font-size:10px">MCDU</text>
+<rect class="blk" x="700" y="400" width="54" height="16"/><text class="lab s" x="704" y="412" style="font-size:10px">CTU · IFE</text>
+<!-- feeds -->
+<path id="f_pwr" class="flow" stroke="#c89600" d="M860 424 L860 418 L516 418 L516 364"/>
+<path id="f_nav" class="flow" stroke="#006b00" d="M890 424 L890 412 L500 412 L500 362"/>
+<path id="f_cdu" class="flow" stroke="#006b00" d="M900 382 L520 382 L520 362" style="stroke-dasharray:4 5"/>
+<path id="f_cab" class="flow" stroke="#006b00" d="M727 400 L727 392 L508 392 L508 362" style="stroke-dasharray:4 5"/>
+<path id="f_rf" class="flow" stroke="#b00000" d="M526 350 L590 350 L612 336 L612 322"/>
+<path id="f_rx" class="flow" stroke="#000080" d="M600 322 L600 338 L496 338 L496 343"/>
+<g id="pwrTag" class="tag"><rect x="760" y="462" width="230" height="40" fill="#ffffe1" stroke="#000"/><text class="lab s" x="767" y="478">115 V AC 400 Hz, left main bus</text><text class="lab s" x="767" y="494">breakers in the main equipment centre</text></g>
+<g id="navTag" class="tag"><rect x="760" y="506" width="230" height="56" fill="#ffffe1" stroke="#000"/><text class="lab s" x="767" y="522">AIMS → SDU: navigation data</text><text class="lab s" x="767" y="538">(position, ground speed, track),</text><text class="lab s" x="767" y="554">ACARS, AES ID, Flight ID</text></g>
+<g id="airTag" class="tag"><rect x="300" y="462" width="250" height="40" fill="#ffffe1" stroke="#000"/><text class="lab s" x="307" y="478" id="airTxt">Crown air around the rack: 25 °C</text><text class="lab s" x="307" y="494">Local air and pressure, not outside air</text></g>
+</svg>
+    </div>
+    <p class="cap">Simplified, not to scale. Component locations and interfaces follow the Malaysian factual report §1.9.5.1 (Figs. 1.9L, 1.9M). Exact RF routing between RFU, HPAs, splitter, relay and antennas is simplified. Nose to the right.</p>
+  </div>
+</div>
+
+<style>
+.inside{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.read div{padding:8px}.read b{display:block;font-size:22px;line-height:1.15}.read span{font-size:13px}
+@media(max-width:820px){.inside{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="win" id="unit">
+  <div class="bar"><span>Inside the SDU.exe</span><span><i>_</i><i>□</i><i>×</i></span></div>
+  <div class="body inside">
+    <div class="sunk">
+<svg viewBox="0 0 640 380" role="img" aria-labelledby="unitT">
+<title id="unitT">Block diagram of the satellite data unit: power supply, oven-controlled oscillator with ready flag, frequency synthesiser, Doppler pre-compensation, modem and data interfaces.</title>
+<rect width="640" height="380" fill="#f4f4f4"/>
+<rect x="8" y="4" width="624" height="368" fill="none" stroke="#000" stroke-dasharray="6 4"/>
+<text class="lab b" x="16" y="24">Satellite data unit (MCS-6000 family)</text>
+<!-- blocks -->
+<g id="b_psu"><rect class="blk" x="24" y="44" width="130" height="54"/><text class="lab b" x="32" y="64">Power supply</text><text class="lab s" x="32" y="82">115 V AC in, regulated</text><text class="lab s" x="32" y="94" style="font-size:10.5px">rails out; ride-through</text></g>
+<g id="b_ocxo"><rect class="blk" x="24" y="126" width="170" height="112"/><text class="lab b" x="32" y="146">Oven oscillator (OCXO)</text>
+  <rect x="36" y="156" width="80" height="44" fill="#f3c9a0" stroke="#000"/><text class="lab s" x="42" y="172">oven + heater</text>
+  <rect x="58" y="178" width="36" height="16" fill="#e8f3ff" stroke="#000"/><text class="lab s" x="62" y="190" style="font-size:10px">crystal</text>
+  <text class="lab s" x="124" y="172">controller</text><text class="lab s" x="124" y="186">holds oven at</text><text class="lab s" x="124" y="200">set point</text>
+  <rect id="flag" x="36" y="208" width="146" height="22" fill="#ddd" stroke="#000"/><text class="lab s" x="44" y="223" id="flagTxt">ready flag: off</text></g>
+<g id="b_nav"><rect class="blk" x="230" y="44" width="180" height="54"/><text class="lab b" x="238" y="64">Data interfaces</text><text class="lab s" x="238" y="82">AIMS, MCDU, CTU, IFE</text><text class="lab s" x="238" y="94" style="font-size:10.5px">nav data, ACARS, IDs</text></g>
+<g id="b_dop"><rect class="blk" x="230" y="126" width="180" height="62"/><text class="lab b" x="238" y="146">Doppler pre-comp</text><text class="lab s" x="238" y="164">from lat, lon, speed, track;</text><text class="lab s" x="238" y="178">satellite at nominal 64.5°E</text></g>
+<g id="b_syn"><rect class="blk" x="230" y="214" width="180" height="56"/><text class="lab b" x="238" y="234">Frequency synthesiser</text><text class="lab s" x="238" y="252">reference × N, plus pre-comp</text><text class="lab s" x="238" y="264" style="font-size:10.5px">oscillator error rides along</text></g>
+<g id="b_cpu"><rect class="blk" x="446" y="44" width="170" height="80"/><text class="lab b" x="454" y="64">Control and protocol</text><text class="lab s" x="454" y="82">log-on, channel choice,</text><text class="lab s" x="454" y="96">message queue; answers</text><text class="lab s" x="454" y="110">log-on interrogations</text></g>
+<g id="b_mod"><rect class="blk" x="446" y="160" width="170" height="70"/><text class="lab b" x="454" y="180">Modem / channel unit</text><text class="lab s" x="454" y="198">builds R-channel bursts,</text><text class="lab s" x="454" y="212">decodes P-channel</text></g>
+<g id="b_out"><rect class="blk" x="446" y="262" width="170" height="54"/><text class="lab b" x="454" y="282">To RFU → HPA → HGA</text><text class="lab s" x="454" y="300">from DLNA ← HGA (receive)</text></g>
+<!-- internal flows -->
+<path id="i_pwr" class="flow" stroke="#c89600" d="M89 98 L89 126 M140 44 L140 36 L530 36 L530 44 M320 36 L320 44"/>
+<path id="i_heat" class="flow" stroke="#c89600" d="M60 98 L60 156"/>
+<path id="i_ref" class="flow" stroke="#7a3fa0" d="M194 242 L230 242"/>
+<path id="i_flag" class="flow" stroke="#7a3fa0" d="M182 219 L210 219 L210 112 L446 112"/>
+<path id="i_nav" class="flow" stroke="#006b00" d="M320 98 L320 126"/>
+<path id="i_dop" class="flow" stroke="#7a3fa0" d="M320 188 L320 214"/>
+<path id="i_msg" class="flow" stroke="#006b00" d="M410 80 L446 80"/>
+<path id="i_cpu" class="flow" stroke="#7a3fa0" d="M530 124 L530 160"/>
+<path id="i_syn" class="flow" stroke="#b00000" d="M410 242 L430 242 L430 205 L446 205"/>
+<path id="i_tx" class="flow" stroke="#b00000" d="M560 230 L560 262"/>
+<path id="i_rx" class="flow" stroke="#000080" d="M500 262 L500 230"/>
+<text class="lab s" x="24" y="268">Input: crown air</text>
+<text class="lab s" x="24" y="282" id="cAir">25 °C around the case</text>
+<path d="M24 292 L190 292" stroke="#999"/>
+<text class="lab s" x="24" y="312">The oven shields the crystal</text>
+<text class="lab s" x="24" y="326">from crown air once warm;</text>
+<text class="lab s" x="24" y="340">after an outage it must</text>
+<text class="lab s" x="24" y="354">re-heat before log-on.</text>
+</svg>
+    </div>
+    <div>
+      <div class="read" id="read"></div>
+      <p class="cap" id="readcap">Oscillator values come from one of the 510 settings retained against Holland&rsquo;s Fig. 8 ground log-ons (island 5; chosen because its offset after a 2-minute outage at 25 &deg;C is the median of all 510), run on the detailed restart path at 1013.25&nbsp;hPa. For the same restart the 510 settings span about &minus;50 to +225&nbsp;Hz at the request, and other search seeds widen that range, so these numbers show the sequence and direction, not a prediction. The manufacturer measured about 60 s from power to log-on request (ATSB).</p>
+    </div>
+  </div>
+</div>
+
+<style>
+.inp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:6px;align-items:center;margin:6px 0;font-size:14px}
+.f input,.f select{width:100%;height:34px;border:2px solid;border-color:var(--sh) var(--hi) var(--hi) var(--sh);background:#fff;padding:2px 4px}
+.bfo{padding:10px;font-size:14px}
+.bfo div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;border-bottom:1px dotted #999;padding:4px 0}
+.bfo b{font-variant-numeric:tabular-nums}
+@media(max-width:820px){.inp{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="win" id="outside">
+  <div class="bar"><span>Outside the aircraft.exe — feeds you can change</span><span><i>_</i><i>□</i><i>×</i></span></div>
+  <div class="body inp">
+    <div>
+      <fieldset style="border:2px groove #fff;padding:6px 10px 10px"><legend>Aircraft state (from AIMS)</legend>
+        <label class="f">Latitude (°, + north)<input id="lat" type="number" value="5" step="0.5" min="-80" max="80"></label>
+        <label class="f">Longitude (°, + east)<input id="lon" type="number" value="96" step="0.5" min="-180" max="180"></label>
+        <label class="f">Ground speed (kt)<input id="gs" type="number" value="470" step="5" min="0" max="650"></label>
+        <label class="f">Track (° true)<input id="trk" type="number" value="180" step="5" min="0" max="360"></label>
+      </fieldset>
+      <fieldset style="border:2px groove #fff;padding:6px 10px 10px"><legend>Around the unit</legend>
+        <label class="f">Crown air at E11 (°C)<input id="air" type="number" value="25" step="1" min="-20" max="55"></label>
+        <label class="f">Power off before restart (min)<input id="off" type="number" value="60" step="5" min="1" max="600"></label>
+      </fieldset>
+      <p class="cap">Sample inputs, not a reconstruction of any flight. Change them to see the Doppler pre-compensation the unit would command.</p>
+    </div>
+    <div>
+      <div class="sunk bfo" id="bfo"></div>
+      <p class="cap">BFO = uplink Doppler + downlink Doppler + aircraft compensation + satellite translation drift + ground-station frequency control + fixed bias (Inmarsat, J. Navigation 2015, Eq. 2). This page computes only the aircraft's own terms. The compensation assumes the satellite sits still at 64.5°E and ignores vertical speed. That gap, plus the satellite's real motion, is what leaves a measurable BFO.</p>
+    </div>
+  </div>
+</div>
+
+<style>
+.src{font-size:14px;columns:2;column-gap:24px;margin:0;padding-left:18px}.src li{margin-bottom:4px;break-inside:avoid}
+@media(max-width:820px){.src{columns:1}}
+.task{position:fixed;left:0;right:0;bottom:0;height:40px;background:var(--face);border-top:2px solid var(--hi);display:flex;align-items:center;gap:6px;padding:0 4px;z-index:5;overflow-x:auto}
+.task a{flex:none;color:#000;text-decoration:none;border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);padding:3px 10px;font-size:14px;min-height:32px;display:flex;align-items:center}
+.task a:first-child{font-weight:700}
+</style>
+<div class="win" id="sources">
+  <div class="bar"><span>Sources.txt</span><span><i>_</i><i>□</i><i>×</i></span></div>
+  <div class="body">
+    <ul class="src">
+      <li><a href="https://www.mot.gov.my/my/Laporan%20MH%20370/Factual%20Information%20Safety%20Investigation%20For%20MH370.pdf#page=69">Malaysia factual information §1.9.5.1, Figs. 1.9L–1.9M: equipment list, E11 rack, 115 V AC left main bus, AIMS interfaces, MCS-6000</a></li>
+      <li><a href="https://www.cambridge.org/core/journals/journal-of-navigation/article/search-for-mh370/D2D1C4C99E7BFDE35841CFD70081114A">Inmarsat, The Search for MH370 (J. Navigation): BTO, BFO equation, compensation, Perth GES, log-on interrogation, frequencies</a></li>
+      <li><a href="https://www.mot.gov.my/en/MH370%20Investigation%20Report/01-Report/MH370SafetyInvestigationReport.pdf#page=433">Malaysia Safety Investigation Report §2.5.3: oven-ready flag triggers log-on</a></li>
+      <li><a href="https://www.atsb.gov.au/sites/default/files/2022-12/AE-2014-054_MH370-Definition%20of%20Underwater%20Search%20Areas_3Dec2015.pdf#page=13">ATSB AE-2014-054 (Dec 2015), footnote 6: ~60 s power to log-on request</a></li>
+      <li><a href="https://arxiv.org/pdf/1702.02432#page=7">Holland 2017 §V: request → acknowledge 8 s at 00:19</a></li>
+      <li><a href="https://www.atsb.gov.au/sites/default/files/media/5733804/Bayesian_Methods_MH370_Search_3Dec2015.pdf#page=43">DSTG Bayesian Methods §5.3: nominal satellite position, zero height in the compensation</a></li>
+    </ul>
+    <p class="cap">Companion page: SDU oscillator model v3.3 (simulator, Figure 8 check, brute-force search).</p>
+  </div>
+</div>
+<nav class="task" aria-label="Sections"><a href="#top">Start</a><a href="#scene">Aircraft</a><a href="#unit">Inside SDU</a><a href="#outside">Outside</a><a href="#sources">Sources</a></nav>
+<script>
+// SDU oscillator model v3.3 - JavaScript port of sdu3.py restart path (verified against Python).
+const DEFAULTS = {
+  carrier_hz: 1646.6525e6, oven_setpoint_c: 80, setpoint_minus_turnover_c: 0.5, heater_max_w: 4,
+  ctrl_kp_w_per_k: 2, ctrl_ki_w_per_k_s: 0.02, oven_heat_capacity_j_per_k: 26, oven_to_case_k_per_w: 69,
+  crystal_heat_capacity_j_per_k: 1, crystal_to_oven_k_per_w: 60, crystal_to_case_k_per_w: 20000,
+  case_heat_capacity_j_per_k: 4500, case_to_air_k_per_w: 0.5, electronics_dissipation_w: 40,
+  convection_pressure_exponent: 0.5, ref_pressure_hpa: 1013.25, crystal_a3_ppb_per_k3: 0.109,
+  crystal_inflection_c: 27, oven_ready_band_c: 1, boot_s: 0, slow_mode_ppb: 0, slow_mode_tau_s: 900,
+  retrace_ppb_per_restart: 0, step_s: 1
+};
+
+function crystalPpb(T, p) {
+  const Ti = p.crystal_inflection_c, D = p.oven_setpoint_c - p.setpoint_minus_turnover_c - Ti;
+  const x = T - Ti;
+  return p.crystal_a3_ppb_per_k3 * (x ** 3 - 3 * D * D * x + 2 * D ** 3);
+}
+
+function rAir(p, pr) {
+  return p.case_to_air_k_per_w * (p.ref_pressure_hpa / pr) ** p.convection_pressure_exponent;
+}
+
+function deriv(s, Ph, on, Ta, ra, p) {
+  const [To, Tx, Tc] = s;
+  const qoc = (To - Tc) / p.oven_to_case_k_per_w, qxo = (To - Tx) / p.crystal_to_oven_k_per_w,
+        qxc = (Tx - Tc) / p.crystal_to_case_k_per_w;
+  const Pe = on ? p.electronics_dissipation_w : 0;
+  return [(Ph - qoc - qxo) / p.oven_heat_capacity_j_per_k, (qxo - qxc) / p.crystal_heat_capacity_j_per_k,
+          (Pe + qoc + qxc - (Tc - Ta) / ra) / p.case_heat_capacity_j_per_k];
+}
+
+function heater(To, integ, on, p) {
+  if (!on) return [0, false];
+  const u = p.ctrl_kp_w_per_k * (p.oven_setpoint_c - To) + integ;
+  return [Math.min(Math.max(u, 0), p.heater_max_w), u <= 0 || u >= p.heater_max_w];
+}
+
+function settled(Ta, pr, p) {
+  const To = p.oven_setpoint_c, gxo = 1 / p.crystal_to_oven_k_per_w, gxc = 1 / p.crystal_to_case_k_per_w;
+  let Tc = Ta, Tx = To, Ph = 0;
+  for (let i = 0; i < 200; i++) {
+    Tx = (gxo * To + gxc * Tc) / (gxo + gxc);
+    Ph = (To - Tc) / p.oven_to_case_k_per_w + (Tx - Tc) * gxc;
+    Tc = Ta + rAir(p, pr) * (p.electronics_dissipation_w + Ph);
+  }
+  return { s: [To, Tx, Tc], Ph, ok: Ph >= 0 && Ph <= p.heater_max_w };  // a heater-only oven cannot cool: Ph < 0 is not a physical start
+}
+
+function integrate(state, dtTotal, on, Ta, pr, p) {
+  const ra = rAir(p, pr);
+  let { s, integ } = state, tt = 0;
+  while (tt < dtTotal - 1e-12) {
+    const h = Math.min(p.step_s, dtTotal - tt);
+    const [Ph, sat] = heater(s[0], integ, on, p);
+    const k1 = deriv(s, Ph, on, Ta, ra, p);
+    const k2 = deriv(s.map((a, i) => a + h / 2 * k1[i]), Ph, on, Ta, ra, p);
+    const k3 = deriv(s.map((a, i) => a + h / 2 * k2[i]), Ph, on, Ta, ra, p);
+    const k4 = deriv(s.map((a, i) => a + h * k3[i]), Ph, on, Ta, ra, p);
+    s = s.map((a, i) => a + h * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]) / 6);
+    if (on && !sat) integ += p.ctrl_ki_w_per_k_s * (p.oven_setpoint_c - s[0]) * h;
+    tt += h;
+  }
+  return { s, integ };
+}
+
+// Unit settled & powered in local air Ta, then off for offS, then on. Samples every 1 s after power-on.
+function restartCurve(p, offS, Ta, pr = 1013.25, postS = 900) {
+  const st0 = settled(Ta, pr, p);
+  let state = { s: st0.s.slice(), integ: st0.Ph };
+  state = integrate(state, offS, false, Ta, pr, p);
+  state.integ = 0;
+  const out = [];
+  for (let i = 0; i <= postS; i++) {
+    const [To, Tx, Tc] = state.s;
+    const ready = To >= p.oven_setpoint_c - p.oven_ready_band_c && i >= p.boot_s;
+    let ppb = crystalPpb(Tx, p) + p.retrace_ppb_per_restart;
+    if (p.slow_mode_ppb) ppb += p.slow_mode_ppb * Math.exp(-i / p.slow_mode_tau_s);
+    out.push({ t: i, To, Tx, Tc, ready, hz: ppb * 1e-9 * p.carrier_hz });
+    if (i < postS) state = integrate(state, 1, true, Ta, pr, p);
+  }
+  // long-term settled value (4 h powered) for reference
+  let st = integrate(state, 4 * 3600 - postS, true, Ta, pr, p);
+  let ppbS = crystalPpb(st.s[1], p) + p.retrace_ppb_per_restart;
+  if (p.slow_mode_ppb) ppbS += p.slow_mode_ppb * Math.exp(-4 * 3600 / p.slow_mode_tau_s);
+  const req = out.findIndex(r => r.ready);
+  return { out, settledHz: ppbS * 1e-9 * p.carrier_hz, req, ok: st0.ok };
+}
+
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = (v, d = 0) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d);
+
+const ALLI = ["i_pwr", "i_heat", "i_ref", "i_flag", "i_nav", "i_dop", "i_msg", "i_cpu", "i_syn", "i_tx", "i_rx"];
+const STEPS = [
+  { k: "off", name: "1 · Unpowered", t: "Unpowered",
+    x: "The bus is de-energised or the breaker is open. Nothing transmits. Oven and crystal cool toward the crown air around the rack. The ground network keeps the terminal listed until an interrogation goes unanswered.",
+    f: [], tags: ["airTag"], g: [] },
+  { k: "on", name: "2 · Power applied", t: "Power applied: 115 V AC from the left main bus",
+    x: "The supply comes up and the oven heater runs at full power. The crystal lags behind the oven block, so its frequency is still far from settled. The unit stays silent: the oven-ready flag is off.",
+    f: ["f_pwr", "i_pwr", "i_heat"], tags: ["pwrTag", "airTag"], g: ["sduglow"] },
+  { k: "req", name: "3 · Ready flag → Log-On Request", t: "Oven-ready flag → Log-On Request",
+    x: "The oven reaches operating temperature and the ready flag starts the log-on. The unit takes position, ground speed and track from AIMS, computes the Doppler pre-compensation, and sends an R-channel burst through the RFU, HPA and steered high-gain antenna. The satellite relays it to Perth, which logs its timing (BTO) and frequency (BFO). The crystal may still be off frequency, so the burst carries that error.",
+    f: ["f_pwr", "f_nav", "f_rf", "f_up", "f_down", "i_pwr", "i_heat", "i_ref", "i_flag", "i_nav", "i_dop", "i_cpu", "i_syn", "i_tx"],
+    tags: ["navTag", "upTag", "dnTag", "gesTag"], g: ["satglow", "gesglow"], flag: true },
+  { k: "ack", name: "4 · Log-On Acknowledge", t: "Log-On Acknowledge from the ground",
+    x: "Perth answers on the P-channel. The message goes up in C-band, the satellite translates it to L-band, and the aircraft's diplexer/low-noise amplifier passes it to the SDU. At 00:19 the acknowledge came 8 s after the request (Holland §V). The oscillator is still drifting toward its settled value.",
+    f: ["f_pwr", "f_gup", "f_sdn", "f_rx", "i_pwr", "i_heat", "i_ref", "i_rx", "i_cpu"], tags: ["pTag", "airTag"], g: ["sduglow"], flag: true, p: "Log-On Acknowledge" },
+  { k: "steady", name: "5 · Logged on", t: "Logged on: messages flow both ways",
+    x: "ACARS and other traffic from AIMS goes out as bursts; the cockpit MCDU and cabin units (CTU, IFE) also connect. The pre-compensation updates continuously from navigation data. The oven holds the crystal near its set point, leaving a small settled offset that calibration treats as bias.",
+    f: ["f_pwr", "f_nav", "f_cdu", "f_cab", "f_rf", "f_up", "f_down", "f_gup", "f_sdn", "f_rx", ...ALLI],
+    tags: ["navTag", "upTag", "dnTag"], g: ["satglow", "gesglow"], flag: true },
+  { k: "hour", name: "6 · Hourly interrogation", t: "Log-on Interrogation after an hour of silence",
+    x: "If the terminal sends nothing for an hour, the ground sends a Log-on Interrogation; the SDU replies with a short burst. Each reply gives Perth another BTO and BFO, which is all a silent aircraft leaves behind. No reply means the network drops the terminal from its active list.",
+    f: ["f_pwr", "f_gup", "f_sdn", "f_rx", "f_rf", "f_up", "f_down", "i_pwr", "i_ref", "i_rx", "i_cpu", "i_dop", "i_syn", "i_tx", "i_nav", "f_nav"],
+    tags: ["pTag", "upTag", "dnTag", "gesTag"], g: ["gesglow", "satglow"], flag: true, p: "Log-on Interrogation" }
+];
+let cur = 0, timer = null, model = null;
+
+$("steps").innerHTML = STEPS.map((s, i) => `<button type="button" data-i="${i}">${esc(s.name)}</button>`).join("");
+$("steps").addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) { stop(); show(+b.dataset.i); } });
+$("prev").addEventListener("click", () => { stop(); show(Math.max(0, cur - 1)); });
+$("next").addEventListener("click", () => { stop(); show(Math.min(STEPS.length - 1, cur + 1)); });
+$("play").addEventListener("click", () => timer ? stop() : play());
+function play() { $("play").setAttribute("aria-pressed", "true"); $("play").textContent = "❚❚ Pause"; if (cur === STEPS.length - 1) show(0);
+  timer = setInterval(() => { if (cur >= STEPS.length - 1) stop(); else show(cur + 1); }, 4500); }
+function stop() { clearInterval(timer); timer = null; $("play").setAttribute("aria-pressed", "false"); $("play").textContent = "▶ Play"; }
+
+function precomp(lat, lon, east, north, hz = DEFAULTS.carrier_hz) {
+  const A = 6378137, E2 = 6.69437999014e-3, GEO = 42164000, C = 299792458;
+  const p = lat * Math.PI / 180, l = lon * Math.PI / 180, s = Math.sin(p), q = Math.cos(p), u = Math.sin(l), v = Math.cos(l);
+  const n = A / Math.sqrt(1 - E2 * s * s);
+  const g = [n * q * v, n * q * u, n * (1 - E2) * s], sl = 64.5 * Math.PI / 180, sat = [GEO * Math.cos(sl), GEO * Math.sin(sl), 0];
+  const d = sat.map((x, i) => x - g[i]), vel = [-east * u - north * s * v, east * v - north * s * u, north * q];
+  return -hz / C * vel.reduce((a, x, i) => a + x * d[i], 0) / Math.hypot(...d);
+}
+const num = (id, d) => { const v = parseFloat($(id).value); return Number.isFinite(v) ? v : d; };
+
+// One of the 510 settings retained against Holland Fig. 8 ground log-ons (island 5): the one whose offset after a 2-min outage at 25 °C is the median of all 510.
+const REP = {heater_max_w:1.60501,oven_heat_capacity_j_per_k:15.9575,oven_to_case_k_per_w:83.8619,crystal_to_oven_k_per_w:56.0789,crystal_to_case_k_per_w:44015.8,setpoint_minus_turnover_c:-4.08992,crystal_a3_ppb_per_k3:0.00304752,oven_ready_band_c:0.98563,boot_s:56.6353,slow_mode_ppb:38.1528,slow_mode_tau_s:854.212};
+function recompute() {
+  const air = num("air", 25), off = Math.max(1, num("off", 60));
+  model = restartCurve({ ...DEFAULTS, ...REP }, off * 60, air, 1013.25, 1200);
+  if (!model.ok) model.req = -1;   // guard: no ready index without a sustainable equilibrium
+  $("airTxt").textContent = `Crown air around the rack: ${air.toFixed(0)} °C`;
+  $("cAir").textContent = `${air.toFixed(0)} °C around the case`;
+  show(cur);
+}
+
+function stateAt(k) {
+  const o = model.out, r = model.req;
+  if (k === "off" || k === "on") return { t: k === "off" ? null : 0, ...o[0], flag: false, tx: false };
+  const idx = k === "req" ? r : k === "ack" ? r + 8 : k === "steady" ? r + 600 : null;
+  if (r < 0) return { t: null, ...o[o.length - 1], flag: false, tx: false, noreq: true };
+  if (idx === null) return { t: r + 3600, To: DEFAULTS.oven_setpoint_c, Tx: o[o.length - 1].Tx, hz: model.settledHz, flag: true, tx: true, settled: true };
+  const x = o[Math.min(idx, o.length - 1)];
+  return { t: x.t, ...x, flag: true, tx: true };
+}
+
+function show(i) {
+  cur = i; const s = STEPS[i];
+  document.querySelectorAll("#steps button").forEach((b, j) => b.setAttribute("aria-pressed", j === i ? "true" : "false"));
+  document.querySelectorAll(".flow").forEach(el => el.classList.toggle("on", s.f.includes(el.id)));
+  document.querySelectorAll(".tag").forEach(el => el.classList.toggle("on", s.tags.includes(el.id)));
+  document.querySelectorAll(".glow").forEach(el => el.classList.toggle("on", s.g.includes(el.id)));
+  if (s.p) $("pTagTxt").textContent = s.p;
+  $("note").innerHTML = `<b>${esc(s.t)}</b>${esc(s.x)}`;
+  if (!model) return;
+  const st = stateAt(s.k);
+  $("flag").setAttribute("fill", st.flag ? "#7fe07f" : "#ddd");
+  $("flagTxt").textContent = st.flag ? "ready flag: ON → log-on" : "ready flag: off";
+  ["b_psu", "b_ocxo", "b_nav", "b_dop", "b_syn", "b_cpu", "b_mod", "b_out"].forEach(id => {
+    const on = { b_psu: s.k !== "off", b_ocxo: s.k !== "off", b_nav: s.f.includes("i_nav"), b_dop: s.f.includes("i_dop"),
+      b_syn: s.f.includes("i_syn") || s.f.includes("i_ref"), b_cpu: s.f.includes("i_cpu"), b_mod: s.f.includes("i_tx") || s.f.includes("i_rx"), b_out: s.f.includes("i_tx") || s.f.includes("i_rx") }[id];
+    document.querySelector(`#${id} rect`).classList.toggle("hot", !!on);
+  });
+  const rel = st.hz - model.settledHz;
+  const tTxt = st.t === null ? (st.noreq ? "no request" : "—") : st.settled ? "~1 h+" : `${st.t} s`;
+  const cards = [
+    [tTxt, "Time since power-on"],
+    [`${st.To.toFixed(1)} / ${st.Tx.toFixed(1)} °C`, s.k === "off" ? "Oven / crystal when power returns" : "Oven / crystal temperature"],
+    [st.tx ? "Transmitting" : "Silent", s.k === "req" ? `Model request at ${model.req} s (manufacturer ~60 s)` : "Transmitter state"],
+    [st.tx ? `${fmt(rel, 0)} Hz` : "—", "Oscillator error vs settled at L-band (assumed model)"]
+  ];
+  $("read").innerHTML = cards.map(([b, t]) => `<div class="sunk"><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join("");
+  bfo(st, rel);
+}
+
+function bfo(st, rel) {
+  const lat = Math.max(-80, Math.min(80, num("lat", 5))), lon = num("lon", 96), gs = Math.max(0, num("gs", 470)) * 0.514444, trk = num("trk", 180) * Math.PI / 180;
+  const e = gs * Math.sin(trk), n = gs * Math.cos(trk), pc = precomp(lat, lon, e, n);
+  const rows = [
+    ["Aircraft velocity east / north", `${e.toFixed(0)} / ${n.toFixed(0)} m/s`],
+    ["Doppler pre-compensation the SDU commands (δf_comp)", `${fmt(pc, 1)} Hz`],
+    ["Uplink Doppler if the satellite really sat at 64.5°E and the aircraft at zero height", `${fmt(-pc, 1)} Hz (cancels)`],
+    ["Oscillator transient at this step (part of bias / start-up error)", st.tx ? `${fmt(rel, 0)} Hz (assumed model)` : "not transmitting"],
+    ["Satellite motion, altitude, vertical speed", "not cancelled: leaves measurable BFO"],
+    ["Downlink Doppler, satellite translation, ground AFC, fixed bias", "set outside the aircraft"]
+  ];
+  $("bfo").innerHTML = `<b style="font-size:16px">This burst's frequency, term by term</b>` + rows.map(([a, b]) => `<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join("");
+}
+
+document.querySelectorAll("#outside input").forEach(el => el.addEventListener("input", () => { clearTimeout(el._t); el._t = setTimeout(recompute, 120); }));
+recompute();
+show(0);
+
+/* ---------- link to the combined page ---------- */
+if (parent !== window) {
+  const _ro = new ResizeObserver(() => parent.postMessage({ src: "scene", h: document.documentElement.scrollHeight }, "*"));
+  _ro.observe(document.body);
+  addEventListener("message", e => { if (e.source !== parent) return; const m = e.data || {};
+    if (m.cmd === "stage") { const i = STEPS.findIndex(x => x.k === m.k); if (i >= 0) { stop(); show(i); } } });
+}
+}
+</script>
+</body></html>

@@ -429,5 +429,6 @@ MEWTWO_HEAD='''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta 
 <link rel="stylesheet" href="mewtwo-assessment.css?v=20261130"></head><body>'''
 pages["mewtwo-assessment.html"]=MEWTWO_HEAD+open("src/mewtwo_assessment_body.html").read()+'</body></html>'
 pages["doppler-terminal-reach.html"]=HEAD%"Offset-free Doppler and terminal reach | MH370 Model Atlas"+open("src/doppler_terminal_reach_body.html").read()+'<script>MH.nav("doppler-terminal-reach.html");</script>'+TAIL
+pages["sdu-model.html"]=HEAD%"Satellite data unit restart model | MH370 Model Atlas"+open("src/sdu_model_body.html").read()+'<script>MH.nav("sdu-model.html");</script>'+TAIL
 for k,v in pages.items(): open(k,"w").write(v)
 

@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power routing (linked)</title>
+<style>
+:root{color-scheme:light;--desk:#008080;--face:#c0c0c0;--hi:#fff;--sh:#808080;--dk:#000;--navy:#000080;--ink:#000;--red:#b00000;--grn:#006b00;--amb:#b06000}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--desk);color:var(--ink);font:15px/1.45 Tahoma,"Segoe UI",Verdana,sans-serif;overflow-x:clip;padding:16px 12px 64px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.win{background:var(--face);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);box-shadow:inset -1px -1px var(--sh),inset 1px 1px #dfdfdf;max-width:1240px;margin:0 auto 18px;padding:3px}
+.bar{background:linear-gradient(90deg,var(--navy),#1084d0);color:#fff;font-weight:700;padding:4px 6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bar span:last-child{display:flex;gap:2px}.bar i{width:20px;height:18px;background:var(--face);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);font:700 11px/12px Tahoma;color:#000;text-align:center;font-style:normal}
+.body{padding:12px}
+.sunk{background:#fff;border:2px solid;border-color:var(--sh) var(--hi) var(--hi) var(--sh)}
+h1{font-size:clamp(24px,4vw,36px);line-height:1.1;margin:4px 0 8px}h2{font-size:18px;margin:12px 0 6px}
+button,select,input{font:inherit;font-size:16px}
+button{background:var(--face);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);padding:6px 12px;min-height:40px;cursor:pointer}
+button:active,button[aria-pressed=true]{border-color:var(--dk) var(--hi) var(--hi) var(--dk)}
+:focus-visible{outline:2px dotted #000;outline-offset:2px}
+a{color:var(--navy)}
+.cap{font-size:13px;margin:4px 0 10px}
+</style>
+</head>
+<body>
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}
+.top p{margin:0 0 8px;max-width:72ch}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.presets button{font-size:14px;padding:4px 10px}
+.clock{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.clock b{font:700 26px/1 "Courier New",monospace;padding:6px 10px;background:#000;color:#3f3;border:2px solid;border-color:var(--sh) var(--hi) var(--hi) var(--sh)}
+.clock label{font-size:14px;display:flex;gap:4px;align-items:center}
+.clock input{width:70px;height:34px;border:2px solid;border-color:var(--sh) var(--hi) var(--hi) var(--sh);padding:2px 4px}
+.log{height:260px;overflow:auto;font:13px/1.45 "Courier New",monospace;padding:6px 8px}
+.log div{border-bottom:1px dotted #ccc}.log .bad{color:#b00000}.log .good{color:#006b00;font-weight:700}.log .warn{color:#b06000;font-weight:700}.log .act{color:#000080;font-weight:700}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="win" id="start">
+  <div class="bar"><span>777 power routing — overhead panel to E/E bay</span><span><i>_</i><i>□</i><i>×</i></span></div>
+  <div class="body top">
+    <div>
+      <h1>Which switch kills the SATCOM, and what goes dark with it</h1>
+      <p>A logic model of the 777 electrical system as the crew manual describes it. The SDU hangs off the left main AC bus. Flip overhead switches, fail engines, or pull the SATCOM breakers in the main equipment centre, and watch which busses and devices keep power. The clock runs the APU start and the SDU's ~60 s boot to a log-on request.</p>
+      <p style="font-size:14px">This is routing logic, not Boeing's load-management software. Every rule below carries its source, and the disputed ones are flagged. Simulated time starts at T+00:00 and is not UTC.</p>
+      <div class="presets" id="presets"></div>
+      <div class="clock">
+        <b id="clk">T+00:00</b>
+        <button id="play" type="button">▶ Run ×10</button>
+        <button id="p10" type="button">+10 s</button>
+        <button id="p60" type="button">+60 s</button>
+        <label>APU gen online (s)<input id="apuS" type="number" value="60" min="5" max="300" step="5"></label>
+        <label>SDU boot (s)<input id="sduS" type="number" value="60" min="5" max="300" step="5"></label>
+      </div>
+    </div>
+    <div>
+      <div class="sunk log" id="log" aria-live="polite"></div>
+      <p class="cap">Event log, newest first. Blue = your action, red = power lost, green = SDU log-on request, amber = automatic response.</p>
+    </div>
+  </div>
+</div>
+
+<style>
+.ovh{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px}
+.panel{background:#3c4346;color:#f2f2f2;border:2px solid #000;padding:10px;border-radius:2px}
+.panel h3{margin:0 0 8px;font-size:14px;letter-spacing:.3px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.sw{background:#2b3033;border:1px solid #111;padding:6px;text-align:center;font-size:12px}
+.sw .n{display:block;min-height:30px;line-height:1.2}
+.sw button{width:100%;min-height:42px;font-size:14px;font-weight:700}
+.lt{display:inline-block;margin-top:4px;padding:1px 6px;font:700 11px Tahoma;border:1px solid #000;background:#222;color:#555}
+.lt.on{background:#ffb000;color:#000}.lt.g.on{background:#3c3;color:#000}
+.eng{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+</style>
+<div class="win" id="overhead">
+  <div class="bar"><span>Overhead ELEC panel.exe</span><span><i>_</i><i>□</i><i>×</i></span></div>
+  <div class="body ovh">
+    <div class="panel"><h3>ELECTRICAL (P5 overhead, simplified)</h3><div class="sgrid" id="switches"></div></div>
+    <div>
+      <div class="panel"><h3>ENGINES (flameout / relight)</h3><div class="eng" id="engines"></div></div>
+      <p class="cap">The SDU itself has no cockpit switch. Its power can be removed only by isolating the left main AC bus here, or by pulling its breakers in the E/E bay. The IDG drive disconnect is one-way in flight. External power works on the ground only and is not modelled.</p>
+    </div>
+  </div>
+</div>
+
+<style>
+#flow svg{display:block;width:100%;height:auto}
+.nd rect{fill:#e8e8e8;stroke:#000;stroke-width:1.2}
+.nd.on rect{fill:#fff1b8}.nd.dc.on rect{fill:#d6e6ff}.nd.warn rect{fill:#ffd9a8}
+.nd text{font:12px Tahoma,sans-serif;fill:#000}
+.bus{stroke-width:14}
+.ln{fill:none;stroke:#9a9a9a;stroke-width:3;stroke-dasharray:6 5}
+.ln.ac{stroke:#c89600;stroke-dasharray:none}.ln.dc{stroke:#1060d0;stroke-dasharray:none}
+.bk{fill:#fff;stroke:#000;stroke-width:1.5}.bk.cl{fill:#000}
+.bl{font:11px Tahoma,sans-serif;fill:#333}
+</style>
+<div class="win" id="flow">
+  <div class="bar"><span>Power flow.exe — live</span><span><i>_</i><i>□</i><i>×</i></span></div>
+  <div class="body">
+    <div class="sunk"><svg id="diag" viewBox="0 0 1000 600" role="img" aria-label="Live power-flow diagram of 777 AC, DC and standby busses"></svg></div>
+    <p class="cap">Gold = AC power flowing, blue = DC, grey dashed = dead. Black square = breaker closed, white = open. Busses are drawn as thick bars. Left main AC loads other than the SDU are listed in Devices.</p>
+  </div>
+</div>
+
+<style>
+.mec{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px}
+.racks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;padding:10px;background:#2b2b2b}
+.unit{background:#d4d0c8;border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);padding:6px;font-size:13px;min-height:62px}
+.unit b{display:block;font-size:13px}
+.unit .led{display:inline-block;width:10px;height:10px;border-radius:50%;background:#555;border:1px solid #000;margin-right:5px;vertical-align:-1px}
+.unit.on .led{background:#3c3}.unit.dc.on .led{background:#3a8cff}
+.unit small{font-size:12px;color:#333}
+.cbp{background:#1c1c1c;color:#eee;padding:10px;border:2px solid #000}
+.cbp button{min-height:44px;width:100%;margin-top:6px}
+.where{font-size:14px;padding:10px}
+.where div{margin-bottom:8px}
+@media(max-width:820px){.mec{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="win" id="eebay">
+  <div class="bar"><span>E/E bay — main equipment centre.exe</span><span><i>_</i><i>□</i><i>×</i></span></div>
+  <div class="body mec">
+    <div>
+      <div class="racks" id="racks"></div>
+      <p class="cap">Units in the main equipment centre below the flight deck, with live power state. Their positions on the racks are not to scale.</p>
+    </div>
+    <div>
+      <div class="cbp">
+        <b>SATCOM circuit breakers</b><br>
+        <span style="font-size:13px">Located in the main equipment centre (Malaysian factual report). Wise counts three. Their panel and position numbers are not public.</span>
+        <button id="cbbtn" type="button"></button>
+      </div>
+      <div class="sunk where">
+        <div><b>Not in the E/E bay:</b> the SDU, RFU and HPA sit on the E11 rack in the crown, aft of doors 3. The voice recorder is on rack E7 in the aft cabin ceiling.</div>
+        <div><b>Not modelled:</b> the AIMS cabinets, which have redundant DC feeds. A missing valid Flight ID at 18:25 does not show which feed, if any, was cut.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+th,td{border:1px solid var(--sh);padding:5px 7px;text-align:left;vertical-align:top}th{background:var(--face)}
+td.on{color:#006b00;font-weight:700}td.off{color:#b00000;font-weight:700}
+.st{display:inline-block;padding:0 5px;font-size:12px;border:1px solid #000}
+.st.s{background:#d8f5d8}.st.d{background:#fff2c2}.st.a{background:#e6e6e6}.st.c{background:#ffd0d0}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+</style>
+<div class="win" id="devices">
+  <div class="bar"><span>Devices.txt — who has power right now</span><span><i>_</i><i>□</i><i>×</i></span></div>
+  <div class="body">
+    <table class="stack"><thead><tr><th>Device</th><th>Powered?</th><th>Current path</th><th>Fed from</th><th>Basis</th></tr></thead><tbody id="devtab"></tbody></table>
+    <p class="cap">Status key: <span class="st s">sourced</span> from investigation or manual text; <span class="st d">secondary</span> from a pilot or researcher account; <span class="st a">assumed</span> by this model; <span class="st c">conflict</span> where sources disagree.</p>
+  </div>
+</div>
+
+<div class="win" id="relays">
+  <div class="bar"><span>Standby relays.exe — captain's instruments, battery and AC standby</span><span><i>_</i><i>□</i><i>×</i></span></div>
+  <div class="body">
+    <p class="cap">How the captain's and first officer's instrument buses, the battery bus and the AC standby bus are fed in four conditions. Green = carrying power; grey = dead or open; amber dashed = the manual allows it but the order or timing is not verified. Drawn from Boeing AMM D633W101-MAS 24-32-00 pp. 2, 10–11; 24-33-00 pp. 1, 4, 7, 12, 16; 24-00-00 p. 10; 24-30-00 p. 17. This is the documented wiring logic, not a record of the flight.</p>
+    <div id="rlyBtns" style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0"></div>
+    <div class="sunk" style="padding:4px"><svg id="rlySvg" viewBox="0 0 900 550" role="img" aria-labelledby="rlyT" style="width:100%;height:auto;display:block;font:13px Tahoma,sans-serif">
+      <title id="rlyT">Relay diagram of standby power: transfer buses and RAT feeding TRU C1 and C2, the captain-F/O bus tie, the main battery relay, battery-captain isolation relay, static inverter and AC standby bus.</title>
+    </svg></div>
+    <p id="rlyNote" class="cap" aria-live="polite"></p>
+  </div>
+</div>
+<script>
+{
+const NS = "http://www.w3.org/2000/svg", svg = document.getElementById("rlySvg");
+const el = (t, a, txt) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; svg.appendChild(e); return e; };
+// boxes: id, x, y, w, h, label
+const B = [["lx",30,20,150,40,"L AC TRANSFER"],["rat",375,20,150,40,"RAT GENERATOR"],["rx",720,20,150,40,"R AC TRANSFER"],
+  ["c1",90,150,120,40,"TRU C1"],["c2",690,150,120,40,"TRU C2"],
+  ["cfi",40,270,220,44,"CAPT FLT INST BUS"],["ffi",640,270,220,44,"F/O FLT INST BUS"],
+  ["bb",40,380,160,40,"BATTERY BUS"],["bb2",300,326,140,36,"BATTERY BUS #2"],["hb",40,490,220,40,"HOT BATTERY BUS ← main battery"],
+  ["inv",420,380,130,40,"STATIC INVERTER"],["acs",640,380,220,40,"AC STANDBY BUS"],["cvr",640,450,220,40,"CVR (on L AC transfer)"]];
+// relays: id, x, y, label
+const R = [["rc1",300,100,"TRU C1 relay"],["rc2",600,100,"TRU C2 relay"],["tie",450,292,"Capt–F/O bus tie"],
+  ["mbr",120,455,"Main battery relay"],["iso",120,346,"Bat–capt isolation"],["acr",580,400,"AC stby relays"]];
+// wires: id, points
+const W = [["w_lx_c1",[[105,60],[105,150]]],["w_rx_c2",[[795,60],[795,150]]],
+  ["w_rat_rc1",[[420,60],[420,100],[318,100]]],["w_rc1_c1",[[282,100],[180,100],[180,150]]],
+  ["w_rat_rc2",[[480,60],[480,100],[582,100]]],["w_rc2_c2",[[618,100],[720,100],[720,150]]],
+  ["w_c1_cfi",[[150,190],[150,270]]],["w_c2_ffi",[[750,190],[750,270]]],
+  ["w_cfi_tie",[[260,292],[432,292]]],["w_tie_ffi",[[468,292],[640,292]]],
+  ["w_cfi_iso",[[120,314],[120,328]]],["w_iso_bb",[[120,364],[120,380]]],
+  ["w_hb_mbr",[[120,490],[120,467]]],["w_mbr_bb",[[120,443],[120,420]]],
+  ["w_cfi_bb2",[[240,314],[240,344],[300,344]]],["w_bb_inv",[[200,400],[420,400]]],["w_inv_acs",[[550,400],[562,400]]],
+  ["w_acr_acs",[[598,400],[640,400]]],["w_lx_acs",[[105,20],[105,8],[890,8],[890,400],[860,400]]],
+  ["w_lx_cvr",[[890,400],[890,470],[860,470]]]];
+const S = {
+  normal: { name: "1 · Normal: both transfer buses live",
+    on: "lx rx c1 c2 cfi ffi bb bb2 hb acs cvr w_lx_c1 w_rx_c2 w_c1_cfi w_c2_ffi w_cfi_iso w_iso_bb w_cfi_bb2 w_lx_acs w_lx_cvr w_hb_mbr",
+    rel: { rc1: "open", rc2: "open", tie: "open", mbr: "open", iso: "closed", acr: "L XFR" },
+    note: "C1 feeds the captain's bus and C2 the F/O's; the bus tie is open and keeps them isolated. The captain's bus feeds the battery bus and battery bus #2. AC standby takes power straight from the left transfer bus. The main battery only holds the hot battery bus." },
+  left: { name: "2 · Left transfer bus lost (one-sided)",
+    on: "rx c2 cfi ffi bb bb2 hb acs inv w_rx_c2 w_c2_ffi w_tie_ffi w_cfi_tie w_cfi_iso w_iso_bb w_cfi_bb2 w_bb_inv w_inv_acs w_acr_acs w_hb_mbr",
+    q: "w_mbr_bb mbr",
+    rel: { rc1: "open", rc2: "open", tie: "closed", mbr: "may close?", iso: "closed", acr: "inverter" },
+    note: "C1 has no input. The bus tie closes and C2 carries both instrument buses (24-32-00 pp. 10–11), so the captain is not on battery. The manual also lists 'TRU C1 fails and the bus tie energizes' as a condition that energizes the main battery relay (24-33-00 p. 16): the battery may be connected in parallel, but that alone does not mean the captain's instruments draw from it. Which relay moves first is not verified. With left transfer below 80 V, AC standby moves to the static inverter (24-33-00 p. 7). The CVR has lost its bus." },
+  bat: { name: "3 · Both transfer buses lost, before RAT power",
+    on: "hb bb bb2 cfi inv acs w_hb_mbr w_mbr_bb w_iso_bb w_cfi_iso w_cfi_bb2 w_bb_inv w_inv_acs w_acr_acs",
+    q: "rat",
+    rel: { rc1: "open", rc2: "open", tie: "open", mbr: "closed", iso: "closed", acr: "inverter" },
+    note: "The main battery feeds the hot battery bus, battery bus, captain's instrument bus, battery bus #2 and, through the static inverter, AC standby (24-00-00 p. 10; 24-33-00 p. 1). The F/O's instrument bus is not on the battery (24-30-00 p. 17); the bus-tie latch releases when both transfer buses lose power (24-32-00 p. 11). After more than 15 s the P310 commands RAT deployment (24-33-00 p. 12); how long until the generator is ready is not given." },
+  rat: { name: "4 · RAT generator power ready",
+    on: "rat c1 c2 cfi ffi bb bb2 hb inv acs w_rat_rc1 w_rc1_c1 w_rat_rc2 w_rc2_c2 w_c1_cfi w_c2_ffi w_cfi_iso w_iso_bb w_cfi_bb2 w_bb_inv w_inv_acs w_acr_acs w_hb_mbr",
+    q: "w_mbr_bb",
+    rel: { rc1: "closed", rc2: "closed", tie: "open", mbr: "closed?", iso: "closed", acr: "inverter" },
+    note: "The RAT GCU closes the TRU C1 relay and the panel closes TRU C2 (24-32-00 p. 10): the RAT feeds both instrument buses through the centre TRUs (7.5 kVA, 24-33-00 p. 4). The captain's bus again feeds the battery bus. Whether the main battery relay stays closed in flight is shown as unverified. The RAT does not feed either AC transfer bus, so the CVR stays unpowered; AC standby stays on the inverter." }
+};
+for (const [id, pts] of W) el("polyline", { id, points: pts.map(p => p.join(",")).join(" "), fill: "none", "stroke-width": 4 });
+for (const [id, x, y, w, h, t] of B) { const g = el("rect", { id, x, y, width: w, height: h, "stroke-width": 2 }); el("text", { x: x + w / 2, y: y + h / 2 + 5, "text-anchor": "middle", id: id + "_t", "font-weight": 700 }, t); }
+for (const [id, x, y, t] of R) { el("rect", { id, x: x - 18, y: y - 12, width: 36, height: 24, fill: "#fff", stroke: "#000", "stroke-width": 2 }); el("text", { x, y: y + 5, "text-anchor": "middle", id: id + "_s", "font-size": 12 }, ""); const side = id === "mbr" || id === "iso"; el("text", side ? { x: x + 24, y: y + 5, "font-size": 12 } : id === "acr" ? { x, y: y + 30, "text-anchor": "middle", "font-size": 12 } : { x, y: y - 17, "text-anchor": "middle", "font-size": 12 }, t); }
+const GRN = "#006b00", GRY = "#9a9a9a", AMB = "#b06000";
+function draw(k) {
+  const s = S[k], on = new Set(s.on.split(" ")), q = new Set((s.q || "").split(" "));
+  for (const [id] of W) { const e = document.getElementById(id); const st = on.has(id) ? GRN : q.has(id) ? AMB : GRY; e.setAttribute("stroke", st); e.setAttribute("stroke-dasharray", q.has(id) ? "8 6" : on.has(id) ? "" : "3 5"); }
+  for (const [id] of B) { const e = document.getElementById(id); const c = on.has(id) ? "#d8f0d8" : q.has(id) ? "#f6e3c8" : "#e4e4e4"; e.setAttribute("fill", c); e.setAttribute("stroke", on.has(id) ? GRN : q.has(id) ? AMB : GRY); e.setAttribute("stroke-dasharray", q.has(id) ? "6 4" : ""); }
+  for (const [id] of R) { const v = s.rel[id], t = document.getElementById(id + "_s"); t.textContent = v === "closed" ? "▬" : v === "open" ? "╱" : v.includes("?") ? "?" : "→"; t.setAttribute("fill", v.includes("?") ? AMB : v === "open" ? "#666" : GRN); }
+  document.getElementById("rlyNote").textContent = s.name + ". Relays: " + Object.entries(s.rel).map(([r, v]) => R.find(x => x[0] === r)[3] + " " + v).join("; ") + ". " + s.note;
+  for (const b of document.querySelectorAll("#rlyBtns button")) b.setAttribute("aria-pressed", String(b.dataset.k === k));
+}
+const bx = document.getElementById("rlyBtns");
+for (const k in S) { const b = document.createElement("button"); b.dataset.k = k; b.textContent = S[k].name; b.addEventListener("click", () => draw(k)); bx.appendChild(b); }
+draw("normal");
+}
+</script>
+<div class="win" id="rules">
+  <div class="bar"><span>Rules and sources.txt</span><span><i>_</i><i>□</i><i>×</i></span></div>
+  <div class="body">
+    <table class="stack"><thead><tr><th>#</th><th>Rule used by the model</th><th>Status</th><th>Source</th></tr></thead><tbody id="ruletab"></tbody></table>
+    <h2>Sources</h2>
+    <ul style="font-size:14px;columns:2;column-gap:24px;padding-left:18px" class="srcs">
+      <li><a href="https://www.itu.int/rec/dologin_pub.asp?id=T-REC-X.25-199303-S%21%21PDF-E&amp;lang=e&amp;type=items">ITU-T Recommendation X.25 (03/93), Table 5-6: coding of the clearing cause field</a></li>
+      <li><a href="https://b777-wiki.pages.dev/Systems/Electrical-System">777 electrical system digest (FCOM ch. 6, R53)</a></li>
+      <li><a href="https://www.mot.gov.my/my/Laporan%20MH%20370/Factual%20Information%20Safety%20Investigation%20For%20MH370.pdf#page=69">Malaysia factual information §1.9.5.1 (SDU bus, breakers in MEC)</a></li>
+      <li><a href="https://jeffwise.net/2015/07/20/the-mysterious-reboot-part-3/comment-page-3">Factual information §1.11.2 as quoted: SSCVR on left AC transfer bus, rack E7</a></li>
+      <li><a href="https://jeffwise.net/2016/05/16/the-sdu-re-logon-a-small-detail-that-tells-us-so-much-about-the-fate-of-mh370/comment-page-1">Wise 2016: Martin's isolation steps; pilot's left-bus loss list</a></li>
+      <li><a href="https://jeffwise.net/2018/10/31/french-mh370-investigators-eye-spoof-scenario/comment-page-2">Exner 2018 comment: L GEN CTRL OFF + L BUS TIE ISLN suffices</a></li>
+      <li><a href="https://www.atsb.gov.au/sites/default/files/2022-12/AE-2014-054_MH370-Definition%20of%20Underwater%20Search%20Areas_3Dec2015.pdf#page=13">ATSB AE-2014-054 (Dec 2015) fn 6: ~60 s to log-on request</a></li>
+      <li><a href="https://www.atsb.gov.au/sites/default/files/2022-12/AE-2014-054_MH370-Definition%20of%20Underwater%20Search%20Areas_3Dec2015.pdf#page=12">ATSB Dec 2015 p. 8: APU generator online ~60 s after auto-start</a></li>
+      <li><a href="https://studylib.net/doc/28571187/24---042-cc77280cf39bcf3662d29ae8c6c70040">Boeing 777 AMM ch. 24 copy (relayed by MewTwo; not opened here)</a></li>
+      <li><a href="https://www.pprune.org/3846138-post293.html">PPRuNe (NSEU): RAT and APU auto-start on loss of both transfer busses</a></li>
+      </ul>
+    <p class="cap">Part of the linked SDU model (MH370 Model Atlas). The data-link log records are not reproduced here.</p>
+  </div>
+</div>
+<div class="win" id="rflink">
+  <div class="bar"><span>RF link schematic — aircraft, satellite, ground station</span><span><i>_</i><i>□</i><i>×</i></span></div>
+  <div class="body">
+    <p class="cap">Plan view, nose right. Only what matters electrically is drawn: the engines' generators, the equipment centres, the SDU's RF chain and antenna, the satellite transponder and the Perth ground station. Lines follow the power model above: amber = AC power, green = data, red = aircraft transmit (R-channel), navy = ground transmit (P-channel), grey = dead or silent. Not to scale; equipment positions from the Malaysian SIR §§1.9.5.1, 1.11.2 and Boeing AMM 24-30-00.</p>
+    <div class="sunk" style="padding:4px;background:#fbfbf8"><svg id="rfSvg" viewBox="0 0 1000 600" role="img" aria-labelledby="rfT" style="width:100%;height:auto;display:block;font:12px Tahoma,sans-serif">
+<title id="rfT">Engineering schematic: aircraft plan view with two engines and generators, main equipment centre, E11 rack with SDU, RFU and high-power amplifier, top-mounted high-gain antenna, the Inmarsat-3 F1 satellite transponder and the Perth ground earth station, with power, data and RF paths.</title>
+<defs>
+  <pattern id="rfGrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#e6e6e0" stroke-width="1"/></pattern>
+  <marker id="rfArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+</defs>
+<rect width="1000" height="600" fill="url(#rfGrid)"/>
+<!-- satellite -->
+<g transform="translate(470 30)">
+  <rect x="-170" y="22" width="110" height="26" fill="none" stroke="#333"/><path d="M-170 35H-60M-142 22V48M-115 22V48M-88 22V48" stroke="#999"/>
+  <rect x="60" y="22" width="110" height="26" fill="none" stroke="#333"/><path d="M60 35H170M88 22V48M115 22V48M142 22V48" stroke="#999"/>
+  <path d="M-60 35H-40M40 35H60" stroke="#333"/>
+  <rect id="rf_sat" x="-40" y="0" width="80" height="70" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <rect x="-34" y="8" width="68" height="22" fill="#fff" stroke="#555"/><text x="0" y="23" text-anchor="middle" font-size="11">L → C (return)</text>
+  <rect x="-34" y="38" width="68" height="22" fill="#fff" stroke="#555"/><text x="0" y="53" text-anchor="middle" font-size="11">C → L (forward)</text>
+  <text x="200" y="20" font-weight="700">INMARSAT-3 F1 · IOR</text>
+  <text x="200" y="36">Geostationary, nominal 64.5°E;</text>
+  <text x="200" y="51">inclined orbit, small daily N–S drift.</text>
+  <text x="200" y="66">Bent-pipe frequency translation only.</text>
+</g>
+<!-- ground station -->
+<g transform="translate(70 440)">
+  <path d="M30 40 L50 0" stroke="#222" stroke-width="1.5"/><path d="M18 -10 Q52 -22 72 12" fill="none" stroke="#222" stroke-width="2"/><path d="M44 -2 L60 -14" stroke="#222"/>
+  <rect id="rf_ges" x="0" y="40" width="190" height="78" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <text x="10" y="58" font-weight="700">PERTH GES (ground earth station)</text>
+  <rect x="10" y="66" width="80" height="44" fill="#fff" stroke="#555"/><text x="50" y="84" text-anchor="middle" font-size="11">Modem /</text><text x="50" y="98" text-anchor="middle" font-size="11">channel units</text>
+  <rect id="rf_log" x="100" y="66" width="80" height="44" fill="#fff" stroke="#555"/><text x="140" y="84" text-anchor="middle" font-size="11">Logs BTO</text><text x="140" y="98" text-anchor="middle" font-size="11">and BFO</text>
+</g>
+<!-- aircraft plan view -->
+<g id="rf_ac">
+  <path d="M330 330 L900 330 Q965 334 985 360 Q965 386 900 390 L330 390 L300 372 L300 348 Z" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <path d="M300 348 L268 326 L268 394 L300 372" fill="none" stroke="#999"/>
+  <text x="312" y="324" font-size="11" fill="#555">9M-MRO · B777-200ER · plan view, nose right</text>
+  <!-- door 3 marks -->
+  <path d="M600 330v-6M600 390v6" stroke="#222"/><text x="586" y="318" font-size="10" fill="#555">door 3</text>
+  <!-- engines (no wings drawn) -->
+  <rect id="rf_engL" x="745" y="226" width="110" height="34" rx="12" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <text x="800" y="241" text-anchor="middle" font-weight="700" font-size="11">ENG L</text><text id="rf_engLt" x="800" y="254" text-anchor="middle" font-size="10">IDG L · backup gen L</text>
+  <rect id="rf_engR" x="745" y="460" width="110" height="34" rx="12" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <text x="800" y="475" text-anchor="middle" font-weight="700" font-size="11">ENG R</text><text id="rf_engRt" x="800" y="488" text-anchor="middle" font-size="10">IDG R · backup gen R</text>
+  <path d="M780 260V330M780 390V460" stroke="#999" stroke-dasharray="3 3"/><text x="660" y="244" font-size="10" fill="#555">pylon (wing not drawn)</text>
+  <!-- equipment -->
+  <rect id="rf_mec" x="812" y="342" width="128" height="36" fill="#fff" stroke="#222"/><text x="876" y="357" text-anchor="middle" font-size="11" font-weight="700">MEC (fwd, below floor)</text><text x="876" y="371" text-anchor="middle" font-size="10">ELMS · AIMS · SATCOM CBs</text>
+  <rect id="rf_apu" x="300" y="408" width="70" height="26" fill="#fff" stroke="#222"/><text x="335" y="425" text-anchor="middle" font-size="11">APU (tail)</text>
+  <rect id="rf_e11" x="520" y="338" width="150" height="44" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <text x="595" y="351" text-anchor="middle" font-size="10" fill="#555">E11 rack · crown, aft of door 3</text>
+  <rect id="rf_sdu" x="526" y="356" width="44" height="20" fill="#fff" stroke="#222"/><text x="548" y="370" text-anchor="middle" font-size="11" font-weight="700">SDU</text>
+  <rect x="576" y="356" width="40" height="20" fill="#fff" stroke="#222"/><text x="596" y="370" text-anchor="middle" font-size="11">RFU</text>
+  <path id="rf_hpa" d="M622 356 L622 376 L662 366 Z" fill="#fff" stroke="#222"/><text x="636" y="370" font-size="9">HPA</text>
+  <rect id="rf_e7" x="380" y="344" width="90" height="32" fill="#fff" stroke="#222"/><text x="425" y="358" text-anchor="middle" font-size="10" fill="#555">E7 · aft ceiling</text><text x="425" y="371" text-anchor="middle" font-size="11" font-weight="700">CVR</text>
+  <!-- HGA on top of fuselage -->
+  <path id="rf_hga" d="M690 352 L690 368 M682 344 L698 344 L690 352 Z" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="698" y="384" font-size="10">HGA · top-mounted, steered</text>
+  <!-- internal wiring -->
+  <path id="rf_pL" d="M820 260 L820 300 L870 300 L870 342" fill="none" stroke-width="2.5"/>
+  <path id="rf_pR" d="M820 460 L820 440 L900 440 L900 378" fill="none" stroke-width="2.5"/>
+  <path id="rf_pA" d="M370 421 L915 421 L915 378" fill="none" stroke-width="2.5" stroke-dasharray="1 0"/>
+  <path id="rf_pS" d="M840 342 L840 322 L548 322 L548 356" fill="none" stroke-width="2.5"/>
+  <path id="rf_pC" d="M830 378 L830 400 L425 400 L425 376" fill="none" stroke-width="2.5"/>
+  <path id="rf_dN" d="M820 352 L560 352 L560 356" fill="none" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <path id="rf_rf" d="M662 366 L682 366 L690 360" fill="none" stroke-width="2"/>
+  <text x="836" y="292" font-size="10" fill="#555">IDG L → L main AC</text>
+  <text x="836" y="454" font-size="10" fill="#555">IDG R → R main AC</text><text x="480" y="434" font-size="10" fill="#555">APU gen → tie bus</text>
+  <text x="660" y="316" font-size="10" fill="#555">L main AC 115 V → SDU</text>
+  <text x="440" y="396" font-size="10" fill="#555">L AC transfer → CVR</text>
+</g>
+<!-- space links -->
+<path id="rf_up" d="M700 340 L502 102" fill="none" stroke-width="2.5" marker-end="url(#rfArr)"/>
+<path id="rf_dn" d="M448 102 L162 428" fill="none" stroke-width="2.5" marker-end="url(#rfArr)"/>
+<path id="rf_gu" d="M140 428 L428 102" fill="none" stroke-width="2.5" marker-end="url(#rfArr)"/>
+<path id="rf_fl" d="M470 102 L680 340" fill="none" stroke-width="2.5" marker-end="url(#rfArr)"/>
+<g font-size="11"><text x="612" y="196" fill="#b00000">▲ R-channel: L-band 1646.6525 MHz</text><text x="612" y="211" fill="#000080">▼ P-channel: L-band, forward</text><text x="612" y="226" fill="#555">aircraft ↔ satellite</text>
+<text x="24" y="246" fill="#b00000">▼ return: C-band 3615.1525 MHz</text><text x="24" y="261" fill="#000080">▲ P-channel: C-band up from Perth</text><text x="24" y="276" fill="#555">satellite ↔ ground station</text></g>
+<!-- status -->
+<g transform="translate(300 510)">
+  <rect width="680" height="78" fill="#fff" stroke="#222"/>
+  <text x="10" y="18" font-weight="700">Link state</text>
+  <text id="rf_s1" x="10" y="38"></text><text id="rf_s2" x="10" y="56"></text><text id="rf_s3" x="10" y="72" font-size="11" fill="#555"></text>
+</g>
+</svg></div>
+  </div>
+</div>
+<nav class="task" aria-label="Sections"><a href="#start">Start</a><a href="#overhead">Overhead</a><a href="#flow">Power flow</a><a href="#eebay">E/E bay</a><a href="#devices">Devices</a><a href="#rules">Rules</a><a href="#rflink">RF link</a></nav>
+<style>.task{position:fixed;left:0;right:0;bottom:0;height:40px;background:var(--face);border-top:2px solid var(--hi);display:flex;align-items:center;gap:6px;padding:0 4px;z-index:5;overflow-x:auto}.task a{flex:none;color:#000;text-decoration:none;border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);padding:3px 10px;font-size:14px;min-height:32px;display:flex;align-items:center}.task a:first-child{font-weight:700}.srcs li{margin-bottom:4px;break-inside:avoid}@media(max-width:820px){.srcs{columns:1!important}}</style>
+<script>
+// 777 electrical power routing — logic engine (no DOM). Every rule carries a reference id (see RULES).
+// Tick-based: call step(S, dt) to advance simulated time; evaluate(S) recomputes all bus/device states.
+
+const PARAMS_DEFAULT = { apuStartS: 60, sduBootS: 60, batteryMinS: 300 };
+
+function initialState() {
+  return {
+    t: 0, inFlight: true,
+    eng: { L: true, R: true },
+    sw: { battery: true, apuSel: "OFF", apuGen: true, busTieL: true, busTieR: true, genL: true, genR: true,
+          discL: false, discR: false, bkpL: true, bkpR: true, cabinUtil: true, ifePass: true },
+    cb: { satcom: true },                      // E/E bay SATCOM breakers closed (true = in)
+    apu: { state: "off", t0: null },           // off | starting | running
+    rat: false, xfrDeadSince: null,
+    sdu: { powered: true, since: -1e9, loggedOnAt: null, logged: true },
+    battOnlySince: null,
+    params: { ...PARAMS_DEFAULT },
+    log: [], prev: null, out: null
+  };
+}
+
+function evaluate(S) {
+  const sw = S.sw, e = S.eng;
+  // --- generators [R1, R2] ---
+  const lIDG = e.L && !sw.discL && sw.genL;
+  const rIDG = e.R && !sw.discR && sw.genR;
+  const apuGen = S.apu.state === "running" && sw.apuGen;
+  // --- main AC busses: priority own IDG, then APU, then opposite IDG via both bus ties [R3, R4] ---
+  let lMain = null, rMain = null;
+  if (lIDG) lMain = "L IDG"; else if (apuGen && sw.busTieL) lMain = "APU GEN"; else if (rIDG && sw.busTieL && sw.busTieR) lMain = "R IDG via bus ties";
+  if (rIDG) rMain = "R IDG"; else if (apuGen && sw.busTieR) rMain = "APU GEN"; else if (lIDG && sw.busTieL && sw.busTieR) rMain = "L IDG via bus ties";
+  const gens = (lIDG ? 1 : 0) + (rIDG ? 1 : 0) + (apuGen ? 1 : 0);
+  // single generator carrying both mains -> utility/galley load shed [R13 secondary]
+  const singleBoth = !!lMain && !!rMain && gens === 1;
+  // --- backup system: powers a transfer bus whose main bus is unpowered [R5]; transfer never feeds main [R6] ---
+  const bkp = (e.L && sw.bkpL) || (e.R && sw.bkpR);
+  const lXfr = lMain ? "L MAIN AC" : (bkp ? "Backup converter" : null);
+  const rXfr = rMain ? "R MAIN AC" : (bkp ? "Backup converter" : null);
+  // --- RAT [R8] ---
+  if (S.inFlight && !lXfr && !rXfr && S.xfrDeadSince !== null && S.t - S.xfrDeadSince >= 15) S.rat = true;  // AMM 24-33-00 p.12: >15 s
+  // --- DC [R9] ---
+  const c1 = !!lXfr || S.rat, c2 = !!rXfr || S.rat;
+  const lDC = lXfr ? "L TRU" : null, rDC = rXfr ? "R TRU" : null;
+  const captFI = c1 ? "C1 TRU" : c2 ? "C2 TRU (alternate)" : (sw.battery ? "Main battery" : null);
+  const foFI = c2 ? "C2 TRU" : null;
+  const batBus = c1 || c2 ? "CAPT FLT INST bus" : (sw.battery ? "Main battery" : null);  // AMM 24-00-00 p.10
+  const hotBat = "Main battery";
+  const acStby = lXfr ? "L XFR (normal)" : (sw.battery ? "Standby inverter (battery)" : null);
+  const onBattery = !c1 && !c2 && sw.battery;   // true standby: no TRU source at all
+  // --- utility & galleys [R12, R13] ---
+  const util = (m) => m && sw.cabinUtil && !singleBoth;
+  const D = {};
+  const dev = (id, on, via) => { D[id] = { on: !!on, via: on ? via : "" }; };
+  dev("sdu", lMain && S.cb.satcom, `L MAIN AC ← ${lMain} · SATCOM breakers in`);
+  dev("hpa", lMain && S.cb.satcom, `L MAIN AC ← ${lMain}`);
+  dev("cvr", lXfr, `L XFR ← ${lXfr}`);
+  dev("tcas", lMain, `L MAIN AC ← ${lMain}`);
+  dev("door", lMain, `L MAIN AC ← ${lMain}`);
+  dev("ctr", lMain, `L MAIN AC ← ${lMain}`);
+  dev("ife", lMain && sw.ifePass, `L MAIN AC ← ${lMain} · IFE/PASS SEATS ON`);
+  dev("hfA", lMain, `L MAIN AC ← ${lMain}`);
+  dev("rhf", rMain, `R MAIN AC ← ${rMain}`);
+  dev("cabin", lMain && sw.cabinUtil, `MAIN AC · CABIN/UTILITY ON`);
+  dev("galley", util(lMain) || util(rMain), `MAIN AC · CABIN/UTILITY ON · not shed`);
+  dev("captFI", captFI, `CAPT FLT INST ← ${captFI}`);
+  dev("foFI", foFI, `F/O FLT INST ← ${foFI}`);
+  dev("stby", acStby, `AC STANDBY ← ${acStby}`);
+  dev("fcdc", e.L || e.R || !!lDC || !!rDC || sw.battery, (e.L || e.R) ? "PSAs ← backup-generator PMGs" : "PSAs ← DC / hot battery");
+  S.out = { rat: S.rat, apuState: S.apu.state, lIDG, rIDG, apuGen, lMain, rMain, lXfr, rXfr, bkp, gens, singleBoth, c1, c2, lDC, rDC, captFI, foFI, batBus, hotBat, acStby, onBattery,
+            lUtil: util(lMain), rUtil: util(rMain), D };
+  return S.out;
+}
+
+function logE(S, msg, cls = "") { S.log.unshift({ t: S.t, msg, cls }); if (S.log.length > 200) S.log.pop(); }
+const fmtT = t => { const s = Math.max(0, Math.round(t)); return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; };
+
+function diffLog(S) {
+  const o = S.out, p = S.prev;
+  if (!p) return;
+  const busses = [["lMain", "L MAIN AC"], ["rMain", "R MAIN AC"], ["lXfr", "L TRANSFER"], ["rXfr", "R TRANSFER"], ["acStby", "AC STANDBY"]];
+  for (const [k, n] of busses) if ((o[k] || null) !== (p[k] || null))
+    logE(S, o[k] ? `${n} powered from ${o[k]}` : `${n} UNPOWERED`, o[k] ? "" : "bad");
+  for (const [k, n] of [["sdu", "SDU"], ["cvr", "Cockpit voice recorder"], ["ife", "IFE / passenger satphone"], ["tcas", "TCAS"]])
+    if (o.D[k].on !== p.D[k].on) logE(S, `${n} ${o.D[k].on ? "powered" : "lost power"}`, o.D[k].on ? "" : "bad");
+  if (o.rat && !p.rat) logE(S, "RAT deploy command: both AC transfer busses unpowered >15 s in flight (generator power-ready taken as immediate: assumed)", "warn");
+  if (o.singleBoth && !p.singleBoth) logE(S, "One generator carrying both mains: galleys and utility busses shed (assumed rule)");
+  if (!o.singleBoth && p.singleBoth && (o.lMain || o.rMain)) logE(S, "Galley/utility load restored");
+  if (o.onBattery !== p.onBattery) logE(S, o.onBattery ? "No TRU power: captain's instruments on MAIN BATTERY until RAT power arrives" : "Captain's instruments back on a TRU", o.onBattery ? "bad" : "");
+  if ((o.captFI || "") !== (p.captFI || "") && o.captFI && !o.onBattery) logE(S, `Captain's flight instrument bus now fed from ${o.captFI}`);
+}
+
+function step(S, dt) {
+  const P = S.params;
+  const before = S.out ? { ...S.out, D: { ...S.out.D } } : evaluate(S);
+  S.prev = before;
+  // APU auto-start [R7]: both transfer busses unpowered in flight, regardless of selector
+  const o0 = before;
+  if (S.inFlight && !o0.lXfr && !o0.rXfr) { if (S.xfrDeadSince === null) S.xfrDeadSince = S.t; } else S.xfrDeadSince = null;
+  if (S.inFlight && !o0.lXfr && !o0.rXfr && S.apu.state === "off") { S.apu = { state: "starting", t0: S.t }; logE(S, "Both transfer busses unpowered: APU auto-start begins (any selector position)", "warn"); }
+  S.t += dt;
+  if (S.apu.state === "starting" && S.t - S.apu.t0 >= P.apuStartS) { S.apu.state = "running"; logE(S, `APU running (assumed start time ${P.apuStartS} s)`); }
+  const o = evaluate(S);
+  // SDU power & log-on [R10, R11]
+  const on = o.D.sdu.on;
+  if (on && !S.sdu.powered) { S.sdu = { powered: true, since: S.t, loggedOnAt: null, logged: false }; }
+  if (!on && S.sdu.powered) { S.sdu = { powered: false, since: S.t, loggedOnAt: null, logged: false }; }
+  if (S.sdu.powered && !S.sdu.logged && S.t - S.sdu.since >= P.sduBootS) {
+    S.sdu.logged = true; S.sdu.loggedOnAt = S.t;
+    logE(S, `SDU sends Log-On Request (${P.sduBootS} s after power returned; timing from the linked oscillator model when ticked, else the ~60 s manufacturer figure)`, "good");
+  }
+  if (o.onBattery) { if (S.battOnlySince === null) S.battOnlySince = S.t; } else S.battOnlySince = null;
+  diffLog(S);
+}
+
+// Apply a switch/engine/breaker change immediately (zero-time), logging it.
+function act(S, path, val, label) {
+  const [grp, key] = path.split(".");
+  if (grp === "sw" && (key === "discL" || key === "discR") && S.sw[key] && !val) { logE(S, "IDG drive cannot be reconnected in flight", "bad"); return false; }
+  S[grp][key] = val;
+  logE(S, label, "act");
+  if (grp === "sw" && key === "apuSel") {
+    if (val === "OFF" && S.apu.state !== "off") { S.apu = { state: "off", t0: null }; logE(S, "APU shut down (selector to OFF)"); }
+    if (val === "START" && S.apu.state === "off") { S.apu = { state: "starting", t0: S.t }; logE(S, "APU start commanded"); }
+  }
+  S.prev = S.out ? { ...S.out, D: { ...S.out.D } } : null;
+  evaluate(S);
+  if (!S.out.D.sdu.on && S.sdu.powered) S.sdu = { powered: false, since: S.t, loggedOnAt: null, logged: false };
+  if (S.out.D.sdu.on && !S.sdu.powered) S.sdu = { powered: true, since: S.t, loggedOnAt: null, logged: false };
+  diffLog(S);
+  return true;
+}
+
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let S = initialState(); evaluate(S); S.prev = null;
+let timer = null;
+
+/* ---------- switches ---------- */
+const SW = [
+  { k: "battery", n: "BATTERY", on: "ON", off: "OFF", light: s => !s.sw.battery ? "OFF" : "" },
+  { k: "apuGen", n: "APU GEN", on: "ON", off: "OFF", light: s => !s.sw.apuGen ? "OFF" : "" },
+  { k: "apuSel", n: "APU selector", sel: ["OFF", "ON", "START"], light: s => s.apu.state === "running" ? "RUN" : s.apu.state === "starting" ? "START" : "", green: true },
+  { k: "cabinUtil", n: "CABIN/UTILITY", on: "ON", off: "OFF", light: s => !s.sw.cabinUtil ? "OFF" : "" },
+  { k: "ifePass", n: "IFE/PASS SEATS", on: "ON", off: "OFF", light: s => !s.sw.ifePass ? "OFF" : "" },
+  { k: "busTieL", n: "L BUS TIE", on: "AUTO", off: "ISLN", light: s => !s.sw.busTieL ? "ISLN" : "" },
+  { k: "busTieR", n: "R BUS TIE", on: "AUTO", off: "ISLN", light: s => !s.sw.busTieR ? "ISLN" : "" },
+  { k: "genL", n: "L GEN CTRL", on: "ON", off: "OFF", light: s => !s.out.lIDG ? "OFF" : "" },
+  { k: "genR", n: "R GEN CTRL", on: "ON", off: "OFF", light: s => !s.out.rIDG ? "OFF" : "" },
+  { k: "discL", n: "L DRIVE DISC (guarded)", oneway: true, light: s => s.sw.discL ? "DRIVE" : "" },
+  { k: "discR", n: "R DRIVE DISC (guarded)", oneway: true, light: s => s.sw.discR ? "DRIVE" : "" },
+  { k: "bkpL", n: "L BACKUP GEN", on: "ON", off: "OFF", light: s => !(s.sw.bkpL && s.eng.L) ? "OFF" : "" },
+  { k: "bkpR", n: "R BACKUP GEN", on: "ON", off: "OFF", light: s => !(s.sw.bkpR && s.eng.R) ? "OFF" : "" }
+];
+function renderSwitches() {
+  $("switches").innerHTML = SW.map(d => {
+    const v = S.sw[d.k];
+    const txt = d.sel ? v : d.oneway ? (v ? "DISCONNECTED" : "CONNECTED") : (v ? d.on : d.off);
+    const lt = d.light(S);
+    return `<div class="sw"><span class="n">${esc(d.n)}</span><button type="button" data-k="${d.k}">${esc(txt)}</button><span class="lt ${d.green ? "g " : ""}${lt ? "on" : ""}">${esc(lt || "—")}</span></div>`;
+  }).join("");
+  $("engines").innerHTML = ["L", "R"].map(s => `<div class="sw"><span class="n">${s} ENGINE</span><button type="button" data-e="${s}">${S.eng[s] ? "RUNNING" : "FLAMED OUT"}</button><span class="lt ${S.eng[s] ? "" : "on"}">${S.eng[s] ? "—" : "ENG FAIL"}</span></div>`).join("");
+  $("cbbtn").textContent = S.cb.satcom ? "Breakers IN — pull SATCOM breakers" : "Breakers PULLED — reset SATCOM breakers";
+}
+$("switches").addEventListener("click", e => {
+  const b = e.target.closest("[data-k]"); if (!b) return;
+  const d = SW.find(x => x.k === b.dataset.k), v = S.sw[d.k];
+  if (d.sel) { const nv = d.sel[(d.sel.indexOf(v) + 1) % d.sel.length]; act(S, "sw." + d.k, nv, `${d.n} → ${nv}`); }
+  else if (d.oneway) { if (v) act(S, "sw." + d.k, false, ""); else act(S, "sw." + d.k, true, `${d.n} → DISCONNECTED (irreversible in flight)`); }
+  else act(S, "sw." + d.k, !v, `${d.n} → ${!v ? d.on : d.off}`);
+  draw();
+});
+$("engines").addEventListener("click", e => {
+  const b = e.target.closest("[data-e]"); if (!b) return;
+  const s = b.dataset.e; act(S, "eng." + s, !S.eng[s], `${s} engine ${S.eng[s] ? "flames out" : "relit (exploration only)"}`); draw();
+});
+$("cbbtn").addEventListener("click", () => { act(S, "cb.satcom", !S.cb.satcom, S.cb.satcom ? "E/E bay: SATCOM breakers PULLED" : "E/E bay: SATCOM breakers RESET"); draw(); });
+
+/* ---------- clock ---------- */
+function params() { S.params.apuStartS = Math.max(5, +$("apuS").value || 60); S.params.sduBootS = Math.max(5, +$("sduS").value || 60); }
+function adv(n) { params(); for (let i = 0; i < n; i++) step(S, 1); draw(); }
+$("p10").addEventListener("click", () => adv(10));
+$("p60").addEventListener("click", () => adv(60));
+$("play").addEventListener("click", () => { if (timer) { clearInterval(timer); timer = null; $("play").textContent = "▶ Run ×10"; } else { timer = setInterval(() => adv(1), 100); $("play").textContent = "❚❚ Pause"; } });
+["apuS", "sduS"].forEach(id => $(id).addEventListener("input", params));
+
+/* ---------- presets ---------- */
+const reset = () => { const p = S.params; S = initialState(); S.params = p; evaluate(S); S.prev = null; };
+const PRESETS = [
+  ["Reset: normal cruise", () => { reset(); S.log = []; }],
+  ["Exner: L GEN CTRL OFF + L BUS TIE ISLN", () => { act(S, "sw.genL", false, "L GEN CTRL → OFF"); act(S, "sw.busTieL", false, "L BUS TIE → ISLN"); }],
+  ["Martin: also both BACKUP GEN OFF", () => { act(S, "sw.bkpL", false, "L BACKUP GEN → OFF"); act(S, "sw.bkpR", false, "R BACKUP GEN → OFF"); }],
+  ["L DRIVE DISC + L BUS TIE ISLN", () => { act(S, "sw.discL", true, "L DRIVE DISC → DISCONNECTED (irreversible)"); act(S, "sw.busTieL", false, "L BUS TIE → ISLN"); }],
+  ["E/E bay: pull SATCOM breakers", () => { act(S, "cb.satcom", false, "E/E bay: SATCOM breakers PULLED"); }],
+  ["Restore: L BUS TIE → AUTO", () => { act(S, "sw.busTieL", true, "L BUS TIE → AUTO"); }],
+  ["Restore: L GEN CTRL → ON", () => { act(S, "sw.genL", true, "L GEN CTRL → ON"); }],
+  ["R engine flames out", () => { act(S, "eng.R", false, "R engine flames out"); }],
+  ["L engine flames out", () => { act(S, "eng.L", false, "L engine flames out"); }],
+  ["Play: 18:25-type restart", () => { reset(); S.log = []; act(S, "sw.genL", false, "L GEN CTRL → OFF"); act(S, "sw.busTieL", false, "L BUS TIE → ISLN"); adv(300); act(S, "sw.busTieL", true, "L BUS TIE → AUTO"); adv(Math.max(70, S.params.sduBootS + 12)); }],
+  ["Play: 00:19-type fuel exhaustion", () => { reset(); S.log = []; act(S, "eng.R", false, "R engine flames out"); adv(120); act(S, "eng.L", false, "L engine flames out"); adv(Math.max(S.params.apuStartS, 5) + 5); adv(S.params.sduBootS + 12); }]
+];
+$("presets").innerHTML = PRESETS.map((p, i) => `<button type="button" data-p="${i}">${esc(p[0])}</button>`).join("");
+$("presets").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (b) { params(); PRESETS[+b.dataset.p][1](); draw(); } });
+
+/* ---------- diagram ---------- */
+const N = [ // id, x, y, w, h, label, dc?
+  ["n_lidg", 20, 20, 110, 40, "L IDG"], ["n_lbkp", 160, 20, 120, 40, "L BACKUP GEN"], ["n_apu", 440, 20, 120, 40, "APU GEN"],
+  ["n_rbkp", 720, 20, 120, 40, "R BACKUP GEN"], ["n_ridg", 870, 20, 110, 40, "R IDG"],
+  ["n_conv", 430, 205, 140, 40, "BACKUP CONVERTER"], ["n_sdu", 10, 226, 110, 30, "SDU (E11 rack)"], ["n_cvr", 10, 340, 110, 28, "CVR (E7 rack)"],
+  ["n_lutil", 210, 196, 110, 24, "L UTIL/GALLEY"], ["n_rutil", 680, 196, 110, 24, "R UTIL/GALLEY"],
+  ["n_ltru", 125, 380, 80, 28, "L TRU", 1], ["n_c1", 215, 380, 80, 28, "C1 TRU", 1], ["n_c2", 705, 380, 80, 28, "C2 TRU", 1], ["n_rtru", 795, 380, 80, 28, "R TRU", 1],
+  ["n_rat", 440, 370, 120, 30, "RAT (stowed)"], ["n_bat", 440, 450, 120, 30, "MAIN BATTERY", 1], ["n_inv", 430, 515, 140, 28, "STANDBY INVERTER"]
+];
+const BUS = [ // id, x, y, w, label, dc?
+  ["b_lmain", 20, 150, 300, "L MAIN AC"], ["b_rmain", 680, 150, 300, "R MAIN AC"], ["b_lxfr", 20, 300, 270, "L TRANSFER"], ["b_rxfr", 710, 300, 270, "R TRANSFER"],
+  ["b_ldc", 115, 455, 95, "L MAIN DC", 1], ["b_cfi", 215, 455, 80, "CAPT FLT INST", 1], ["b_batbus", 215, 500, 110, "BATTERY BUS", 1],
+  ["b_fofi", 705, 455, 85, "F/O FLT INST", 1], ["b_rdc", 795, 455, 95, "R MAIN DC", 1], ["b_stby", 440, 575, 120, "AC STANDBY"]
+];
+const L = [ // id, points
+  ["l_lgen", [[75, 60], [75, 150]]], ["l_rgen", [[925, 60], [925, 150]]], ["l_apu", [[500, 60], [500, 150]]],
+  ["l_tieL", [[320, 157], [500, 157]]], ["l_tieR", [[500, 157], [680, 157]]],
+  ["l_lbk", [[220, 60], [220, 95], [470, 95], [470, 205]]], ["l_rbk", [[780, 60], [780, 95], [530, 95], [530, 205]]],
+  ["l_lmx", [[150, 164], [150, 300]]], ["l_rmx", [[850, 164], [850, 300]]],
+  ["l_cl", [[430, 235], [260, 235], [260, 300]]], ["l_cr", [[570, 235], [740, 235], [740, 300]]],
+  ["l_sdu", [[45, 164], [45, 226]]], ["l_lu", [[265, 164], [265, 196]]], ["l_ru", [[735, 164], [735, 196]]],
+  ["l_cvr", [[60, 314], [60, 340]]],
+  ["l_ltru", [[165, 314], [165, 380]]], ["l_c1", [[255, 314], [255, 380]]], ["l_c2", [[745, 314], [745, 380]]], ["l_rtru", [[835, 314], [835, 380]]],
+  ["l_ldc", [[165, 408], [165, 455]]], ["l_cfi", [[240, 408], [240, 455]]], ["l_bb", [[285, 408], [285, 500]]], ["l_fofi", [[745, 408], [745, 455]]], ["l_rdc", [[835, 408], [835, 455]]],
+  ["l_rc1", [[440, 385], [295, 392]]], ["l_rc2", [[560, 385], [705, 392]]],
+  ["l_batbb", [[440, 465], [325, 505]]], ["l_batinv", [[500, 480], [500, 515]]], ["l_inv", [[500, 543], [500, 575]]]
+];
+const BK = [["k_lgcb", 75, 105], ["k_rgcb", 925, 105], ["k_apb", 500, 110], ["k_lbtb", 340, 157], ["k_rbtb", 660, 157], ["k_ltbb", 150, 230], ["k_rtbb", 850, 230], ["k_lccb", 260, 268], ["k_rccb", 740, 268], ["k_satcom", 45, 196]];
+(function buildSvg() {
+  let s = "";
+  L.forEach(([id, p]) => { s += `<polyline id="${id}" class="ln" points="${p.map(q => q.join(",")).join(" ")}"/>`; });
+  BUS.forEach(([id, x, y, w, lab, dc]) => { s += `<line id="${id}" class="ln bus" x1="${x}" y1="${y + 7}" x2="${x + w}" y2="${y + 7}" data-dc="${dc ? 1 : 0}"/><text class="bl" x="${x + 2}" y="${y - 3}">${lab}</text>`; });
+  N.forEach(([id, x, y, w, h, lab, dc]) => { s += `<g id="${id}" class="nd${dc ? " dc" : ""}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/><text x="${x + 6}" y="${y + h / 2 + 4}">${lab}</text></g>`; });
+  BK.forEach(([id, x, y]) => { s += `<rect id="${id}" class="bk" x="${x - 7}" y="${y - 7}" width="14" height="14"/>`; });
+  s += `<text class="bl" x="336" y="182">L BTB</text><text class="bl" x="640" y="182">R BTB</text><text class="bl" x="508" y="114">APB</text><text class="bl" x="83" y="109">GCB</text><text class="bl" x="53" y="200">SATCOM CBs</text><text class="bl" x="158" y="234">TBB</text><text class="bl" x="268" y="272">CCB</text>`;
+  s += `<text class="bl" x="360" y="140">tie bus</text>`;
+  $("diag").innerHTML = s;
+})();
+function setLn(id, on, dc) { const el = $(id); if (!el) return; el.classList.toggle(dc ? "dc" : "ac", !!on); el.classList.toggle(dc ? "ac" : "dc", false); }
+function setNd(id, on, warn) { const el = $(id); el.classList.toggle("on", !!on); el.classList.toggle("warn", !!warn); }
+function setBk(id, closed) { $(id).classList.toggle("cl", !!closed); }
+
+function drawDiagram() {
+  const o = S.out, sw = S.sw, e = S.eng;
+  const conv = o.bkp && (o.lXfr === "Backup converter" || o.rXfr === "Backup converter");
+  const tieLive = (o.lMain && o.lMain !== "L IDG" && sw.busTieL) || (o.rMain && o.rMain !== "R IDG" && sw.busTieR);
+  setNd("n_lidg", o.lIDG); setNd("n_ridg", o.rIDG); setNd("n_apu", o.apuGen, S.apu.state === "starting");
+  $("n_apu").querySelector("text").textContent = S.apu.state === "starting" ? "APU STARTING" : S.apu.state === "running" ? "APU GEN" : "APU (off)";
+  setNd("n_lbkp", e.L && sw.bkpL); setNd("n_rbkp", e.R && sw.bkpR); setNd("n_conv", conv);
+  setLn("l_lgen", o.lIDG); setLn("l_rgen", o.rIDG); setLn("l_apu", o.apuGen);
+  setBk("k_lgcb", o.lIDG); setBk("k_rgcb", o.rIDG); setBk("k_apb", o.apuGen);
+  setLn("l_tieL", tieLive && sw.busTieL); setLn("l_tieR", tieLive && sw.busTieR);
+  setBk("k_lbtb", sw.busTieL && tieLive); setBk("k_rbtb", sw.busTieR && tieLive);
+  setLn("b_lmain", o.lMain); setLn("b_rmain", o.rMain); setLn("b_lxfr", o.lXfr); setLn("b_rxfr", o.rXfr);
+  setLn("l_lbk", conv && e.L && sw.bkpL); setLn("l_rbk", conv && e.R && sw.bkpR);
+  setLn("l_lmx", o.lXfr === "L MAIN AC"); setLn("l_rmx", o.rXfr === "R MAIN AC"); setBk("k_ltbb", o.lXfr === "L MAIN AC"); setBk("k_rtbb", o.rXfr === "R MAIN AC");
+  setLn("l_cl", o.lXfr === "Backup converter"); setLn("l_cr", o.rXfr === "Backup converter"); setBk("k_lccb", o.lXfr === "Backup converter"); setBk("k_rccb", o.rXfr === "Backup converter");
+  setLn("l_sdu", o.lMain && S.cb.satcom); setBk("k_satcom", S.cb.satcom); setNd("n_sdu", o.D.sdu.on);
+  $("n_sdu").querySelector("text").textContent = o.D.sdu.on ? (S.sdu.logged ? "SDU request sent" : "SDU booting…") : "SDU (no power)";
+  setLn("l_lu", o.lUtil); setLn("l_ru", o.rUtil); setNd("n_lutil", o.lUtil); setNd("n_rutil", o.rUtil);
+  setLn("l_cvr", o.D.cvr.on); setNd("n_cvr", o.D.cvr.on);
+  setLn("l_ltru", o.lXfr); setLn("l_c1", o.lXfr); setLn("l_c2", o.rXfr); setLn("l_rtru", o.rXfr);
+  setNd("n_ltru", o.lDC); setNd("n_c1", o.c1); setNd("n_c2", o.c2); setNd("n_rtru", o.rDC);
+  setLn("l_ldc", o.lDC, 1); setLn("l_cfi", o.c1, 1); setLn("l_bb", o.c1, 1); setLn("l_fofi", o.c2, 1); setLn("l_rdc", o.rDC, 1);
+  setLn("b_ldc", o.lDC, 1); setLn("b_cfi", o.captFI, 1); setLn("b_batbus", o.batBus, 1); setLn("b_fofi", o.foFI, 1); setLn("b_rdc", o.rDC, 1);
+  setNd("n_rat", S.rat); $("n_rat").querySelector("text").textContent = S.rat ? "RAT DEPLOYED" : "RAT (stowed)";
+  setLn("l_rc1", S.rat && !o.lXfr); setLn("l_rc2", S.rat && !o.rXfr);
+  setNd("n_bat", S.sw.battery); setLn("l_batbb", o.onBattery, 1);
+  const inv = o.acStby && o.acStby.startsWith("Standby inverter");
+  setNd("n_inv", inv); setLn("l_batinv", inv, 1); setLn("l_inv", inv); setLn("b_stby", o.acStby);
+}
+
+/* ---------- E/E bay ---------- */
+const RACK = [
+  ["L GCU (left generator control unit)", o => o.lIDG, 0, "Controls L generator breaker"],
+  ["R GCU", o => o.rIDG, 0, "Controls R generator breaker"],
+  ["APU GCU", o => o.apuGen, 0, "Controls APU breaker"],
+  ["BPCU (bus power control)", o => o.lMain || o.rMain, 0, "Bus tie logic"],
+  ["ELMS power panels", o => o.lMain || o.rMain || o.lXfr || o.rXfr, 0, "Load shed; breakers incl. SATCOM"],
+  ["Backup converter", o => o.bkp && (o.lXfr === "Backup converter" || o.rXfr === "Backup converter"), 0, "400 Hz from backup gens"],
+  ["L TRU", o => o.lDC, 1, "→ L main DC"], ["R TRU", o => o.rDC, 1, "→ R main DC"],
+  ["C1 TRU", o => o.c1, 1, "→ capt flt inst, battery bus"], ["C2 TRU", o => o.c2, 1, "→ F/O flt inst"],
+  ["Main battery", () => S.sw.battery, 1, "≥5 min standby"], ["Standby inverter", o => o.acStby && o.acStby.startsWith("Standby"), 0, "AC standby from battery"],
+  ["L AIMS cabinet", null, 0, "Power feed not modelled"], ["R AIMS cabinet", null, 0, "Power feed not modelled"]
+];
+function drawRacks() {
+  const o = S.out;
+  $("racks").innerHTML = RACK.map(([n, f, dc, note]) => { const on = f ? !!f(o) : null;
+    return `<div class="unit${dc ? " dc" : ""}${on ? " on" : ""}"><b><span class="led"${on === null ? ' style="background:#999"' : ""}></span>${esc(n)}</b><small>${on === null ? "unknown" : on ? "powered" : "no power"} · ${esc(note)}</small></div>`; }).join("");
+}
+
+/* ---------- devices ---------- */
+const DEV = [
+  ["sdu", "SDU (satellite data unit)", "L main AC + SATCOM breakers", "s", "Malaysian factual §1.9.5.1"],
+  ["fid", "Valid Flight ID at the SDU (from AIMS)", "AIMS cabinets, redundant DC feeds", "a", "Not modelled. Malaysian SIR §1.9.5 and Table 1.9C (verified): no Flight ID at the 18:25 log-on. Right AIMS cabinet fed from 28 V DC L and R (SIR §1.6.8). Not proof of which feed was lost"],
+  ["hpa", "HPA / RFU (SATCOM RF)", "L main AC (assumed same feed)", "a", "assumed"],
+  ["cvr", "Cockpit voice recorder (SSCVR)", "L AC transfer bus", "c", "Malaysian SIR §1.11.2 (verified): runs whenever the L AC transfer bus has power; rack E7, aft ceiling. A pilot's sim list put it on the left main bus"],
+  ["tcas", "TCAS", "L main AC", "d", "Pilot sim list (Wise 2016), unverified for a single main-bus loss. FCOM lists TCAS dead on backup-only power, which is a different state"],
+  ["door", "Cockpit door lock", "L main AC", "d", "Pilot sim list (Wise 2016), unverified for these presets"],
+  ["ctr", "Centre tank override / jettison pumps", "L main AC", "d", "Pilot sim list; FCOM: dead on backup power"],
+  ["ife", "IFE incl. passenger satphone", "L main AC + IFE/PASS SEATS", "d", "Pilot sim list, unverified for these presets; IFE traffic at 18:27 shows the link worked then, not which feed was cut"],
+  ["hfA", "One HF radio (which side unclear)", "L main AC", "d", "Pilot sim list"],
+  ["rhf", "Right HF radio", "R main AC", "a", "Inferred: FCOM lists R HF dead on backup power"],
+  ["cabin", "Most cabin lighting", "Main AC + CABIN/UTILITY", "d", "Pilot sim list; FCOM 6.20.16"],
+  ["galley", "Galleys and utility loads", "Main AC via utility busses", "a", "Shed when one generator carries both mains (assumed)"],
+  ["captFI", "Captain's flight instruments", "TRU C1; C2 via captain-F/O bus tie if C1 fails; RAT via C1; battery until RAT", "s", "Boeing AMM 24-32-00 pp.2, 10–11; 24-33-00 p.1 (verified)"],
+  ["foFI", "F/O flight instruments", "TRU C2 (R transfer or RAT); not on battery", "s", "Boeing AMM 24-32-00 p.10; 24-30-00 p.17 (verified)"],
+  ["stby", "AC standby bus", "L transfer, else standby inverter", "s", "FCOM digest"],
+  ["fcdc", "Fly-by-wire DC (PSAs)", "Backup-gen PMGs, then DC, then hot battery", "s", "FCOM 6.20.12 digest"]
+];
+const ST = { s: "sourced", d: "secondary", a: "assumed", c: "conflict" };
+function drawDevices() {
+  const D = S.out.D;
+  $("devtab").innerHTML = DEV.map(([id, n, fed, st, basis]) => !D[id] ? `<tr><td>${esc(n)}</td><td>unknown</td><td>—</td><td>${esc(fed)}</td><td><span class="st ${st}">${ST[st]}</span> ${esc(basis)}</td></tr>` : `<tr><td>${esc(n)}</td><td class="${D[id].on ? "on" : "off"}">${D[id].on ? "YES" : "NO"}</td><td>${esc(D[id].via || "—")}</td><td>${esc(fed)}</td><td><span class="st ${st}">${ST[st]}</span> ${esc(basis)}</td></tr>`).join("");
+}
+
+/* ---------- rules ---------- */
+const RULES = [
+  ["R1", "An engine generator (IDG) feeds its main bus only with the engine running, the drive connected and GEN CTRL ON. Drive disconnect cannot be undone in flight.", "s", "FCOM 6.20.1 (digest)"],
+  ["R2", "The APU generator (120 kVA) can feed either or both main busses through the APU breaker and the bus ties.", "s", "FCOM 6.20.2 (digest); Martin source list"],
+  ["R3", "Main-bus source priority in flight: own IDG, then APU, then the opposite IDG.", "s", "FCOM 6.20.5 (digest)"],
+  ["R4", "BUS TIE AUTO arms the tie breaker; ISLN (OFF) opens it. Cross-feed from the other side needs both tie breakers closed.", "s", "FCOM 6.20.1 (digest); Martin source list"],
+  ["R5", "The backup converter feeds a transfer bus whose main bus has lost power. FCOM also lists 'only one main generator' and autoland as triggers; those change only which source feeds a live transfer bus, not the SDU, and are not modelled.", "s", "FCOM 6.20.7 (digest)"],
+  ["R6", "When a main bus loses power, the backup converter feeds that side's transfer bus and isolates it from the main bus, so it cannot re-power the main bus. This is documented backup behaviour for that condition, not a claim about every wire. Martin's account had a path back to the main bus; Exner's did not.", "d", "Boeing 777 AMM D633W101-MAS 24-20-00 pp. 37–38 (verified, studylib copy): backup system feeds one or both transfer buses on loss of main AC power; with the L main bus unpowered the converter opens the L TBB and closes the L CCB. Exner 2018; Martin 2016"],
+  ["R7", "In flight, the APU starts automatically if both transfer busses lose power, whatever the selector says. Its generator takes about 60 s to come online: an ATSB estimate, not a fixed timer. Adjustable.", "s", "FCOM 6.20.2 (digest); ATSB Dec 2015 p. 8"],
+  ["R8", "In flight, when both AC transfer busses have been unpowered for more than 15 s, the P310 panel commands RAT deployment. The 15 s is the command threshold only; the manual treats the RAT generator's power-ready signal separately and gives no spin-up time. The model takes spin-up as zero: a simulation assumption, so the 15 s battery interval it shows is a minimum, not a verified figure. The RAT generator feeds only TRU C1 and TRU C2. Until RAT power arrives the main battery carries the standby loads except the F/O's instrument bus. Hydraulic triggers are not modelled.", "s", "Boeing AMM D633W101-MAS 24-33-00 pp.4, 12; 24-30-00 p.17 (verified); zero spin-up assumed"],
+  ["R9", "L/R TRUs from L/R transfer feed the main DC busses. Normally C1 feeds the captain's instrument bus and C2 the F/O's; if one TRU fails the captain-F/O bus tie relay closes and the other carries both. On standby the RAT feeds both through C1 and C2; without the RAT the battery feeds the captain's bus (not the F/O's). The captain's bus feeds the battery bus; AC standby comes from L transfer, or from the static inverter when L transfer is below 80 V. For a one-sided loss the model uses C2 as the default. The manual lists 'TRU C1 fails and the captain-F/O bus tie relay energizes to restore power' among the conditions that energize the main battery relay, so a battery relay that is on does not by itself mean the captain's instruments draw from the battery. Which relay moves first for a left-transfer-only loss is not verified. The main battery relay is not modelled.", "s", "Boeing AMM D633W101-MAS 24-32-00 pp.2, 10–11; 24-33-00 pp.1, 7, 16; 24-00-00 p.10 (verified); switching order unverified"],
+  ["R10", "The SDU takes 115 V AC from the left main bus, through SATCOM breakers in the main equipment centre.", "s", "Malaysian factual §1.9.5.1"],
+  ["R11", "After power returns the SDU sends a Log-On Request about 60 s later (manufacturer test), a second clock separate from the APU's. Not a fixed timer. The SDU rides through brief source transfers; the cutoff is not published, so this 1-second-step model treats instant transfers as uninterrupted.", "s", "ATSB Dec 2015 fn 6"],
+  ["R12", "The voice recorder runs whenever the left AC transfer bus has power, so backup power keeps it alive with the left main bus dead. Standby power does not revive it: the RAT feeds only the centre TRUs and the static inverter feeds the separate AC standby bus. This is a deduction from the documented wiring, not an observation from the flight.", "c", "Malaysian SIR §1.11.2 (verified); Boeing AMM 24-33-00 pp.4, 7 (verified). The battery/RAT sentence in SIR §1.9.5 is about SATCOM. Conflicts with a pilot sim list"],
+  ["R13", "When one generator carries both main busses, galleys and utility busses are shed (ELMS order: galleys, utility, then items).", "a", "ELMS order FCOM 6.20.1 (digest); trigger assumed"],
+  ["R14", "Other left-main loads (TCAS, door lock, centre pumps, IFE and satphone, one HF, most cabin lights) come from a pilot's simulated left-bus failure. Unverified for these presets until a 9M-MRO load schedule or wiring diagram is found.", "d", "Wise 2016"],
+  ["R16", "A valid Flight ID at the SDU is a separate question from AIMS power. Its loss at 18:25 does not show which feed was interrupted.", "a", "Malaysian SIR §1.9.5 item 4 and Table 1.9C 10b (verified); not modelled"],
+  ["R15", "Not modelled: AIMS cabinet feeds, transponders, hydraulics, external power, breaker numbers, supply ride-through time, load-management software details.", "a", "Not public"]
+];
+$("ruletab").innerHTML = RULES.map(([id, r, st, src]) => `<tr><td>${id}</td><td>${esc(r)}</td><td><span class="st ${st}">${ST[st]}</span></td><td>${esc(src)}</td></tr>`).join("");
+
+/* ---------- draw ---------- */
+/* ---------- RF link schematic ---------- */
+let RF_ACK = 8;   // s, request → acknowledge (assumed; 00:19 value from Holland §V)
+function drawRF() {
+  const o = S.out, D = o.D, sd = S.sdu, AMB = "#b06000", GRN = "#006b00", RED = "#b00000", NAV = "#000080", GRY = "#b4b4b4";
+  const set = (id, on, col, dash) => { const e = $(id); if (!e) return; e.setAttribute("stroke", on ? col : GRY); e.setAttribute("stroke-dasharray", on ? (dash || "") : "4 4"); };
+  const box = (id, on, col = GRN) => { const e = $(id); if (e) { e.setAttribute("stroke", on ? col : "#999"); e.setAttribute("fill", on ? "#eef6ee" : "#f2f2f2"); } };
+  const lIDG = o.lIDG, rIDG = o.rIDG;
+  box("rf_engL", S.eng.L, "#222"); box("rf_engR", S.eng.R, "#222"); box("rf_apu", o.apuState === "running", "#222");
+  $("rf_engLt").textContent = S.eng.L ? (lIDG ? "IDG L online" : "IDG L off line") + (S.sw.bkpL ? " · backup gen L" : "") : "flamed out";
+  $("rf_engRt").textContent = S.eng.R ? (rIDG ? "IDG R online" : "IDG R off line") + (S.sw.bkpR ? " · backup gen R" : "") : "flamed out";
+  set("rf_pL", !!o.lMain, AMB); set("rf_pR", !!o.rMain, AMB); set("rf_pA", o.apuGen, AMB);
+  set("rf_pS", D.sdu.on, AMB); set("rf_pC", D.cvr.on, AMB); set("rf_dN", D.sdu.on && !!o.lMain, GRN, "5 3");
+  box("rf_mec", !!(o.lMain || o.rMain || o.lXfr), "#222"); box("rf_e7", D.cvr.on); box("rf_sdu", D.sdu.on, sd.logged ? GRN : AMB);
+  const tReq = sd.logged ? sd.loggedOnAt : null, sinceReq = tReq === null ? null : S.t - tReq;
+  const txNow = D.sdu.on && sinceReq !== null && sinceReq >= 0, acked = txNow && sinceReq >= RF_ACK;
+  set("rf_rf", txNow, RED); set("rf_up", txNow, RED); set("rf_dn", txNow, RED);
+  set("rf_gu", acked, NAV); set("rf_fl", acked, NAV);
+  box("rf_sat", txNow, "#222"); box("rf_ges", txNow, "#222"); box("rf_log", txNow, RED);
+  const bootLeft = D.sdu.on && !sd.logged ? Math.max(0, Math.round(sd.since + S.params.sduBootS - S.t)) : null;
+  $("rf_s1").textContent = !D.sdu.on ? "SDU unpowered: no transmissions. Perth keeps the terminal listed until an interrogation goes unanswered."
+    : !sd.logged ? `SDU powered ${fmtT(S.t - sd.since)} ago, warming; Log-On Request due in about ${bootLeft} s.`
+    : !acked ? `Log-On Request sent at T+${fmtT(tReq)} (R-channel burst); awaiting acknowledge.`
+    : sd.since < 0 ? "Logged on since before the run started: R- and P-channel traffic both ways."
+    : `Log-On Request at T+${fmtT(tReq)}; acknowledge assumed ${RF_ACK} s later; now logged on.`;
+  $("rf_s2").textContent = `Power to SDU: ${D.sdu.on ? "L main AC ← " + o.lMain : "none"} · CVR: ${D.cvr.on ? "L transfer ← " + o.lXfr : "unpowered"}`;
+  $("rf_s3").textContent = "Each burst gives Perth a BTO (timing) and BFO (frequency). The acknowledge delay is an assumption; the ground station is not simulated.";
+}
+function draw() {
+  $("clk").textContent = "T+" + fmtT(S.t);
+  $("log").innerHTML = S.log.length ? S.log.map(l => `<div class="${l.cls}">${fmtT(l.t)} ${esc(l.msg)}</div>`).join("") : "<div>Normal cruise: both engines, all switches normal. Pick a preset or flip a switch.</div>";
+  renderSwitches(); drawDiagram(); drawRacks(); drawDevices(); drawRF();
+}
+new MutationObserver(() => { for (const c of document.querySelectorAll(".stack td:not([data-l])")) { let i = 0, p = c; while (p = p.previousElementSibling) i += p.colSpan; c.dataset.l = c.closest("table").rows[0].cells[i]?.textContent || ""; } })
+  .observe(document.body, { childList: true, subtree: true });
+
+/* ---------- link to the combined page ---------- */
+if (parent !== window) {
+  const _ro = new ResizeObserver(() => parent.postMessage({ src: "power", h: document.documentElement.scrollHeight }, "*"));
+  _ro.observe(document.body);
+  let _offAt = null, _ackS = 8, _ackSent = true;
+  const _post = m => parent.postMessage(Object.assign({ src: "power" }, m), "*");
+  const _wrap = f => function (St, ...a) {
+    const was = St.sdu.powered, wasLog = St.sdu.logged, r = f(St, ...a), s = St.sdu;
+    if (was && !s.powered) { _ackSent = true; _offAt = s.since; _post({ ev: "off", t: s.since }); }
+    else if (!was && s.powered) {
+      const outS = _offAt === null ? null : s.since - _offAt;
+      let osc = null;
+      if (outS !== null) { try { osc = parent.__oscRestart(outS / 60, St.params.sduBootS); } catch (e) { osc = null; }
+        if (osc && osc.useOsc) { const b = osc.ok && osc.reqS !== null ? osc.reqS : 100000; St.params.sduBootS = b; $("sduS").value = b; } }
+      _ackS = osc && osc.ack != null ? osc.ack : 8; _ackSent = false; RF_ACK = _ackS;
+      _post({ ev: "on", t: s.since, outS, osc });
+    }
+    if (s.logged && !_ackSent && St.t - s.loggedOnAt >= _ackS) { _ackSent = true; _post({ ev: "ack", t: s.loggedOnAt + _ackS, after: _ackS }); }
+    if (!wasLog && s.logged) _post({ ev: "logon", t: s.loggedOnAt, after: s.loggedOnAt - s.since, outS: _offAt === null ? null : s.since - _offAt });
+    return r;
+  };
+  window.step = _wrap(window.step); window.act = _wrap(window.act);
+  const _init = window.initialState; window.initialState = (...a) => { _offAt = null; _post({ ev: "reset" }); return _init(...a); };
+  addEventListener("message", e => { if (e.source !== parent) return; const m = e.data || {};
+    if (m.cmd === "setBoot") { $("sduS").value = m.s; params(); draw(); } });
+}
+const boot = d => { if (d && d.S) { S = d.S; } evaluate(S); draw(); };
+window.claude?.hot?.snapshot?.(() => ({ S: { ...S, prev: null } }));
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
+}
+</script>
+</body></html>

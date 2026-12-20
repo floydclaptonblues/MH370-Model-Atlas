@@ -1,0 +1,5 @@
+seed,runtime,stop,wall_s,tries,Rhat,chains,retained,exact_rounded_islands_vs_archive,worst_prior_coordinate_quantile_difference
+31,native,islands,545.366,10200,15.25056649165507,6,510,6,0
+32,native,time cap,720.712,20909,4.871325196317641,6,1050,,
+33,native,islands,687.149,17000,5.302152819223475,6,852,,
+34,native,islands,552.696,17600,6.6174691992997445,6,882,,

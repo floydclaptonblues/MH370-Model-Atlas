@@ -1,0 +1,13 @@
+{
+  "heater_max_w": 7.88262,
+  "oven_heat_capacity_j_per_k": 8.841,
+  "oven_to_case_k_per_w": 22.325,
+  "crystal_to_oven_k_per_w": 6.27154,
+  "crystal_to_case_k_per_w": 3940.89,
+  "setpoint_minus_turnover_c": 1.55629,
+  "crystal_a3_ppb_per_k3": -0.256194,
+  "oven_ready_band_c": 0.484032,
+  "boot_s": 50.2229,
+  "slow_mode_ppb": -32.1643,
+  "slow_mode_tau_s": 448.613
+}
