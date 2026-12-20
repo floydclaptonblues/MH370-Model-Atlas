@@ -704,6 +704,12 @@ function drawRF() {
     : sd.since < 0 ? "Logged on since before the run started: R- and P-channel traffic both ways."
     : `Log-On Request at T+${fmtT(tReq)}; acknowledge assumed ${RF_ACK} s later; now logged on.`;
   $("rf_s2").textContent = `Power to SDU: ${D.sdu.on ? "L main AC ← " + o.lMain : "none"} · CVR: ${D.cvr.on ? "L transfer ← " + o.lXfr : "unpowered"}`;
+  if (parent !== window) {
+    const o2 = S.out, st = { t: S.t, eng: { ...S.eng }, sw: { ...S.sw }, cb: { ...S.cb },
+      out: { rat: o2.rat, apuState: o2.apuState, lIDG: o2.lIDG, rIDG: o2.rIDG, apuGen: o2.apuGen, lMain: o2.lMain, rMain: o2.rMain, lXfr: o2.lXfr, rXfr: o2.rXfr, c1: o2.c1, c2: o2.c2, lDC: o2.lDC, rDC: o2.rDC, captFI: o2.captFI, foFI: o2.foFI, batBus: o2.batBus, acStby: o2.acStby, onBattery: o2.onBattery },
+      D: Object.fromEntries(Object.entries(o2.D).map(([k, v]) => [k, !!v.on])), sdu: { powered: S.sdu.powered, logged: S.sdu.logged, since: S.sdu.since, loggedOnAt: S.sdu.loggedOnAt } };
+    parent.postMessage({ src: "power", state: st }, "*");
+  }
   $("rf_s3").textContent = "Each burst gives Perth a BTO (timing) and BFO (frequency). The acknowledge delay is an assumption; the ground station is not simulated.";
 }
 function draw() {

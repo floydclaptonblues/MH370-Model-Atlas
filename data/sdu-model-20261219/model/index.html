@@ -103,17 +103,20 @@ label.ck input{width:20px;height:20px;flex:none}
 <iframe id="f_osc" class="hid" src="osc.html" title="SDU oscillator model"></iframe>
 <iframe id="f_scene" class="hid" src="scene.html" title="SDU in action"></iframe>
 <iframe id="f_brute" class="hid" src="brute.html" title="Brute-force tests"></iframe>
+<iframe id="f_plane" class="hid" src="plane3d.html" title="3D aircraft"></iframe>
 </div>
 <nav class="task" aria-label="Windows">
 <button class="start" aria-pressed="true" data-f="f_power">⚡ Power routing</button>
 <button data-f="f_osc">〰 Oscillator</button>
 <button data-f="f_scene">📡 SDU in action</button>
 <button data-f="f_brute">🔨 Brute force</button>
+<button data-f="f_plane">✈ 3D aircraft</button>
 </nav>
 <script>
 {
 const $ = id => document.getElementById(id);
-const F = { power: $("f_power"), osc: $("f_osc"), scene: $("f_scene"), brute: $("f_brute") };
+const F = { power: $("f_power"), osc: $("f_osc"), scene: $("f_scene"), brute: $("f_brute"), plane: $("f_plane") };
+let lastState = null;
 const fmt = (v, d = 0) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d);
 const tt = s => { s = Math.round(s); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ":" : "") + String(m).padStart(h ? 2 : 1, "0") + ":" + String(x).padStart(2, "0"); };
 let timers = [];
@@ -167,7 +170,9 @@ addEventListener("message", e => {
   const m = e.data || {}, from = Object.entries(F).find(([, f]) => f.contentWindow === e.source)?.[0];
   if (!from) return;
   if (m.h) { F[from].style.height = (m.h + 4) + "px"; return; }
+  if (from === "plane" && m.ready) { if (lastState) send("plane", { cmd: "state", st: lastState }); return; }
   if (from !== "power") return;
+  if (m.state) { lastState = m.state; send("plane", { cmd: "state", st: m.state }); return; }
   if (m.ev === "reset") { timers.forEach(clearTimeout); set("kPow", "Powered (cruise)", "on"); stage("steady"); return; }
   if (m.ev === "off") { timers.forEach(clearTimeout); set("kPow", "No power", "off"); stage("off"); hist(`T+${tt(m.t)}  SDU loses power`); return; }
   if (m.ev === "on") {

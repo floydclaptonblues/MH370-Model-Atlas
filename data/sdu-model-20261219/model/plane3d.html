@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>777 electrical and SATCOM equipment in 3D</title>
+<style>
+:root{color-scheme:light;--desk:#008080;--face:#c0c0c0;--hi:#fff;--sh:#808080;--dk:#000;--navy:#000080;--red:#b00000;--grn:#006b00;--amb:#b06000}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--desk);color:#000;font:15px/1.45 Tahoma,"Segoe UI",Verdana,sans-serif;padding:12px 10px 20px;overflow-x:clip}
+.win{background:var(--face);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);box-shadow:inset -1px -1px var(--sh),inset 1px 1px #dfdfdf;max-width:1240px;margin:0 auto 14px;padding:3px}
+.bar{background:linear-gradient(90deg,var(--navy),#1084d0);color:#fff;font-weight:700;padding:4px 6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bar span:last-child{display:flex;gap:2px}.bar i{width:20px;height:18px;background:var(--face);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);font:700 11px/12px Tahoma;color:#000;text-align:center;font-style:normal}
+.body{padding:10px}
+.sunk{background:#fff;border:2px solid;border-color:var(--sh) var(--hi) var(--hi) var(--sh)}
+button,select{font:inherit;font-size:14px;background:var(--face);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);padding:4px 10px;min-height:36px;cursor:pointer}
+button[aria-pressed=true]{border-color:var(--dk) var(--hi) var(--hi) var(--dk);font-weight:700}
+:focus-visible{outline:2px dotted #000;outline-offset:2px}
+.cap{font-size:13px;margin:4px 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+label.ck{display:inline-flex;gap:6px;align-items:center;font-size:14px;margin-right:8px}label.ck input{width:18px;height:18px}
+#stage{position:relative;height:min(68vh,640px);min-height:380px;background:#f6f6f1;overflow:hidden;touch-action:none}
+#stage canvas{display:block}
+.lab{font:11px/1.2 Tahoma,sans-serif;background:#ffffe1;border:1px solid #000;padding:1px 4px;white-space:nowrap;cursor:pointer;user-select:none}
+.lab.dead{background:#eee;color:#666;border-color:#999}.lab.sel{outline:2px solid var(--navy)}
+#hud{position:absolute;left:8px;top:8px;font-size:12px;background:rgba(255,255,255,.9);border:1px solid #888;padding:4px 6px;pointer-events:none;max-width:60%}
+.grid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+#info{padding:8px;font-size:14px;min-height:150px}
+#info h3{margin:0 0 4px;font-size:16px}
+.tag{display:inline-block;font-size:11px;padding:0 5px;border:1px solid;margin-left:6px}
+.t-s{color:var(--grn);border-color:var(--grn)}.t-a{color:var(--amb);border-color:var(--amb)}.t-x{color:#555;border-color:#888}
+.on{color:var(--grn);font-weight:700}.off{color:var(--red);font-weight:700}
+#legend{font-size:13px;padding:6px 8px}#legend span{display:inline-block;width:22px;height:4px;vertical-align:middle;margin-right:4px}
+#list{font-size:13px;max-height:220px;overflow:auto;padding:4px}#list button{display:block;width:100%;text-align:left;min-height:28px;margin:1px 0;font-size:13px;padding:2px 6px}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/controls/OrbitControls.js":"./vendor/OrbitControls.js","three/addons/renderers/CSS2DRenderer.js":"./vendor/CSS2DRenderer.js"}}</script>
+</head>
+<body>
+<div class="win">
+<div class="bar"><span>3D aircraft.exe — 777-200ER electrical and SATCOM equipment</span><span><i>_</i><i>□</i><i>×</i></span></div>
+<div class="body">
+<p class="cap">Boeing 777-200ER (9M-MRO type), nose to tail, with the equipment the power model and the SATCOM chain depend on. Drag to rotate, scroll or pinch to zoom (zoom in on an area to see all its labels), right-drag or two-finger drag to pan. Click a box or label for its location, source and live power state. Wings are not drawn: only the engines matter electrically. Sizes and positions are schematic; each item says whether its location is <span class="tag t-s">sourced</span>, <span class="tag t-a">approximate</span> or <span class="tag t-x">assumed</span>.</p>
+<div class="row" id="views" role="group" aria-label="Camera views"></div>
+<div class="row">
+ <label class="ck"><input type="checkbox" id="skin" checked> Fuselage skin</label>
+ <label class="ck"><input type="checkbox" id="labs" checked> Labels</label>
+ <label class="ck"><input type="checkbox" id="ghost"> Wing and fin outline</label>
+ <label class="ck"><input type="checkbox" id="spin"> Slow turn</label>
+</div>
+<div class="grid2">
+ <div class="sunk" id="stage" aria-label="3D view of the aircraft and its electrical equipment"><div id="hud">Loading 3D…</div></div>
+ <div>
+  <div class="sunk" id="info" aria-live="polite"><h3>Select an item</h3><p class="cap">Click any box, cable or label in the 3D view, or pick from the list.</p></div>
+  <div class="sunk" id="legend" style="margin-top:8px">
+   <div><span style="background:#c07000"></span>AC power, live · <span style="background:#2a6fd6"></span>DC / battery, live · <span style="background:#008a00"></span>data, live</div>
+   <div><span style="background:#c00000"></span>RF to the satellite · <span style="background:#bdbdbd"></span>dead or silent · box green = powered, grey = unpowered</div>
+  </div>
+  <div class="sunk" id="list" style="margin-top:8px" role="list" aria-label="Equipment list"></div>
+ </div>
+</div>
+<p class="cap" id="link">Not linked to the power model: showing normal cruise. Open this window inside the combined page to follow the power routing live.</p>
+<p class="cap">Sources: Boeing 777 Aircraft Maintenance Manual D633W101-MAS, chapter 24, as seen in an unofficial copy of the Malaysia Airlines manual not checked against Boeing's issue (24-00-00 p.12 component locations by area; 24-20-00 pp.14–18 MEC components, P100/P200/P300 panels, backup converter; 24-30-00 pp.8–14 racks E1/E2/E3/E5, P310, main battery, RAT); Malaysian Factual Information (2015) and Safety Investigation Report (2018) §1.9.5.1 (SATCOM avionics on E11 in the crown aft of doors 3L/3R, high-gain antennas above doors 3L and 3R, low-gain antenna on the centreline, SDU on L main AC 115 V, SATCOM breakers in the MEC), §1.11.2 (CVR on L AC transfer, rack E7), App. 1.6E (standby system, IFE/PASS SEATS and CABIN/UTILITY switches). 3D rendering: three.js r160 (MIT licence), bundled with this page. Door stations, rack spacing, engine position and anything marked approximate or assumed are drawn to look right, not measured.</p>
+</div></div>
+
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { CSS2DRenderer, CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const stage = $("stage");
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- scene ---------- */
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+stage.appendChild(renderer.domElement);
+const labelR = new CSS2DRenderer(); labelR.domElement.style.cssText = "position:absolute;top:0;left:0;pointer-events:none";
+stage.appendChild(labelR.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xf6f6f1);
+const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 500);
+const controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x9a9a90, 2.2));
+const sun = new THREE.DirectionalLight(0xffffff, 1.2); sun.position.set(20, 40, 30); scene.add(sun);
+const grid = new THREE.GridHelper(120, 60, 0xcfcfc6, 0xe2e2da); grid.position.y = -5.6; scene.add(grid);
+
+// x forward (nose +31), y up, z right (left engine at −z)
+const edgeMat = c => new THREE.LineBasicMaterial({ color: c, transparent: true, opacity: 0.9 });
+const skin = new THREE.Group(); scene.add(skin);
+const skinMat = new THREE.MeshLambertMaterial({ color: 0xdfe3e6, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide });
+function addSkin(geo) { const m = new THREE.Mesh(geo, skinMat); skin.add(m); const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 25), edgeMat(0x9aa0a4)); e.material.opacity = 0.35; skin.add(e); return m; }
+const R = 3.1;
+{ const g = new THREE.CylinderGeometry(R, R, 42, 40, 1, true); g.rotateZ(Math.PI / 2); g.translate(3, 0, 0); addSkin(g); }
+{ const g = new THREE.SphereGeometry(R, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2); g.rotateZ(-Math.PI / 2); g.scale(2.3, 1, 1); g.translate(24, -0.15, 0); addSkin(g); }
+{ const g = new THREE.CylinderGeometry(0.55, R, 14.5, 40, 6, true); g.rotateZ(Math.PI / 2); g.translate(-25.25, 0, 0);
+  const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const t = (-18 - p.getX(i)) / 14.5; p.setY(i, p.getY(i) + Math.max(0, t) * 2.0); } g.computeVertexNormals(); addSkin(g); }
+// cabin floor
+{ const g = new THREE.PlaneGeometry(50, 5.7); g.rotateX(-Math.PI / 2); g.translate(1, -0.9, 0);
+  const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color: 0xc9c9bd, transparent: true, opacity: 0.25, depthWrite: false, side: THREE.DoubleSide })); skin.add(m);
+  const lab = mkLabel("main-deck floor", null, true); lab.position.set(-12, -0.9, 2.9); skin.add(lab); }
+// doors (left side)
+for (const [x, n] of [[26.3, 1], [13.2, 2], [-6.2, 3], [-19.5, 4]]) {
+  const g = new THREE.EdgesGeometry(new THREE.PlaneGeometry(1.1, 1.9)); const d = new THREE.LineSegments(g, edgeMat(0x555555));
+  d.position.set(x, 0.25, -R - 0.01); skin.add(d); const l = mkLabel("door " + n + "L", null, true); l.position.set(x, 1.5, -R - 0.05); skin.add(l);
+}
+// ghost wings and fin
+const ghost = new THREE.Group(); ghost.visible = false; scene.add(ghost);
+{ const m = new THREE.LineDashedMaterial({ color: 0x777777, dashSize: 0.8, gapSize: 0.6 });
+  for (const s of [-1, 1]) { const pts = [[9, -1.6, 2.8 * s], [-6, -1.6, 2.8 * s], [-16, -0.2, 30.4 * s], [-12.5, -0.2, 30.4 * s], [9, -1.6, 2.8 * s]].map(p => new THREE.Vector3(...p));
+    const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), m); l.computeLineDistances(); ghost.add(l); }
+  const fin = [[-23, 2.6, 0], [-31.5, 10.5, 0], [-34, 10.5, 0], [-32.5, 2.6, 0]].map(p => new THREE.Vector3(...p));
+  const f = new THREE.Line(new THREE.BufferGeometry().setFromPoints(fin), m); f.computeLineDistances(); ghost.add(f); }
+
+/* ---------- labels ---------- */
+function mkLabel(text, id, plain) {
+  const d = document.createElement("div"); d.className = "lab"; d.textContent = text;
+  if (plain) { d.style.background = "transparent"; d.style.border = "0"; d.style.color = "#555"; d.style.cursor = "default"; }
+  else { d.style.pointerEvents = "auto"; d.tabIndex = 0; d.setAttribute("role", "button"); d.addEventListener("click", e => { e.stopPropagation(); select(id); });
+    d.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(id); } }); }
+  const o = new CSS2DObject(d); o.userData.el = d; return o;
+}
+
+/* ---------- equipment ---------- */
+// [id, name, [x,y,z], [lx,ly,lz], locTag, where, source, power function name]
+const EQ = [
+ ["ovhd", "P5 overhead panel: ELEC switches (GEN CTRL, BUS TIE, BACKUP GEN, APU GEN, BATTERY, IFE/PASS SEATS, CABIN/UTILITY)", [28.6, 1.9, 0], [1.2, 0.12, 1.4], "s", "Flight deck overhead (P5); P61 overhead maintenance panel also carries electrical switches", "Boeing AMM 24-00-00 p.12; Malaysian Factual App. 1.6E (IFE/PASS SEATS and CABIN/UTILITY switches on 9M-MRO)", "always"],
+ ["captI", "Captain's flight instruments", [29.2, 0.3, -0.75], [0.9, 0.6, 0.9], "a", "Flight deck, left", "Feed: AMM 24-32-00 (C1; C2 via bus tie; battery until the RAT)", "captFI"],
+ ["foI", "First officer's flight instruments", [29.2, 0.3, 0.75], [0.9, 0.6, 0.9], "a", "Flight deck, right", "Feed: AMM 24-32-00 (C2; never battery)", "foFI"],
+ ["p110", "P110 left power management panel (ELMS)", [25.2, -1.9, -2.05], [0.9, 1.5, 0.5], "a", "MEC, left (position within the MEC approximate)", "AMM 24-09-00, 24-60-00 (primary buses in P110, P210, P310)", "p110"],
+ ["p210", "P210 right power management panel (ELMS)", [25.2, -1.9, 2.05], [0.9, 1.5, 0.5], "a", "MEC, right (approximate)", "AMM 24-30-00 p.10 (DC tie relay in P210)", "p210"],
+ ["p310", "P310 standby power management panel", [23.4, -2.0, 0], [0.8, 1.2, 0.6], "a", "MEC (approximate); RAT GCU below it", "AMM 24-30-00 p.10 (TRU C1/C2 relays, capt–F/O bus tie, main battery relay, RAT deploy relay)", "p310"],
+ ["p100", "P100 left power panel: L GCB, L BTB, L TBB, L CCB", [26.4, -2.0, -1.7], [0.6, 1.1, 0.45], "a", "MEC (ELMS panel; position approximate)", "AMM 24-20-00 p.16", "p110"],
+ ["p200", "P200 right power panel: R GCB, R BTB, R TBB, R CCB", [26.4, -2.0, 1.7], [0.6, 1.1, 0.45], "a", "MEC (approximate)", "AMM 24-20-00 p.16", "p210"],
+ ["p300", "P300 auxiliary power panel: APB (APU breaker)", [26.4, -2.3, 0], [0.6, 0.8, 0.5], "a", "MEC (approximate)", "AMM 24-20-00 p.16", "apuGen"],
+ ["e1", "Rack E1: left TRU and BPCU (E1-1), left FCDC battery and PSA (E1-6)", [22.0, -2.1, -1.85], [1.3, 1.4, 0.7], "s", "Forward MEC", "AMM 24-30-00 p.10; 24-40-00 (BPCU on E1-1)", "lDC"],
+ ["e2", "Rack E2: right TRU (E2-2), centre FCDC battery (E2-5), centre PSA (E2-6)", [22.0, -2.1, 1.85], [1.3, 1.4, 0.7], "s", "Forward MEC", "AMM 24-30-00 p.10", "rDC"],
+ ["e3", "Rack E3, shelf E3-2: TRU C1, TRU C2, main battery charger, static inverter", [20.3, -2.1, -1.85], [1.3, 1.4, 0.7], "s", "Forward MEC", "AMM 24-30-00 p.8", "e3"],
+ ["e4", "Rack E4", [20.3, -2.1, 1.85], [1.3, 1.4, 0.7], "a", "Forward MEC", "AMM 24-30-00 p.8 (named only as the battery's neighbour)", "always"],
+ ["bat", "Main battery (at least 10 min of standby power)", [20.3, -2.75, 0], [0.9, 0.35, 0.6], "s", "MEC floor, between racks E3 and E4", "AMM 24-30-00 p.8; Malaysian Factual App. 1.6E (10 min minimum)", "bat"],
+ ["gcu", "Generator control units: L GCU, R GCU, APU GCU", [23.8, -2.0, -0.9], [0.5, 0.9, 0.5], "a", "MEC (position within it approximate)", "AMM 24-20-00 p.14", "always"],
+ ["bkc", "Backup generator converter (one, fed from one backup generator at a time)", [24.6, -2.7, 1.7], [0.7, 0.5, 0.5], "s", "MEC; its supplement cooling fan is on the right side below P210", "AMM 24-20-00 pp.14, 18; 24-20-00 functional description (defaults to the right backup generator)", "bkc"],
+ ["aims", "AIMS cabinets (left and right)", [18.7, -2.1, 0], [1.1, 1.1, 2.6], "s", "Main equipment centre (position within it approximate)", "Malaysian Factual §1.6 (AIMS cabinets in the MEC); power §1.6.8", "aims"],
+ ["cb", "SATCOM circuit breakers", [24.2, -1.3, -2.55], [0.35, 0.35, 0.2], "s", "Main equipment centre (panel not identified)", "Malaysian SIR §1.9.5.1", "cb"],
+ ["e5", "Rack E5: right PSA (E5-1), right FCDC battery (E5-2)", [13.6, -2.3, 1.9], [1.0, 1.0, 0.6], "s", "Lower lobe, just aft of the forward cargo door (station approximate)", "AMM 24-00-00 p.12; 24-30-00 p.12", "always"],
+ ["e10", "Rack E10: APU battery and APU battery charger", [-18.2, -1.9, -1.7], [0.9, 0.8, 0.6], "s", "Lower lobe, just aft of the bulk cargo door (station approximate)", "AMM 24-00-00 p.12", "always"],
+ ["e11", "Rack E11: SDU, RF unit, HPAs and the other SATCOM avionics", [-8.2, 2.35, -0.2], [1.4, 0.7, 1.4], "s", "Crown, above the ceiling, aft of doors 3L/3R", "Malaysian Factual and SIR §1.9.5.1", "sdu"],
+ ["hgaL", "High-gain antenna, left (beam-steered)", [-6.2, 2.1, -3.15], [1.1, 0.7, 0.14], "s", "Above door 3 left", "Malaysian Factual and SIR §1.9.5.1", "hga"],
+ ["hgaR", "High-gain antenna, right (beam-steered)", [-6.2, 2.1, 3.15], [1.1, 0.7, 0.14], "s", "Above door 3 right", "Malaysian Factual and SIR §1.9.5.1", "hga"],
+ ["lga", "Low-gain antenna", [-11.5, 3.15, 0], [0.5, 0.15, 0.3], "x", "Fuselage centreline (station along the fuselage not given; drawn near E11)", "Malaysian Factual §1.9.5.1", "sdu"],
+ ["e7", "Rack E7: cockpit voice recorder (SSCVR)", [-23.5, 2.25, 0], [1.1, 0.6, 1.0], "s", "Aft cabin, above the ceiling", "Malaysian SIR §1.11.2", "cvr"],
+ ["apu", "APU and APU generator (on the APU gearbox)", [-30.2, 1.25, 0], [2.0, 1.0, 1.0], "a", "Tail cone", "AMM 24-00-00 p.12", "apu"],
+ ["rat", "Ram air turbine (RAT); generator on the RAT strut", [-5.0, -2.9, 2.3], [0.8, 0.6, 0.8], "s", "Wing-to-body fairing, aft of the right main landing gear door (station approximate)", "AMM 24-00-00 p.12; 24-30-00 p.14; function 24-33-00", "rat"],
+ ["engL", "Left engine: backup generator L (forward of gearbox) and IDG L (aft)", [4.5, -2.6, -9.7], null, "a", "Under the left wing (wing not drawn); engine station approximate", "AMM 24-00-00 p.12 (generators on the external gearbox)", "engL"],
+ ["engR", "Right engine: backup generator R (forward) and IDG R (aft)", [4.5, -2.6, 9.7], null, "a", "Under the right wing (wing not drawn)", "AMM 24-00-00 p.12", "engR"],
+];
+const ITEMS = {}, pick = [];
+const MAJOR = new Set(["e11", "e7", "engL", "engR", "apu", "rat", "p310", "hgaL", "ovhd", "aims"]);
+const boxMat = () => new THREE.MeshLambertMaterial({ color: 0xd6efd6, transparent: true, opacity: 0.9 });
+for (const [id, name, p, size, tag, where, src, pw] of EQ) {
+  const g = new THREE.Group(); g.position.set(...p); scene.add(g);
+  let mesh;
+  if (size) { const geo = new THREE.BoxGeometry(...size); mesh = new THREE.Mesh(geo, boxMat()); g.add(mesh); const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo), edgeMat(0x222222)); g.add(e); mesh.userData.edge = e; }
+  else { // engine nacelle + IDG + backup gen + pylon strut
+    const geo = new THREE.CylinderGeometry(1.75, 1.6, 5.6, 32, 1, true); geo.rotateZ(Math.PI / 2);
+    mesh = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: 0xd6efd6, transparent: true, opacity: 0.55, side: THREE.DoubleSide })); g.add(mesh);
+    const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 20), edgeMat(0x222222)); g.add(e); mesh.userData.edge = e;
+    for (const [dx, nm] of [[-0.9, "idg"], [0.6, "bkg"]]) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.45, 0.45), boxMat()); b.position.set(dx, -1.9, 0); g.add(b); mesh.userData[nm] = b; b.userData.id = id; pick.push(b); }
+    const strut = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(1, 1.75, 0), new THREE.Vector3(0, 2.6, 0)]), new THREE.LineDashedMaterial({ color: 0x777777, dashSize: 0.3, gapSize: 0.25 })); strut.computeLineDistances(); g.add(strut);
+  }
+  mesh.userData.id = id; pick.push(mesh);
+  const lab = mkLabel(name.split(":")[0].split(" (")[0], id); lab.position.set(0, (size ? size[1] / 2 : 1.9) + 0.45, 0); g.add(lab);
+  ITEMS[id] = { id, name, tag, where, src, pw, g, mesh, lab, kind: "box" };
+}
+
+/* ---------- cables ---------- */
+// [id, name, kind (ac|dc|data|rf), points, power fn, source note]
+const CB = [
+ ["cLgen", "IDG L → left main AC bus (P110)", "ac", [[3.6, -4.5, -9.7], [3.6, -2.3, -3.0], [22.5, -2.6, -2.6], [26.4, -2.4, -1.7]], "lIDG", "AMM 24-20-00 p.37 (GCB control)"],
+ ["cRgen", "IDG R → right main AC bus (P210)", "ac", [[3.6, -4.5, 9.7], [3.6, -2.3, 3.0], [22.5, -2.6, 2.6], [26.4, -2.4, 1.7]], "rIDG", "AMM 24-20-00 p.37"],
+ ["cLbk", "Backup generator L → backup converter", "ac", [[5.1, -4.5, -9.7], [5.1, -3.2, -3.0], [22.0, -3.1, 0.8], [24.6, -2.9, 1.5]], "bkL", "AMM 24-20-00 pp.37–38"],
+ ["cRbk", "Backup generator R → backup converter", "ac", [[5.1, -4.5, 9.7], [5.1, -3.2, 3.0], [22.5, -3.0, 2.2], [24.6, -2.9, 1.8]], "bkR", "AMM 24-20-00 pp.37–38"],
+ ["cBkX", "Backup converter → left/right transfer buses (TBB/CCB)", "ac", [[24.6, -2.5, 1.7], [26.0, -2.6, 1.7], [26.0, -2.6, -1.7]], "bkOut", "AMM 24-20-00 p.38"],
+ ["cApu", "APU generator → tie bus", "ac", [[-30.2, 0.8, 0.3], [-27.5, -1.8, 0.6], [16, -2.9, 0.6], [26.4, -2.7, 0]], "apuGen", "AMM 24-20-00 p.37 (APB control)"],
+ ["cTie", "Tie bus (between bus-tie breakers)", "ac", [[26.8, -2.9, -1.7], [26.8, -2.9, 1.7]], "tie", "AMM 24-20-00 p.37 (BTB control)"],
+ ["cSdu", "Left main AC 115 V → SATCOM breakers → SDU (E11)", "ac", [[24.9, -1.5, -2.2], [24.2, -1.3, -2.55], [18.5, -0.6, -2.85], [17.5, 2.3, -1.6], [-6.5, 2.45, -0.8], [-7.6, 2.35, -0.6]], "sdu", "Malaysian SIR §1.9.5.1; cable route schematic"],
+ ["cCvr", "Left AC transfer → CVR (E7)", "ac", [[25.0, -1.4, -1.85], [18.8, -0.5, -2.7], [17.8, 2.5, -1.2], [-22.9, 2.3, -0.3]], "cvr", "Malaysian SIR §1.11.2; route schematic"],
+ ["cAims", "AIMS → SDU data (navigation data, ACARS, AES ID, Flight ID)", "data", [[18.7, -1.5, -0.9], [18.0, 2.6, -0.6], [-7.7, 2.6, 0.2]], "aimsData", "Malaysian SIR §1.9.5.1 (data items); route schematic"],
+ ["cRf", "HPA → high-gain antenna, left (via beam steering unit)", "rf", [[-8.2, 2.6, -0.6], [-7.0, 2.6, -2.2], [-6.2, 2.2, -3.05]], "tx", "Antenna positions: Malaysian Factual §1.9.5.1; coax route schematic; which antenna was in use is not modelled"],
+ ["cRf2", "HPA → high-gain antenna, right (via beam steering unit)", "rf", [[-8.2, 2.6, 0.2], [-7.0, 2.6, 2.2], [-6.2, 2.2, 3.05]], "tx", "As left"],
+ ["cSat", "Uplink to Inmarsat-3 F1 (direction schematic)", "rf", [[-6.2, 2.6, 3.4], [-9, 9, 7], [-13, 16, 12]], "tx", "R-channel L-band 1646.6525 MHz (ATSB)"],
+ ["cRat", "RAT generator → TRU C1 / C2 (via P310 relays)", "ac", [[-5.0, -2.7, 2.3], [-3, -2.9, 1.0], [19.5, -2.9, -0.4], [20.3, -2.2, -1.5]], "rat", "AMM 24-33-00 p.4, 24-32-00 p.10"],
+ ["cBat", "Main battery → hot battery / battery bus (P310)", "dc", [[20.3, -2.6, 0.3], [22.8, -2.6, 0.2], [23.4, -2.4, 0]], "batOn", "AMM 24-30-00 p.17; 24-33-00 p.1"],
+ ["cC1", "TRU C1 → captain's instrument bus", "dc", [[20.3, -1.5, -1.85], [24.5, -0.6, -1.4], [28.7, 0.1, -0.75]], "c1Capt", "AMM 24-32-00 p.10"],
+ ["cC2", "TRU C2 → first officer's instrument bus", "dc", [[20.6, -1.5, -1.6], [24.5, -0.7, 1.2], [28.7, 0.1, 0.75]], "c2", "AMM 24-32-00 p.10"],
+];
+const COL = { ac: 0xc07000, dc: 0x2a6fd6, data: 0x008a00, rf: 0xc00000, dead: 0xbdbdbd };
+for (const [id, name, kind, pts, pw, src] of CB) {
+  const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p)), false, "catmullrom", 0.15);
+  const geo = new THREE.TubeGeometry(curve, Math.max(24, pts.length * 16), kind === "rf" && id === "cSat" ? 0.06 : 0.11, 8, false);
+  const mat = new THREE.MeshLambertMaterial({ color: COL[kind], emissive: 0x000000, transparent: true, opacity: 0.95 });
+  const mesh = new THREE.Mesh(geo, mat); scene.add(mesh); mesh.userData.id = id; pick.push(mesh);
+  ITEMS[id] = { id, name, kind, pw, src, mesh, tag: "a", where: "Cable route drawn schematically", kindC: kind, type: "cable" };
+}
+
+/* ---------- live state ---------- */
+const NORMAL = { t: 0, eng: { L: true, R: true }, sw: { battery: true, busTieL: true, busTieR: true, bkpL: true, bkpR: true, genL: true, genR: true, apuGen: true, discL: false, discR: false }, cb: { satcom: true },
+  out: { rat: false, apuState: "off", lIDG: true, rIDG: true, apuGen: false, lMain: "L IDG", rMain: "R IDG", lXfr: "L MAIN AC", rXfr: "R MAIN AC", c1: true, c2: true, lDC: "L TRU", rDC: "R TRU", captFI: "C1 TRU", foFI: "C2 TRU", batBus: "CAPT FLT INST bus", acStby: "L XFR (normal)", onBattery: false },
+  D: { sdu: true, hpa: true, cvr: true }, sdu: { powered: true, logged: true, since: -1e9, loggedOnAt: -1e9 } };
+let ST = NORMAL, linked = false;
+function power(fn) {
+  const o = ST.out, D = ST.D, e = ST.eng, sw = ST.sw;
+  const bkpOn = (e.L && sw.bkpL) || (e.R && sw.bkpR);
+  const tie = /tie|APU/i.test(String(o.lMain || "")) || /tie|APU/i.test(String(o.rMain || ""));
+  const tx = D.sdu && ST.sdu && ST.sdu.logged;
+  const map = {
+    always: true, captFI: !!o.captFI, foFI: !!o.foFI, p110: !!(o.lMain || o.lXfr), p210: !!(o.rMain || o.rXfr), p310: !!(o.acStby || o.batBus || o.c1 || o.c2),
+    lDC: !!o.lDC, rDC: !!o.rDC, e3: !!(o.c1 || o.c2 || o.acStby), bat: !!sw.battery, bkc: bkpOn, aims: !!(o.lDC || o.rDC || o.batBus), cb: !!ST.cb.satcom,
+    sdu: !!D.sdu, hga: !!tx, cvr: !!D.cvr, apu: o.apuState === "running" || o.apuState === "starting", rat: !!o.rat, engL: !!e.L, engR: !!e.R,
+    lIDG: !!o.lIDG, rIDG: !!o.rIDG, bkL: !!(e.L && sw.bkpL), bkR: !!(e.R && sw.bkpR), bkOut: o.lXfr === "Backup converter" || o.rXfr === "Backup converter",
+    apuGen: !!o.apuGen, tie, aimsData: !!D.sdu && !!(o.lDC || o.rDC || o.batBus), tx: !!tx, batOn: !!o.onBattery || o.batBus === "Main battery",
+    c1Capt: /C1/.test(String(o.captFI || "")), c2: !!o.c2 && !!o.foFI
+  };
+  return map[fn];
+}
+function stateText(it) {
+  const o = ST.out, D = ST.D, s = ST.sdu || {};
+  switch (it.pw) {
+    case "sdu": return D.sdu ? `Powered from left main AC ← ${o.lMain}. ${s.logged ? "Logged on." : "Warming / awaiting log-on."}` : "Unpowered: left main AC dead or SATCOM breakers out.";
+    case "cvr": return D.cvr ? `Powered from left AC transfer ← ${o.lXfr}.` : "Unpowered: left AC transfer bus dead.";
+    case "captFI": return o.captFI ? `Fed by ${o.captFI}.` : "Unpowered.";
+    case "foFI": return o.foFI ? `Fed by ${o.foFI}.` : "Unpowered.";
+    case "p110": return `L main AC: ${o.lMain || "dead"} · L transfer: ${o.lXfr || "dead"}`;
+    case "p210": return `R main AC: ${o.rMain || "dead"} · R transfer: ${o.rXfr || "dead"}`;
+    case "p310": return `AC standby: ${o.acStby || "dead"} · battery bus: ${o.batBus || "dead"} · TRU C1 ${o.c1 ? "on" : "off"}, C2 ${o.c2 ? "on" : "off"}`;
+    case "apu": return `APU ${o.apuState}${o.apuGen ? ", generator online" : ""}.`;
+    case "rat": return o.rat ? "Deployed; feeding TRU C1 and C2 (spin-up taken as zero, assumed)." : "Stowed.";
+    case "engL": return ST.eng.L ? `Running · IDG L ${o.lIDG ? "online" : "off line"} · backup gen ${ST.sw.bkpL ? "available" : "OFF"}` : "Flamed out.";
+    case "engR": return ST.eng.R ? `Running · IDG R ${o.rIDG ? "online" : "off line"} · backup gen ${ST.sw.bkpR ? "available" : "OFF"}` : "Flamed out.";
+    case "cb": return ST.cb.satcom ? "In." : "Pulled.";
+    case "bat": return ST.sw.battery ? (o.onBattery ? "Supplying the standby loads." : "Connected, charging / standby.") : "Battery switch OFF.";
+    default: return power(it.pw) ? "Live." : "Dead / silent.";
+  }
+}
+const tagTxt = { s: ["sourced", "t-s"], a: ["approximate", "t-a"], x: ["assumed", "t-x"] };
+let sel = null;
+function apply() {
+  for (const it of Object.values(ITEMS)) {
+    const on = !!power(it.pw);
+    if (it.type === "cable") {
+      it.mesh.material.color.setHex(on ? COL[it.kind] : COL.dead); it.mesh.material.opacity = on ? 0.95 : 0.45;
+    } else {
+      const c = on ? 0xd6efd6 : 0xe2e2e2;
+      it.mesh.material.color.setHex(c);
+      it.mesh.userData.edge.material.color.setHex(on ? 0x006b00 : 0x8a8a8a);
+      if (it.mesh.userData.idg) { const L = it.id === "engL"; it.mesh.userData.idg.material.color.setHex(ST.out[L ? "lIDG" : "rIDG"] ? 0xd6efd6 : 0xe2e2e2); it.mesh.userData.bkg.material.color.setHex((ST.eng[L ? "L" : "R"] && ST.sw[L ? "bkpL" : "bkpR"]) ? 0xd6efd6 : 0xe2e2e2); }
+      it.lab.userData.el.classList.toggle("dead", !on);
+    }
+  }
+  const s = ST.sdu || {};
+  $("hud").textContent = (linked ? `Linked · T+${fmt(ST.t)} · ` : "Normal cruise (not linked) · ") + `SDU ${ST.D.sdu ? (s.logged ? "logged on" : "powered, warming") : "unpowered"} · CVR ${ST.D.cvr ? "on" : "off"} · L main ${ST.out.lMain || "dead"}${ST.out.rat ? " · RAT deployed" : ""}${ST.out.apuState !== "off" ? " · APU " + ST.out.apuState : ""}`;
+  if (sel) showInfo(sel);
+  renderList();
+}
+const fmt = t => { const x = Math.max(0, Math.round(t)); return `${Math.floor(x / 60)}:${String(x % 60).padStart(2, "0")}`; };
+function showInfo(id) {
+  const it = ITEMS[id]; if (!it) return; const on = !!power(it.pw); const [tt, tc] = tagTxt[it.tag] || tagTxt.a;
+  $("info").innerHTML = `<h3>${esc(it.name)}</h3><p style="margin:2px 0">${it.type === "cable" ? "Cable" : "Location"}: ${esc(it.where)}<span class="tag ${tc}">${tt}</span></p>
+   <p style="margin:2px 0">Now: <span class="${on ? "on" : "off"}">${on ? "live" : "dead"}</span> — ${esc(stateText(it))}</p><p class="cap">Source: ${esc(it.src)}</p>`;
+}
+function select(id) {
+  if (sel && ITEMS[sel] && ITEMS[sel].lab) ITEMS[sel].lab.userData.el.classList.remove("sel");
+  sel = id; const it = ITEMS[id]; if (it.lab) it.lab.userData.el.classList.add("sel");
+  showInfo(id); renderList();
+}
+function renderList() {
+  $("list").innerHTML = Object.values(ITEMS).map(it => `<button type="button" role="listitem" data-id="${it.id}" aria-pressed="${it.id === sel}">${power(it.pw) ? "●" : "○"} ${esc(it.name)}</button>`).join("");
+}
+$("list").addEventListener("click", e => { const b = e.target.closest("[data-id]"); if (b) { select(b.dataset.id); focusOn(b.dataset.id); } });
+
+/* ---------- picking ---------- */
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(); let down = null;
+renderer.domElement.addEventListener("pointerdown", e => { down = [e.clientX, e.clientY]; });
+renderer.domElement.addEventListener("pointerup", e => {
+  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return;
+  const r = renderer.domElement.getBoundingClientRect(); ptr.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+  ray.setFromCamera(ptr, camera); const hit = ray.intersectObjects(pick, false)[0]; if (hit) select(hit.object.userData.id);
+});
+
+/* ---------- views ---------- */
+const VIEWS = [["Whole aircraft", [-44, 40, -54], [-5, -1, 0]], ["Flight deck & MEC", [16, 7, -10], [23, -1.8, 0]], ["Crown: E11 & antennas", [0, 8, -13], [-7.5, 2.4, 0]],
+  ["Tail: E7 & APU", [-16, 7, -14], [-26, 1.5, 0]], ["Engines & RAT", [18, 2, 22], [2, -2.5, 0]], ["Top view", [0.01, 75, 0], [0, 0, 0]]];
+let tween = null;
+function go(pos, tgt) { tween = { p0: camera.position.clone(), t0: controls.target.clone(), p1: new THREE.Vector3(...pos), t1: new THREE.Vector3(...tgt), s: performance.now() }; }
+$("views").innerHTML = VIEWS.map((v, i) => `<button type="button" data-v="${i}" aria-pressed="${i === 0}">${v[0]}</button>`).join("");
+$("views").addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (!b) return; for (const x of $("views").children) x.setAttribute("aria-pressed", String(x === b)); const v = VIEWS[+b.dataset.v]; go(v[1], v[2]); });
+function focusOn(id) { const it = ITEMS[id]; let p; if (it.g) p = it.g.position.clone(); else { it.mesh.geometry.computeBoundingSphere(); p = it.mesh.geometry.boundingSphere.center.clone(); } go([p.x + 8, p.y + 5, p.z - 10], [p.x, p.y, p.z]); }
+camera.position.set(...VIEWS[0][1]); controls.target.set(...VIEWS[0][2]);
+
+$("skin").addEventListener("change", e => { skin.visible = e.target.checked; });
+$("ghost").addEventListener("change", e => { ghost.visible = e.target.checked; });
+$("labs").addEventListener("change", e => { labelR.domElement.style.display = e.target.checked ? "" : "none"; });
+$("spin").addEventListener("change", e => { controls.autoRotate = e.target.checked && !RM; controls.autoRotateSpeed = 0.6; });
+
+function resize() { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h); labelR.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(stage); resize();
+function loop(now) {
+  if (tween) { const k = Math.min(1, (now - tween.s) / (RM ? 1 : 700)), e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+    camera.position.lerpVectors(tween.p0, tween.p1, e); controls.target.lerpVectors(tween.t0, tween.t1, e); if (k >= 1) tween = null; }
+  if (!RM) { const pulse = 0.25 + 0.25 * Math.sin(now / 300); for (const it of Object.values(ITEMS)) if (it.type === "cable") it.mesh.material.emissive.setScalar(power(it.pw) && it.kind !== "dc" ? pulse * 0.35 : 0); }
+  const wp = new THREE.Vector3();
+  for (const it of Object.values(ITEMS)) if (it.lab) { it.lab.getWorldPosition(wp); const d = camera.position.distanceTo(wp); it.lab.visible = it.id === sel || MAJOR.has(it.id) || d < 22; }
+  controls.update(); renderer.render(scene, camera); labelR.render(scene, camera); requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+apply(); select("e11");
+
+/* ---------- link to the combined page ---------- */
+if (parent !== window) {
+  addEventListener("message", e => { if (e.source !== parent) return; const m = e.data || {}; if (m.cmd === "state" && m.st) { ST = m.st; linked = true; $("link").textContent = "Linked to the power model: flip switches or play a preset in the Power routing window and this view follows."; apply(); } });
+  new ResizeObserver(() => parent.postMessage({ src: "plane", h: document.documentElement.scrollHeight }, "*")).observe(document.body);
+  parent.postMessage({ src: "plane", ready: true }, "*");
+}
+</script>
+</body></html>

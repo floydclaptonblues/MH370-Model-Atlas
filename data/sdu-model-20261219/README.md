@@ -5,7 +5,8 @@ cutaway, brute-force tests). Everything here runs in a browser or with Node.js 1
 
 ## What is here
 - model/: the linked model as reviewed. index.html (linked page and cold-cabin panel), power.html (777 power routing to the SDU),
-  osc.html (oven-controlled oscillator, v3.3 physics), scene.html (cutaway), brute.html (search and sweep workers; scripts
+  osc.html (oven-controlled oscillator, v3.3 physics), scene.html (cutaway), plane3d.html (3D aircraft with the equipment locations, following the power state;
+  uses three.js r160 in vendor/, MIT licence, files identical to the npm release three@0.160.0), brute.html (search and sweep workers; scripts
   s_mod = physics, s_bru = search, s_set = retained settings: seed 31 = 510, seeds 31+33+34 = 2,244).
   Not reproduced from the private versions: the data-link log records table and one access note. Nothing else was removed.
 - cold-cabin/: the depressurised-cabin test.
