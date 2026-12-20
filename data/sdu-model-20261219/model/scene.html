@@ -62,7 +62,7 @@ svg{display:block;width:100%;height:auto}
 .lab.s{font-size:11.5px}.lab.b{font-weight:700}
 .tag{opacity:.25;transition:opacity .3s}.tag.on{opacity:1}
 .blk{fill:#d4d0c8;stroke:#000;stroke-width:1.2}
-.blk.hot{fill:#ffffe1}
+.blk.hot{fill:#ffe9a8}
 .glow{opacity:0}.glow.on{opacity:1;animation:pulse 1.2s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.35}}
 .stepnote{padding:10px 12px;font-size:15px;min-height:72px}
@@ -80,90 +80,100 @@ svg{display:block;width:100%;height:auto}
     <div class="sunk stepnote" id="note"></div>
     <div class="sunk" style="margin-top:8px">
 <svg viewBox="0 0 1000 640" role="img" aria-labelledby="sceneT">
-<title id="sceneT">Cutaway of the aircraft with the SDU in the crown, feeds to and from the AIMS cabinet and power bus, the antenna path to the satellite, and the ground station.</title>
+<title id="sceneT">Side elevation of the aircraft, nose right, with the SDU in rack E11 in the crown, its feeds from the main equipment centre, the high-gain antennas above door 3, the link to the Inmarsat-3 F1 satellite and the Perth ground station.</title>
 <defs>
-  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1f5c"/><stop offset=".55" stop-color="#3f7fc9"/><stop offset="1" stop-color="#a9cfee"/></linearGradient>
-  <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d5d8a"/><stop offset="1" stop-color="#0d3352"/></linearGradient>
+  <pattern id="dGrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#e7e7e0" stroke-width="1"/></pattern>
+  <pattern id="dHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#888" stroke-width="1"/></pattern>
 </defs>
-<rect width="1000" height="640" fill="url(#sky)"/>
-<rect y="575" width="1000" height="65" fill="url(#sea)"/>
-<path d="M0 588 Q60 570 150 578 L230 580 L230 640 L0 640Z" fill="#7a6a3a"/>
-<!-- stars -->
-<g fill="#fff" opacity=".7"><circle cx="60" cy="30" r="1.2"/><circle cx="140" cy="70" r="1"/><circle cx="520" cy="40" r="1.3"/><circle cx="700" cy="25" r="1"/><circle cx="860" cy="60" r="1.2"/><circle cx="950" cy="20" r="1"/><circle cx="420" cy="95" r="1"/></g>
+<rect width="1000" height="640" fill="#fbfbf8"/><rect width="1000" height="640" fill="url(#dGrid)"/>
+<!-- Earth surface -->
+<line x1="0" y1="600" x2="1000" y2="600" stroke="#222" stroke-width="1.5"/>
+<rect x="0" y="600" width="1000" height="10" fill="url(#dHatch)"/>
+<text class="lab s" x="760" y="628" style="fill:#555">Earth's surface · satellite at 35,786 km: not to scale</text>
 
 <!-- satellite -->
-<g id="sat" transform="translate(300 70)">
-  <rect x="-70" y="-10" width="52" height="20" fill="#2a3f8f" stroke="#cfd8ff"/><rect x="18" y="-10" width="52" height="20" fill="#2a3f8f" stroke="#cfd8ff"/>
-  <line x1="-70" y1="0" x2="70" y2="0" stroke="#cfd8ff" stroke-width=".8"/>
-  <rect x="-16" y="-18" width="32" height="36" fill="#d9b44a" stroke="#000"/>
-  <ellipse cx="0" cy="24" rx="14" ry="6" fill="#eee" stroke="#000"/>
-  <circle id="satglow" class="glow" cx="0" cy="0" r="30" fill="none" stroke="#ffd34d" stroke-width="3"/>
+<g id="sat" transform="translate(300 76)">
+  <rect x="-128" y="-9" width="84" height="18" fill="url(#dHatch)" stroke="#222"/><rect x="44" y="-9" width="84" height="18" fill="url(#dHatch)" stroke="#222"/>
+  <path d="M-44 0H-28M28 0H44" stroke="#222"/>
+  <rect x="-28" y="-24" width="56" height="48" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <rect x="-22" y="-18" width="44" height="16" fill="#fff" stroke="#666"/><text class="lab s" x="0" y="-6" text-anchor="middle" style="font-size:9.5px">L→C return</text>
+  <rect x="-22" y="2" width="44" height="16" fill="#fff" stroke="#666"/><text class="lab s" x="0" y="14" text-anchor="middle" style="font-size:9.5px">C→L fwd</text>
+  <circle id="satglow" class="glow" cx="0" cy="0" r="40" fill="none" stroke="#b07800" stroke-width="2.5" stroke-dasharray="6 4"/>
 </g>
-<text class="lab b" x="380" y="62" fill="#fff" style="fill:#fff">Inmarsat-3 F1 (Indian Ocean Region)</text>
-<text class="lab s" x="380" y="80" style="fill:#e8f0ff">Nominal 64.5°E over the equator; inclined orbit drifts north–south daily.</text>
-<text class="lab s" x="380" y="96" style="fill:#e8f0ff">Translates L-band from aircraft to C-band for the ground, and back.</text>
+<text class="lab b" x="440" y="62">Inmarsat-3 F1 (Indian Ocean Region)</text>
+<text class="lab s" x="440" y="80">Geostationary, nominal 64.5°E; inclined orbit, small daily north–south drift.</text>
+<text class="lab s" x="440" y="96">Bent-pipe: translates L-band from aircraft to C-band for the ground, and back.</text>
 
 <!-- ground station -->
 <g transform="translate(110 560)">
-  <rect x="-40" y="0" width="80" height="22" fill="#d4d0c8" stroke="#000"/>
-  <path d="M-30 -2 L0 -40 L30 -2" fill="none" stroke="#000" stroke-width="2"/>
-  <ellipse cx="0" cy="-44" rx="30" ry="12" fill="#eee" stroke="#000" transform="rotate(-30 0 -44)"/>
-  <circle id="gesglow" class="glow" cx="0" cy="-20" r="46" fill="none" stroke="#ffd34d" stroke-width="3"/>
+  <rect x="-44" y="10" width="88" height="30" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <text class="lab s" x="0" y="30" text-anchor="middle" style="font-size:10px">GES</text>
+  <path d="M0 10 L0 -22" stroke="#222" stroke-width="1.5"/>
+  <path d="M-28 -40 Q0 -2 30 -26" fill="#fff" stroke="#222" stroke-width="2"/>
+  <path d="M2 -24 L16 -46" stroke="#222"/><circle cx="16" cy="-46" r="2.5" fill="#222"/>
+  <circle id="gesglow" class="glow" cx="0" cy="-16" r="50" fill="none" stroke="#b07800" stroke-width="2.5" stroke-dasharray="6 4"/>
 </g>
-<text class="lab b" x="40" y="620" style="fill:#fff">Perth ground earth station</text>
-<g id="gesTag" class="tag"><rect x="150" y="486" width="216" height="62" fill="#ffffe1" stroke="#000"/>
-<text class="lab s" x="158" y="503">Logs each burst:</text>
-<text class="lab s" x="158" y="519">BTO = timing → distance ring</text>
-<text class="lab s" x="158" y="535">BFO = frequency → speed/direction clue</text></g>
+<text class="lab b" x="40" y="626">Perth ground earth station</text>
+<g id="gesTag" class="tag"><rect x="176" y="488" width="216" height="62" fill="#fff" stroke="#222"/>
+<text class="lab s" x="184" y="505">Logs each burst:</text>
+<text class="lab s" x="184" y="521">BTO = timing → distance ring</text>
+<text class="lab s" x="184" y="537">BFO = frequency → speed/direction clue</text></g>
 
 <!-- links -->
-<path id="f_up" class="flow" stroke="#ff5a5a" d="M612 322 L300 98"/>
-<path id="f_down" class="flow" stroke="#ff5a5a" d="M300 98 L118 515"/>
-<path id="f_gup" class="flow" stroke="#9fb6ff" d="M104 515 L286 98"/>
-<path id="f_sdn" class="flow" stroke="#9fb6ff" d="M286 98 L600 322"/>
-<g id="upTag" class="tag"><rect x="458" y="168" width="240" height="40" fill="#ffffe1" stroke="#000"/><text class="lab s" x="465" y="184">L-band up 1646.6525 MHz</text><text class="lab s" x="465" y="200">R-channel burst, Doppler pre-compensated</text></g>
-<g id="dnTag" class="tag"><rect x="16" y="300" width="180" height="40" fill="#ffffe1" stroke="#000"/><text class="lab s" x="23" y="316">C-band down 3615.1525 MHz</text><text class="lab s" x="23" y="332">satellite → Perth</text></g>
-<g id="pTag" class="tag"><rect x="320" y="250" width="168" height="40" fill="#ffffe1" stroke="#000"/><text class="lab s" x="327" y="266">P-channel from ground:</text><text class="lab s" x="327" y="282" id="pTagTxt">Log-On Acknowledge</text></g>
+<path id="f_up" class="flow" stroke="#c00000" d="M614 338 L310 104"/>
+<path id="f_down" class="flow" stroke="#c00000" d="M300 104 L120 508"/>
+<path id="f_gup" class="flow" stroke="#2a4fb0" d="M104 508 L286 104"/>
+<path id="f_sdn" class="flow" stroke="#2a4fb0" d="M294 104 L600 338"/>
+<g id="upTag" class="tag"><rect x="470" y="186" width="240" height="40" fill="#fff" stroke="#c00000"/><text class="lab s" x="477" y="202">L-band up 1646.6525 MHz</text><text class="lab s" x="477" y="218">R-channel burst, Doppler pre-compensated</text></g>
+<g id="dnTag" class="tag"><rect x="16" y="300" width="180" height="40" fill="#fff" stroke="#c00000"/><text class="lab s" x="23" y="316">C-band down 3615.1525 MHz</text><text class="lab s" x="23" y="332">satellite → Perth</text></g>
+<g id="pTag" class="tag"><rect x="330" y="252" width="168" height="40" fill="#fff" stroke="#2a4fb0"/><text class="lab s" x="337" y="268">P-channel from ground:</text><text class="lab s" x="337" y="284" id="pTagTxt">Log-On Acknowledge</text></g>
 
-<!-- aircraft cutaway (nose right) -->
-<path d="M300 400 Q300 338 360 336 L900 336 Q975 340 992 392 Q975 446 900 452 L360 452 Q300 452 300 400Z" fill="#e9e9e9" stroke="#000" stroke-width="2"/>
-<path d="M300 370 L250 322 L292 322 L360 360Z" fill="#d6d6d6" stroke="#000"/>
-<line x1="330" y1="420" x2="975" y2="420" stroke="#888"/>
-<text class="lab s" x="700" y="438" style="fill:#555">cabin floor</text>
-<!-- doors -->
-<g fill="#cfd9e6" stroke="#000"><rect x="884" y="352" width="14" height="40"/><rect x="760" y="352" width="14" height="40"/><rect x="600" y="352" width="14" height="40"/><rect x="420" y="352" width="14" height="40"/></g>
-<text class="lab s" x="592" y="408">door 3</text>
-<!-- windows -->
-<g fill="#9fb8d6">
-  <circle cx="460" cy="372" r="4"/><circle cx="480" cy="372" r="4"/><circle cx="500" cy="372" r="4"/><circle cx="640" cy="372" r="4"/><circle cx="660" cy="372" r="4"/><circle cx="680" cy="372" r="4"/><circle cx="700" cy="372" r="4"/><circle cx="800" cy="372" r="4"/><circle cx="820" cy="372" r="4"/><circle cx="840" cy="372" r="4"/>
-</g>
-<path d="M940 360 L968 364 L976 392" fill="#9fb8d6" stroke="#000"/>
+<!-- aircraft: side elevation, nose right; wings not drawn -->
+<path d="M318 347 L282 250 L318 250 L410 336" fill="none" stroke="#999" stroke-dasharray="5 4"/>
+<text class="lab s" x="250" y="244" style="fill:#777">fin (outline)</text>
+<path d="M300 350 L378 336 L880 336 C938 336 976 362 990 394 C976 424 940 452 882 452 L430 452 C380 452 330 420 300 372 Z" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<path d="M946 352 L972 368 L962 372 L940 360 Z" fill="none" stroke="#222"/>
+<line x1="395" y1="420" x2="975" y2="420" stroke="#555" stroke-width="1.2"/>
+<text class="lab s" x="408" y="436" style="fill:#555">main-deck floor</text>
+<line x1="400" y1="368" x2="920" y2="368" stroke="#aaa" stroke-dasharray="3 4"/>
+<text class="lab s" x="800" y="364" style="fill:#777;font-size:10px">cabin ceiling</text>
+<!-- door stations -->
+<g fill="none" stroke="#555"><rect x="884" y="374" width="13" height="40"/><rect x="760" y="374" width="13" height="40"/><rect x="600" y="374" width="13" height="40"/><rect x="420" y="374" width="13" height="40"/></g>
+<g class="lab s" style="font-size:10px;fill:#555"><text x="868" y="410" class="lab s" style="font-size:10px;fill:#555">1L</text></g>
+<text class="lab s" x="776" y="398" style="font-size:10px;fill:#555">2L</text>
+<text class="lab s" x="616" y="398" style="font-size:10px;fill:#555">door 3L</text>
+<text class="lab s" x="436" y="398" style="font-size:10px;fill:#555">4L</text>
+<!-- engine, side view, pylon to wing (wing not drawn) -->
+<rect x="640" y="472" width="124" height="34" rx="12" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<path d="M660 472 L684 452 M720 452 L744 472" stroke="#999" stroke-dasharray="4 3"/>
+<text class="lab s" x="702" y="487" text-anchor="middle" style="font-size:10.5px">engine</text><text class="lab s" x="702" y="500" text-anchor="middle" style="font-size:9.5px">IDG · backup gen</text>
+<text class="lab s" x="650" y="520" style="fill:#777;font-size:10px">wing not drawn</text>
 <!-- antennas -->
-<path d="M596 336 Q612 318 628 336Z" fill="#fff" stroke="#000"/>
-<rect x="650" y="330" width="16" height="6" fill="#fff" stroke="#000"/>
-<text class="lab s" x="560" y="314" style="fill:#fff">HGA above door 3 (L &amp; R)</text>
-<text class="lab s" x="672" y="328" style="fill:#fff">LGA</text>
+<rect x="598" y="339" width="30" height="9" fill="url(#dHatch)" stroke="#222"/>
+<text class="lab s" x="440" y="328">HGA above door 3L (3R on far side)</text>
+<rect x="660" y="331" width="16" height="5" fill="#fff" stroke="#222"/>
+<text class="lab s" x="700" y="328">LGA (top)</text>
 <!-- E11 rack -->
-<rect id="rack" x="486" y="340" width="106" height="24" fill="#5a5a5a" stroke="#000"/>
+<rect id="rack" x="486" y="340" width="106" height="24" fill="#fff" stroke="#222" stroke-width="1.5"/>
 <rect id="sduBox" class="blk" x="490" y="343" width="36" height="18"/><text class="lab s" x="494" y="356">SDU</text>
 <rect class="blk" x="529" y="343" width="29" height="18"/><text class="lab s" x="531" y="356" style="font-size:10px">RFU</text>
 <rect class="blk" x="561" y="343" width="29" height="18"/><text class="lab s" x="563" y="356" style="font-size:10px">HPA</text>
-<text class="lab s" x="455" y="392">E11 rack, crown,</text><text class="lab s" x="455" y="406">aft of doors 3</text>
-<circle id="sduglow" class="glow" cx="508" cy="352" r="22" fill="none" stroke="#ffd34d" stroke-width="3"/>
-<!-- MEC + flight deck -->
-<rect class="blk" x="848" y="424" width="96" height="24"/><text class="lab s" x="853" y="440">MEC: AIMS · CBs</text>
-<rect class="blk" x="900" y="372" width="44" height="18"/><text class="lab s" x="904" y="385" style="font-size:10px">MCDU</text>
-<rect class="blk" x="700" y="400" width="54" height="16"/><text class="lab s" x="704" y="412" style="font-size:10px">CTU · IFE</text>
+<text class="lab s" x="482" y="356" text-anchor="end" style="font-size:10.5px">E11 rack (crown, aft of doors 3)</text>
+<circle id="sduglow" class="glow" cx="508" cy="352" r="22" fill="none" stroke="#b07800" stroke-width="2.5" stroke-dasharray="6 4"/>
+<!-- MEC + flight deck + cabin units -->
+<rect class="blk" x="842" y="424" width="102" height="24"/><text class="lab s" x="847" y="440">MEC: AIMS · CBs</text>
+<rect class="blk" x="900" y="376" width="44" height="18"/><text class="lab s" x="904" y="389" style="font-size:10px">MCDU</text>
+<rect class="blk" x="700" y="400" width="56" height="16"/><text class="lab s" x="704" y="412" style="font-size:10px">CTU · IFE</text>
 <!-- feeds -->
-<path id="f_pwr" class="flow" stroke="#c89600" d="M860 424 L860 418 L516 418 L516 364"/>
+<path id="f_pwr" class="flow" stroke="#b07800" d="M860 424 L860 418 L516 418 L516 364"/>
 <path id="f_nav" class="flow" stroke="#006b00" d="M890 424 L890 412 L500 412 L500 362"/>
-<path id="f_cdu" class="flow" stroke="#006b00" d="M900 382 L520 382 L520 362" style="stroke-dasharray:4 5"/>
-<path id="f_cab" class="flow" stroke="#006b00" d="M727 400 L727 392 L508 392 L508 362" style="stroke-dasharray:4 5"/>
-<path id="f_rf" class="flow" stroke="#b00000" d="M526 350 L590 350 L612 336 L612 322"/>
-<path id="f_rx" class="flow" stroke="#000080" d="M600 322 L600 338 L496 338 L496 343"/>
-<g id="pwrTag" class="tag"><rect x="760" y="462" width="230" height="40" fill="#ffffe1" stroke="#000"/><text class="lab s" x="767" y="478">115 V AC 400 Hz, left main bus</text><text class="lab s" x="767" y="494">breakers in the main equipment centre</text></g>
-<g id="navTag" class="tag"><rect x="760" y="506" width="230" height="56" fill="#ffffe1" stroke="#000"/><text class="lab s" x="767" y="522">AIMS → SDU: navigation data</text><text class="lab s" x="767" y="538">(position, ground speed, track),</text><text class="lab s" x="767" y="554">ACARS, AES ID, Flight ID</text></g>
-<g id="airTag" class="tag"><rect x="300" y="462" width="250" height="40" fill="#ffffe1" stroke="#000"/><text class="lab s" x="307" y="478" id="airTxt">Crown air around the rack: 25 °C</text><text class="lab s" x="307" y="494">Local air and pressure, not outside air</text></g>
+<path id="f_cdu" class="flow" stroke="#006b00" d="M900 386 L520 386 L520 362" style="stroke-dasharray:4 5"/>
+<path id="f_cab" class="flow" stroke="#006b00" d="M727 400 L727 394 L508 394 L508 362" style="stroke-dasharray:4 5"/>
+<path id="f_rf" class="flow" stroke="#c00000" d="M590 352 L604 352 L614 348 L614 338"/>
+<path id="f_rx" class="flow" stroke="#2a4fb0" d="M600 338 L596 338 L496 338 L496 343"/>
+<g id="pwrTag" class="tag"><rect x="770" y="530" width="220" height="40" fill="#fff" stroke="#b07800"/><text class="lab s" x="777" y="546">115 V AC 400 Hz, left main bus</text><text class="lab s" x="777" y="562">breakers in the main equipment centre</text></g>
+<g id="navTag" class="tag"><rect x="770" y="466" width="220" height="58" fill="#fff" stroke="#006b00"/><text class="lab s" x="777" y="482">AIMS → SDU: navigation data</text><text class="lab s" x="777" y="498">(position, ground speed, track),</text><text class="lab s" x="777" y="514">ACARS, AES ID, Flight ID</text></g>
+<g id="airTag" class="tag"><rect x="400" y="466" width="236" height="40" fill="#fff" stroke="#555"/><text class="lab s" x="407" y="482" id="airTxt">Crown air around the rack: 25 °C</text><text class="lab s" x="407" y="498">Local air and pressure, not outside air</text></g>
 </svg>
     </div>
     <p class="cap">Simplified, not to scale. Component locations and interfaces follow the Malaysian factual report §1.9.5.1 (Figs. 1.9L, 1.9M). Exact RF routing between RFU, HPAs, splitter, relay and antennas is simplified. Nose to the right.</p>
