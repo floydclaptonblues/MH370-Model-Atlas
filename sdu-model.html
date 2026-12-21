@@ -1,17 +1,38 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Satellite data unit restart model | MH370 Model Atlas</title><meta name="description" content="Part of the MH370 Model Atlas: an independent, physics-based reconstruction of the final flight of 9M-MRO from Inmarsat satellite measurements, aircraft performance and ocean transport."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=atlas-20261129"><script src="common.js?v=atlas-20261219"></script></head><body><div class="wrap"><nav id="nav"></nav><main id="sdu-model-main">
+<link rel="stylesheet" href="common.css?v=atlas-20261129"><script src="common.js?v=atlas-20261219"></script></head><body><div class="wrap"><nav id="nav"></nav><article id="sdu-model-main">
+<style>
+#sdu-model-main{overflow-wrap:anywhere}
+#sdu-model-main .scroll{max-height:none;scrollbar-gutter:auto}
+#sdu-model-main th{position:static}
+#sdu-model-main .page-jumps{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px}
+#sdu-model-main .page-jumps a{display:inline-flex;align-items:center;min-height:44px}
+#sdu-model-main .launch{padding:6px 12px;box-shadow:var(--raised);background:var(--gray);font-weight:bold}
+#sdu-model-main .field-label{display:none}
+@media(max-width:42em){
+  #sdu-model-main ul{padding-left:1.25em}
+  #sdu-model-main .scroll :is(table,tbody,tr,th,td){display:block}
+  #sdu-model-main thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #sdu-model-main td{padding:5px 8px;border:0}
+  #sdu-model-main tr{padding-bottom:6px}
+  #sdu-model-main .field-label{display:block;font-weight:bold;color:#073e78}
+}
+</style>
 <header>
   <p class="kicker">MH370 Model Atlas · Unit model</p>
   <h1>Satellite data unit: how far off frequency after a restart</h1>
   <p class="sub">A physical model of the unit's power supply and oven-controlled oscillator, run on settings fitted to ground log-ons only</p>
-  <p><a href="#open">Open the model</a> · <a href="#restart">Restart range</a> · <a href="#cold">Depressurised cabin</a> · <a href="#repro">Independent rerun</a> · <a href="#limits">Limits and files</a></p>
+  <nav class="page-jumps" aria-label="Satellite data unit">
+    <a class="launch" href="data/sdu-model-20261219/model/index.html">Open the model</a>
+    <a href="#open">How it works</a><a href="#restart">Restart range</a><a href="#cold">Depressurised cabin</a>
+    <a href="#repro">Independent rerun</a><a href="#limits">Limits and files</a>
+  </nav>
 </header>
 <div class="note"><b>What this page establishes.</b> After a short power cut, the modelled oscillator's frequency at the Log-On Request spans a wide sampled range, about &minus;69 to +367&nbsp;Hz for a 2-minute outage at 25&nbsp;&deg;C, across 2,244 settings that all fit Holland's six ground log-ons. In a separate cold, depressurised-cabin test on 510 of those settings, no case that kept the cruise frequencies steady reached &minus;180&nbsp;Hz, the least negative offset that a glide at 00:19:37, rather than a steep descent, would need under the project's frequency model (the range is about &minus;180 to &minus;270&nbsp;Hz). The closest reached &minus;135.5&nbsp;Hz. A glide at that burst is therefore not supported by this mechanism under this model; it is not excluded. Every thermal and crystal value is assumed, not measured.</div>
 
 <section class="card" id="open">
 <h2>The model</h2>
-<p><a href="data/sdu-model-20261219/model/index.html"><b>Open the linked model</b></a> (opens in its own Windows&nbsp;98-style desktop; best on a wide screen). Five windows share one state:</p>
+<p><a href="data/sdu-model-20261219/model/index.html"><b>Open the linked model</b></a> and choose a window. On a phone, use the menu at the top to switch windows and tap <b>Readouts</b> for outage time, log-on timing and frequency offsets. The five tools share one state.</p>
 <ul>
 <li><b>Power routing.</b> The Boeing 777 electrical system from the overhead switches to the left main AC bus and the SATCOM breakers. A power cut here passes its outage time to the oscillator.</li>
 <li><b>Oscillator.</b> The unit's reference oscillator: oven, heater controller, heat paths to the case and the air, the crystal's frequency curve, the oven-ready flag that releases the Log-On Request, and a slow settling term after each power-on.</li>
@@ -25,13 +46,13 @@
 <section class="card" id="restart">
 <h2>Restart frequency range</h2>
 <p>The oscillator's parameters (heat capacities, thermal resistances, crystal curvature, ready band, boot time, slow term) are not published for this unit. They were searched against the six ground log-ons in Holland's Figure&nbsp;8, with a &plusmn;6.3&nbsp;Hz allowance. The accident flight was never used to set or select anything. Four independent searches were run:</p>
-<div class="scroll"><table>
-<thead><tr><th scope="col">Search</th><th scope="col">How it stopped</th><th scope="col">Settings kept</th><th scope="col">Offset at the request, 2&nbsp;min off, 25&nbsp;&deg;C, slow term in full</th></tr></thead>
-<tbody>
-<tr><th scope="row">Seed 31</th><td>separate islands (R-hat 15.3)</td><td>510</td><td>&minus;48.8 to +225.4&nbsp;Hz</td></tr>
-<tr><th scope="row">Seed 33</th><td>separate islands (R-hat 5.3)</td><td>852</td><td>&minus;68.7 to +159.7&nbsp;Hz</td></tr>
-<tr><th scope="row">Seed 34</th><td>separate islands (R-hat 6.6)</td><td>882</td><td>&minus;54.4 to +366.9&nbsp;Hz</td></tr>
-<tr><th scope="row">Seed 32</th><td>time limit (incomplete)</td><td>not used</td><td>&ndash;</td></tr>
+<div class="scroll"><table role="table" aria-label="Restart searches at 25 °C after a two-minute outage, with the slow term in full">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Search</th><th scope="col" role="columnheader">How it stopped</th><th scope="col" role="columnheader">Settings kept</th><th scope="col" role="columnheader">Offset at the request, 2&nbsp;min off, 25&nbsp;&deg;C, slow term in full</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th scope="row" role="rowheader">Seed 31</th><td role="cell"><span class="field-label" aria-hidden="true">How it stopped</span>separate islands (R-hat 15.3)</td><td role="cell"><span class="field-label" aria-hidden="true">Settings kept</span>510</td><td role="cell"><span class="field-label" aria-hidden="true">Offset at the request, 2&nbsp;min off, 25&nbsp;&deg;C, slow term in full</span>&minus;48.8 to +225.4&nbsp;Hz</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Seed 33</th><td role="cell"><span class="field-label" aria-hidden="true">How it stopped</span>separate islands (R-hat 5.3)</td><td role="cell"><span class="field-label" aria-hidden="true">Settings kept</span>852</td><td role="cell"><span class="field-label" aria-hidden="true">Offset at the request, 2&nbsp;min off, 25&nbsp;&deg;C, slow term in full</span>&minus;68.7 to +159.7&nbsp;Hz</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Seed 34</th><td role="cell"><span class="field-label" aria-hidden="true">How it stopped</span>separate islands (R-hat 6.6)</td><td role="cell"><span class="field-label" aria-hidden="true">Settings kept</span>882</td><td role="cell"><span class="field-label" aria-hidden="true">Offset at the request, 2&nbsp;min off, 25&nbsp;&deg;C, slow term in full</span>&minus;54.4 to +366.9&nbsp;Hz</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Seed 32</th><td role="cell"><span class="field-label" aria-hidden="true">How it stopped</span>time limit (incomplete)</td><td role="cell"><span class="field-label" aria-hidden="true">Settings kept</span>not used</td><td role="cell"><span class="field-label" aria-hidden="true">Offset at the request, 2&nbsp;min off, 25&nbsp;&deg;C, slow term in full</span>&ndash;</td></tr>
 </tbody>
 </table></div>
 <p>The model uses the 2,244 settings from seeds 31, 33 and 34. Their combined range, about &minus;69 to +367&nbsp;Hz in this case, is a <b>sampled range</b>: no search converged to one population, a new seed widened the range, and the range is neither a physical bound nor a probability. The offset is relative to each setting's own settled value, which the ground station's calibration treats as bias. Whether the slow term restarts in full, is absent, or grows with outage length is not known; the model shows all three.</p>
@@ -42,13 +63,13 @@
 <p><b>Question.</b> If the cabin depressurised, the air around the unit's rack would cool and thin. Could the oven alone then give a large negative offset at the final restart while the cruise frequencies stayed steady? A glide at 00:19:37, rather than a steep descent, would need about &minus;180 to &minus;270&nbsp;Hz there under the project's frequency model; the test uses the least demanding end, &minus;180&nbsp;Hz.</p>
 <p><b>Timeline.</b> From an onset (17:21&ndash;18:15) the air cools toward a floor (&minus;30 to 0&nbsp;&deg;C) with a time constant of 0.5&ndash;4&nbsp;h, and the pressure falls to 200&ndash;300&nbsp;hPa. The unit is off for 20, 49 or 78&nbsp;min before 18:24:30 and for 1&ndash;3&nbsp;min before 00:19:30. Also varied: the slow term, the case's heat path to the air (0.25&ndash;1.0&nbsp;K/W), the electronics' own heat (20&ndash;60&nbsp;W) and how convection weakens with pressure. The test was <a href="data/sdu-model-20261219/DECLARATION_cold_cabin.md">declared before computing</a>.</p>
 <p><b>Scope.</b> 8,925,510 cases, all on seed 31's 510 settings: every combination at floors of &minus;30 and &minus;20&nbsp;&deg;C with a 17:30 onset, plus one-factor cases around a central case. The 2,244-setting set has <b>not</b> been run through this test; the restart range above and this result are separate.</p>
-<div class="scroll"><table>
-<thead><tr><th scope="col">Result</th><th scope="col">Value</th></tr></thead>
-<tbody>
-<tr><th scope="row">Cases with a frequency 8&nbsp;s after the modelled request and cruise drift (00:11 minus 19:41) within &plusmn;10&nbsp;Hz</th><td>5,752,420</td></tr>
-<tr><th scope="row">Lowest offset among them</th><td>&minus;135.54&nbsp;Hz (&minus;20&nbsp;&deg;C, 1&nbsp;h, 200&nbsp;hPa, 49/3&nbsp;min off, 0.5&nbsp;K/W, 60&nbsp;W, convection exponent 0.8; drift +1.5&nbsp;Hz; request 26&nbsp;s after power-on)</td></tr>
-<tr><th scope="row">Of those, at or below &minus;180&nbsp;Hz</th><td>0</td></tr>
-<tr><th scope="row">At or below &minus;180&nbsp;Hz with no drift condition</th><td>138,020, all with cruise drift far outside &plusmn;10&nbsp;Hz</td></tr>
+<div class="scroll"><table role="table" aria-label="Cold-cabin results">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Result</th><th scope="col" role="columnheader">Value</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th scope="row" role="rowheader">Cases with a frequency 8&nbsp;s after the modelled request and cruise drift (00:11 minus 19:41) within &plusmn;10&nbsp;Hz</th><td role="cell">5,752,420</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Lowest offset among them</th><td role="cell">&minus;135.54&nbsp;Hz (&minus;20&nbsp;&deg;C, 1&nbsp;h, 200&nbsp;hPa, 49/3&nbsp;min off, 0.5&nbsp;K/W, 60&nbsp;W, convection exponent 0.8; drift +1.5&nbsp;Hz; request 26&nbsp;s after power-on)</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Of those, at or below &minus;180&nbsp;Hz</th><td role="cell">0</td></tr>
+<tr role="row"><th scope="row" role="rowheader">At or below &minus;180&nbsp;Hz with no drift condition</th><td role="cell">138,020, all with cruise drift far outside &plusmn;10&nbsp;Hz</td></tr>
 </tbody>
 </table></div>
 <p><b>Mechanism.</b> Overheating matters more than cold. In thin air the case sheds heat poorly; with the heater already at zero, the oven runs above its set point (by more than 1&nbsp;K in 1,071,927 cases before the final outage). A steady overheat is absorbed into the cruise offset, so the cruise frequencies stay steady; after a short outage the oven comes back below that level and the offset comes out low. The closest case ran 7.4&nbsp;K above its set point.</p>
@@ -81,5 +102,5 @@
 <p><a href="data/sdu-model-20261219/README.md">README</a> · <a href="data/sdu-model-20261219/DECLARATION_cold_cabin.md">Declaration</a> · <a href="data/sdu-model-20261219/SHA256SUMS.txt">Checksums</a> · <a href="data/sdu-model-20261219/cold-cabin/by_input_and_island.csv">Cold-cabin summary by input and island</a></p>
 <p class="sub">Source of the ground log-ons: Holland, I. D. (2017), <a href="https://arxiv.org/abs/1702.02432"><i>MH370 Burst Frequency Offset Analysis and Implications on Descent Rate at End-of-Flight</i></a>, Figure&nbsp;8 and &sect;V.</p>
 </section>
-</main>
+</article>
 <script>MH.nav("sdu-model.html");</script></div></body></html>

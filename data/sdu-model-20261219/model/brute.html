@@ -18,7 +18,7 @@ h1{font-size:clamp(24px,4vw,36px);line-height:1.1;margin:4px 0 8px}h2{font-size:
 button,select,input{font:inherit;font-size:16px}
 button{background:var(--face);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);padding:6px 12px;min-height:40px;cursor:pointer}
 button:active,button[aria-pressed=true]{border-color:var(--dk) var(--hi) var(--hi) var(--dk)}
-:focus-visible{outline:2px dotted #000;outline-offset:2px}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px;box-shadow:0 0 0 2px #fff}
 a{color:var(--navy)}
 .cap{font-size:13px;margin:4px 0 10px}
 </style>
@@ -29,27 +29,45 @@ a{color:var(--navy)}
 fieldset.f{border:2px groove #fff}
 table.stack{border-collapse:collapse;width:100%;background:#fff;font-size:13px;margin:6px 0}table.stack th,table.stack td{border:1px solid #808080;padding:4px 6px;text-align:left;vertical-align:top}table.stack th{background:#dcdcdc}
 table.stack ul{margin:0;padding-left:16px}.bad{color:var(--red)}.ok{color:var(--grn)}
-@media(max-width:700px){table.stack thead{display:none}table.stack tr{display:block;border:1px solid #808080;margin-bottom:6px}table.stack td{display:block;border:0}}
+#tests,.jump{display:none}
+@media(max-width:820px){
+  body{padding:6px 6px 16px;overflow-wrap:anywhere}
+  .body{padding:8px}
+  .bar span:last-child{display:none}
+  #tests{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:8px;padding:5px;background:var(--face)}
+  #tests a,.jump{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;font-size:14px;font-weight:bold;padding:4px;color:var(--navy);background:var(--face);border:2px outset #fff;flex:none}
+  #tests a:focus-visible{outline-offset:-5px}
+  button,.f input:not([type=checkbox]),.f select{min-height:44px}
+  fieldset.f label{display:flex;align-items:center;gap:6px;min-height:44px}
+  .f input[type=checkbox]{width:20px;height:20px}
+  table.stack{table-layout:fixed;font-size:14px}
+  table.stack thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  table.stack tbody tr{display:block;border:1px solid #808080;margin-bottom:6px}
+  table.stack td{display:block;border:0}
+  table.stack td:first-child{background:#dcdcdc}
+  table.stack td::before{content:attr(data-label) "  ";content:attr(data-label) "  " / "";font-weight:bold;margin-right:6px}
+}
 </style>
 </head>
 <body>
+<nav id="tests" aria-label="Brute-force tests"><a href="#wa">A · Switches</a><a href="#wb">B · Restart</a><a href="#wc">C · Fuzz</a></nav>
 <div class="win">
-<div class="bar"><span>Brute force.exe — whole-system tests</span><span><i>_</i><i>□</i><i>×</i></span></div>
+<div class="bar"><span>Brute force.exe — whole-system tests</span><span aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
 <div class="body">
 <h1>Brute-force tests of the linked SDU model</h1>
 <p class="cap">Three runs, each in a background worker that stops on its own when finished (or press Stop). Results are counts over what was enumerated or sampled, not probabilities. No MH370 accident burst sets or selects anything here. The oscillator settings are the 510 retained by the earlier brute force against Holland's Fig. 8 ground log-ons of 9M-MRO (±6.3 Hz, seed 31, 6 chains; it stopped on "islands", R-hat ≈ 15, so these settings are separate islands, not a converged distribution). <b>Coverage:</b> the 510 seed-31 settings are one search's sample, not an envelope. Independent seeds 33 and 34 (same priors, tolerance and stopping rule; both stopped on islands) were rerun here and reproduce the audit exactly; they widen the sampled range (2 min off, 25 °C, slow term in full: seed 31 −49 to +225 Hz; seeds 31+33+34 −69 to +367 Hz). Seed 32 hit the 12-minute cap before any stopping rule and is left out as incomplete. Sampled model outputs, not hardware limits.</p>
 </div></div>
 
 <div class="win" id="wa">
-<div class="bar"><span>A · Every switch, breaker and engine combination</span><span><i>_</i><i>□</i><i>×</i></span></div>
+<div class="bar"><span role="heading" aria-level="2">A · Every switch, breaker and engine combination</span><a class="jump" href="#tests">Tests</a><span aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
 <div class="body">
 <p class="cap">All 2<sup>13</sup> on/off states of: both engines, L/R GEN CTRL, L/R BUS TIE, L/R DRIVE DISC, L/R BACKUP GEN, APU GEN, BATTERY and the E/E-bay SATCOM breakers, each with the APU off or already running: 16,384 states. Each state is read at once and again after 180 s in flight, so APU auto-start (60 s, assumed) and the RAT (15 s command, zero spin-up, assumed) have acted. "Changes" counts how many items differ from normal cruise. Not covered: switch order, IFE/cabin switches, external power.</p>
-<div class="row"><button id="aRun">▶ Run all combinations</button><button id="aStop" disabled>■ Stop</button><span id="aProg" class="prog"></span></div>
+<div class="row"><button id="aRun">▶ Run all combinations</button><button id="aStop" aria-label="Stop combinations test" disabled>■ Stop</button><span id="aProg" class="prog" role="status"></span></div>
 <div id="aOut"></div>
 </div></div>
 
 <div class="win" id="wb">
-<div class="bar"><span>B · Restart sweep: outage × crown air × retained settings</span><span><i>_</i><i>□</i><i>×</i></span></div>
+<div class="bar"><span role="heading" aria-level="2">B · Restart sweep: outage × crown air × retained settings</span><a class="jump" href="#tests">Tests</a><span aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
 <div class="body">
 <p class="cap">Each retained oscillator setting is cooled for each outage at each crown air temperature and the pressure set below, and restarted. Pressure is filled in from the oscillator window when the page opens; earlier versions fixed it at 1013.25 hPa. Offsets are relative to that setting's true settled value. Both clocks are reported: request at the oven-ready flag, and request at a fixed timer. "Request − ack" is the oscillator drift over the acknowledge delay. Slow-term variants: <b>in full</b> = slow term restarts at full size; <b>off</b> = no slow term; <b>scaled</b> = slow term grows with outage length. Which is physical is not known.</p>
 <div class="grid">
@@ -62,12 +80,12 @@ table.stack ul{margin:0;padding-left:16px}.bad{color:var(--red)}.ok{color:var(--
 <label class="f">Ack delay (s, assumed)<input id="bAck" type="number" value="8" min="1" max="60"></label>
 <fieldset class="f"><legend>Slow-term variants</legend><label><input type="checkbox" id="vFull" checked> in full</label> <label><input type="checkbox" id="vOff" checked> off</label> <label><input type="checkbox" id="vSc" checked> scaled</label></fieldset>
 </div>
-<div class="row"><button id="bRun">▶ Run sweep</button><button id="bStop" disabled>■ Stop</button><span id="bProg" class="prog"></span></div>
+<div class="row"><button id="bRun">▶ Run sweep</button><button id="bStop" aria-label="Stop restart sweep" disabled>■ Stop</button><span id="bProg" class="prog" role="status"></span></div>
 <div id="bOutT"></div>
 </div></div>
 
 <div class="win" id="wc">
-<div class="bar"><span>C · Fuzz the model for logic errors</span><span><i>_</i><i>□</i><i>×</i></span></div>
+<div class="bar"><span role="heading" aria-level="2">C · Fuzz the model for logic errors</span><a class="jump" href="#tests">Tests</a><span aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
 <div class="body">
 <p class="cap">Random sequences of switch, breaker, engine and APU-selector actions with random waits (1 s steps), checking invariants after every action and step. The invariants are written separately from the engine's code paths where possible; the acknowledge checks run on a copy of the combined page's request/acknowledge logic. A pass means no counterexample was found in the sequences tried, not a proof. A planted fault (CVR fed from L main instead of L transfer) was caught on the first sequence during development.</p>
 <div class="grid">
@@ -75,7 +93,7 @@ table.stack ul{margin:0;padding-left:16px}.bad{color:var(--red)}.ok{color:var(--
 <label class="f">Actions per sequence<input id="cA" type="number" value="40" min="5" max="200"></label>
 <label class="f">Random seed<input id="cS" type="number" value="7"></label>
 </div>
-<div class="row"><button id="cRun">▶ Run fuzz</button><button id="cStop" disabled>■ Stop</button><span id="cProg" class="prog"></span></div>
+<div class="row"><button id="cRun">▶ Run fuzz</button><button id="cStop" aria-label="Stop fuzz test" disabled>■ Stop</button><span id="cProg" class="prog" role="status"></span></div>
 <div id="cOut"></div>
 </div></div>
 <script type="text/plain" id="s_eng">
@@ -733,10 +751,16 @@ function start(k, msg) {
   catch (e) { $(k.toLowerCase() + "Prog").textContent = "Workers are blocked here: " + e; busy = null; return; }
   W.onmessage = e => recv(e.data); W.onerror = e => { $(busy.toLowerCase() + "Prog").textContent = "Error: " + e.message; end(); };
   for (const x of "abc") { $(x + "Run").disabled = true; }
+  $(k.toLowerCase() + "Prog").setAttribute("aria-busy", "true");
   $(k.toLowerCase() + "Stop").disabled = false; $(k.toLowerCase() + "Prog").textContent = "starting…";
   W.postMessage(msg);
 }
-function end() { if (W) W.terminate(); W = null; busy = null; for (const x of "abc") { $(x + "Run").disabled = false; $(x + "Stop").disabled = true; } }
+function end() {
+  if (W) W.terminate();
+  $(busy.toLowerCase() + "Prog").setAttribute("aria-busy", "false");
+  W = null; busy = null;
+  for (const x of "abc") { $(x + "Run").disabled = false; $(x + "Stop").disabled = true; }
+}
 for (const x of "abc") $(x + "Stop").addEventListener("click", () => W && W.postMessage({ cmd: "stop" }));
 $("aRun").addEventListener("click", () => start("A", { cmd: "A" }));
 $("bRun").addEventListener("click", () => {
@@ -753,6 +777,13 @@ function recv(m) {
   if (m.stopped) { P.textContent = "Stopped by you; partial results discarded."; end(); return; }
   if (!m.done) { P.textContent = Math.round(m.prog * 100) + "%" + (m.eta != null ? ` · about ${Math.ceil(m.eta)} s left` : ""); return; }
   if (m.kind === "A") showA(m); else if (m.kind === "B") showB(m); else showC(m);
+  // Preserve column names when the results reflow into individual records.
+  for (const table of P.closest(".win").querySelectorAll("table.stack")) {
+    const headers = table.tHead.rows[0].cells;
+    for (const row of table.tBodies[0].rows) {
+      for (const cell of row.cells) cell.dataset.label = headers[cell.cellIndex].textContent;
+    }
+  }
   end();
 }
 function showA(m) {

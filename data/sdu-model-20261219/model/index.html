@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MH370 SDU system: power, oscillator and unit</title>
 <style>
-:root{color-scheme:light;--desk:#008080;--face:#c0c0c0;--hi:#fff;--sh:#808080;--dk:#000;--navy:#000080;--ink:#000;--red:#b00000;--grn:#006b00;--amb:#b06000}
+:root{color-scheme:light;--desk:#008080;--face:#c0c0c0;--hi:#fff;--sh:#808080;--dk:#000;--navy:#000080;--ink:#000;--red:#b00000;--grn:#006b00;--amb:#804500}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--desk);color:var(--ink);font:15px/1.45 Tahoma,"Segoe UI",Verdana,sans-serif;overflow-x:clip;padding:16px 12px 64px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .win{background:var(--face);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);box-shadow:inset -1px -1px var(--sh),inset 1px 1px #dfdfdf;max-width:1240px;margin:0 auto 18px;padding:3px}
 .bar{background:linear-gradient(90deg,var(--navy),#1084d0);color:#fff;font-weight:700;padding:4px 6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.bar span:last-child{display:flex;gap:2px}.bar i{width:20px;height:18px;background:var(--face);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);font:700 11px/12px Tahoma;color:#000;text-align:center;font-style:normal}
+.bar span[aria-hidden="true"]{display:flex;gap:2px}.bar i{width:20px;height:18px;background:var(--face);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);font:700 11px/12px Tahoma;color:#000;text-align:center;font-style:normal}
 .body{padding:12px}
 .sunk{background:#fff;border:2px solid;border-color:var(--sh) var(--hi) var(--hi) var(--sh)}
 h1{font-size:clamp(24px,4vw,36px);line-height:1.1;margin:4px 0 8px}h2{font-size:18px;margin:12px 0 6px}
 button,select,input{font:inherit;font-size:16px}
 button{background:var(--face);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);padding:6px 12px;min-height:40px;cursor:pointer}
 button:active,button[aria-pressed=true]{border-color:var(--dk) var(--hi) var(--hi) var(--dk)}
-:focus-visible{outline:2px dotted #000;outline-offset:2px}
+:focus-visible{outline:3px solid #002570;outline-offset:1px}
 a{color:var(--navy)}
 .cap{font-size:13px;margin:4px 0 10px}
 </style>
@@ -27,28 +27,87 @@ html,body{height:100%}
 body{padding:0;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 .top{flex:none;background:var(--face);border-bottom:2px solid var(--sh);padding:4px max(8px,env(safe-area-inset-right,0px)) 6px max(8px,env(safe-area-inset-left,0px))}
 .top .bar{margin:0 -2px 6px}
-.link{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:6px;overflow-x:auto}
+.link{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;overflow-wrap:anywhere}
 .link .sunk{padding:4px 8px}.link b{display:block;font-size:17px;line-height:1.2}.link span{font-size:12px;line-height:1.25;display:block}
 .on{color:var(--grn)}.off{color:var(--red)}.wait{color:var(--amb)}
-.frames{flex:1;position:relative;min-height:0}
+.frames{flex:1;position:relative;min-height:0;overflow-wrap:anywhere}
 .frames>iframe,.frames>.pane{position:absolute;inset:0;width:100%;height:100%;border:0}
 .frames>.pane{overflow:auto;padding:12px max(12px,env(safe-area-inset-right,0px)) 16px max(12px,env(safe-area-inset-left,0px))}
 .frames>.hid{visibility:hidden;pointer-events:none}
-.task{flex:none;background:var(--face);border-top:2px solid var(--hi);display:flex;align-items:center;gap:6px;padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px));overflow-x:auto;z-index:5}
+.task{flex:none;background:var(--face);border-top:2px solid var(--hi);display:flex;align-items:center;gap:6px;padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px));flex-wrap:wrap;order:1;z-index:5}
 .task button{flex:none;min-height:36px;padding:3px 12px;font-size:14px}
-.task .start{font-weight:700}
+.task button[aria-pressed=true]{font-weight:700;background:#eee;box-shadow:inset 0 -3px var(--navy)}
+@media(forced-colors:active){.task button[aria-pressed=true]{border:3px solid Highlight}}
 #hist{max-height:220px;overflow:auto;padding:6px;font:13px/1.4 "Courier New",monospace}
 label.ck{display:flex;gap:8px;align-items:flex-start;font-size:14px}
 label.ck input{width:20px;height:20px;flex:none}
-.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:6px 10px;margin:8px 0}.dgrid label{display:flex;flex-direction:column;font-size:13px;gap:2px}.dgrid select,.dgrid input{min-height:34px}
-@media(max-width:700px){.link{grid-template-columns:repeat(5,minmax(140px,1fr))}.top h1{display:none}}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:6px 10px;margin:8px 0}.dgrid label{display:flex;flex-direction:column;font-size:13px;gap:2px}.dgrid select,.dgrid input{min-height:34px}
+.compact,.top .bar .short-title,.pane .jump{display:none}
+.top .bar{background:linear-gradient(90deg,var(--navy),#075e9b)}
+.top .bar h1{font:inherit;margin:0}
+.pane:focus-visible,#readouts:focus-visible{outline-offset:-3px}
+.pane .link{grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));margin-bottom:8px}
+.pane .link span,.top .link span{font-size:.875rem}
+#hist{overflow-wrap:anywhere}
+#retSet{max-width:100%}
+@media(max-width:60em),(max-height:31em){
+  .task,.top .bar .full-title,.top .bar .decor,.pane .bar span[aria-hidden]{display:none}
+  .top{padding-bottom:4px}
+  .top .bar{gap:6px;margin-bottom:4px;font-size:.9375rem;line-height:1.3}
+  .top .bar .short-title{display:block;white-space:nowrap}
+  .top .bar .compact{display:block;text-align:right;overflow-wrap:anywhere}
+  .picker{display:flex;align-items:center;gap:6px}
+  .picker label{font-weight:700;font-size:.875rem}
+  .picker select,.picker button{min-height:44px;color:#000;font-size:1rem}
+  .picker select{flex:1;background:white}
+  .picker button{padding:4px 8px}
+  #toggleReadouts::after{content:"";display:inline-block;margin-left:7px;vertical-align:middle;border:5px solid transparent;border-top-color:currentColor;border-bottom:0}
+  #toggleReadouts[aria-expanded=true]::after{transform:rotate(180deg)}
+  .top:not(.expanded) #readouts{display:none}
+  #readouts{margin-top:5px;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));max-height:54vh;max-height:54dvh;overflow:auto;padding:3px}
+  #readouts .sunk{padding:4px 6px}
+  #readouts b{font-size:1rem}
+  .frames>.pane{padding:6px max(6px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
+  .pane .body{padding:8px}
+  .pane .jump{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+  .pane .jump a{display:flex;justify-content:center;align-items:center;flex:1 1 7rem;min-height:44px;text-align:center;padding:4px;border:2px outset #eee}
+  .pane :is(#settings,#cabinInputs,#hist,#sweep){scroll-margin-top:6px}
+  .pane .cap,.pane .dgrid label,.pane label.ck,.pane #hist{font-size:.9375rem}
+  .pane :is(button,select,input:not([type=checkbox])){min-height:44px}
+  .pane button{flex:1 1 14rem}
+  .pane .retained{display:grid;gap:4px}
+  .pane .dgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr))}
+  .pane ul{padding-left:1.25em}
+  #hist{max-height:none}
+}
+@media(max-width:31em){
+  #readouts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #readouts .sunk:first-child{grid-column:1/-1}
+}
+@media(max-width:23em){
+  .picker label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media(max-height:26em) and (min-width:40em){
+  .top{display:grid;grid-template-columns:1fr minmax(23rem,1fr);align-items:center;gap:6px}
+  .top .bar{margin:0;min-height:44px}
+  #readouts{grid-column:1/-1;margin:0}
+}
 </style>
 </head>
 <body>
 
 <header class="top">
-<div class="bar"><span>MH370 satellite data unit — linked model (power, oscillator, unit, 3D)</span><span><i>_</i><i>□</i><i>×</i></span></div>
-<div class="link" aria-live="polite">
+<div class="bar">
+  <h1><span class="full-title">MH370 satellite data unit — linked model (power, oscillator, unit, 3D)</span><span class="short-title">MH370 SDU</span></h1>
+  <span class="decor" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span>
+  <span class="compact" id="powerStatus" role="status"></span>
+</div>
+<nav class="compact picker" aria-label="Model controls">
+  <label for="windowPicker">Window</label>
+  <select id="windowPicker" aria-controls="windows"></select>
+  <button type="button" id="toggleReadouts" aria-expanded="false" aria-controls="readouts">Readouts</button>
+</nav>
+<div class="link" id="readouts" role="region" aria-label="Live SDU readouts" aria-live="polite">
  <div class="sunk"><b id="kPow">—</b><span>SDU power (left main AC + SATCOM breakers)</span></div>
  <div class="sunk"><b id="kOut">—</b><span>Last outage (unit unpowered)</span></div>
  <div class="sunk"><b id="kReq">—</b><span id="lReq">Power-on → Log-On Request</span></div>
@@ -56,27 +115,38 @@ label.ck input{width:20px;height:20px;flex:none}
  <div class="sunk"><b id="kAck">—</b><span>Request − acknowledge (oscillator drift)</span></div>
 </div>
 </header>
-<div class="frames">
-<section class="pane hid" id="p_over">
+<nav class="task" aria-label="Windows">
+<button data-f="p_over" aria-controls="p_over"><span aria-hidden="true">ℹ</span> Overview</button>
+<button aria-pressed="true" data-f="f_power" aria-controls="f_power"><span aria-hidden="true">⚡</span> Power routing</button>
+<button data-f="f_osc" aria-controls="f_osc"><span aria-hidden="true">〰</span> Oscillator</button>
+<button data-f="f_scene" aria-controls="f_scene"><span aria-hidden="true">📡</span> SDU in action</button>
+<button data-f="f_plane" aria-controls="f_plane"><span aria-hidden="true">✈</span> 3D aircraft</button>
+<button data-f="p_dep" aria-controls="p_dep"><span aria-hidden="true">❄</span> Cold cabin</button>
+<button data-f="f_brute" aria-controls="f_brute"><span aria-hidden="true">🔨</span> Brute force</button>
+</nav>
+<main class="frames" id="windows" aria-label="Active model window">
+<section class="pane hid" id="p_over" tabindex="0" aria-label="Overview" inert>
 <div class="win">
-<div class="bar"><span>Overview — how the windows connect</span><span><i>_</i><i>□</i><i>×</i></span></div>
+<div class="bar"><span>Overview — how the windows connect</span><span aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
 <div class="body">
-<h1>MH370 satellite data unit: one system</h1>
+<h2 style="font-size:1.5rem;margin:0 0 8px">MH370 satellite data unit: one system</h2>
+<nav class="jump" aria-label="Overview sections"><a href="#settings">Settings</a><a href="#hist">Event history</a></nav>
 <p class="cap">The aircraft's power routing decides when the SDU loses and regains 115 V AC. The time it was off sets how far the oven and crystal cooled; the oscillator model then gives the oven-ready time (when the Log-On Request goes out) and the frequency offset carried in that burst. The cutaway follows the unit through each stage. Each tool is the same model as its stand-alone page; only the links between them are new.</p>
 <div class="sunk" id="isl" style="padding:6px 8px;margin:0 0 8px;font-size:13px">After a power event, the boxes above show the range over the retained oscillator settings: 2,244 from three independent searches (seeds 31, 33 and 34), or seed 31&rsquo;s 510 alone. Each search stopped on separate islands, not a converged sample, so the range is a sampled range, not a physical bound. For a 2-minute outage at 25&nbsp;&deg;C with the slow term in full, the offset at the request spans about &minus;69 to +367&nbsp;Hz across the three searches (seed 31 alone: &minus;49 to +225&nbsp;Hz). A fourth search (seed 32) stopped on its time limit and is not included. Per-island medians appear here.</div>
-<label class="ck" style="margin-bottom:6px">Retained set: <select id="retSet"><option value="all" selected>Seeds 31 + 33 + 34, 2,244 settings (several seconds)</option><option value="s31">Seed 31 only, 510 settings</option></select></label>
+<label class="ck retained" id="settings" tabindex="-1" style="margin-bottom:6px">Retained set: <select id="retSet"><option value="all" selected>All 2,244 settings</option><option value="s31">Seed 31 · 510 settings</option></select></label>
 <label class="ck"><input type="checkbox" id="useOsc" checked><span>Log-on time comes from the oscillator model's oven-ready flag (physical clock). Untick to use the power model's fixed ~60 s manufacturer figure instead.</span></label>
 <p class="cap">Assumptions: crown air temperature and pressure are read from the oscillator window (the power model has no thermal state) and passed to both the retained-setting ranges and the window's own setting. The acknowledge delay is the oscillator window's ack setting (8 s by default, the 00:19 value in Holland §V), an assumption for other restarts; the power model does not simulate the ground station. An outage shorter than the power model's 1-second step counts as no outage. The oscillator starts each outage from thermal equilibrium. A starting state that would need negative heater power is rejected (a heater-only oven cannot cool). No MH370 measurement sets any value here. The boxes give the range over the oscillator settings retained against Holland&rsquo;s Fig. 8 ground log-ons (&plusmn;6.3 Hz; 2,244 settings from seeds 31, 33 and 34, or 510 from seed 31; each search stopped as separate islands), with the slow term restarted in full, removed, or grown with outage length; which of those is physical is not known. The oscillator window&rsquo;s own setting is logged below as a demonstration only: its v3.3 defaults are ruled out by Fig. 8 (post-acknowledge decay 10&ndash;60&times; too large).</p>
-<div class="sunk" id="hist"><div>Waiting for a power event. Open "Power routing" and cut the SDU's power (e.g. preset "Play: 18:25-type restart").</div></div>
+<div class="sunk" id="hist" role="region" aria-label="Power event history" tabindex="0"><div>Waiting for a power event. Open "Power routing" and cut the SDU's power (e.g. preset "Play: 18:25-type restart").</div></div>
 </div></div>
 
 </section>
-<section class="pane hid" id="p_dep">
+<section class="pane hid" id="p_dep" tabindex="0" aria-label="Cold cabin" inert>
 <div class="win" id="dep">
-<div class="bar"><span>Depressurised cabin — night timeline</span><span><i>_</i><i>□</i><i>×</i></span></div>
+<div class="bar"><span>Depressurised cabin — night timeline</span><span aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
 <div class="body">
+<nav class="jump" aria-label="Cold cabin sections"><a href="#cabinInputs">Test inputs</a><a href="#sweep">Full sweep</a></nav>
 <p class="cap">Tests whether a cold, thin-air equipment bay could, through the oven alone, give a large negative offset at the final restart while the cruise values stay steady. Timeline: from the onset the air cools toward a floor temperature and the pressure drops to the chosen value. The first outage ends at 18:24:30, the second at 00:19:30. Offsets are relative to the modeled 00:11 value, read 8 s after the modeled Log-On Request (the modeled request, not necessarily the real 00:19:37). Cruise drift is 00:11 minus 19:41. A case counts as cruise-consistent when that drift stays within the tolerance. This screens an offset at one moment; it is not a fit to both final transmissions.</p>
-<div class="dgrid">
+<div class="dgrid" id="cabinInputs" tabindex="-1">
 <label>Floor air °C <select id="dTend"><option value="-30" selected>-30</option><option value="-20">-20</option><option value="-10">-10</option><option value="0">0</option></select></label>
 <label>Cooling time (h) <select id="dTau"><option value="0.5">0.5</option><option value="1" selected>1</option><option value="2">2</option><option value="4">4</option></select></label>
 <label>Cabin pressure (hPa) <select id="dPr"><option value="200">200</option><option value="250" selected>250</option><option value="300">300</option></select></label>
@@ -98,8 +168,8 @@ label.ck input{width:20px;height:20px;flex:none}
  <div class="sunk"><b id="dHit">—</b><span id="dHitL">At or below the threshold</span></div>
  <div class="sunk"><b id="dHeat">—</b><span>Oven vs set point before the final outage (K; + = above)</span></div>
 </div>
-<div class="sunk" id="dOut" style="padding:6px 8px;font-size:13px">Choose inputs and press Run. This test uses seed 31&rsquo;s 510 settings, the same set as the full sweep below, whatever set is chosen above. The 2,244-setting set has not been run through the cold-cabin test. One run takes about 3 s.</div>
-<h2>Full sweep (19 December 2026)</h2>
+<div class="sunk" id="dOut" role="status" aria-busy="false" style="padding:6px 8px;font-size:13px">Choose inputs and press Run. This test uses seed 31&rsquo;s 510 settings, the same set as the full sweep below, whatever set is chosen above. The 2,244-setting set has not been run through the cold-cabin test. One run takes about 3 s.</div>
+<h2 id="sweep" tabindex="-1">Full sweep (19 December 2026)</h2>
 <p class="cap">8,925,510 cases, all on seed 31&rsquo;s 510 retained settings: floor −30 and −20 °C at a 17:30 onset over every other listed input, plus one-factor cases around the central case. The rows above reproduce that sweep's values (an independent rerun of three cases agreed to within 0.000001&nbsp;Hz). The full grid (334&nbsp;MB, gzip CSV, SHA-256 0df7870b2cbb12838b49f619eafdb5a1bc1e8ac61b6e5806d28b6dbae5e85557) is on <a href="https://drive.google.com/drive/folders/1d58ILRb5oSp2neGXjqmvEF2pxlkBBwU1" target="_blank" rel="noopener">Google Drive</a>, with the code that produced it in the Atlas data folder.</p>
 <ul class="cap">
 <li>Lowest cruise-consistent offset (drift within ±10 Hz): <b>−135.5 Hz</b> (island 4; −20 °C, 1 h, 200 hPa, 49/3 min outages, 0.5 K/W, 60 W, exponent 0.8). It requested 26 s after power-on with +1.5 Hz cruise drift.</li>
@@ -112,20 +182,11 @@ label.ck input{width:20px;height:20px;flex:none}
 </div></div>
 </section>
 <iframe id="f_power" src="power.html" title="777 power routing to the SDU"></iframe>
-<iframe id="f_osc" class="hid" src="osc.html" title="SDU oscillator model"></iframe>
-<iframe id="f_scene" class="hid" src="scene.html" title="SDU in action"></iframe>
-<iframe id="f_brute" class="hid" src="brute.html" title="Brute-force tests"></iframe>
-<iframe id="f_plane" class="hid" src="plane3d.html" title="3D aircraft"></iframe>
-</div>
-<nav class="task" aria-label="Windows">
-<button data-f="p_over">ℹ Overview</button>
-<button class="start" aria-pressed="true" data-f="f_power">⚡ Power routing</button>
-<button data-f="f_osc">〰 Oscillator</button>
-<button data-f="f_scene">📡 SDU in action</button>
-<button data-f="f_plane">✈ 3D aircraft</button>
-<button data-f="p_dep">❄ Cold cabin</button>
-<button data-f="f_brute">🔨 Brute force</button>
-</nav>
+<iframe id="f_osc" class="hid" inert src="osc.html" title="SDU oscillator model"></iframe>
+<iframe id="f_scene" class="hid" inert src="scene.html" title="SDU in action"></iframe>
+<iframe id="f_brute" class="hid" inert src="brute.html" title="Brute-force tests"></iframe>
+<iframe id="f_plane" class="hid" inert src="plane3d.html" title="3D aircraft"></iframe>
+</main>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -135,14 +196,44 @@ const fmt = (v, d = 0) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFix
 const tt = s => { s = Math.round(s); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ":" : "") + String(m).padStart(h ? 2 : 1, "0") + ":" + String(x).padStart(2, "0"); };
 let timers = [];
 const hist = m => { const h = $("hist"); if (h.dataset.n !== "1") { h.innerHTML = ""; h.dataset.n = "1"; } const d = document.createElement("div"); d.textContent = m; h.prepend(d); };
-const set = (id, txt, cls = "") => { const e = $(id); e.textContent = txt; e.className = cls; };
+const set = (id, txt, cls = "") => {
+  const e = $(id); e.textContent = txt; e.className = cls;
+  if (id === "kPow") $("powerStatus").textContent = txt;
+};
 const send = (k, m) => F[k].contentWindow.postMessage(m, "*");
 const stage = k => send("scene", { cmd: "stage", k });
+// Keep loaded windows and their model state intact when switching or rotating the screen.
+const buttons = document.querySelectorAll(".task button"), picker = $("windowPicker");
 function show(id) {
-  for (const b of document.querySelectorAll(".task button")) b.setAttribute("aria-pressed", String(b.dataset.f === id));
-  for (const f of document.querySelectorAll(".frames > iframe, .frames > .pane")) f.classList.toggle("hid", f.id !== id);
+  for (const b of buttons) {
+    const active = b.dataset.f === id, panel = $(b.dataset.f);
+    b.setAttribute("aria-pressed", String(active));
+    panel.classList.toggle("hid", !active);
+    panel.inert = !active;
+  }
+  picker.value = id;
 }
-document.querySelectorAll(".task button").forEach(b => b.addEventListener("click", () => show(b.dataset.f)));
+for (const b of buttons) {
+  picker.add(new Option(b.lastChild.textContent.trim(), b.dataset.f));
+  b.addEventListener("click", () => show(b.dataset.f));
+}
+show("f_power");
+picker.addEventListener("change", () => show(picker.value));
+const toggle = $("toggleReadouts");
+function expandReadouts(open) {
+  toggle.setAttribute("aria-expanded", String(open));
+  toggle.closest(".top").classList.toggle("expanded", open);
+  $("powerStatus").setAttribute("aria-hidden", String(open));
+}
+toggle.addEventListener("click", () => expandReadouts(toggle.getAttribute("aria-expanded") !== "true"));
+$("readouts").addEventListener("keydown", e => {
+  if (e.key === "Escape" && toggle.offsetWidth) { expandReadouts(false); toggle.focus(); }
+});
+new ResizeObserver(() => {
+  const box = $("readouts");
+  if (box.scrollHeight > box.clientHeight) box.tabIndex = 0;
+  else box.removeAttribute("tabindex");
+}).observe($("readouts"));
 $("useOsc").addEventListener("change", () => { if (!$("useOsc").checked) send("power", { cmd: "setBoot", s: 60 }); });
 
 let RET = null;
@@ -280,7 +371,7 @@ $("dRun").onclick = () => {
   const R = E.RETAINED;   // the cold-cabin test uses seed 31's 510 settings only
   const o = { Tend: num("dTend"), tau: num("dTau"), pr: num("dPr"), onset: num("dOn"), early: num("dEarly"), late: num("dLate"), slow: dv("dSlow"), caseK: num("dCase"), elec: num("dElec"), conv: num("dConv") };
   const thr = num("dThr"), tol = Math.abs(num("dTol"));
-  busy = true; $("dRun").disabled = true;
+  busy = true; $("dOut").setAttribute("aria-busy","true"); $("dRun").disabled = true;
   const res = []; let i = 0, cool = 0, lim = 0;
   const tick = () => {
     const end = Math.min(R.rows.length, i + 25);
@@ -293,6 +384,7 @@ $("dRun").onclick = () => {
     $("dOut").textContent = "Running… " + i + " of " + R.rows.length;
     if (i < R.rows.length) return setTimeout(tick, 0);
     busy = false; $("dRun").disabled = false; report(R, res, cool, lim, thr, tol, o);
+    $("dOut").setAttribute("aria-busy","false");
   };
   tick();
 };

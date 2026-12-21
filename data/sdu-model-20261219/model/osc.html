@@ -18,11 +18,29 @@ h1{font-size:clamp(24px,4vw,36px);line-height:1.1;margin:4px 0 10px}h2{font-size
 button,select,input{font:inherit;font-size:16px}
 button{background:var(--face);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);padding:6px 12px;min-height:40px;cursor:pointer}
 button:active{border-color:var(--dk) var(--hi) var(--hi) var(--dk)}
-:focus-visible{outline:2px dotted #000;outline-offset:2px}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px;box-shadow:0 0 0 2px #fff}
 a{color:var(--navy)}
+html{scroll-padding-bottom:48px}
+.task{position:fixed;left:0;right:0;bottom:0;height:40px;background:var(--face);border-top:2px solid var(--hi);display:flex;align-items:center;gap:6px;padding:0 4px;z-index:5;overflow-x:auto}
+.task a{flex:none;color:#000;text-decoration:none;border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);padding:3px 10px;font-size:14px;min-height:32px;display:flex;align-items:center}
+.task a:first-child{font-weight:700}
+.task a:focus-visible{outline-offset:-5px}
+.jump{display:none}
+@media(max-width:820px){
+  html{scroll-padding-bottom:8px}
+  body{padding:6px 6px 16px;overflow-wrap:anywhere}
+  .body{padding:8px}
+  .task{position:static;height:auto;display:grid;grid-template-columns:repeat(3,1fr);padding:5px;gap:4px;margin-bottom:8px;overflow:visible}
+  .task a{min-height:44px;padding:4px;justify-content:center;text-align:center}
+  .bar span:last-child{display:none}
+  .jump{display:flex;align-items:center;justify-content:center;min-height:44px;padding:4px 8px;color:var(--navy);background:var(--face);border:2px outset #fff;flex:none;font-size:14px}
+  .sim .jump{margin-bottom:8px}
+  button{min-height:44px}
+}
 </style>
 </head>
 <body>
+<nav class="task" id="sections" aria-label="Oscillator sections"><a href="#top">Start</a><a href="#sim">Simulator</a><a href="#holland">Fig. 8 check</a><a href="#envelope">Envelope</a><a href="#brute">Brute force</a><a href="#evidence">Evidence</a></nav>
 <style>
 .intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
 .intro p{margin:0 0 8px;max-width:70ch}
@@ -32,7 +50,7 @@ a{color:var(--navy)}
 @media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="win" id="top">
-  <div class="bar"><span>MCS-6000 class SDU — oscillator model v3.3</span><span><i>_</i><i>□</i><i>×</i></span></div>
+  <div class="bar"><span>MCS-6000 class SDU — oscillator model v3.3</span><span aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
   <div class="body intro">
     <div>
       <h1>How far off frequency is the SDU after a restart?</h1>
@@ -59,12 +77,19 @@ legend{padding:0 4px}
 .read div{padding:8px}.read b{display:block;font-size:24px;line-height:1.1}.read span{font-size:13px}
 canvas{display:block;width:100%;height:260px}
 .cap{font-size:13px;margin:4px 0 12px}
-@media(max-width:820px){.sim{grid-template-columns:minmax(0,1fr)}.read{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){
+  .sim{grid-template-columns:minmax(0,1fr)}
+  .read{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .read b{font-size:clamp(18px,5vw,24px)}
+  .f input,.f select{height:auto;min-height:44px}
+  .f:has(select),.f:has(input[type=range]){grid-template-columns:minmax(0,1fr);gap:2px}
+}
 </style>
 <div class="win" id="sim">
-  <div class="bar"><span>Restart simulator.exe</span><span><i>_</i><i>□</i><i>×</i></span></div>
+  <div class="bar"><span role="heading" aria-level="2">Restart simulator.exe</span><a class="jump" href="#sections">Sections</a><span aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
   <div class="body sim">
     <div>
+      <a class="jump" href="#results">Jump to restart results</a>
       <fieldset><legend>Scenario</legend>
         <label class="f">Outage before restart (min)<input id="off" type="number" value="60" min="1" max="600" step="1"></label>
         <label class="f">Local air at E11 rack (°C)<input id="air" type="number" value="25" min="-40" max="60" step="1"></label>
@@ -90,11 +115,12 @@ canvas{display:block;width:100%;height:260px}
       </fieldset>
       <button id="reset" type="button">Restore v3.3 defaults</button>
     </div>
-    <div>
-      <div class="read" id="read"></div>
-      <div class="sunk"><canvas id="cf"></canvas></div>
+    <div id="results">
+      <a class="jump" href="#sim">Back to restart settings</a>
+      <div class="read" id="read" role="group" aria-label="Restart results"></div>
+      <div class="sunk"><canvas id="cf" role="img" aria-label="Frequency error after restart in Hz" aria-describedby="read"></canvas></div>
       <p class="cap">Transmit frequency error at 1646.6525 MHz relative to the long-term settled value, after power is restored (compressed log scale). The dashed line is the Log-On Request, fired when the oven-ready flag asserts.</p>
-      <div class="sunk"><canvas id="ct"></canvas></div>
+      <div class="sunk"><canvas id="ct" role="img" aria-label="Oven and crystal temperatures after restart in degrees Celsius"></canvas></div>
       <p class="cap">Oven block (navy) and crystal (red) temperatures. The grey line is the crystal's turnover temperature; the dotted line is the ready-flag threshold.</p>
     </div>
   </div>
@@ -105,10 +131,10 @@ canvas{display:block;width:100%;height:260px}
 .list{font-size:14px;max-height:220px;overflow:auto;padding:6px}
 .list div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dotted #999;padding:2px 0}
 .ok{color:var(--grn);font-weight:700}.no{color:var(--red);font-weight:700}
-@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.list{max-height:none}}
 </style>
 <div class="win" id="holland">
-  <div class="bar"><span>Holland Fig. 8 check.exe</span><span><i>_</i><i>□</i><i>×</i></span></div>
+  <div class="bar"><span role="heading" aria-level="2">Holland Fig. 8 check.exe</span><a class="jump" href="#sections">Sections</a><span aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
   <div class="body two">
     <div>
       <fieldset><legend>Episode (Holland Table II)</legend>
@@ -119,18 +145,18 @@ canvas{display:block;width:100%;height:260px}
         <label class="f">Reading allowance<select id="allow"><option value="2">±2 Hz (reading)</option><option value="4" selected>±4 Hz (12:50 scatter)</option><option value="6.3">±6.3 Hz (+ BFO scatter)</option></select></label>
       </fieldset>
       <p class="cap">Uses the simulator's oven, crystal, local air and ack settings. Markers read by hand from the published figure; ground traces already normalised by Holland (not halved again). Episode 7 is the accident flight: an exposed check, not a control. Its first marker is excluded as untrustworthy.</p>
-      <div class="sunk list" id="hlist"></div>
+      <div class="sunk list" id="hlist" role="region" aria-label="Figure 8 marker comparisons" tabindex="0"></div>
     </div>
     <div>
       <div class="read" id="hread"></div>
-      <div class="sunk"><canvas id="ch"></canvas></div>
+      <div class="sunk"><canvas id="ch" role="img" aria-label="Model versus Figure 8 markers" aria-describedby="hread"></canvas></div>
       <p class="cap">Frequency relative to the Log-On Acknowledge (0 Hz), from the Log-On Request. Black squares: Figure 8 markers with allowance bars. Navy line: model, F(t) − F(t_ack). A restart shift cancels here exactly. Compressed scale beyond ±50 Hz.</p>
     </div>
   </div>
 </div>
 
 <div class="win" id="envelope">
-  <div class="bar"><span>Output envelope.exe — reverse-engineer the output, not the internals</span><span><i>_</i><i>□</i><i>×</i></span></div>
+  <div class="bar"><span role="heading" aria-level="2">Output envelope.exe — reverse-engineer the output, not the internals</span><a class="jump" href="#sections">Sections</a><span aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
   <div class="body two">
     <div>
       <fieldset><legend>Candidate behaviour</legend>
@@ -149,7 +175,7 @@ canvas{display:block;width:100%;height:260px}
     </div>
     <div>
       <div class="read" id="eread"></div>
-      <div class="sunk"><canvas id="ce"></canvas></div>
+      <div class="sunk"><canvas id="ce" role="img" aria-label="Candidate response and slow tail versus Figure 8 markers" aria-describedby="eread"></canvas></div>
       <p class="cap">Linear scale. Black: markers. Navy: candidate behaviour relative to acknowledgment. Grey: its slow tail alone.</p>
     </div>
   </div>
@@ -173,7 +199,7 @@ canvas{display:block;width:100%;height:260px}
 @media(max-width:820px){.bf{grid-template-columns:minmax(0,1fr)}.brow{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="win" id="brute">
-  <div class="bar"><span>Brute force.exe — search the unknowns, stop on convergence</span><span><i>_</i><i>□</i><i>×</i></span></div>
+  <div class="bar"><span role="heading" aria-level="2">Brute force.exe — search the unknowns, stop on convergence</span><a class="jump" href="#sections">Sections</a><span aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
   <div class="body bf">
     <div>
       <fieldset><legend>Search settings</legend>
@@ -204,10 +230,20 @@ table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
 th,td{border:1px solid var(--sh);padding:4px 6px;text-align:left;vertical-align:top}th{background:var(--face)}
 .src{font-size:14px;columns:2;column-gap:24px}.src li{margin-bottom:4px;break-inside:avoid}
 @media(max-width:820px){.ev{grid-template-columns:minmax(0,1fr)}.src{columns:1}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+.scroll{overflow-x:auto}
+@media(max-width:1050px){
+  .stack{table-layout:fixed}
+  .stack thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .stack tbody tr{display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--sh);padding-block:5px}
+  .stack td{display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);gap:6px;border:0;padding:3px 6px;overflow-wrap:anywhere}
+  .stack td::before{content:attr(data-l);content:attr(data-l) / "";font-weight:700}
+  .stack td[colspan]{display:block}
+  .stack td[colspan]::before{content:none}
+  .stack td:empty{display:none}
+}
 </style>
 <div class="win" id="evidence">
-  <div class="bar"><span>Evidence.txt</span><span><i>_</i><i>□</i><i>×</i></span></div>
+  <div class="bar"><span role="heading" aria-level="2">Evidence.txt</span><a class="jump" href="#sections">Sections</a><span aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
   <div class="body">
     <div class="ev">
       <div class="sunk"><h3 class="no">Ruled out</h3><ul>
@@ -247,12 +283,6 @@ th,td{border:1px solid var(--sh);padding:4px 6px;text-align:left;vertical-align:
   </div>
 </div>
 
-<style>
-.task{position:fixed;left:0;right:0;bottom:0;height:40px;background:var(--face);border-top:2px solid var(--hi);display:flex;align-items:center;gap:6px;padding:0 4px;z-index:5;overflow-x:auto}
-.task a{flex:none;color:#000;text-decoration:none;border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);padding:3px 10px;font-size:14px;min-height:32px;display:flex;align-items:center}
-.task a:first-child{font-weight:700}
-</style>
-<nav class="task" aria-label="Sections"><a href="#top">Start</a><a href="#sim">Simulator</a><a href="#holland">Fig. 8 check</a><a href="#envelope">Envelope</a><a href="#brute">Brute force</a><a href="#evidence">Evidence</a></nav>
 <script type="text/plain" id="wm">
 // SDU oscillator model v3.3 - JavaScript port of sdu3.py restart path (verified against Python).
 const DEFAULTS = {
@@ -1206,7 +1236,7 @@ function showDone(r, o) {
   const P = r.pooled.preds, I = r.islands;
   const predRows = [["Crystal lag behind oven at ready flag (K)", "lagK", 1], ["12:50 drop, ack → settled (Hz)", "sizeHz", 0], ["12:50 power-on → request (s)", "req", 0]];
   let h = `<div class="sunk verdict2"><b>Predictions the bench can check</b>Pooled 5–50–95% over all chains, then each island's median. The 12:50 conditions are the outage and local air the search chose within the nuisance ranges.</div>
-  <div class="scroll"><table><thead><tr><th>Quantity</th><th>Pooled 5%</th><th>50%</th><th>95%</th>${I.map(i => `<th>Island ${i.j + 1}</th>`).join("")}</tr></thead><tbody>`;
+  <div class="scroll"><table class="stack"><thead><tr><th>Quantity</th><th>Pooled 5%</th><th>50%</th><th>95%</th>${I.map(i => `<th>Island ${i.j + 1}</th>`).join("")}</tr></thead><tbody>`;
   predRows.forEach(([lab, k, d]) => { h += `<tr><td>${lab}</td>${P[k].map(v => `<td>${v.toFixed(d)}</td>`).join("")}${I.map(i => `<td>${i.preds[k][1].toFixed(d)}</td>`).join("")}</tr>`; });
   h += `<tr><td>Power-on → request after 5 min off at 25 °C (s) · manufacturer ~60 s</td><td colspan="3">per island →</td>${I.map(i => `<td>${i.req5min < 0 ? "none" : i.req5min}</td>`).join("")}</tr>`;
   h += `<tr><td>Power-on → request after 24 h off at 25 °C (s)</td><td colspan="3">per island →</td>${I.map(i => `<td>${i.req24h < 0 ? "none" : i.req24h}</td>`).join("")}</tr>`;

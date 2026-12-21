@@ -11,14 +11,15 @@ body{margin:0;background:var(--desk);color:var(--ink);font:15px/1.45 Tahoma,"Seg
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .win{background:var(--face);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);box-shadow:inset -1px -1px var(--sh),inset 1px 1px #dfdfdf;max-width:1240px;margin:0 auto 18px;padding:3px}
 .bar{background:linear-gradient(90deg,var(--navy),#1084d0);color:#fff;font-weight:700;padding:4px 6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.bar span:last-child{display:flex;gap:2px}.bar i{width:20px;height:18px;background:var(--face);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);font:700 11px/12px Tahoma;color:#000;text-align:center;font-style:normal}
+.bar span[aria-hidden]{display:flex;gap:2px;flex:none}.bar i{width:20px;height:18px;background:var(--face);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);font:700 11px/12px Tahoma;color:#000;text-align:center;font-style:normal}
 .body{padding:12px}
 .sunk{background:#fff;border:2px solid;border-color:var(--sh) var(--hi) var(--hi) var(--sh)}
 h1{font-size:clamp(24px,4vw,36px);line-height:1.1;margin:4px 0 8px}h2{font-size:18px;margin:12px 0 6px}
 button,select,input{font:inherit;font-size:16px}
 button{background:var(--face);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);padding:6px 12px;min-height:40px;cursor:pointer}
 button:active,button[aria-pressed=true]{border-color:var(--dk) var(--hi) var(--hi) var(--dk)}
-:focus-visible{outline:2px dotted #000;outline-offset:2px}
+:focus-visible{outline:3px solid var(--navy);outline-offset:1px;box-shadow:0 0 0 5px #fff}
+html{scroll-padding-bottom:48px}
 a{color:var(--navy)}
 .cap{font-size:13px;margin:4px 0 10px}
 </style>
@@ -34,7 +35,8 @@ a{color:var(--navy)}
 .clock label{font-size:14px;display:flex;gap:4px;align-items:center}
 .clock input{width:70px;height:34px;border:2px solid;border-color:var(--sh) var(--hi) var(--hi) var(--sh);padding:2px 4px}
 .log{height:260px;overflow:auto;font:13px/1.45 "Courier New",monospace;padding:6px 8px}
-.log div{border-bottom:1px dotted #ccc}.log .bad{color:#b00000}.log .good{color:#006b00;font-weight:700}.log .warn{color:#b06000;font-weight:700}.log .act{color:#000080;font-weight:700}
+.log div{border-bottom:1px dotted #ccc}.log .bad{color:#b00000}.log .good{color:#006b00;font-weight:700}.log .warn{color:#874700;font-weight:700}.log .act{color:#000080;font-weight:700}
+.compact,.back{display:none}
 @media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="win" id="start">
@@ -42,11 +44,24 @@ a{color:var(--navy)}
   <div class="body top">
     <div>
       <h1>Which switch kills the SATCOM, and what goes dark with it</h1>
-      <p>A logic model of the 777 electrical system as the crew manual describes it. The SDU hangs off the left main AC bus. Flip overhead switches, fail engines, or pull the SATCOM breakers in the main equipment centre, and watch which busses and devices keep power. The clock runs the APU start and the SDU's ~60 s boot to a log-on request.</p>
-      <p style="font-size:14px">This is routing logic, not Boeing's load-management software. Every rule below carries its source, and the disputed ones are flagged. Simulated time starts at T+00:00 and is not UTC.</p>
+      <form class="compact" id="jump">
+        <label for="destination">Jump to</label>
+        <select id="destination"></select>
+        <button type="submit">Go</button>
+      </form>
+      <details id="intro" open>
+        <summary>How the power model works</summary>
+        <p>A logic model of the 777 electrical system as the crew manual describes it. The SDU hangs off the left main AC bus. Flip overhead switches, fail engines, or pull the SATCOM breakers in the main equipment centre, and watch which busses and devices keep power. The clock runs the APU start and the SDU's ~60 s boot to a log-on request.</p>
+        <p style="font-size:14px">This is routing logic, not Boeing's load-management software. Every rule below carries its source, and the disputed ones are flagged. Simulated time starts at T+00:00 and is not UTC.</p>
+      </details>
+      <form class="compact" id="presetForm">
+        <label for="presetChoice">Power preset</label>
+        <select id="presetChoice" required><option value="">Choose a preset</option></select>
+        <button type="submit">Apply</button>
+      </form>
       <div class="presets" id="presets"></div>
-      <div class="clock">
-        <b id="clk">T+00:00</b>
+      <div class="clock" id="clock" tabindex="-1" role="group" aria-label="Simulation clock">
+        <b id="clk" role="timer" aria-label="Elapsed simulation time">T+00:00</b>
         <button id="play" type="button">▶ Run ×10</button>
         <button id="p10" type="button">+10 s</button>
         <button id="p60" type="button">+60 s</button>
@@ -55,7 +70,7 @@ a{color:var(--navy)}
       </div>
     </div>
     <div>
-      <div class="sunk log" id="log" aria-live="polite"></div>
+      <div class="sunk log" id="log" tabindex="0" role="log" aria-label="Power events, newest first"></div>
       <p class="cap">Event log, newest first. Blue = your action, red = power lost, green = SDU log-on request, amber = automatic response.</p>
     </div>
   </div>
@@ -332,8 +347,42 @@ draw("normal");
 </svg></div>
   </div>
 </div>
-<nav class="task" aria-label="Sections"><a href="#start">Start</a><a href="#overhead">Overhead</a><a href="#flow">Power flow</a><a href="#eebay">E/E bay</a><a href="#devices">Devices</a><a href="#rules">Rules</a><a href="#rflink">RF link</a></nav>
+<nav class="task" aria-label="Power sections"><a href="#start">Start</a><a href="#overhead">Overhead</a><a href="#flow">Power flow</a><a href="#eebay">E/E bay</a><a href="#devices">Devices</a><a href="#relays">Standby relays</a><a href="#rules">Rules</a><a href="#rflink">RF link</a></nav>
 <style>.task{position:fixed;left:0;right:0;bottom:0;height:40px;background:var(--face);border-top:2px solid var(--hi);display:flex;align-items:center;gap:6px;padding:0 4px;z-index:5;overflow-x:auto}.task a{flex:none;color:#000;text-decoration:none;border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);padding:3px 10px;font-size:14px;min-height:32px;display:flex;align-items:center}.task a:first-child{font-weight:700}.srcs li{margin-bottom:4px;break-inside:avoid}@media(max-width:820px){.srcs{columns:1!important}}</style>
+<style>
+#intro summary{display:none}
+.sw button{padding-inline:3px;overflow-wrap:anywhere;color:#000}
+.cbp button{color:#000}
+@media(max-width:820px){
+  html{scroll-padding-bottom:0}
+  body{padding:6px 5px 10px;overflow-wrap:anywhere}
+  .win{margin-bottom:10px}
+  .body{padding:8px}
+  .task,#presets,.bar span[aria-hidden]{display:none}
+  .bar{background:linear-gradient(90deg,var(--navy),#0765a2)}
+  .back{display:flex;flex:none;align-items:center;min-height:44px;padding:0 6px;color:#fff}
+  .compact{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-block:6px}
+  .compact select{flex:1 1 8em}
+  button,.clock input,.compact select{min-height:44px;max-width:100%}
+  #intro summary{display:list-item;line-height:1.5;padding:11px 2px;cursor:pointer;color:var(--navy);text-decoration:underline}
+  #presetForm label{flex-basis:100%;font-weight:700}
+  .clock label{min-height:44px;justify-content:space-between}
+  .log{height:auto;min-height:5em;max-height:14em;font-size:14px}
+  .ovh{grid-template-columns:1fr}
+  .panel,.racks{padding:6px}
+  .sgrid,.racks{grid-template-columns:repeat(auto-fit,minmax(min(100%,124px),1fr))}
+  .sw button{min-height:44px;font-size:13px}
+  .stack tr+tr{border-top:1px solid var(--sh)}
+}
+@media(max-width:600px){.stack,.stack tbody{display:block}}
+@media(max-width:480px){
+  .clock{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .clock b{font-size:clamp(18px,6.4vw,26px);padding-inline:4px;text-align:center}
+  .clock label{grid-column:1/-1}
+  .clock input{width:90px;flex:none}
+  .sw{padding:4px}
+}
+</style>
 <script>
 // 777 electrical power routing — logic engine (no DOM). Every rule carries a reference id (see RULES).
 // Tick-based: call step(S, dt) to advance simulated time; evaluate(S) recomputes all bus/device states.
@@ -475,6 +524,34 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;"
 let S = initialState(); evaluate(S); S.prev = null;
 let timer = null;
 
+// On small screens, replace the second taskbar with an in-flow section picker.
+const compact = matchMedia("(max-width:820px)");
+const sizeIntro = () => { $("intro").open = !compact.matches; };
+sizeIntro();
+compact.addEventListener("change", sizeIntro);
+for (const link of document.querySelectorAll(".task a")) {
+  const id = link.hash.slice(1), bar = $(id).querySelector(".bar");
+  bar.lastElementChild.setAttribute("aria-hidden", "true");
+  $(id).tabIndex = -1;
+  $(id).setAttribute("role", "region");
+  $(id).setAttribute("aria-label", link.textContent);
+  if (id === "start") continue;
+  bar.firstElementChild.setAttribute("role", "heading");
+  bar.firstElementChild.setAttribute("aria-level", "2");
+  const back = document.createElement("a");
+  back.href = "#start"; back.className = "back"; back.textContent = "↑ Top";
+  bar.appendChild(back);
+  $("destination").add(new Option(link.textContent, id));
+}
+for (const [label, id] of [["SATCOM breakers", "cbbtn"], ["Simulation clock", "clock"], ["Event log", "log"]])
+  $("destination").add(new Option(label, id));
+$("jump").addEventListener("submit", e => {
+  e.preventDefault();
+  const target = $($("destination").value);
+  target.focus({ preventScroll: true });
+  target.scrollIntoView({ block: "start" });
+});
+
 /* ---------- switches ---------- */
 const SW = [
   { k: "battery", n: "BATTERY", on: "ON", off: "OFF", light: s => !s.sw.battery ? "OFF" : "" },
@@ -491,15 +568,36 @@ const SW = [
   { k: "bkpL", n: "L BACKUP GEN", on: "ON", off: "OFF", light: s => !(s.sw.bkpL && s.eng.L) ? "OFF" : "" },
   { k: "bkpR", n: "R BACKUP GEN", on: "ON", off: "OFF", light: s => !(s.sw.bkpR && s.eng.R) ? "OFF" : "" }
 ];
+// Keep the controls mounted while the simulation ticks so keyboard focus stays put.
+function makeSwitch(panel, name, key, value, green = false) {
+  const item = document.createElement("div");
+  item.className = "sw";
+  item.innerHTML = `<span class="n">${esc(name)}</span><button type="button"></button><span class="lt${green ? " g" : ""}"></span>`;
+  const button = item.querySelector("button"), light = item.lastElementChild;
+  button.dataset[key] = value;
+  $(panel).appendChild(item);
+  return (text, lamp) => {
+    if (button.textContent !== text) {
+      button.textContent = text;
+      button.setAttribute("aria-label", name + " " + text);
+    }
+    if (light.textContent !== (lamp || "—")) {
+      light.textContent = lamp || "—";
+      light.classList.toggle("on", !!lamp);
+    }
+  };
+}
+const switches = SW.map(d => makeSwitch("switches", d.n, "k", d.k, d.green));
+const engines = ["L", "R"].map(s => makeSwitch("engines", s + " ENGINE", "e", s));
 function renderSwitches() {
-  $("switches").innerHTML = SW.map(d => {
+  SW.forEach((d, i) => {
     const v = S.sw[d.k];
     const txt = d.sel ? v : d.oneway ? (v ? "DISCONNECTED" : "CONNECTED") : (v ? d.on : d.off);
-    const lt = d.light(S);
-    return `<div class="sw"><span class="n">${esc(d.n)}</span><button type="button" data-k="${d.k}">${esc(txt)}</button><span class="lt ${d.green ? "g " : ""}${lt ? "on" : ""}">${esc(lt || "—")}</span></div>`;
-  }).join("");
-  $("engines").innerHTML = ["L", "R"].map(s => `<div class="sw"><span class="n">${s} ENGINE</span><button type="button" data-e="${s}">${S.eng[s] ? "RUNNING" : "FLAMED OUT"}</button><span class="lt ${S.eng[s] ? "" : "on"}">${S.eng[s] ? "—" : "ENG FAIL"}</span></div>`).join("");
-  $("cbbtn").textContent = S.cb.satcom ? "Breakers IN — pull SATCOM breakers" : "Breakers PULLED — reset SATCOM breakers";
+    switches[i](txt, d.light(S));
+  });
+  ["L", "R"].forEach((s, i) => engines[i](S.eng[s] ? "RUNNING" : "FLAMED OUT", S.eng[s] ? "" : "ENG FAIL"));
+  const caption = S.cb.satcom ? "Breakers IN — pull SATCOM breakers" : "Breakers PULLED — reset SATCOM breakers";
+  if ($("cbbtn").textContent !== caption) $("cbbtn").textContent = caption;
 }
 $("switches").addEventListener("click", e => {
   const b = e.target.closest("[data-k]"); if (!b) return;
@@ -539,7 +637,10 @@ const PRESETS = [
   ["Play: 00:19-type fuel exhaustion", () => { reset(); S.log = []; act(S, "eng.R", false, "R engine flames out"); adv(120); act(S, "eng.L", false, "L engine flames out"); adv(Math.max(S.params.apuStartS, 5) + 5); adv(S.params.sduBootS + 12); }]
 ];
 $("presets").innerHTML = PRESETS.map((p, i) => `<button type="button" data-p="${i}">${esc(p[0])}</button>`).join("");
-$("presets").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (b) { params(); PRESETS[+b.dataset.p][1](); draw(); } });
+function applyPreset(i) { params(); PRESETS[i][1](); draw(); }
+$("presets").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (b) applyPreset(+b.dataset.p); });
+PRESETS.forEach(([name], i) => $("presetChoice").add(new Option(name, i)));
+$("presetForm").addEventListener("submit", e => { e.preventDefault(); applyPreset(+$("presetChoice").value); });
 
 /* ---------- diagram ---------- */
 const N = [ // id, x, y, w, h, label, dc?
@@ -712,9 +813,23 @@ function drawRF() {
   }
   $("rf_s3").textContent = "Each burst gives Perth a BTO (timing) and BFO (frequency). The acknowledge delay is an assumption; the ground station is not simulated.";
 }
+// Announce new entries only; the running clock redraws ten times per second.
+let newestEvent = null;
+function drawLog() {
+  if (newestEvent === S.log[0]) return;
+  const log = $("log"), previous = S.log.indexOf(newestEvent);
+  if (previous < 0) log.replaceChildren();
+  if (!S.log.length) log.textContent = "Normal cruise: both engines, all switches normal. Pick a preset or flip a switch.";
+  else {
+    const additions = S.log.slice(0, previous < 0 ? S.log.length : previous);
+    log.insertAdjacentHTML("afterbegin", additions.map(l => `<div class="${l.cls}">${fmtT(l.t)} ${esc(l.msg)}</div>`).join(""));
+    while (log.childElementCount > S.log.length) log.lastElementChild.remove();
+  }
+  newestEvent = S.log[0];
+}
 function draw() {
   $("clk").textContent = "T+" + fmtT(S.t);
-  $("log").innerHTML = S.log.length ? S.log.map(l => `<div class="${l.cls}">${fmtT(l.t)} ${esc(l.msg)}</div>`).join("") : "<div>Normal cruise: both engines, all switches normal. Pick a preset or flip a switch.</div>";
+  drawLog();
   renderSwitches(); drawDiagram(); drawRacks(); drawDevices(); drawRF();
 }
 new MutationObserver(() => { for (const c of document.querySelectorAll(".stack td:not([data-l])")) { let i = 0, p = c; while (p = p.previousElementSibling) i += p.colSpan; c.dataset.l = c.closest("table").rows[0].cells[i]?.textContent || ""; } })
