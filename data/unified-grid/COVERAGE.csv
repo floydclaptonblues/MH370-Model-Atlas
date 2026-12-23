@@ -1,8 +1,10 @@
-experiment,name,rows,accepted_or_compatible,outside_response_studied,incomplete,none_accepted,not_computed,speed_min,speed_max,level_axis,position_1941_axis
-CAT108,108-arrival cruise catalogue,424,208,0,0,216,0,0.67,0.78,pressure altitude,saved
-CAT7677,Mach 0.76 and 0.77 cruise run,24,12,0,0,12,0,0.76,0.77,pressure altitude,saved
-LEGACY,Earlier terminal catalogue (full-population campaign),5750,18,19,3,252,5458,0.65,0.86,geometric height at 19:41,not saved in the public table
-LOWN,"Northern closing run, Mach 0.590–0.625",25,11,13,0,1,0,0.59,0.625,geometric height at 19:41,not saved in the public table
-LOW65,"Below Mach 0.65 run, Mach 0.630–0.650",28,15,12,0,1,0,0.63,0.65,geometric height at 19:41,not saved in the public table
-LRC,LRC cruise-climb pilot,24,8,0,0,16,0,0.67,0.78,pressure altitude at 19:41 (level changes under climbing schedules),not saved in the public table
-T042,"Starting Mach 0.80–0.84 (TASK042), 523 saved trials",523,238,75,0,210,0,0.8,0.84,not saved in the trial table,not saved in the public table
+experiment,name,engine,rows,Flight engine: compatible or accepted under that experiment's own rule,Fast model: accepted,"Flight engine: tested, outside the response studied","Flight engine: tested, incomplete or only at an end of the searched range","Fast model: possible, within the fast model's resolution","Flight engine: tested, none accepted under that experiment's rule","Fast model: fuel ends before 00:11, or beyond the lift limit","Starting state at 19:41, not a tested flight","Planned, not computed",speed_min,speed_max,level_axis,position_1941_axis
+CAT108,108-arrival cruise catalogue,full flight engine,424,208,0,0,0,0,216,0,0,0,0.67,0.78,pressure altitude,saved
+CAT7677,Mach 0.76 and 0.77 cruise run,full flight engine,24,12,0,0,0,0,12,0,0,0,0.76,0.77,pressure altitude,saved
+LEGACY,Earlier terminal catalogue (full-population campaign),full flight engine,5750,18,0,19,3,0,252,0,0,5458,0.65,0.86,"pressure altitude at 19:41 (from the saved pressure, standard atmosphere)",saved
+LOWN,"Northern closing run, Mach 0.590–0.625",full flight engine,25,11,0,13,0,0,1,0,0,0,0.59,0.625,"pressure altitude at 19:41 (from the saved pressure, standard atmosphere)",saved
+LOW65,"Below Mach 0.65 run, Mach 0.630–0.650",full flight engine,28,15,0,12,0,0,1,0,0,0,0.63,0.65,"pressure altitude at 19:41 (from the saved pressure, standard atmosphere)",saved
+LRC,LRC cruise-climb pilot,full flight engine,24,8,0,0,0,0,16,0,0,0,0.67,0.78,pressure altitude at 19:41 (level changes under climbing schedules),not saved in the public table
+BLANKET,"Cruise blanket solve (fast model), 21,788 timing solutions",fast model,21788,0,8983,0,0,980,0,11825,0,0,0.66,0.8,"cruise level, pressure altitude",saved
+CROSS,"19:41 crossing table, 765 arrival states",full flight engine,765,0,0,0,0,0,0,0,765,0,0.62,0.84,geometric height at 19:41,saved
+T042,"Starting Mach 0.80–0.84 (TASK042), 523 saved trials",full flight engine,523,238,0,75,0,0,210,0,0,0,0.8,0.84,not saved in the trial table,not saved in the public table

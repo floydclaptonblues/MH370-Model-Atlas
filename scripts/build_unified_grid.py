@@ -29,35 +29,62 @@ EXP = {
  'LRC': dict(name='LRC cruise-climb pilot', date='22 November 2026', article='lrc-cruise-climb.html', method='methods.html#lrc-cruise-climb-method',
    rule='Six imposed arrival states by four cruise schedules, each searched on both sides of the first turn. Accepted flight: within the timing bands at 20:41, 21:41 and 00:11 UTC. A negative outcome applies to the searched turn ranges only.',
    source='data/lrc-cruise-climb-pilot/pilot_config_sides.csv', engine='full flight engine'),
+ 'BLANKET': dict(name='Cruise blanket solve (fast model), 21,788 timing solutions', date='15 December 2026', article='cruise-blanket.html', method='cruise-blanket.html',
+   rule='Fast-model timing solutions for one route family: timing at 20:41, 21:41 and 00:11 only; frequency and the 22:41 measurement are not used. "Accepted": engine fuel above the reserve at 00:11 and inside the lift limit. "Possible": within 80 kg of the fuel reserve or 0.003 of the lift limit, the fast model\'s resolution. These are fast-model results, not flight-engine results.',
+   source='data/cruise-blanket-20261215/blanket_solutions.csv.gz', engine='fast model'),
+ 'CROSS': dict(name='19:41 crossing table, 765 arrival states', date='December 2026', article='crossing-and-endings.html', method='crossing-and-endings.html',
+   rule='Arrival states on the 19:41 ring at five speeds. These are starting states for later experiments. They are not tested flights and carry no outcome.',
+   source='data/crossing-1941/priority_102_arrivals.csv', engine='full flight engine'),
  'T042': dict(name='Starting Mach 0.80–0.84 (TASK042), 523 saved trials', date='21 November 2026', article='mach080-084.html', method='methods.html#mach080-084-method',
    rule='523 unique saved search trials. "Eligible": the trial met that experiment\'s original model-support and fuel-window conditions. Trials are optimiser samples, not accepted flights; fit acceptance was not certified in that experiment.',
    source='data/task042-mach080-084/TRIALS_523.csv', engine='full flight engine'),
 }
-MARKS = {'A':'Compatible or accepted under that experiment\'s own rule','O':'Tested, outside the response studied','I':'Tested, incomplete or only at an end of the searched range','N':'Tested, none accepted under that experiment\'s rule','U':'Planned, not computed'}
-PRI = 'AOINU'
+MARKS = {'A':'Flight engine: compatible or accepted under that experiment\'s own rule','a':'Fast model: accepted','O':'Flight engine: tested, outside the response studied','I':'Flight engine: tested, incomplete or only at an end of the searched range','p':'Fast model: possible, within the fast model\'s resolution','N':'Flight engine: tested, none accepted under that experiment\'s rule','n':'Fast model: fuel ends before 00:11, or beyond the lift limit','S':'Starting state at 19:41, not a tested flight','U':'Planned, not computed'}
+PRI = 'AaOIpNnSU'
+FUEL = {'B':'Fuel ends before the required powered time (00:11, or that experiment\'s fuel window)','W':'Fuel ends between 00:11 and the final transmissions (or inside that experiment\'s fuel window)','P':'Fuel ends after the final transmissions or window, or the record ends still powered','X':'Not recorded, or not reached'}
+Q2241 = {'M':'Meets the 22:41 timing','O':'Outside the 22:41 timing band','N':'Not compared, or not on the public record'}
+ISA = lambda hpa: round(145366.45*(1-(hpa/1013.25)**0.190284))
 rows = []      # one per configuration or trial
 def add(**k): rows.append(k)
 
 # 1. cruise catalogue (both runs)
 cat = json.load(open('data/cruise-production-108/catalogue.json'))
 arr = {a['id']: a for a in cat['arrivals']}
+CONT = {'FUEL_EXHAUSTION_BETWEEN_0011_00_AND_0019_37':'W','FUEL_EXHAUSTION_AFTER_0019_37':'P','POWERED_TO_0040_CERTIFIED':'P'}
+cfuel = collections.defaultdict(set)
+for f in cat['flights']: cfuel[f['configId']].add(CONT[f['continuation']])
+q2241 = collections.defaultdict(set)
+for x in R('data/check-2241-266/sources/STAGE_B_RESULTS.csv'): q2241[x['flight_id'].split('.F')[0]].add('M' if x['timing_status'] == 'MEETS_THE_2241_TIMING' else 'O')
+s7 = {(x['configuration'], x['side'], x['solution_index']): x for x in R('data/cruise-production-108/sources-mach-076-077/PROD_SOLUTIONS.csv')}
+for x in R('data/cruise-mach-076-077/flights_27.csv'):   # the page's criterion is 43 microseconds
+    cfg = x['flight'].split('#')[0]
+    if x['timing_residual_2241_us']: q2241[cfg].add('M' if abs(float(x['timing_residual_2241_us'])) <= 43 else 'O')
 for c in cat['configurations']:
     a = arr[c['arrival']]; e = 'CAT108' if c['run'] == 'CRUISE_LEVEL_PRODUCTION_108' else 'CAT7677'
+    fz = cfuel.get(c['id'])
+    if not fz:
+        tc = [c[s_]['trialCounts'] for s_ in ('left','right')]
+        fz = {'B'} if sum(t['total'] for t in tc) > 0 and sum(t['withEngineFuel'] for t in tc) == 0 else {'X'}
     add(exp=e, id=c['id'], group=c['arrival'], mach=c['mach'], level_ft=c['levelFt'], level_kind='pressure altitude',
         lat1941=a['latitude1941'], lon1941=a['longitude1941'], climb='U' if c['kind'] == 'UNCHANGED_LEVEL_CONTROL' else 'C',
         climb_text='unchanged level' if c['kind'] == 'UNCHANGED_LEVEL_CONTROL' else 'climb to this level',
-        outcome=c['summary'], mark='A' if c['summary'] == 'ACCEPTED_FLIGHT_FOUND' else 'N')
+        outcome=c['summary'], mark='A' if c['summary'] == 'ACCEPTED_FLIGHT_FOUND' else 'N', fuel=''.join(sorted(fz)), q=''.join(sorted(q2241.get(c['id'], {'N'}))))
 assert sum(r['exp'] == 'CAT108' for r in rows) == 424 and sum(r['exp'] == 'CAT7677' for r in rows) == 24
 
 # 2. earlier terminal catalogue
 s = open('flight-lab/assets/data.js').read(); leg = json.loads(s[s.index('{'):s.rindex('}')+1])
 larr = {a['index']: a for a in leg['arrivals']}
+L41 = {x['arrival_id']: x for x in R('data/unified-grid/EARLIER_CATALOGUE_ARRIVALS_1941.csv')}; assert all(a['id'] in L41 for a in leg['arrivals'])
+LFUEL = {'UNCOMPUTED':'X','NOT_REACHED_OR_NOT_EXTENDED':'X','FUEL_AFTER_FINAL_TRANSMISSIONS_OUTSIDE_RESPONSE_FAMILY':'P','FUEL_EVENT_WITHIN_RESPONSE_FAMILY':'W','FUEL_BEFORE_REQUIRED_POWERED_EPOCH':'B'}
+def lpos(ai):
+    x = L41[larr[ai]['id']]; return float(x['latitude']), float(x['longitude']), ISA(float(x['pressure_hPa']))
 LMARK = {'compatible':'A','stillPowered':'O','terminalIncomplete':'I','policyStop':'N','policyAndEarlyFuel':'N','earlyFuel':'N','timingMiss':'N','uncomputed':'U'}
 for c in leg['configurations']:
     a = larr[c['arrival']]; lab = leg['statusLabels'][c['status']]
     if c['status'] == 'uncomputed' and c['evidence'] != 'none': lab += ' (' + leg['evidenceLabels'][c['evidence']] + ')'
-    add(exp='LEGACY', id=c['cellId'], group='arrival %d' % c['arrival'], mach=c['mach'], level_ft=round(a['heightM']/0.3048), level_kind='geometric height at 19:41',
-        lat1941=None, lon1941=None, climb='U' if c['noClimb'] else 'C', climb_text='no climb' if c['noClimb'] else 'climb starting %d s after 19:41:03' % round(c['climbSeconds']),
+    la_, lo_, lv_ = lpos(c['arrival'])
+    add(exp='LEGACY', id=c['cellId'], group='arrival %d' % c['arrival'], mach=c['mach'], level_ft=lv_, level_kind='pressure altitude at 19:41 (from the saved pressure, standard atmosphere)',
+        fuel=LFUEL[leg['dimensionSets'][c['dimensionSet']]['fuel']], q='N', lat1941=la_, lon1941=lo_, climb='U' if c['noClimb'] else 'C', climb_text='no climb' if c['noClimb'] else 'climb starting %d s after 19:41:03' % round(c['climbSeconds']),
         outcome=lab, mark=LMARK[c['status']])
 assert sum(r['exp'] == 'LEGACY' for r in rows) == 5750
 
@@ -65,10 +92,13 @@ assert sum(r['exp'] == 'LEGACY' for r in rows) == 5750
 LO = {'COMPATIBLE_RETURNED_FLIGHT':('A','Compatible returned flight'),'OUTSIDE_RESPONSE_FAMILY:FUEL_EVENT_AFTER_FINAL_TRANSMISSIONS':('O','Engine fuel remains after the final transmissions; outside the response studied'),'NO_COMPATIBLE_RESPONSE_IN_COMPLETED_MAP':('N','No compatible response in the completed map')}
 for e, f, n in (('LOWN','NORTHERN_CLOSING_CONFIGURATION_RESULTS.csv',25), ('LOW65','BELOW_MACH065_CONFIGURATION_RESULTS.csv',28)):
     t = R('data/low-speed-northern/' + f); assert len(t) == n
+    n19 = collections.defaultdict(set)
+    for x in R('data/check-2241-northern19/northern19_2241_comparison.csv'): n19[x['configuration_id']].add('M' if x['timing_status'] == 'MEETS_THE_2241_TIMING' else 'O')
     for c in t:
-        ai = int(c['configuration'][1:3]); a = larr[ai]; nc = c['climb_start_s'] == 'no climb'
-        add(exp=e, id=c['configuration'], group='arrival %d' % ai, mach=float(c['target_Mach']), level_ft=round(a['heightM']/0.3048), level_kind='geometric height at 19:41',
-            lat1941=None, lon1941=None, climb='U' if nc else 'C', climb_text='no climb' if nc else 'climb starting %d s after 19:41:03' % round(float(c['climb_start_s'])),
+        ai = int(c['configuration'][1:3]); a = larr[ai]; nc = c['climb_start_s'] == 'no climb'; la_, lo_, lv_ = lpos(ai)
+        fz = 'P' if LO[c['outcome']][0] == 'O' else ('W' if float(c['fuel_exhaustion_minus_0019_29_s']) <= 0 else 'P')
+        add(exp=e, id=c['configuration'], group='arrival %d' % ai, mach=float(c['target_Mach']), level_ft=lv_, level_kind='pressure altitude at 19:41 (from the saved pressure, standard atmosphere)',
+            fuel=fz, q=''.join(sorted(n19.get(c['configuration'], {'N'}))) if e == 'LOWN' else 'N', lat1941=la_, lon1941=lo_, climb='U' if nc else 'C', climb_text='no climb' if nc else 'climb starting %d s after 19:41:03' % round(float(c['climb_start_s'])),
             outcome=LO[c['outcome']][1], mark=LO[c['outcome']][0])
 
 # 4. LRC pilot: 24 configurations from 48 side outcomes
@@ -77,11 +107,17 @@ POL = {'OWN':('U','own Mach, unchanged level'),'LRC':('U','LRC, unchanged level'
 sides = collections.defaultdict(list)
 for x in R('data/lrc-cruise-climb-pilot/pilot_config_sides.csv'): sides[x['config']].append(x['ending'])
 assert len(sides) == 24
+lq = collections.defaultdict(set); lf = collections.defaultdict(set)
+for x in R('data/lrc-cruise-climb-assessment/ASSESSMENT_42_ROWS.csv'): lq[x['group']].add('M' if x['timing_status'] == 'MEETS_THE_2241_TIMING' else 'O')
+for x in R('data/lrc-cruise-climb-pilot/pilot_accepted_flights.csv'): lf[x['configuration']].add('W' if x['continuation_ending'] == 'FUEL_EVENT' else 'P')
 for cfg, en in sorted(sides.items()):
     ai = int(cfg[1]); pol = cfg.split('_')[1]; m, lv = LARR[ai]
+    fz = set(lf.get(cfg, set()))
+    if any(x.startswith('FUEL_EXHAUSTED_BEFORE') for x in en): fz.add('B')
+    if not fz: fz = {'X'}
     mk = 'A' if 'ACCEPTED_FLIGHT_FOUND' in en else 'I' if 'ACCEPTED_FLIGHT_ONLY_ON_AN_END_OF_THE_SEARCHED_RANGE' in en else 'N'
     add(exp='LRC', id=cfg, group='arrival %d' % ai, mach=m, level_ft=lv, level_kind='pressure altitude at 19:41 (level changes under climbing schedules)', lat1941=None, lon1941=None,
-        climb=POL[pol][0], climb_text=POL[pol][1], outcome='left: %s; right: %s' % tuple(x.replace('_',' ').lower() for x in en), mark=mk)
+        fuel=''.join(sorted(fz)), q=''.join(sorted(lq.get(cfg, {'N'}))), climb=POL[pol][0], climb_text=POL[pol][1], outcome='left: %s; right: %s' % tuple(x.replace('_',' ').lower() for x in en), mark=mk)
 
 # 5. TASK042 trials
 t = R('data/task042-mach080-084/TRIALS_523.csv'); assert len(t) == 523
@@ -89,44 +125,71 @@ for c in t:
     el = c['original_eligible'] == 'True'; rs = c['original_reasons']
     mk = 'A' if el else 'O' if rs.startswith('LOSS_AFTER_WINDOW_OR_UNRESOLVED') else 'N'
     add(exp='T042', id=c['id'][:12], group=c['label'].split(':')[0].rsplit('_M',1)[0].replace('_',' '), mach=float(c['starting_mach']), level_ft=None, level_kind='not saved in the trial table',
-        lat1941=None, lon1941=None, climb='NR', climb_text='not recorded in the trial table',
+        fuel='W' if el else 'P' if mk == 'O' else 'B', q='N', lat1941=None, lon1941=None, climb='NR', climb_text='not recorded in the trial table',
         outcome='eligible under the original conditions' if el else 'not eligible: ' + rs.replace('_',' ').lower() + ' (' + c['original_resource_status'].replace('_',' ').lower() + ')', mark=mk)
 
-# index CSV
+# 6. 19:41 crossing table: starting states
+for x in R('data/crossing-1941/priority_102_arrivals.csv'):
+    add(exp='CROSS', id=x['representative'][:12], group='family ' + x['family'], mach=float(x['mach_1941']), level_ft=round(float(x['geometric_height_m'])/0.3048), level_kind='geometric height at 19:41',
+        fuel='X', q='N', lat1941=float(x['latitude']), lon1941=float(x['longitude']), climb='NR', climb_text='not applicable (starting state)', outcome='starting state; no outcome', mark='S')
+# 7. cruise blanket solve (fast model): aggregated by start, speed and cruise level; rows stay in the published table
+import gzip
+BST = {'accepted':'a','possible':'p','fuel ends before 00:11':'n','beyond the lift limit':'n'}
+blanket = collections.OrderedDict(); bpts = {'t0011': [], 'tfuel': []}; nb = 0
+with gzip.open('data/cruise-blanket-20261215/blanket_solutions.csv.gz', 'rt') as fh:
+    for x in csv.DictReader(fh):
+        nb += 1; mk = BST[x['status']]; cl = 'U' if x['incoming_level_ft'] == x['cruise_level_ft'] else 'C'
+        fe = x['fuel_event_s_before_001929']
+        fz = 'B' if x['status'] == 'fuel ends before 00:11' else ('P' if fe == '' else ('W' if float(fe) >= 0 else 'P'))
+        import math
+        lb = math.floor(float(x['latitude_1941'])*2 + 1e-9)/2          # display bin: half a degree of 19:41 latitude, stated on the page
+        k = (float(x['Mach']), int(x['cruise_level_ft']), lb)
+        b = blanket.setdefault(k, dict(k=collections.Counter(), st=collections.Counter(), inc=set()))
+        b['k'][mk + '|' + cl + '|' + fz + '|N'] += 1; b['st'][x['status']] += 1; b['inc'].add(int(x['incoming_level_ft']))
+        bpts['t0011'].append((round(float(x['latitude_0011']),2), round(float(x['longitude_0011']),2), k))
+        if x['latitude_fuel_event']: bpts['tfuel'].append((round(float(x['latitude_fuel_event']),2), round(float(x['longitude_fuel_event']),2), k))
+assert nb == 21788
+# index CSV: every flight-engine row and starting state; the blanket solve's 21,788 rows stay in its own published table
 os.makedirs(OUT, exist_ok=True)
 with open(OUT + '/UNIFIED_INDEX.csv', 'w', newline='', encoding='utf-8') as fh:
-    w = csv.writer(fh); w.writerow(['experiment','experiment_name','id','arrival_or_group','mach','level_ft','level_kind','latitude_1941','longitude_1941','position_1941','climb_policy','original_outcome','mark','mark_meaning','article','source'])
+    w = csv.writer(fh); w.writerow(['experiment','experiment_name','id','arrival_or_group','mach','level_ft','level_kind','latitude_1941','longitude_1941','position_1941','climb_policy','original_outcome','mark','mark_meaning','fuel_class','timing_2241','article','source'])
     for r in rows:
         E_ = EXP[r['exp']]
         w.writerow([r['exp'],E_['name'],r['id'],r['group'],r['mach'],'' if r['level_ft'] is None else r['level_ft'],r['level_kind'],'' if r['lat1941'] is None else round(r['lat1941'],4),'' if r['lon1941'] is None else round(r['lon1941'],4),
-                    'saved' if r['lat1941'] is not None else 'not saved in the public table',r['climb_text'],r['outcome'],r['mark'],MARKS[r['mark']],E_['article'],E_['source']])
+                    'saved' if r['lat1941'] is not None else 'not saved in the public table',r['climb_text'],r['outcome'],r['mark'],MARKS[r['mark']],
+                    '; '.join(FUEL[c] for c in r['fuel']),'; '.join(Q2241[c] for c in r['q']),E_['article'],E_['source']])
 
 # cells: one mark per (experiment, arrival or group, speed, level)
 cells = collections.OrderedDict()
 for r in rows:
-    k = (r['exp'], r['group'], r['mach'], r['level_ft'])
-    c = cells.setdefault(k, dict(e=r['exp'], g=r['group'], m=r['mach'], y=r['level_ft'], yk=r['level_kind'], la=r['lat1941'], lo=r['lon1941'], n=collections.Counter(), cp=set(), cfg=[]))
-    c['n'][r['mark']] += 1; c['cp'].add(r['climb']); c['cfg'].append([r['id'], r['climb_text'], r['mark'], r['outcome'], r['climb']])
-# sub-lanes for cells without a saved 19:41 position
-lanes = []
-for e in ('LEGACY','LOWN','LOW65','LRC','T042'):
-    for g in sorted({c['g'] for c in cells.values() if c['e'] == e}, key=lambda s: (len(s), s)):
-        lanes.append((e, g))
-merged = {}
-for e, g in lanes:   # the two low-speed runs use the earlier catalogue's arrivals: share its lanes
-    merged[(e, g)] = ('LEGACY', g) if e in ('LOWN','LOW65') else (e, g)
-order = []; [order.append(v) for v in merged.values() if v not in order]
+    k = (r['exp'], r['group'], r['mach'], r['level_ft'], r['id'] if r['exp'] == 'CROSS' else '')
+    c = cells.setdefault(k, dict(e=r['exp'], g=r['group'], m=r['mach'], y=r['level_ft'], yk=r['level_kind'], la=r['lat1941'], lo=r['lon1941'], k=collections.Counter(), cfg=[]))
+    for fz in r['fuel']:
+        for q in r['q']: c['k'][r['mark'] + '|' + r['climb'] + '|' + fz + '|' + q] += 1
+    c['cfg'].append([r['id'], r['climb_text'], r['mark'], r['outcome'], r['climb'], r['fuel'], r['q']])
+TXT = []; TI = {}
+def tix(s):
+    if s not in TI: TI[s] = len(TXT); TXT.append(s)
+    return TI[s]
+YK = []
+order = []
+for e in ('LRC','T042'):
+    for g in sorted({c['g'] for c in cells.values() if c['e'] == e}): order.append((e, g))
 clist = []
 for k, c in cells.items():
-    ln = None if c['la'] is not None else order.index(merged[(c['e'], c['g'])])
-    clist.append(dict(e=c['e'], g=c['g'], m=c['m'], y=c['y'], yk=c['yk'], la=None if c['la'] is None else round(c['la'],4), lo=None if c['lo'] is None else round(c['lo'],4), ln=ln,
-                      n={m: c['n'][m] for m in PRI if c['n'][m]}, cp=sorted(c['cp']), cfg=c['cfg']))
-cid = {(c['e'], c['g'], c['m'], c['y']): i for i, c in enumerate(clist)}
+    ln = None if c['la'] is not None else order.index((c['e'], c['g']))
+    clist.append(dict(e=c['e'], g=c['g'], m=c['m'], y=c['y'], yk=c['yk'], la=None if c['la'] is None else round(c['la'],4), lo=None if c['lo'] is None else round(c['lo'],4), ln=ln, k=dict(c['k']), cfg=[[x[0], tix(x[1]), x[2], tix(x[3]), x[4], x[5], x[6]] for x in c['cfg']]))
+cid = {k: i for i, k in enumerate(cells.keys())}
+bid = {}
+for k, b in blanket.items():
+    bid[k] = len(clist)
+    clist.append(dict(e='BLANKET', g='starts from %.1f° to %.1f° latitude on the 19:41 arc' % (k[2], k[2]+0.5), m=k[0], y=k[1], yk='cruise level, pressure altitude', la=k[2]+0.25, lo=None, ln=None,
+                      k=dict(b['k']), st=dict(b['st']), inc=sorted(b['inc'])))
 
 # positions for the linked map; each point carries the index of its cell
 pts = {'t0011': [], 'tfuel': [], 't001937': []}
 cfgcell = {}
-for r in rows: cfgcell[(r['exp'], r['id'])] = cid[(r['exp'], r['group'], r['mach'], r['level_ft'])]
+for r in rows: cfgcell[(r['exp'], r['id'])] = cid[(r['exp'], r['group'], r['mach'], r['level_ft'], r['id'] if r['exp'] == 'CROSS' else '')]
 catcfg = {c['id']: ('CAT108' if c['run'] == 'CRUISE_LEVEL_PRODUCTION_108' else 'CAT7677') for c in cat['configurations']}
 fl2cfg = {}
 for f in cat['flights']:
@@ -153,16 +216,24 @@ for x in R('data/combined-endings/northern_closing_001937.csv'):
 for x in R('data/lrc-cruise-climb-pilot/pilot_accepted_flights.csv'):
     ci = cfgcell.get(('LRC', x['configuration']))
     if ci is not None and x['event_lat']: pts['tfuel'].append([round(float(x['event_lat']),3), round(float(x['event_lon']),3), ci])
+for t in ('t0011', 'tfuel'):
+    for la, lo, k in bpts[t]: pts[t].append([la, lo, bid[k]])
 rings = {r['t'][11:16]: r for r in json.load(open('data/rings.json'))['rings']}
 summary = collections.OrderedDict()
 for r in rows: summary.setdefault(r['exp'], collections.Counter())[r['mark']] += 1
-meta = dict(experiments=EXP, marks=MARKS, lanes=[list(x) for x in order], counts={e: dict(v) for e, v in summary.items()}, rows=len(rows), cells=len(clist),
+bs = collections.Counter()
+for b in blanket.values():
+    for kk, n in b['k'].items(): bs[kk[0]] += n
+summary['BLANKET'] = bs
+ordered = collections.OrderedDict((e, summary[e]) for e in EXP)
+lats = [c['la'] for c in clist if c['la'] is not None]
+meta = dict(txt=TXT, experiments=EXP, marks=MARKS, pri=PRI, fuel=FUEL, q2241=Q2241, lanes=[list(x) for x in order], counts={e: dict(v) for e, v in ordered.items()},
+            rows=sum(sum(v.values()) for v in ordered.values()), cells=len(clist), latRange=[min(lats), max(lats)],
             mapCounts={k: len(v) for k, v in pts.items()}, responsesWithoutFlight=miss, rings={k: [rings[k]['clat'], rings[k]['clon'], rings[k]['theta']] for k in ('00:11','00:19')})
-
 open(OUT + '/grid.js', 'w').write('window.MH370_GRID=' + json.dumps(dict(meta=meta, cells=clist, pts=pts), separators=(',', ':')) + ';')
 with open(OUT + '/COVERAGE.csv', 'w', newline='') as fh:
-    w = csv.writer(fh); w.writerow(['experiment','name','rows','accepted_or_compatible','outside_response_studied','incomplete','none_accepted','not_computed','speed_min','speed_max','level_axis','position_1941_axis'])
-    for e, v in summary.items():
-        ms = [r['mach'] for r in rows if r['exp'] == e]; r0 = next(r for r in rows if r['exp'] == e)
-        w.writerow([e, EXP[e]['name'], sum(v.values()), v['A'], v['O'], v['I'], v['N'], v['U'], min(ms), max(ms), r0['level_kind'], 'saved' if r0['lat1941'] is not None else 'not saved in the public table'])
-print('rows', len(rows), 'cells', len(clist), {e: dict(v) for e, v in summary.items()}, meta['mapCounts'], 'responses without a catalogue flight', miss, 'lanes', len(order))
+    w = csv.writer(fh); w.writerow(['experiment','name','engine','rows'] + [MARKS[m] for m in PRI] + ['speed_min','speed_max','level_axis','position_1941_axis'])
+    for e, v in ordered.items():
+        cs = [c for c in clist if c['e'] == e]; ms = [c['m'] for c in cs]
+        w.writerow([e, EXP[e]['name'], EXP[e]['engine'], sum(v.values())] + [v[m] for m in PRI] + [min(ms), max(ms), cs[0]['yk'], 'saved' if cs[0]['la'] is not None else 'not saved in the public table'])
+print('rows', meta['rows'], 'cells', len(clist), {e: dict(v) for e, v in ordered.items()}, meta['mapCounts'], 'unmatched responses', miss, 'lanes', len(order), 'lat', meta['latRange'])

@@ -1,6 +1,6 @@
 <h1>Unified flight grid <span class="tag prov">preview &middot; 23 December 2026</span></h1>
 <div class="card"><h2>Every public flight experiment on one grid</h2>
-<p>This page places the configurations and trials of seven flight experiments on one set of axes: commanded Mach, level at 19:41 UTC and latitude at 19:41 UTC. It is a display of saved results. No flight was computed to make it, nothing is interpolated between tested points, and each experiment keeps its own rule and its own wording for outcomes. A mark means what that experiment&rsquo;s rule says, not a common standard.</p>
+<p>This page places the rows of nine public sources on one set of axes: seven flight-engine experiments, the fast-model cruise blanket solve, and the table of 19:41 starting states. The axes are commanded Mach, level and latitude at 19:41 UTC. It is a display of saved results. No flight was computed to make it, nothing is interpolated between tested points, and each experiment keeps its own rule and its own wording for outcomes. A mark means what that experiment&rsquo;s rule says, not a common standard.</p>
 <p class="sub">It sits beside the existing <a href="flight-lab.html">Flight Dynamics Lab</a>, which is unchanged. Where an experiment did not save a quantity, its cells are placed in a labelled &ldquo;not saved&rdquo; lane; they are not positioned by guesswork. Model positions are conditional airborne states, not crash locations, and counts are not probabilities.</p></div>
 <div class="card"><h2>Grid</h2>
 <div class="fg-wrap">
@@ -13,6 +13,8 @@
   <fieldset><legend>Experiment</legend><div id="fg-exp"></div></fieldset>
   <fieldset><legend>Outcome under that experiment&rsquo;s own rule</legend><div id="fg-mark"></div></fieldset>
   <fieldset><legend>Climb policy</legend><div id="fg-climb"></div></fieldset>
+  <fieldset><legend>Fuel exhaustion</legend><div id="fg-fuel"></div></fieldset>
+  <fieldset><legend>22:41 timing comparison</legend><div id="fg-q"></div></fieldset>
  </div>
 </div></div>
 <div class="card" id="fg-detail-card"><h2>Selected cell</h2><div id="fg-detail"><p class="sub">Click a mark in the grid.</p></div></div>
@@ -22,8 +24,8 @@
 <p class="sub" id="fg-mapnote" style="margin-top:6px"></p></div>
 <div class="card"><h2>What is on the grid, and what is not</h2>
 <div class="scroll"><table id="fg-cov"></table></div>
-<div class="note" style="margin-top:8px"><b>Not placed on the grid.</b> The <a href="cruise-blanket.html">cruise blanket solve</a> is published as one summary row per speed (27 speeds, Mach 0.66 to 0.79), not as individual flights. The <a href="crossing-and-endings.html">19:41 crossing table</a> lists 765 arrival states at five speeds from Mach 0.62 to 0.84; those are starting states, not tested flights. No fast-model result is on the public record at row level, so that mark has no entries. For the 523 trials at Mach 0.80 to 0.84, the comparison with the 22:41 measurement and the trial positions are not yet on the public record and are not shown.</div>
-<p class="sub" style="margin-top:6px">Downloads: <a href="data/unified-grid/UNIFIED_INDEX.csv">every row with its experiment, original outcome and source (CSV, 6,798 rows)</a> &middot; <a href="data/unified-grid/COVERAGE.csv">coverage by experiment (CSV)</a> &middot; <a href="data/low-speed-northern/README.md">the two low-speed tables</a> &middot; <a href="data/task042-mach080-084/TRIALS_523.csv">the 523 trials (CSV)</a> &middot; <a href="scripts/build_unified_grid.py">import script</a></p></div>
+<div class="note" style="margin-top:8px"><b>How to read mixed sources.</b> The level axis is pressure altitude for every flight-engine experiment and for the fast model (its cruise level). The 765 starting states save only geometric height and are plotted at that height, marked as such when selected. For the earlier catalogue and the two low-speed runs, pressure altitude is the standard-atmosphere conversion of the saved pressure at 19:41; the same conversion reproduces the cruise catalogue&rsquo;s published levels. The fuel classes use each experiment&rsquo;s own reference times, which are not identical. The 22:41 class is each comparison&rsquo;s own verdict; the Mach 0.76 and 0.77 flights are classed from their published residuals against that page&rsquo;s 43&nbsp;&micro;s criterion. For the 523 trials at Mach 0.80 to 0.84, the 22:41 comparison and the trial positions are not yet on the public record and are not shown.</div>
+<p class="sub" style="margin-top:6px">Downloads: <a href="data/unified-grid/UNIFIED_INDEX.csv">every flight-engine row and starting state with its experiment, original outcome and source (CSV, 7,563 rows)</a> &middot; <a href="data/unified-grid/COVERAGE.csv">coverage by experiment (CSV)</a> &middot; <a href="data/unified-grid/EARLIER_CATALOGUE_ARRIVALS_1941.csv">19:41 states of the earlier catalogue&rsquo;s 22 arrivals (CSV)</a> &middot; <a href="data/cruise-blanket-20261215/blanket_solutions.csv.gz">the 21,788 fast-model solutions</a> &middot; <a href="data/low-speed-northern/README.md">the two low-speed tables</a> &middot; <a href="data/task042-mach080-084/TRIALS_523.csv">the 523 trials (CSV)</a> &middot; <a href="scripts/build_unified_grid.py">import script</a></p></div>
 <style>
 .fg-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,300px);gap:10px}
 @media(max-width:900px){.fg-wrap{grid-template-columns:minmax(0,1fr)}}
