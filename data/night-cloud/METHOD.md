@@ -9,8 +9,8 @@ This collection shows how cloud changed over the southern Indian Ocean between 1
 
 ## What was done
 1. Each frame is averaged onto a 0.2° grid, 5°S–50°S, 80°E–110°E. Sea cells only.
-2. Kalpana-1 frames are raw counts. One frame (00:30 UTC) exists both as counts and as temperature, with each count mapping to exactly one temperature; that table is applied to the other 13 frames. This assumes the calibration did not drift during the night.
-3. Half-hour slots from 16:30 to 01:30 UTC. A frame joins a slot if it is within 10 minutes of it. Each cell takes the reading from the satellite that views it most nearly from overhead. No satellite is adjusted to match another. 16 slots have data; 18:00, 19:00 and 20:00 UTC have none.
+2. Kalpana-1 frames are raw counts. One frame (00:30 UTC) exists both as counts and as temperature, with each count mapping to exactly one temperature; that table is applied to the other Kalpana-1 frames used. This assumes the calibration did not drift during the night. Of the 14 Kalpana-1 frames held, 12 are used; those at 17:00 and 17:30 UTC are left out.
+3. Half-hour slots from 16:30 to 01:30 UTC. A frame joins a slot if it is within 10 minutes of it. Each cell takes the reading from the satellite that views it most nearly from overhead. No satellite is adjusted to match another. 15 slots have data; 17:00, 18:00, 19:00 and 20:00 UTC have none.
 4. **Cloud rule:** a cell counts as "cloud well above the sea" when its reading is at least 15 K colder than the ERA5 air temperature at 2 m. "High cloud" is a reading below 240 K. A cell under 15 K is reported as undetermined: one infrared channel at night cannot separate low cloud from open sea.
 5. **Heights.** Three layers, labelled by origin:
    - *Observed cloud top:* the height where the ERA5 air temperature first falls to the satellite reading, going up from the sea. Thin high cloud is placed too low by this method.
@@ -29,7 +29,6 @@ The method and every threshold were written down and committed before the number
 ## Known limits
 - Cells are about 20 km. The maps show cloud systems, not single clouds.
 - The source satellite changes between slots and across the map. Steps of 1–3 K between slots are instrument and viewing angle. Meteosat-7 reads 2.5–4 K colder than the other three at 00:30 UTC.
-- Kalpana-1 reads about 1 K colder at 17:00 and 17:30 UTC than in neighbouring slots, shortly before its eclipse gap. This produces 0.5 % and 7.1 % at 33–35°S in the merged table where MTSAT-2 at 17:32 UTC gives 0 %. Those two values are an instrument effect.
 - Only cloud tops are observed. Bases and thickness are unknown.
 - Shares are areas of cloud. They are not probabilities.
 - The low-cloud layer has not yet been compared with cloud masks from polar-orbiting satellites.

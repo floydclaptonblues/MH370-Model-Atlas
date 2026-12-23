@@ -45,6 +45,8 @@ def grid(p):
     return sat,tt,np.where(n>0,s/np.maximum(n,1),np.nan).reshape(ny,nx),subsat(la2,lo2)
 files=[p for p in sorted(glob.glob(D+'/*.nc')) if os.path.basename(p).split('_')[0] in PUB and (p.endswith('TEMP.nc') or (p.endswith('MAG1_RAW.nc') and 'KALPANA1' in p))]
 files=[p for p in files if not p.endswith('KALPANA1_20140308_003000_B02_MAG1_TEMP.nc')]
+# Kalpana-1 frames at 17:00 and 17:30 UTC are not used.
+files=[p for p in files if not (os.path.basename(p).startswith('KALPANA1_20140307_170000') or os.path.basename(p).startswith('KALPANA1_20140307_173000'))]
 G=[grid(p) for p in files]
 ss={}
 for sat,tt,g,sl in G: ss.setdefault(sat,[]).append(sl)
