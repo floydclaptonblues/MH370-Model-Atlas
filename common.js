@@ -33,7 +33,7 @@ MH.nextLink=function(cur){const flat=[];MH.groups.forEach(([g,ps])=>ps.forEach(p
  p.innerHTML=(nx[0]===flat[i][0]?'Next in '+nx[0]:'Next: '+nx[0])+': <a href="'+nx[1]+'">'+nx[2]+' &rarr;</a>';host.appendChild(p)};
 MH.finder=function(btn){if(window.AtlasFinder){window.AtlasFinder.toggle(btn);return}if(MH._finderLoading)return;MH._finderLoading=true;
  const load=(src,cb)=>{const s=document.createElement('script');s.src=src;s.onload=cb;s.onerror=()=>{MH._finderLoading=false;alertless('Atlas Finder could not be loaded.')};document.head.appendChild(s)};
- const alertless=m=>{btn.textContent=m};load('data/finder/index.js?v=20261223b',()=>load('finder.js?v=20261223b',()=>{MH._finderLoading=false;window.AtlasFinder.toggle(btn)}));
+ const alertless=m=>{btn.textContent=m};load('data/finder/index.js?v=20261223c',()=>load('finder.js?v=20261223c',()=>{MH._finderLoading=false;window.AtlasFinder.toggle(btn)}));
 };
 MH.fit=function(c,h){const r=c.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);c.width=Math.round(r.width*d);c.height=Math.round(h*d);c.style.height=h+"px";const x=c.getContext("2d");x.setTransform(d,0,0,d,0,0);return {x,w:r.width,h}};
 MH.fmt=(v,d=0)=>v==null?"–":Number(v).toLocaleString("en",{maximumFractionDigits:d,minimumFractionDigits:d});

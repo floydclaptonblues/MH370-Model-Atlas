@@ -57,8 +57,9 @@ for e, E in M['experiments'].items():
     for v in sp.values(): tot.update(v)
     ks = sorted(sp)
     add(t='grid', id='grid-' + e, title=E['name'], kind='Fast-model result' if E['engine'] == 'fast model' else ('Starting states (no outcome)' if e == 'CROSS' else 'Full flight-engine result'),
-        cat='Unified flight grid', url='flight-grid.html', q='Rows of this experiment on the unified flight grid, Mach %s to %s.' % (ks[0], ks[-1]),
-        res='; '.join('%s × %s' % (format(tot[m], ','), M['marks'][m].lower()) for m in M['pri'] if tot[m]), pop='%s rows at %d tested speeds.' % (format(sum(tot.values()), ','), len(ks)),
+        cat='Unified flight grid', url='flight-grid.html', q='This experiment as placed on the unified flight grid, Mach %s to %s.' % (ks[0], ks[-1]),
+        res='; '.join('%s × %s' % (format(tot[m], ','), M['marks'][m].lower()) for m in M['pri'] if tot[m] and m not in 'SU') or 'No flights computed in this record.',
+        pop=('%s computed rows' % format(sum(v for m, v in tot.items() if m not in 'SU'), ',')) + (('; separately, %s starting states at 19:41 (not flown tests)' % format(tot['S'], ',')) if tot['S'] else '') + (('; separately, %s planned and not computed' % format(tot['U'], ',')) if tot['U'] else '') + '. %d speeds.' % len(ks),
         rule=E['rule'], lim='Each experiment keeps its own rule; a mark means what that rule says, not a common standard. Counts are not probabilities.',
         links=[['Original result', E['article']], ['Method', E['method']], ['Source table', E['source']]], x=' '.join('Mach ' + k for k in ks))
 

@@ -1,10 +1,10 @@
 {
- "note": "Reference answers shown by Atlas Finder only when asked for. Textbook definitions and reading guidance; none is a finding of the project's models. Drafted 23 December 2026 for approval.",
+ "note": "Reference answers shown by Atlas Finder only when asked for. Textbook definitions and reading guidance; none is a finding of the project's models. Drafted 23 December 2026; corrected after review the same day.",
  "answers": [
   {
    "id": "bto-bfo",
    "q": "What are BTO and BFO?",
-   "a": "They are two numbers the Inmarsat ground station logged for transmissions from the aircraft's satellite terminal. The burst timing offset (BTO) is a time delay, in microseconds, that depends on the distance between the aircraft and the satellite. The burst frequency offset (BFO) is the difference, in hertz, between the frequency expected and the frequency received, and it depends partly on how the aircraft was moving. BTO constrains where the aircraft could have been at that moment; BFO constrains its speed and direction much more loosely.",
+   "a": "They are two numbers the Inmarsat ground station logged for transmissions from the aircraft's satellite terminal. The burst timing offset (BTO) is a time delay, in microseconds; once a fixed bias and the known distance between the ground station and the satellite are accounted for, it gives the distance between the satellite and the aircraft. The burst frequency offset (BFO) is the difference, in hertz, between the frequency expected and the frequency received, and it depends partly on how the aircraft was moving. BTO constrains where the aircraft could have been at that moment, to within its measurement error; BFO constrains its speed and direction much more loosely.",
    "keys": [
     "bto",
     "bfo",
@@ -19,8 +19,12 @@
      "https://doi.org/10.1017/S037346331400068X"
     ],
     [
-     "Inmarsat and Malaysian DCA (2014), MH370 data communication logs",
-     "https://atsb.gov.au/sites/default/files/media/5772619/public_mh370-data-communication-logs.pdf"
+     "ATSB, MH370: Update to Signalling Unit Logs",
+     "https://www.atsb.gov.au/publications/educational-fact-sheet/2022/aviation/mh370-update-signalling-unit-logs"
+    ],
+    [
+     "ATSB (2014, updated 30 July 2015), MH370: Definition of Underwater Search Areas, BTO explanation",
+     "https://www.atsb.gov.au/sites/default/files/media/5668327/ae2014054_mh370__search_areas_30jul2015.pdf#page=59"
     ]
    ],
    "source_note": null,
@@ -39,7 +43,7 @@
   {
    "id": "bto",
    "q": "What is the burst timing offset (BTO)?",
-   "a": "The BTO is the delay between the time slot in which the ground station expected a transmission and the time the transmission arrived, measured in microseconds. After a fixed bias is removed it gives the round-trip signal travel time, and therefore the distance from the satellite to the aircraft. One BTO value places the aircraft somewhere on a ring around the point beneath the satellite. It does not say where on the ring.",
+   "a": "The BTO is the delay between the time slot in which the ground station expected a transmission and the time the transmission arrived, measured in microseconds. It reflects the whole signal path: ground station to satellite to aircraft and back. After a fixed bias is removed and the known ground-station-to-satellite distance is accounted for, what remains is the distance from the satellite to the aircraft. One BTO value therefore places the aircraft within a band around the point beneath the satellite, whose width reflects the measurement error and the assumed aircraft height. It does not say where along the band.",
    "keys": [
     "bto",
     "burst timing offset",
@@ -56,6 +60,10 @@
     [
      "ATSB, MH370 burst timing offset (BTO) characteristics",
      "https://www.atsb.gov.au/publications/educational-fact-sheet/2022/aviation/mh370-burst-timing-offset-bto-characteristics"
+    ],
+    [
+     "ATSB (2014, updated 30 July 2015), MH370: Definition of Underwater Search Areas, BTO explanation",
+     "https://www.atsb.gov.au/sites/default/files/media/5668327/ae2014054_mh370__search_areas_30jul2015.pdf#page=59"
     ]
    ],
    "source_note": null,
@@ -137,7 +145,7 @@
   {
    "id": "arc",
    "q": "What is a timing arc?",
-   "a": "A BTO value fixes the distance from the satellite to the aircraft at one instant. All points at that distance, for an assumed aircraft height, form a ring on the Earth. The part of the ring the aircraft could have reached is called an arc. An arc is a line of possible positions at one moment. It is not a track, and it does not say which point on it the aircraft occupied.",
+   "a": "A BTO value gives an estimate of the distance from the satellite to the aircraft at one instant. All points at that distance, for an assumed aircraft height, form a ring on the Earth, and the part of the ring the aircraft could have reached is called an arc. Because the timing has measurement error and the height is assumed, an arc is best read as an estimated band of positions with some width. It is not a track, and it does not say which point along it the aircraft occupied.",
    "keys": [
     "arc",
     "ring",
@@ -152,6 +160,10 @@
     [
      "ATSB (2015), MH370: Definition of Underwater Search Areas",
      "https://www.atsb.gov.au/sites/default/files/2022-12/AE-2014-054_MH370-Definition%20of%20Underwater%20Search%20Areas_3Dec2015.pdf"
+    ],
+    [
+     "ATSB (2014, updated 30 July 2015), MH370: Definition of Underwater Search Areas, BTO explanation",
+     "https://www.atsb.gov.au/sites/default/files/media/5668327/ae2014054_mh370__search_areas_30jul2015.pdf#page=59"
     ]
    ],
    "source_note": null,
@@ -174,7 +186,7 @@
   {
    "id": "seven-arcs",
    "q": "What are the seven arcs, and when were they recorded?",
-   "a": "Seven exchanges after the aircraft left radar coverage carry a usable timing value: 18:25, 19:41, 20:41, 21:41, 22:41, 00:11 and 00:19 UTC on 7 to 8 March 2014. They are often numbered 1 to 7 in that order, so the fifth arc is 22:41 and the seventh is 00:19. The first and last are log-on requests from the aircraft; the five between are hourly exchanges started by the ground station.",
+   "a": "Seven exchanges after the aircraft left radar coverage carry a usable timing value: 18:25, 19:41, 20:41, 21:41, 22:41, 00:11 and 00:19 UTC on 7 to 8 March 2014. They are often numbered 1 to 7 in that order, so the fifth arc is 22:41 and the seventh is 00:19. The first and last are log-on requests from the aircraft; the five between are exchanges started by the ground station at intervals of roughly an hour (the last of them an hour and a half after the one before).",
    "keys": [
     "arcs",
     "seven arcs",
@@ -201,8 +213,8 @@
      "https://doi.org/10.1017/S037346331400068X"
     ],
     [
-     "Inmarsat and Malaysian DCA (2014), MH370 data communication logs",
-     "https://atsb.gov.au/sites/default/files/media/5772619/public_mh370-data-communication-logs.pdf"
+     "ATSB, MH370: Update to Signalling Unit Logs",
+     "https://www.atsb.gov.au/publications/educational-fact-sheet/2022/aviation/mh370-update-signalling-unit-logs"
     ]
    ],
    "source_note": null,
@@ -221,7 +233,7 @@
   {
    "id": "seventh-arc",
    "q": "What is the seventh arc?",
-   "a": "The seventh arc is the ring of positions consistent with the timing of the aircraft's last log-on request, at 00:19:29 UTC on 8 March 2014. Investigators interpreted that log-on as the satellite terminal restarting after a power interruption, which is consistent with fuel exhaustion. The underwater searches were laid out along this arc. The aircraft was airborne on or near the arc at that moment; the point where it reached the sea depends on what it did afterwards.",
+   "a": "The seventh arc is the estimated band of positions consistent with the timing of the aircraft's last log-on request, at 00:19:29 UTC on 8 March 2014. Investigators interpreted that log-on as the satellite terminal restarting after a power interruption, which is consistent with fuel exhaustion. The underwater searches were laid out along this arc. The aircraft was airborne on or near the arc at that moment; the point where it reached the sea depends on what it did afterwards.",
    "keys": [
     "seventh arc",
     "7th arc",
@@ -238,7 +250,7 @@
     ],
     [
      "ATSB (2017), The Operational Search for MH370",
-     "https://www.atsb.gov.au/sites/default/files/media/5773565/operational-search-for-mh370_final_3oct2017.pdf"
+     "https://www.atsb.gov.au/sites/default/files/investigation-reports/operational-search-for-mh370_final_3oct2017.pdf"
     ]
    ],
    "source_note": null,
@@ -279,8 +291,8 @@
      "https://doi.org/10.1017/S037346331400068X"
     ],
     [
-     "Inmarsat and Malaysian DCA (2014), MH370 data communication logs",
-     "https://atsb.gov.au/sites/default/files/media/5772619/public_mh370-data-communication-logs.pdf"
+     "ATSB, MH370: Update to Signalling Unit Logs",
+     "https://www.atsb.gov.au/publications/educational-fact-sheet/2022/aviation/mh370-update-signalling-unit-logs"
     ]
    ],
    "source_note": null,
@@ -356,7 +368,7 @@
   {
    "id": "pressure-altitude",
    "q": "What is the difference between pressure altitude and geometric height?",
-   "a": "Pressure altitude is the height at which a given air pressure occurs in the International Standard Atmosphere. Geometric height is the actual height above the sea. In air warmer than standard, as in the tropics, a given pressure level sits geometrically higher than its pressure altitude. Aircraft performance depends on pressure and temperature, so performance tables use pressure altitude.",
+   "a": "Pressure altitude is the height at which a given air pressure occurs in the International Standard Atmosphere. Geometric height is the actual distance above a stated reference surface: mean sea level for most purposes, or the WGS-84 ellipsoid for satellite geometry. The two reference surfaces can differ by tens of metres, so the datum should always be named. In air warmer than standard, as in the tropics, a given pressure level sits geometrically higher than its pressure altitude. Aircraft performance depends on pressure and temperature, so performance tables use pressure altitude.",
    "keys": [
     "pressure altitude",
     "geometric height",
@@ -646,8 +658,13 @@
     "climb",
     "optimum altitude"
    ],
-   "sources": [],
-   "source_note": "Standard aircraft-performance terminology. No single public source is linked for this entry.",
+   "sources": [
+    [
+     "ATSB (2015), MH370: Definition of Underwater Search Areas, typical cruise operations (p. 16)",
+     "https://www.atsb.gov.au/sites/default/files/2022-12/AE-2014-054_MH370-Definition%20of%20Underwater%20Search%20Areas_3Dec2015.pdf#page=20"
+    ]
+   ],
+   "source_note": "The linked ATSB page describes typical Boeing 777 cruise operations, citing the manufacturer's training material. The wording here is a general summary and was not checked line by line against that page.",
    "related": [
     [
      "lrc-cruise-climb.html",
@@ -672,8 +689,13 @@
     "maximum range cruise",
     "speed schedule"
    ],
-   "sources": [],
-   "source_note": "Standard aircraft-performance terminology. No single public source is linked for this entry.",
+   "sources": [
+    [
+     "ATSB (2015), MH370: Definition of Underwater Search Areas, typical cruise operations (p. 16)",
+     "https://www.atsb.gov.au/sites/default/files/2022-12/AE-2014-054_MH370-Definition%20of%20Underwater%20Search%20Areas_3Dec2015.pdf#page=20"
+    ]
+   ],
+   "source_note": "The linked ATSB page describes typical Boeing 777 cruise operations, citing the manufacturer's training material. The wording here is a general summary and was not checked line by line against that page.",
    "related": [
     [
      "lrc-cruise-climb.html",
@@ -741,8 +763,8 @@
      "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-pressure-levels"
     ],
     [
-     "ECMWF, ECMWF Reanalysis v5 (ERA5)",
-     "https://www.ecmwf.int/node/27897"
+     "ECMWF, Complete ERA5 global atmospheric reanalysis",
+     "https://www.ecmwf.int/en/forecasts/datasets/complete-era5-global-atmospheric-reanalysis"
     ]
    ],
    "source_note": null,
@@ -773,8 +795,8 @@
    ],
    "sources": [
     [
-     "ECMWF, ECMWF Reanalysis v5 (ERA5)",
-     "https://www.ecmwf.int/node/27897"
+     "ECMWF, Complete ERA5 global atmospheric reanalysis",
+     "https://www.ecmwf.int/en/forecasts/datasets/complete-era5-global-atmospheric-reanalysis"
     ]
    ],
    "source_note": null,
@@ -805,12 +827,12 @@
    ],
    "sources": [
     [
-     "Copernicus Marine Service, Global Ocean Physics Reanalysis (GLORYS12V1), catalogue copy at NCAR",
-     "https://oidc.rda.ucar.edu/datasets/d010049"
+     "Copernicus Marine Service, Global Ocean Physics Reanalysis (GLORYS12V1)",
+     "https://data.marine.copernicus.eu/product/GLOBAL_MULTIYEAR_PHY_001_030/description"
     ],
     [
-     "Griffin, Oke and Jones (2016), The search for MH370 and ocean surface drift, CSIRO",
-     "https://atsb.gov.au/sites/default/files/2024-02/mh370_ocean_driftv29.pdf"
+     "ATSB, CSIRO MH370 drift reports (Griffin and Oke, 2016–2017)",
+     "https://www.atsb.gov.au/csiro-mh370-drift-reports"
     ]
    ],
    "source_note": null,
@@ -842,8 +864,8 @@
    ],
    "sources": [
     [
-     "Griffin, Oke and Jones (2016), The search for MH370 and ocean surface drift, CSIRO",
-     "https://atsb.gov.au/sites/default/files/2024-02/mh370_ocean_driftv29.pdf"
+     "ATSB, CSIRO MH370 drift reports (Griffin and Oke, 2016–2017)",
+     "https://www.atsb.gov.au/csiro-mh370-drift-reports"
     ]
    ],
    "source_note": null,
@@ -870,8 +892,8 @@
    ],
    "sources": [
     [
-     "Griffin, Oke and Jones (2016), The search for MH370 and ocean surface drift, CSIRO",
-     "https://atsb.gov.au/sites/default/files/2024-02/mh370_ocean_driftv29.pdf"
+     "ATSB, CSIRO MH370 drift reports (Griffin and Oke, 2016–2017)",
+     "https://www.atsb.gov.au/csiro-mh370-drift-reports"
     ]
    ],
    "source_note": null,
@@ -897,8 +919,8 @@
    ],
    "sources": [
     [
-     "Griffin, Oke and Jones (2016), The search for MH370 and ocean surface drift, CSIRO",
-     "https://atsb.gov.au/sites/default/files/2024-02/mh370_ocean_driftv29.pdf"
+     "ATSB, CSIRO MH370 drift reports (Griffin and Oke, 2016–2017)",
+     "https://www.atsb.gov.au/csiro-mh370-drift-reports"
     ],
     [
      "ATSB (2017), MH370 search and debris examination update",
@@ -964,7 +986,7 @@
   {
    "id": "repeatability",
    "q": "What does numerical repeatability mean?",
-   "a": "A computed flight is advanced in small time steps. A result is numerically repeatable when recomputing it with a smaller step, or a different valid numerical setting, gives the same answer to within a stated tolerance. A repeatable result is free of arithmetic artefacts. Repeatability says nothing about whether the flight happened.",
+   "a": "A computed flight is advanced in small time steps. A result is numerically repeatable when recomputing it with a smaller step, or a different valid numerical setting, gives the same answer to within a stated tolerance. That demonstrates agreement under the changes that were tested. It does not prove the calculation is free of every numerical artefact, and it says nothing about whether the flight happened.",
    "keys": [
     "numerical repeatability",
     "repeatability",
@@ -974,7 +996,7 @@
     "time step"
    ],
    "sources": [],
-   "source_note": "A general numerical-methods idea; the checks actually applied to each experiment are stated on its own page.",
+   "source_note": "Reading guidance. The checks actually applied to each experiment are described on the Methods page and on each experiment's own page.",
    "related": [
     [
      "methods.html",
@@ -1000,7 +1022,7 @@
     "00:19:37"
    ],
    "sources": [],
-   "source_note": "This entry explains how positions on this site are labelled; it is not a finding.",
+   "source_note": "Reading guidance, not a finding. How the tested endings were computed is described on the Terminal responses page.",
    "related": [
     [
      "statements.html",
