@@ -16,6 +16,7 @@ A static research atlas of the project's satellite-measurement, aircraft-perform
 - `mewtwo-assessment.html`: MewTwo's conditional off-arc assessment, opened from Ryan's Assessment in its own window. It has no shared header/navigation entry. The map distinguishes a saved recovery/glide, a short surface suffix, coverage depictions and official sonar data. Source: `src/mewtwo_assessment_body.html`; plotting inputs and supporting extracts are recorded in `data/mewtwo-reassessment-20261130/`.
 - `flighthistories.html`: the separately identified six-history dossier and its terminal assumptions, plus links to later work.
 - `canonical.html`: measurement and source-data scope.
+- `night-cloud.html`: half-hourly infrared cloud frames for the night of 7–8 March 2014 from five geostationary satellites, with ERA5 pressure, wind and derived cloud heights; embedded on Canonical Data. Self-contained page; tables, method and scripts in `data/night-cloud/`.
 - `crossing-and-endings.html`: where 700 accepted flights cross the 19:41 ring, and where the 221 flights tested through the final transmissions end, against documented and reported search coverage. Built from `src/crossing_endings_body.html`; data in `data/crossing-1941/` and `data/combined-endings/`.
 - `archive.html`: attempts, retirement reasons and provenance. Its first entry records the 23 November free-turn continuation to 19:41, which stopped at its reproduction check and produced no flights.
 - `assessment.html`: Ryan's signed interpretation, separate from numerical results.
