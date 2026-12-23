@@ -1,20 +1,26 @@
 const MH={};
 MH.J=async u=>(await fetch(u)).json();
 MH.css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-MH.sections=[
- ["index.html","Overview"],["statements.html","Statements and scope"],["assessment.html","Ryan’s assessment"],
- ["runs.html","Runs and models"],["evidence.html","Results and evidence"],["flight-lab.html","Flight Dynamics Lab"],
- ["canonical.html","Canonical data"],["drift.html","Drift"],["drift2.html","Drift diagnostics"],["drift5.html","Debris source on arc 7"],
- ["flighthistories.html","Flight histories"],["cruise-blanket.html","Cruise blanket solve"],["mach076-077.html","Mach 0.76–0.77"],["mach080-084.html","Mach 0.80–0.84"],["lrc-cruise-climb.html","LRC cruise climb"],
- ["crossing-and-endings.html","Crossing and endings"],["sdu-model.html","Satellite data unit model"],["methods.html","Methods"],["ai-role.html","A.I.'s Role"],["experiments.html","Experiment record"],
- ["archive.html","Archive of attempts"],["drift3.html","Forward transport"],["drift4.html","Four years"]
+MH.groups=[
+ ["Start here",[["index.html","Overview"],["statements.html","Statements and scope"],["assessment.html","Ryan’s assessment"]]],
+ ["Data",[["canonical.html","Canonical data"],["reference.html","Reference map"],["night-cloud.html","Night cloud viewer"],["currents.html","Surface currents map"]]],
+ ["Flight",[["flight-lab.html","Flight Dynamics Lab"],["flighthistories.html","Flight histories"],["cruise-blanket.html","Cruise blanket solve"],["mach076-077.html","Mach 0.76–0.77"],["mach080-084.html","Mach 0.80–0.84"],["lrc-cruise-climb.html","LRC cruise climb"],["check2241.html","The 22:41 measurement"],["crossing-and-endings.html","Crossing and endings"],["terminal.html","Terminal responses"],["doppler-terminal-reach.html","Doppler and terminal reach"],["southern-terminal-scenarios.html","Southern glide range"],["terminal-reach-demo.html","Terminal reach explorer"],["sdu-model.html","Satellite data unit model"],["arc7-demo.html","Arc 7 demonstration"]]],
+ ["Drift",[["drift.html","Drift"],["drift2.html","Drift diagnostics"],["drift3.html","Forward transport"],["drift4.html","Four years"],["drift5.html","Debris source on arc 7"]]],
+ ["Record",[["runs.html","Runs and models"],["evidence.html","Results and evidence"],["experiments.html","Experiment record"],["methods.html","Methods"]]],
+ ["Archive",[["archive.html","Archive of attempts"],["closing.html","Closing report (October)"],["flight.html","Archived flight models"],["satcom.html","Satcom burst log (archived chapter)"],["northsouth.html","North–south comparison"],["map.html","Combined map (archived)"]]],
+ ["About",[["ai-role.html","A.I.'s Role"]]]
 ];
+MH.sections=[];MH.groups.forEach(([g,ps])=>{MH.sections.push(g);ps.forEach(p=>MH.sections.push(p))});
 MH.nav=function(cur){
  const nav=document.getElementById("nav");if(!nav)return;
- nav.innerHTML='<button type="button" class="ix-menu-toggle" aria-expanded="false" aria-controls="atlas-menu-links">Browse Atlas sections</button><div id="atlas-menu-links" class="ix-menu-links">'+MH.sections.map(([h,l])=>`<a href="${h}"${h===cur?' aria-current="page"':''}>${l}</a>`).join("")+'</div>';
- const toggle=nav.querySelector('.ix-menu-toggle');
+ nav.innerHTML='<button type="button" class="ix-menu-toggle" aria-expanded="false" aria-controls="atlas-menu-links">Browse Atlas sections</button><div id="atlas-menu-links" class="ix-menu-links">'+MH.groups.map(([g,ps],i)=>{const on=ps.some(p=>p[0]===cur);return `<div class="ix-grp"><button type="button" class="ix-grp-btn${on?' cur':''}" aria-expanded="false" aria-controls="ix-grp-${i}">${g}</button><div class="ix-grp-panel" id="ix-grp-${i}">`+ps.map(([h,l])=>`<a href="${h}"${h===cur?' aria-current="page"':''}>${l}</a>`).join("")+'</div></div>'}).join("")+'</div>';
+ const toggle=nav.querySelector('.ix-menu-toggle'),btns=[...nav.querySelectorAll('.ix-grp-btn')];
+ const closeAll=x=>btns.forEach(b=>{if(b!==x)b.setAttribute('aria-expanded','false')});
  toggle.addEventListener('click',()=>toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true')));
- nav.addEventListener('keydown',e=>{if(e.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){toggle.setAttribute('aria-expanded','false');toggle.focus();}});
+ btns.forEach(b=>{b.addEventListener('click',e=>{e.stopPropagation();closeAll(b);b.setAttribute('aria-expanded',String(b.getAttribute('aria-expanded')!=='true'))});
+  b.addEventListener('mouseenter',()=>{if(btns.some(o=>o!==b&&o.getAttribute('aria-expanded')==='true')){closeAll(b);b.setAttribute('aria-expanded','true')}})});
+ document.addEventListener('click',e=>{if(!nav.contains(e.target))closeAll()});
+ nav.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const open=btns.find(b=>b.getAttribute('aria-expanded')==='true');if(open){open.setAttribute('aria-expanded','false');open.focus()}else if(toggle.getAttribute('aria-expanded')==='true'){toggle.setAttribute('aria-expanded','false');toggle.focus()}});
 };
 MH.fit=function(c,h){const r=c.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);c.width=Math.round(r.width*d);c.height=Math.round(h*d);c.style.height=h+"px";const x=c.getContext("2d");x.setTransform(d,0,0,d,0,0);return {x,w:r.width,h}};
 MH.fmt=(v,d=0)=>v==null?"–":Number(v).toLocaleString("en",{maximumFractionDigits:d,minimumFractionDigits:d});
@@ -149,7 +155,7 @@ MH.L.peaks=(R)=>({on:true,draw(x,m){const cols={shuffled_regions:"--c1",random_c
     work.id = 'main-content'; work.tabIndex = -1;
     rack.setAttribute('aria-label', 'Reference rack');
     const tree = el('ul', 'ix-tree');
-    SECTIONS.forEach(s => { if (!s) { tree.append(el('li', 'sep')); return; }
+    SECTIONS.forEach(s => { if (!s) { tree.append(el('li', 'sep')); return; } if (typeof s === 'string') { tree.append(el('li', 'grp', s)); return; }
       const li = el('li'), a = el('a'); a.href = s[0]; a.textContent = s[1]; if (s[0] === file) a.setAttribute('aria-current', 'page'); li.append(a); tree.append(li); });
     const b1 = el('div', 'ix-box', '<b>Sections</b>'); b1.append(tree);
     const catalogueEpochs = legacy => legacy ? '<b>Earlier saved epochs, UTC</b><div class="ix-ro">' +

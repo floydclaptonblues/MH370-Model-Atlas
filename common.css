@@ -236,3 +236,27 @@ code,pre,.read,.eq{font-size:.875rem}
 .source-links{line-height:1.9;overflow-wrap:anywhere}.checksum{display:inline-block;max-width:100%;overflow-wrap:anywhere}.page-jumps{padding:8px 0}
 @media(max-width:1100px){.reading-routes{grid-template-columns:1fr}.research-filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.research-filters button{grid-column:1/-1}}
 @media(max-width:600px){.research-filters{grid-template-columns:1fr;padding:12px}.record-fields{display:block}.record-fields dt{margin-top:12px}.record-fields dd{margin-top:4px}.research-entry details{padding:8px}}
+
+/* grouped menu, 23 Dec 2026 */
+.wrap>nav{overflow:visible}
+.ix-menu-links{align-items:flex-start}
+.ix-grp{position:relative}
+.ix-grp-btn{font:inherit;font-size:.875rem;line-height:1.35;padding:7px 12px;background:none;border:1px solid transparent;color:#000;cursor:pointer;box-shadow:none;border-radius:0}
+.ix-grp-btn::after{content:" \25BE";font-size:.75em}
+.ix-grp-btn:hover{border-color:#fff #808080 #808080 #fff}
+.ix-grp-btn.cur{font-weight:700;color:#000080}
+.ix-grp-btn[aria-expanded=true]{border-color:#808080 #fff #fff #808080;background:#d8d8d8}
+.ix-grp-panel{display:none;position:absolute;top:100%;left:0;z-index:60;min-width:250px;flex-direction:column;gap:0;padding:2px;background:#c0c0c0;border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:1px 1px 0 #000}
+.ix-grp-btn[aria-expanded=true]+.ix-grp-panel{display:flex}
+.ix-grp-panel a{white-space:nowrap}
+.ix-grp-panel a:hover{background:#000080;color:#fff!important;border-color:transparent!important}
+.ix-tree .grp{font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;color:#000080;padding:5px 5px 1px;border-top:1px solid #c8c8c8;margin-top:3px}
+.ix-tree .grp:first-child{border-top:0;margin-top:0}
+@media(max-width:900px){
+ .ix-menu-toggle[aria-expanded=true]+.ix-menu-links{display:block}
+ .ix-grp-btn{display:block;width:100%;text-align:left;pointer-events:none;font-weight:700;color:#000080;padding:10px 10px 2px;border:0;border-top:1px solid #808080;margin-top:4px}
+ .ix-grp-btn::after{content:""}
+ .ix-grp-panel{display:grid!important;position:static;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;border:0;box-shadow:none;background:none;min-width:0;padding:0}
+ .ix-grp-panel a{white-space:normal}
+}
+@media(max-width:480px){.ix-grp-panel{grid-template-columns:1fr}}
