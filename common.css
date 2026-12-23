@@ -260,3 +260,42 @@ code,pre,.read,.eq{font-size:.875rem}
  .ix-grp-panel a{white-space:normal}
 }
 @media(max-width:480px){.ix-grp-panel{grid-template-columns:1fr}}
+
+/* orientation, next link and Atlas Finder, 23 Dec 2026 */
+.ix-orient{background:#ffffe1;border:1px solid #000;padding:7px 10px;margin:8px 0 12px;max-width:92ch;font-size:13.5px;line-height:1.5}
+.ix-next{margin:18px 0 6px;padding-top:8px;border-top:1px solid #808080;font-size:13.5px;max-width:none}
+.ix-find-btn{margin-left:auto;font:inherit;font-size:.875rem;padding:6px 14px;background:#c0c0c0;color:#000;border:2px solid;border-color:#fff #404040 #404040 #fff;cursor:pointer;border-radius:0;box-shadow:none}
+.ix-find-btn:active{border-color:#404040 #fff #fff #404040}
+.af{position:fixed;right:14px;top:74px;z-index:90;width:min(440px,calc(100vw - 24px));max-height:calc(100vh - 92px);display:flex;flex-direction:column;background:#c0c0c0;color:#000;border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:2px 2px 0 #000;font:13px/1.45 Tahoma,"MS Sans Serif",Verdana,Arial,sans-serif}
+.af[hidden]{display:none}
+.af-tb{display:flex;justify-content:space-between;align-items:center;gap:8px;background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font-weight:700;padding:4px 6px;margin:2px}
+.af-tb button{width:22px;height:20px;padding:0;font:700 12px/1 Tahoma,Arial,sans-serif;background:#c0c0c0;color:#000;border:2px solid;border-color:#fff #404040 #404040 #fff;cursor:pointer}
+.af-body{padding:8px;overflow:auto;min-height:0}
+.af-intro{margin:0 0 8px;max-width:none}
+.af-form{display:flex;gap:4px;flex-wrap:wrap}
+.af-form input{flex:1 1 180px;min-width:0;font:inherit;padding:5px 6px;background:#fff;color:#000;border:2px solid;border-color:#808080 #fff #fff #808080}
+.af-form button,.af-chip,.af-more{font:inherit;background:#c0c0c0;color:#000;border:2px solid;border-color:#fff #404040 #404040 #fff;padding:4px 10px;cursor:pointer;border-radius:0}
+.af-form button:active,.af-chip:active,.af-more:active{border-color:#404040 #fff #fff #404040}
+.af-sugg{margin:8px 0 0}.af-sugg b{display:block;margin-bottom:4px}
+.af-chips{display:flex;flex-wrap:wrap;gap:4px}
+.af-chip{text-align:left;padding:3px 8px;font-size:12.5px}
+.af-res{margin-top:10px}
+.af-group{font-weight:700;color:#000080;margin:10px 0 4px;border-bottom:1px solid #808080}
+.af-card{background:#fff;border:2px solid;border-color:#808080 #fff #fff #808080;padding:7px 9px;margin:0 0 6px}
+.af-card h3{font:700 13.5px/1.35 Tahoma,Arial,sans-serif;margin:0 0 3px;color:#000}
+.af-card h3 a{color:#000080}
+.af-kind{display:inline-block;font-size:11.5px;border:1px solid #000;padding:0 5px;margin:0 0 4px;background:#e8e8e8}
+.af-kind.k-fast{background:#dbe9fb}.af-kind.k-hist{background:#eee1d2}.af-kind.k-ref{background:#ffffe1}.af-kind.k-check{background:#e3f1e3}
+.af-card p{margin:0 0 4px;max-width:none}
+.af-card dl{margin:4px 0 0;display:grid;grid-template-columns:auto 1fr;gap:2px 8px}
+.af-card dt{font-weight:700;white-space:nowrap}.af-card dd{margin:0}
+.af-links{margin-top:5px;font-size:12.5px}.af-links a{color:#000080;margin-right:10px;white-space:nowrap}
+.af-note{background:#ffffe1;border:1px solid #000;padding:6px 8px;margin:0 0 6px}
+.af-foot{font-size:12px;color:#222;margin:8px 0 0;max-width:none}
+.af-mach td,.af-mach th{font-size:12.5px;padding:2px 5px;border-bottom:1px solid #c8c8c8;text-align:left;vertical-align:top}
+.wrap>nav{display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px}.wrap>nav .ix-menu-links{flex:1 1 auto;width:auto;order:1}.wrap>nav .ix-find-btn{order:2;margin-left:auto}
+@media(max-width:900px){.wrap>nav .ix-menu-toggle{flex:1 1 auto;order:0}.wrap>nav .ix-find-btn{order:1;margin-left:0;min-height:40px}.wrap>nav .ix-menu-links{order:2;flex:1 1 100%;width:100%}}
+@media(max-width:640px){.af{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:78vh}.af.has-res .af-sugg{display:none}}
+.ix-route{background:#ffffe1;border:1px solid #000;padding:8px 12px;margin:10px 0 14px;max-width:92ch}
+.ix-route ol{margin:6px 0 6px 1.4em;padding:0}.ix-route li{margin:2px 0}.ix-route p{margin:0;font-size:13.5px}
+.ix-route kbd{border:1px solid #404040;background:#c0c0c0;padding:0 4px;font:inherit}

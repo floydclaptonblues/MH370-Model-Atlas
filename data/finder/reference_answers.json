@@ -1,0 +1,1243 @@
+{
+ "note": "Reference answers shown by Atlas Finder only when asked for. Textbook definitions and reading guidance; none is a finding of the project's models. Drafted 23 December 2026 for approval.",
+ "answers": [
+  {
+   "id": "bto-bfo",
+   "q": "What are BTO and BFO?",
+   "a": "They are two numbers the Inmarsat ground station logged for transmissions from the aircraft's satellite terminal. The burst timing offset (BTO) is a time delay, in microseconds, that depends on the distance between the aircraft and the satellite. The burst frequency offset (BFO) is the difference, in hertz, between the frequency expected and the frequency received, and it depends partly on how the aircraft was moving. BTO constrains where the aircraft could have been at that moment; BFO constrains its speed and direction much more loosely.",
+   "keys": [
+    "bto",
+    "bfo",
+    "burst timing offset",
+    "burst frequency offset",
+    "satellite data",
+    "inmarsat"
+   ],
+   "sources": [
+    [
+     "Ashton et al. (2014), The Search for MH370, Journal of Navigation",
+     "https://doi.org/10.1017/S037346331400068X"
+    ],
+    [
+     "Inmarsat and Malaysian DCA (2014), MH370 data communication logs",
+     "https://atsb.gov.au/sites/default/files/media/5772619/public_mh370-data-communication-logs.pdf"
+    ]
+   ],
+   "source_note": null,
+   "related": [
+    [
+     "canonical.html",
+     "Canonical data"
+    ],
+    [
+     "methods.html",
+     "Methods"
+    ]
+   ],
+   "kind": "Textbook reference"
+  },
+  {
+   "id": "bto",
+   "q": "What is the burst timing offset (BTO)?",
+   "a": "The BTO is the delay between the time slot in which the ground station expected a transmission and the time the transmission arrived, measured in microseconds. After a fixed bias is removed it gives the round-trip signal travel time, and therefore the distance from the satellite to the aircraft. One BTO value places the aircraft somewhere on a ring around the point beneath the satellite. It does not say where on the ring.",
+   "keys": [
+    "bto",
+    "burst timing offset",
+    "timing",
+    "range",
+    "round trip",
+    "microseconds"
+   ],
+   "sources": [
+    [
+     "Ashton et al. (2014), The Search for MH370, Journal of Navigation",
+     "https://doi.org/10.1017/S037346331400068X"
+    ],
+    [
+     "ATSB, MH370 burst timing offset (BTO) characteristics",
+     "https://www.atsb.gov.au/publications/educational-fact-sheet/2022/aviation/mh370-burst-timing-offset-bto-characteristics"
+    ]
+   ],
+   "source_note": null,
+   "related": [
+    [
+     "canonical.html",
+     "Canonical data"
+    ],
+    [
+     "check2241.html",
+     "The 22:41 measurement"
+    ]
+   ],
+   "kind": "Textbook reference"
+  },
+  {
+   "id": "bfo",
+   "q": "What is the burst frequency offset (BFO)?",
+   "a": "The BFO is the difference between the frequency the ground station expected and the frequency it received. Several effects add together in it: the Doppler shift from the aircraft's motion, a correction the aircraft terminal applies on the assumption that the satellite is stationary, the satellite's own motion, frequency corrections in the satellite and ground station, and a fixed bias. Because the satellite was moving north and south that night, BFO responds differently to northbound and southbound flight. It also responds strongly to climb and descent.",
+   "keys": [
+    "bfo",
+    "burst frequency offset",
+    "frequency",
+    "doppler",
+    "hertz",
+    "bias"
+   ],
+   "sources": [
+    [
+     "Ashton et al. (2014), The Search for MH370, Journal of Navigation",
+     "https://doi.org/10.1017/S037346331400068X"
+    ],
+    [
+     "Davey et al. (2016), Bayesian Methods in the Search for MH370, Springer (open access)",
+     "https://doi.org/10.1007/978-981-10-0379-0"
+    ]
+   ],
+   "source_note": null,
+   "related": [
+    [
+     "canonical.html",
+     "Canonical data"
+    ],
+    [
+     "doppler-terminal-reach.html",
+     "Doppler and terminal reach"
+    ],
+    [
+     "sdu-model.html",
+     "Satellite data unit model"
+    ]
+   ],
+   "kind": "Textbook reference"
+  },
+  {
+   "id": "doppler",
+   "q": "What is Doppler shift?",
+   "a": "When a transmitter and a receiver move toward each other the received frequency is higher than the transmitted one, and when they move apart it is lower. The size of the shift is proportional to the speed along the line between them. For MH370 the relevant speeds are the aircraft's toward or away from the satellite, including its vertical speed, and the satellite's own slow motion.",
+   "keys": [
+    "doppler",
+    "doppler shift",
+    "frequency shift"
+   ],
+   "sources": [
+    [
+     "Ashton et al. (2014), The Search for MH370, Journal of Navigation",
+     "https://doi.org/10.1017/S037346331400068X"
+    ]
+   ],
+   "source_note": null,
+   "related": [
+    [
+     "doppler-terminal-reach.html",
+     "Doppler and terminal reach"
+    ]
+   ],
+   "kind": "Textbook reference"
+  },
+  {
+   "id": "arc",
+   "q": "What is a timing arc?",
+   "a": "A BTO value fixes the distance from the satellite to the aircraft at one instant. All points at that distance, for an assumed aircraft height, form a ring on the Earth. The part of the ring the aircraft could have reached is called an arc. An arc is a line of possible positions at one moment. It is not a track, and it does not say which point on it the aircraft occupied.",
+   "keys": [
+    "arc",
+    "ring",
+    "timing arc",
+    "handshake arc"
+   ],
+   "sources": [
+    [
+     "Ashton et al. (2014), The Search for MH370, Journal of Navigation",
+     "https://doi.org/10.1017/S037346331400068X"
+    ],
+    [
+     "ATSB (2015), MH370: Definition of Underwater Search Areas",
+     "https://www.atsb.gov.au/sites/default/files/2022-12/AE-2014-054_MH370-Definition%20of%20Underwater%20Search%20Areas_3Dec2015.pdf"
+    ]
+   ],
+   "source_note": null,
+   "related": [
+    [
+     "canonical.html",
+     "Canonical data"
+    ],
+    [
+     "reference.html",
+     "Reference map"
+    ],
+    [
+     "crossing-and-endings.html",
+     "Crossing and endings"
+    ]
+   ],
+   "kind": "Textbook reference"
+  },
+  {
+   "id": "seven-arcs",
+   "q": "What are the seven arcs, and when were they recorded?",
+   "a": "Seven exchanges after the aircraft left radar coverage carry a usable timing value: 18:25, 19:41, 20:41, 21:41, 22:41, 00:11 and 00:19 UTC on 7 to 8 March 2014. They are often numbered 1 to 7 in that order, so the fifth arc is 22:41 and the seventh is 00:19. The first and last are log-on requests from the aircraft; the five between are hourly exchanges started by the ground station.",
+   "keys": [
+    "arcs",
+    "seven arcs",
+    "handshakes",
+    "arc 1",
+    "arc 2",
+    "arc 3",
+    "arc 4",
+    "arc 5",
+    "arc 6",
+    "arc 7",
+    "18:25",
+    "19:41",
+    "20:41",
+    "21:41",
+    "22:41",
+    "00:11",
+    "00:19",
+    "fifth handshake"
+   ],
+   "sources": [
+    [
+     "Ashton et al. (2014), The Search for MH370, Journal of Navigation",
+     "https://doi.org/10.1017/S037346331400068X"
+    ],
+    [
+     "Inmarsat and Malaysian DCA (2014), MH370 data communication logs",
+     "https://atsb.gov.au/sites/default/files/media/5772619/public_mh370-data-communication-logs.pdf"
+    ]
+   ],
+   "source_note": null,
+   "related": [
+    [
+     "canonical.html",
+     "Canonical data"
+    ],
+    [
+     "night-cloud.html",
+     "Night cloud viewer"
+    ]
+   ],
+   "kind": "Textbook reference"
+  },
+  {
+   "id": "seventh-arc",
+   "q": "What is the seventh arc?",
+   "a": "The seventh arc is the ring of positions consistent with the timing of the aircraft's last log-on request, at 00:19:29 UTC on 8 March 2014. Investigators interpreted that log-on as the satellite terminal restarting after a power interruption, which is consistent with fuel exhaustion. The underwater searches were laid out along this arc. The aircraft was airborne on or near the arc at that moment; the point where it reached the sea depends on what it did afterwards.",
+   "keys": [
+    "seventh arc",
+    "7th arc",
+    "arc 7",
+    "00:19",
+    "final arc",
+    "last arc",
+    "log-on request"
+   ],
+   "sources": [
+    [
+     "ATSB (2015), MH370: Definition of Underwater Search Areas",
+     "https://www.atsb.gov.au/sites/default/files/2022-12/AE-2014-054_MH370-Definition%20of%20Underwater%20Search%20Areas_3Dec2015.pdf"
+    ],
+    [
+     "ATSB (2017), The Operational Search for MH370",
+     "https://www.atsb.gov.au/sites/default/files/media/5773565/operational-search-for-mh370_final_3oct2017.pdf"
+    ]
+   ],
+   "source_note": null,
+   "related": [
+    [
+     "crossing-and-endings.html",
+     "Crossing and endings"
+    ],
+    [
+     "terminal.html",
+     "Terminal responses"
+    ],
+    [
+     "drift5.html",
+     "Debris source on arc 7"
+    ]
+   ],
+   "kind": "Textbook reference"
+  },
+  {
+   "id": "logon",
+   "q": "What is a satellite log-on, or handshake?",
+   "a": "An aircraft satellite terminal must log on to the network before it can be used. If the ground station hears nothing from a logged-on terminal for about an hour, it sends a log-on interrogation and the terminal answers; this exchange is commonly called a handshake. A log-on request, by contrast, is started by the aircraft, for example after its terminal has lost and regained power. MH370's terminal made log-on requests at 18:25 and 00:19 UTC.",
+   "keys": [
+    "log-on",
+    "logon",
+    "handshake",
+    "interrogation",
+    "log on",
+    "sdu",
+    "satellite data unit",
+    "reboot",
+    "restart"
+   ],
+   "sources": [
+    [
+     "Ashton et al. (2014), The Search for MH370, Journal of Navigation",
+     "https://doi.org/10.1017/S037346331400068X"
+    ],
+    [
+     "Inmarsat and Malaysian DCA (2014), MH370 data communication logs",
+     "https://atsb.gov.au/sites/default/files/media/5772619/public_mh370-data-communication-logs.pdf"
+    ]
+   ],
+   "source_note": null,
+   "related": [
+    [
+     "sdu-model.html",
+     "Satellite data unit model"
+    ],
+    [
+     "canonical.html",
+     "Canonical data"
+    ]
+   ],
+   "kind": "Textbook reference"
+  },
+  {
+   "id": "satellite",
+   "q": "Which satellite was involved, and why does its motion matter?",
+   "a": "The exchanges went through Inmarsat-3 F1, positioned over the Indian Ocean near 64.5 degrees east. It is nominally geostationary, but its orbit was slightly inclined, so each day it moved north and south of the equator. That motion adds a component to the frequency offset which differs between northbound and southbound flight, and it is why investigators concluded from the frequency data that the aircraft flew south.",
+   "keys": [
+    "satellite",
+    "inmarsat",
+    "3f1",
+    "geostationary",
+    "inclined orbit",
+    "north south"
+   ],
+   "sources": [
+    [
+     "Ashton et al. (2014), The Search for MH370, Journal of Navigation",
+     "https://doi.org/10.1017/S037346331400068X"
+    ]
+   ],
+   "source_note": null,
+   "related": [
+    [
+     "reference.html",
+     "Reference map"
+    ],
+    [
+     "northsouth.html",
+     "North–south comparison"
+    ]
+   ],
+   "kind": "Textbook reference"
+  },
+  {
+   "id": "flight-level",
+   "q": "What is a flight level?",
+   "a": "A flight level is a pressure altitude in hundreds of feet, read with the altimeter set to the standard pressure of 1013.25 hPa. FL350 means a pressure altitude of 35,000 ft. It is a surface of constant air pressure, so its true height above the sea changes with the weather.",
+   "keys": [
+    "flight level",
+    "fl",
+    "altitude",
+    "fl350",
+    "level"
+   ],
+   "sources": [
+    [
+     "NASA, Beginner's Guide to Aeronautics",
+     "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/guide-to-aerodynamics/"
+    ]
+   ],
+   "source_note": null,
+   "related": [
+    [
+     "flight-grid.html",
+     "Unified flight grid"
+    ]
+   ],
+   "kind": "Textbook reference"
+  },
+  {
+   "id": "pressure-altitude",
+   "q": "What is the difference between pressure altitude and geometric height?",
+   "a": "Pressure altitude is the height at which a given air pressure occurs in the International Standard Atmosphere. Geometric height is the actual height above the sea. In air warmer than standard, as in the tropics, a given pressure level sits geometrically higher than its pressure altitude. Aircraft performance depends on pressure and temperature, so performance tables use pressure altitude.",
+   "keys": [
+    "pressure altitude",
+    "geometric height",
+    "standard atmosphere",
+    "isa",
+    "hpa"
+   ],
+   "sources": [
+    [
+     "NASA, Beginner's Guide to Aeronautics",
+     "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/guide-to-aerodynamics/"
+    ]
+   ],
+   "source_note": null,
+   "related": [
+    [
+     "flight-grid.html",
+     "Unified flight grid"
+    ],
+    [
+     "methods.html",
+     "Methods"
+    ]
+   ],
+   "kind": "Textbook reference"
+  },
+  {
+   "id": "mach",
+   "q": "What is Mach number?",
+   "a": "Mach number is the aircraft's speed through the air divided by the speed of sound in that air. The speed of sound depends on temperature: at −50 °C it is about 299 m/s, or 582 knots, so Mach 0.84 there is about 489 knots through the air. The same Mach number is therefore a different speed in knots at a different temperature.",
+   "keys": [
+    "mach",
+    "mach number",
+    "speed of sound",
+    "0.84"
+   ],
+   "sources": [
+    [
+     "NASA, Beginner's Guide to Aeronautics",
+     "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/guide-to-aerodynamics/"
+    ]
+   ],
+   "source_note": null,
+   "related": [
+    [
+     "flight-grid.html",
+     "Unified flight grid"
+    ],
+    [
+     "mach080-084.html",
+     "Mach 0.80–0.84"
+    ],
+    [
+     "mach076-077.html",
+     "Mach 0.76–0.77"
+    ]
+   ],
+   "kind": "Textbook reference"
+  },
+  {
+   "id": "tas",
+   "q": "What is true airspeed?",
+   "a": "True airspeed is the aircraft's speed relative to the air it is flying through. It equals Mach number multiplied by the local speed of sound. It is not the speed over the ground, because the air itself is moving.",
+   "keys": [
+    "true airspeed",
+    "tas",
+    "airspeed"
+   ],
+   "sources": [
+    [
+     "NASA, Beginner's Guide to Aeronautics",
+     "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/guide-to-aerodynamics/"
+    ]
+   ],
+   "source_note": null,
+   "related": [
+    [
+     "methods.html",
+     "Methods"
+    ]
+   ],
+   "kind": "Textbook reference"
+  },
+  {
+   "id": "groundspeed",
+   "q": "What is ground speed, and how does wind change it?",
+   "a": "Ground speed is the aircraft's speed over the Earth's surface. It is the combination of the true airspeed and the wind: a tailwind adds to it and a headwind subtracts from it, and a crosswind changes the direction of travel. Positions and satellite ranges depend on ground speed, which is why a reconstruction needs the winds along the route.",
+   "keys": [
+    "ground speed",
+    "groundspeed",
+    "wind",
+    "headwind",
+    "tailwind",
+    "track"
+   ],
+   "sources": [
+    [
+     "NASA, Beginner's Guide to Aeronautics",
+     "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/guide-to-aerodynamics/"
+    ]
+   ],
+   "source_note": null,
+   "related": [
+    [
+     "methods.html",
+     "Methods"
+    ],
+    [
+     "night-cloud.html",
+     "Night cloud viewer"
+    ]
+   ],
+   "kind": "Textbook reference"
+  },
+  {
+   "id": "fuel-burn",
+   "q": "What sets an airliner's fuel burn?",
+   "a": "In steady cruise the engines must supply a thrust equal to the drag, and fuel flow rises with the thrust required. Drag depends on weight, speed and air density, so fuel flow changes with altitude, temperature, Mach number and the aircraft's falling weight as fuel is used. A heavier aircraft at the same speed and level burns more.",
+   "keys": [
+    "fuel burn",
+    "fuel flow",
+    "fuel consumption",
+    "fuel"
+   ],
+   "sources": [
+    [
+     "NASA, Beginner's Guide to Aeronautics",
+     "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/guide-to-aerodynamics/"
+    ]
+   ],
+   "source_note": "General principle from the linked guide; airliner-specific fuel-flow figures are not given here.",
+   "related": [
+    [
+     "flighthistories.html",
+     "Flight histories"
+    ],
+    [
+     "methods.html",
+     "Methods"
+    ]
+   ],
+   "kind": "Textbook reference"
+  },
+  {
+   "id": "lift",
+   "q": "What is lift?",
+   "a": "Lift is the aerodynamic force perpendicular to the direction of flight. It grows with air density, with the square of airspeed, with wing area and with the lift coefficient, which depends on the wing's angle to the airflow. In level flight lift equals weight. At high altitude the thin air limits how much lift the wing can make at a given Mach number, which sets a ceiling for a given weight.",
+   "keys": [
+    "lift",
+    "lift coefficient",
+    "lift limit",
+    "ceiling",
+    "buffet"
+   ],
+   "sources": [
+    [
+     "NASA, Beginner's Guide to Aeronautics",
+     "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/guide-to-aerodynamics/"
+    ]
+   ],
+   "source_note": null,
+   "related": [
+    [
+     "cruise-blanket.html",
+     "Cruise blanket solve"
+    ],
+    [
+     "methods.html",
+     "Methods"
+    ]
+   ],
+   "kind": "Textbook reference"
+  },
+  {
+   "id": "drag",
+   "q": "What is drag?",
+   "a": "Drag is the aerodynamic force along the direction of flight, opposing motion. Like lift it grows with air density and the square of airspeed. Part of it comes from making lift and part from the shape and surface of the aircraft. In steady level flight the engines' thrust equals the drag.",
+   "keys": [
+    "drag",
+    "drag coefficient"
+   ],
+   "sources": [
+    [
+     "NASA, Beginner's Guide to Aeronautics",
+     "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/guide-to-aerodynamics/"
+    ]
+   ],
+   "source_note": null,
+   "related": [
+    [
+     "methods.html",
+     "Methods"
+    ]
+   ],
+   "kind": "Textbook reference"
+  },
+  {
+   "id": "thrust",
+   "q": "What is thrust?",
+   "a": "Thrust is the forward force produced by the engines. In steady level cruise it equals drag; more thrust than drag lets the aircraft accelerate or climb, and less makes it slow or descend. With no thrust at all an aircraft can still fly as a glider, trading height for distance.",
+   "keys": [
+    "thrust",
+    "engine",
+    "engines"
+   ],
+   "sources": [
+    [
+     "NASA, Beginner's Guide to Aeronautics",
+     "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/guide-to-aerodynamics/"
+    ]
+   ],
+   "source_note": null,
+   "related": [
+    [
+     "methods.html",
+     "Methods"
+    ]
+   ],
+   "kind": "Textbook reference"
+  },
+  {
+   "id": "ld",
+   "q": "What is the lift-to-drag ratio?",
+   "a": "The lift-to-drag ratio is lift divided by drag, a measure of aerodynamic efficiency. A higher ratio means less thrust, and so less fuel, is needed to carry a given weight. In a steady glide with no thrust it also equals the distance flown forward for each unit of height lost in still air.",
+   "keys": [
+    "lift to drag",
+    "l/d",
+    "lift-to-drag ratio",
+    "efficiency"
+   ],
+   "sources": [
+    [
+     "NASA, Lift to Drag Ratio",
+     "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/lift-to-drag-ratio"
+    ]
+   ],
+   "source_note": null,
+   "related": [
+    [
+     "southern-terminal-scenarios.html",
+     "Southern glide range"
+    ]
+   ],
+   "kind": "Textbook reference"
+  },
+  {
+   "id": "glide",
+   "q": "What is a glide ratio?",
+   "a": "A glide ratio is the horizontal distance an aircraft travels through still air for each unit of height it loses with no engine thrust. It equals the lift-to-drag ratio in a steady glide. A ratio of 17 to 1 means 17 km forward for each kilometre of height. Wind changes the distance over the ground, and a glide ratio applies only to controlled, steady flight.",
+   "keys": [
+    "glide",
+    "glide ratio",
+    "gliding",
+    "glide distance",
+    "unpowered"
+   ],
+   "sources": [
+    [
+     "NASA, Lift to Drag Ratio",
+     "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/lift-to-drag-ratio"
+    ],
+    [
+     "NASA, Vector Balance of Forces: Glider",
+     "https://nasa.gov/aeronautics/aeronautics-stem/bga/vector-balance-of-forces-glider"
+    ]
+   ],
+   "source_note": null,
+   "related": [
+    [
+     "southern-terminal-scenarios.html",
+     "Southern glide range"
+    ],
+    [
+     "terminal-reach-demo.html",
+     "Terminal reach explorer"
+    ]
+   ],
+   "kind": "Textbook reference"
+  },
+  {
+   "id": "cruise-climb",
+   "q": "What is a cruise climb?",
+   "a": "As an aircraft burns fuel it becomes lighter, and the altitude at which it cruises most efficiently rises. A cruise climb follows that rising optimum continuously. Under air traffic control airliners normally approximate it with step climbs of a few thousand feet at a time.",
+   "keys": [
+    "cruise climb",
+    "step climb",
+    "climb",
+    "optimum altitude"
+   ],
+   "sources": [],
+   "source_note": "Standard aircraft-performance terminology. No single public source is linked for this entry.",
+   "related": [
+    [
+     "lrc-cruise-climb.html",
+     "LRC cruise climb"
+    ],
+    [
+     "flight-grid.html",
+     "Unified flight grid"
+    ]
+   ],
+   "kind": "Textbook reference"
+  },
+  {
+   "id": "lrc",
+   "q": "What is long-range cruise (LRC)?",
+   "a": "Long-range cruise is a speed schedule used on jet airliners. It is slightly faster than the speed for maximum range and is conventionally defined as the speed that gives 99 per cent of the maximum distance per unit of fuel. The LRC Mach number is not fixed: at a given level it falls as the aircraft gets lighter.",
+   "keys": [
+    "lrc",
+    "long range cruise",
+    "long-range cruise",
+    "mrc",
+    "maximum range cruise",
+    "speed schedule"
+   ],
+   "sources": [],
+   "source_note": "Standard aircraft-performance terminology. No single public source is linked for this entry.",
+   "related": [
+    [
+     "lrc-cruise-climb.html",
+     "LRC cruise climb"
+    ]
+   ],
+   "kind": "Textbook reference"
+  },
+  {
+   "id": "fuel-exhaustion",
+   "q": "What happens when the engines run out of fuel?",
+   "a": "The engines flame out, usually one before the other, and the generators they drive stop. On a Boeing 777 the auxiliary power unit then starts automatically and can restore electrical power for a short time. Investigators interpreted MH370's final log-on request at 00:19:29 UTC as the satellite terminal restarting on that restored power. With no thrust the aircraft descends; how far it travels depends on whether and how it is controlled.",
+   "keys": [
+    "fuel exhaustion",
+    "flame out",
+    "flameout",
+    "fuel out",
+    "ran out of fuel",
+    "apu",
+    "auxiliary power unit",
+    "engine fuel exhaustion"
+   ],
+   "sources": [
+    [
+     "ATSB (2015), MH370: Definition of Underwater Search Areas",
+     "https://www.atsb.gov.au/sites/default/files/2022-12/AE-2014-054_MH370-Definition%20of%20Underwater%20Search%20Areas_3Dec2015.pdf"
+    ],
+    [
+     "Malaysian ICAO Annex 13 Safety Investigation Team (2018), Safety Investigation Report MH370",
+     "https://www.mot.gov.my/en/MH370%20Investigation%20Report/01-Report/MH370SafetyInvestigationReport.pdf"
+    ]
+   ],
+   "source_note": null,
+   "related": [
+    [
+     "terminal.html",
+     "Terminal responses"
+    ],
+    [
+     "sdu-model.html",
+     "Satellite data unit model"
+    ],
+    [
+     "flight-grid.html",
+     "Unified flight grid"
+    ]
+   ],
+   "kind": "Textbook reference"
+  },
+  {
+   "id": "era5",
+   "q": "What is ERA5?",
+   "a": "ERA5 is the fifth-generation global atmospheric reanalysis produced by ECMWF for the Copernicus Climate Change Service. It gives hourly estimates of wind, temperature, humidity and other quantities on a grid of about a quarter of a degree and on 37 pressure levels, from 1940 to the present. It is widely used as the record of winds and temperatures on past dates.",
+   "keys": [
+    "era5",
+    "ecmwf",
+    "reanalysis",
+    "weather",
+    "winds",
+    "temperature"
+   ],
+   "sources": [
+    [
+     "Copernicus Climate Change Service, ERA5 hourly data on pressure levels",
+     "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-pressure-levels"
+    ],
+    [
+     "ECMWF, ECMWF Reanalysis v5 (ERA5)",
+     "https://www.ecmwf.int/node/27897"
+    ]
+   ],
+   "source_note": null,
+   "related": [
+    [
+     "night-cloud.html",
+     "Night cloud viewer"
+    ],
+    [
+     "methods.html",
+     "Methods"
+    ],
+    [
+     "canonical.html",
+     "Canonical data"
+    ]
+   ],
+   "kind": "Textbook reference"
+  },
+  {
+   "id": "reanalysis",
+   "q": "What is a reanalysis?",
+   "a": "A reanalysis combines a numerical weather or ocean model with the observations that were actually made, using one consistent method for the whole period. The result is a complete, gridded estimate of the past state of the atmosphere or ocean. It is an estimate: where observations were sparse, as over the southern Indian Ocean, it leans more on the model.",
+   "keys": [
+    "reanalysis",
+    "hindcast",
+    "model and observations"
+   ],
+   "sources": [
+    [
+     "ECMWF, ECMWF Reanalysis v5 (ERA5)",
+     "https://www.ecmwf.int/node/27897"
+    ]
+   ],
+   "source_note": null,
+   "related": [
+    [
+     "methods.html",
+     "Methods"
+    ],
+    [
+     "night-cloud.html",
+     "Night cloud viewer"
+    ]
+   ],
+   "kind": "Textbook reference"
+  },
+  {
+   "id": "currents",
+   "q": "Where do the ocean currents in drift models come from?",
+   "a": "They come from ocean reanalyses, which combine an ocean circulation model with satellite sea-level measurements and other observations. GLORYS12V1, from the Copernicus Marine Service, is one: it gives daily and monthly currents on a grid of one twelfth of a degree, about 8 km, from 1993 onward. Different reanalyses disagree in detail, especially about individual eddies, which is why drift results are compared across several.",
+   "keys": [
+    "ocean currents",
+    "currents",
+    "glorys",
+    "glorys12",
+    "copernicus marine",
+    "eddies",
+    "ocean reanalysis"
+   ],
+   "sources": [
+    [
+     "Copernicus Marine Service, Global Ocean Physics Reanalysis (GLORYS12V1), catalogue copy at NCAR",
+     "https://oidc.rda.ucar.edu/datasets/d010049"
+    ],
+    [
+     "Griffin, Oke and Jones (2016), The search for MH370 and ocean surface drift, CSIRO",
+     "https://atsb.gov.au/sites/default/files/2024-02/mh370_ocean_driftv29.pdf"
+    ]
+   ],
+   "source_note": null,
+   "related": [
+    [
+     "drift.html",
+     "Drift"
+    ],
+    [
+     "currents.html",
+     "Surface currents map"
+    ],
+    [
+     "drift5.html",
+     "Debris source on arc 7"
+    ]
+   ],
+   "kind": "Textbook reference"
+  },
+  {
+   "id": "windage",
+   "q": "What is windage?",
+   "a": "Windage, or leeway, is the extra motion of a floating object caused by wind pushing on the part of it above the water. It is usually expressed as a small percentage of the wind speed measured 10 m above the sea. Objects that float high are carried faster and in a somewhat different direction from objects that float low, so the windage assumed changes where and when a drift model brings debris ashore.",
+   "keys": [
+    "windage",
+    "leeway",
+    "wind drift",
+    "slip"
+   ],
+   "sources": [
+    [
+     "Griffin, Oke and Jones (2016), The search for MH370 and ocean surface drift, CSIRO",
+     "https://atsb.gov.au/sites/default/files/2024-02/mh370_ocean_driftv29.pdf"
+    ]
+   ],
+   "source_note": null,
+   "related": [
+    [
+     "drift.html",
+     "Drift"
+    ],
+    [
+     "drift5.html",
+     "Debris source on arc 7"
+    ]
+   ],
+   "kind": "Textbook reference"
+  },
+  {
+   "id": "stokes",
+   "q": "What is Stokes drift?",
+   "a": "Stokes drift is the slow net movement of water, and of things floating in it, in the direction the surface waves are travelling. It is strongest at the very surface and is in addition to the ocean current. Drift models either include it explicitly from a wave model or fold it into the windage percentage.",
+   "keys": [
+    "stokes drift",
+    "wave drift",
+    "waves"
+   ],
+   "sources": [
+    [
+     "Griffin, Oke and Jones (2016), The search for MH370 and ocean surface drift, CSIRO",
+     "https://atsb.gov.au/sites/default/files/2024-02/mh370_ocean_driftv29.pdf"
+    ]
+   ],
+   "source_note": null,
+   "related": [
+    [
+     "drift5.html",
+     "Debris source on arc 7"
+    ]
+   ],
+   "kind": "Textbook reference"
+  },
+  {
+   "id": "debris-drift",
+   "q": "How does a debris-drift model work?",
+   "a": "A drift model moves simulated floating objects forward in time using ocean currents, wind and sometimes waves. Forward runs release objects at a proposed origin and ask where and when they arrive. Reverse runs start at a known find and work backward, which spreads out quickly and constrains the origin only loosely. A drift result depends on the current field, the windage assumed and the dates used.",
+   "keys": [
+    "debris drift",
+    "drift model",
+    "forward drift",
+    "reverse drift",
+    "particles",
+    "trajectory"
+   ],
+   "sources": [
+    [
+     "Griffin, Oke and Jones (2016), The search for MH370 and ocean surface drift, CSIRO",
+     "https://atsb.gov.au/sites/default/files/2024-02/mh370_ocean_driftv29.pdf"
+    ],
+    [
+     "ATSB (2017), MH370 search and debris examination update",
+     "https://www.atsb.gov.au/sites/default/files/media/5773389/ae-2014-054_mh370-search-and-debris-update_aug2017.pdf"
+    ]
+   ],
+   "source_note": null,
+   "related": [
+    [
+     "drift.html",
+     "Drift"
+    ],
+    [
+     "drift3.html",
+     "Forward transport"
+    ],
+    [
+     "drift4.html",
+     "Four years"
+    ],
+    [
+     "drift5.html",
+     "Debris source on arc 7"
+    ]
+   ],
+   "kind": "Textbook reference"
+  },
+  {
+   "id": "flaperon",
+   "q": "What was the first debris found?",
+   "a": "A flaperon, a control surface from the right wing, was found on Réunion Island on 29 July 2015 and confirmed as coming from the aircraft. Further items found on coasts and islands of the western Indian Ocean were later examined; some were confirmed and others assessed as almost certainly or likely from MH370. The finds show that the flight ended in the Indian Ocean. Their places and dates constrain the origin only broadly.",
+   "keys": [
+    "flaperon",
+    "debris",
+    "reunion",
+    "réunion",
+    "first debris",
+    "finds"
+   ],
+   "sources": [
+    [
+     "ATSB (2017), MH370 search and debris examination update",
+     "https://www.atsb.gov.au/sites/default/files/media/5773389/ae-2014-054_mh370-search-and-debris-update_aug2017.pdf"
+    ],
+    [
+     "Malaysian ICAO Annex 13 Safety Investigation Team (2018), Safety Investigation Report MH370",
+     "https://www.mot.gov.my/en/MH370%20Investigation%20Report/01-Report/MH370SafetyInvestigationReport.pdf"
+    ]
+   ],
+   "source_note": null,
+   "related": [
+    [
+     "canonical.html",
+     "Canonical data"
+    ],
+    [
+     "reference.html",
+     "Reference map"
+    ]
+   ],
+   "kind": "Textbook reference"
+  },
+  {
+   "id": "repeatability",
+   "q": "What does numerical repeatability mean?",
+   "a": "A computed flight is advanced in small time steps. A result is numerically repeatable when recomputing it with a smaller step, or a different valid numerical setting, gives the same answer to within a stated tolerance. A repeatable result is free of arithmetic artefacts. Repeatability says nothing about whether the flight happened.",
+   "keys": [
+    "numerical repeatability",
+    "repeatability",
+    "step size",
+    "convergence",
+    "numerical check",
+    "time step"
+   ],
+   "sources": [],
+   "source_note": "A general numerical-methods idea; the checks actually applied to each experiment are stated on its own page.",
+   "related": [
+    [
+     "methods.html",
+     "Methods"
+    ],
+    [
+     "runs.html",
+     "Runs and models"
+    ]
+   ],
+   "kind": "How to read this site"
+  },
+  {
+   "id": "endpoint",
+   "q": "What is the difference between an airborne endpoint and an impact point?",
+   "a": "An airborne endpoint is a model aircraft's position at a stated time while it is still flying, for example at the final transmission at 00:19:37 UTC. An impact point is where an aircraft meets the sea. The two can be tens of kilometres apart or more, depending on the descent that follows. The positions shown on this site are airborne model states unless a page says otherwise.",
+   "keys": [
+    "airborne endpoint",
+    "impact point",
+    "endpoint",
+    "crash location",
+    "final position",
+    "00:19:37"
+   ],
+   "sources": [],
+   "source_note": "This entry explains how positions on this site are labelled; it is not a finding.",
+   "related": [
+    [
+     "statements.html",
+     "Statements and scope"
+    ],
+    [
+     "terminal.html",
+     "Terminal responses"
+    ],
+    [
+     "southern-terminal-scenarios.html",
+     "Southern glide range"
+    ]
+   ],
+   "kind": "How to read this site"
+  },
+  {
+   "id": "utc",
+   "q": "How do the times on this site relate to Malaysian time?",
+   "a": "Times on this site are in Coordinated Universal Time (UTC). Malaysian time is eight hours ahead. The aircraft took off at about 16:42 UTC on 7 March 2014, which was about 00:42 on 8 March in Kuala Lumpur, and the last transmission at 00:19 UTC on 8 March was 08:19 that morning in Malaysia.",
+   "keys": [
+    "utc",
+    "time zone",
+    "malaysian time",
+    "myt",
+    "local time"
+   ],
+   "sources": [
+    [
+     "Malaysian ICAO Annex 13 Safety Investigation Team (2018), Safety Investigation Report MH370",
+     "https://www.mot.gov.my/en/MH370%20Investigation%20Report/01-Report/MH370SafetyInvestigationReport.pdf"
+    ]
+   ],
+   "source_note": null,
+   "related": [
+    [
+     "canonical.html",
+     "Canonical data"
+    ]
+   ],
+   "kind": "Textbook reference"
+  },
+  {
+   "id": "standard-atmosphere",
+   "q": "What is the standard atmosphere?",
+   "a": "The International Standard Atmosphere is an agreed model of how pressure, temperature and density change with height: 1013.25 hPa and 15 °C at sea level, cooling by 6.5 °C per kilometre up to about 11 km. Altimeters and aircraft performance figures are referred to it. The real atmosphere on a given day differs from it, which is why reconstructions use recorded temperatures and winds.",
+   "keys": [
+    "standard atmosphere",
+    "isa",
+    "international standard atmosphere"
+   ],
+   "sources": [
+    [
+     "NASA, Beginner's Guide to Aeronautics",
+     "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/guide-to-aerodynamics/"
+    ]
+   ],
+   "source_note": null,
+   "related": [
+    [
+     "methods.html",
+     "Methods"
+    ]
+   ],
+   "kind": "Textbook reference"
+  },
+  {
+   "id": "sdu",
+   "q": "What is the satellite data unit (SDU)?",
+   "a": "The satellite data unit is the part of the aircraft's satellite communication system that transmits and receives through the satellite. It needs electrical power and a stable internal frequency reference to log on. When power is lost and restored it restarts and sends a log-on request, and for a short time afterwards its frequency reference may still be settling.",
+   "keys": [
+    "sdu",
+    "satellite data unit",
+    "terminal",
+    "oscillator",
+    "ocxo",
+    "restart"
+   ],
+   "sources": [
+    [
+     "Ashton et al. (2014), The Search for MH370, Journal of Navigation",
+     "https://doi.org/10.1017/S037346331400068X"
+    ],
+    [
+     "Malaysian ICAO Annex 13 Safety Investigation Team (2018), Safety Investigation Report MH370",
+     "https://www.mot.gov.my/en/MH370%20Investigation%20Report/01-Report/MH370SafetyInvestigationReport.pdf"
+    ]
+   ],
+   "source_note": null,
+   "related": [
+    [
+     "sdu-model.html",
+     "Satellite data unit model"
+    ]
+   ],
+   "kind": "Textbook reference"
+  },
+  {
+   "id": "weight",
+   "q": "Why does an aircraft's falling weight matter?",
+   "a": "Fuel is a large part of an airliner's weight at take-off. As it burns, the lift needed falls, drag falls with it, and so does fuel flow. The altitude for efficient cruise rises and the long-range-cruise speed at a given level falls. A reconstruction therefore has to track mass and fuel together through the whole flight.",
+   "keys": [
+    "weight",
+    "mass",
+    "fuel and mass",
+    "lighter"
+   ],
+   "sources": [
+    [
+     "NASA, Beginner's Guide to Aeronautics",
+     "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/guide-to-aerodynamics/"
+    ]
+   ],
+   "source_note": "General principle from the linked guide.",
+   "related": [
+    [
+     "lrc-cruise-climb.html",
+     "LRC cruise climb"
+    ],
+    [
+     "flighthistories.html",
+     "Flight histories"
+    ]
+   ],
+   "kind": "Textbook reference"
+  },
+  {
+   "id": "consistency",
+   "q": "Does matching the satellite timing confirm a route?",
+   "a": "No. Many different flights can reproduce the same timing values, because each value fixes only a distance from the satellite at one instant. A flight that matches is consistent with the measurements. Consistency does not confirm that the flight occurred, and the number of matching model flights is not a probability.",
+   "keys": [
+    "confirm",
+    "confirmation",
+    "consistency",
+    "consistent",
+    "match",
+    "probability",
+    "likelihood",
+    "proof"
+   ],
+   "sources": [
+    [
+     "Ashton et al. (2014), The Search for MH370, Journal of Navigation",
+     "https://doi.org/10.1017/S037346331400068X"
+    ],
+    [
+     "Davey et al. (2016), Bayesian Methods in the Search for MH370, Springer (open access)",
+     "https://doi.org/10.1007/978-981-10-0379-0"
+    ]
+   ],
+   "source_note": "This entry explains how results on this site should be read; it is not a finding.",
+   "related": [
+    [
+     "statements.html",
+     "Statements and scope"
+    ],
+    [
+     "methods.html",
+     "Methods"
+    ]
+   ],
+   "kind": "How to read this site"
+  },
+  {
+   "id": "where",
+   "q": "Where is MH370?",
+   "a": "This site does not establish where the aircraft is. Its models produce conditional flight histories and airborne positions under stated assumptions; they do not produce a wreck location. The assessment page gives Ryan Hall's own judgment with its uncertainty, and the statements page sets out what the evidence supports and no more.",
+   "keys": [
+    "where is mh370",
+    "location",
+    "crash site",
+    "wreck",
+    "wreckage",
+    "where did it crash",
+    "where is the plane",
+    "found",
+    "position of the aircraft"
+   ],
+   "sources": [],
+   "source_note": "This entry describes what the site does and does not claim; it is not a finding.",
+   "related": [
+    [
+     "statements.html",
+     "Statements and scope"
+    ],
+    [
+     "assessment.html",
+     "Ryan's assessment"
+    ],
+    [
+     "crossing-and-endings.html",
+     "Crossing and endings"
+    ]
+   ],
+   "kind": "How to read this site"
+  },
+  {
+   "id": "downloads",
+   "q": "Where can I download the flight results?",
+   "a": "Result tables are published with the pages that use them. The unified flight grid links one index of every flight-engine row with its source table; Results and evidence lists the reports and reviewed result packages; Canonical data holds the observations; and the public source collection holds the method notes and tables the pages cite.",
+   "keys": [
+    "download",
+    "downloads",
+    "csv",
+    "data",
+    "tables",
+    "results",
+    "files",
+    "source collection",
+    "repository"
+   ],
+   "sources": [
+    [
+     "MH370 Model Atlas public source collection",
+     "https://github.com/floydclaptonblues/MH370ATLASPUBLICREPO"
+    ]
+   ],
+   "source_note": null,
+   "related": [
+    [
+     "flight-grid.html",
+     "Unified flight grid"
+    ],
+    [
+     "evidence.html",
+     "Results and evidence"
+    ],
+    [
+     "canonical.html",
+     "Canonical data"
+    ],
+    [
+     "runs.html",
+     "Runs and models"
+    ]
+   ],
+   "kind": "How to use this site"
+  }
+ ]
+}
