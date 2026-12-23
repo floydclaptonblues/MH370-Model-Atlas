@@ -26,6 +26,7 @@ OUT = ROOT / "data" / "check-2241-266"
 SRC = OUT / "sources"
 TERMINAL = ROOT / "data" / "terminal-responses-266" / "sources"
 REPO = "floydclaptonblues/MH370-Ocean-GLORYS-Data"
+PUBLIC_REPO = "floydclaptonblues/MH370ATLASPUBLICREPO"   # public copies of the cited sources, laid out as <first 8 of revision>/<path>
 COMMIT = "fccbd9c54941b7cc094d056ba8e202296c12d752"
 SOURCE_PATH = "reports/diagnostic/CHECK_2241_CRUISE_266"
 REVISION = "91266581e659"
@@ -156,7 +157,7 @@ def compile_display():
     sens_rows = "\n".join("<tr><td class=\"n\">{}</td><td class=\"n\">{}</td><td class=\"n\">{}</td></tr>".format(
         "as recorded" if d == 0 else sgn(d, 0) + "&nbsp;&micro;s" + (" (one reporting step)" if abs(d) == GRID else " (half a step)" if abs(d) == GRID / 2 else ""), ("<b>%d</b>" % S[d]) if d == 0 else S[d], len(rows) - S[d]) for d in sorted(S))
 
-    base = f"https://github.com/{REPO}/blob/{COMMIT}/{SOURCE_PATH}/"
+    base = f"https://github.com/{PUBLIC_REPO}/blob/main/{COMMIT[:8]}/{SOURCE_PATH}/"
     V = collections.OrderedDict()
     V.update(q_all=n(len(rows)), q_meet=n(st[MEETS]), q_out=n(st[OUTSIDE]), q_boundary=n(sum(1 for a, b in res.values() if (abs(a) <= half) != (abs(b) <= half))), q_nolabel=n(len(rows) - st[MEETS] - st[OUTSIDE]),
              q_freq_within=n(fr.get("WITHIN_7_HZ", 0)), q_band=f"{half:.0f}", q_band_full=f"{2 * half:.0f}", q_freq_band=f"{float(summ['criteria']['frequency_half_width_hz']):.0f}",
@@ -183,9 +184,9 @@ def compile_display():
              q_log_band_sd_lo=f"{half / max(sds):.1f}", q_log_band_sd_hi=f"{half / min(sds):.1f}", q_log_exc_sd=f"{exc[-1] / L['sigma_used_us']:.2f}",
              q_log_half_lo=n(S[-10]), q_log_half_hi=n(S[10]), q_log_step_lo=n(S[-20]), q_log_plus5=n(S[5]), q_log_plus1=n(S[1]), q_log_minus1=n(S[-1]),
              q_log_out_half_step=n(L["at_2241"]["flights_outside_by_less_than_half_a_grid_step"]), q_log_lag=f"{lag:.3f}", q_log_time=L["at_2241"]["log_time"][:12], q_log_lag_us=f"{tc['low']:.2f} to {tc['high']:.2f}",
-             q_log_lag_flights=n(L["at_2241"]["flights_outside_by_less_than_the_time_stamp_effect"]["high"]), q_log_fit_rows=fit_rows, q_log_sens_rows=sens_rows, q_log_base=f"https://github.com/{REPO}/blob/{COMMIT}/{LOG_PATH}/",
+             q_log_lag_flights=n(L["at_2241"]["flights_outside_by_less_than_the_time_stamp_effect"]["high"]), q_log_fit_rows=fit_rows, q_log_sens_rows=sens_rows, q_log_base=f"https://github.com/{PUBLIC_REPO}/blob/main/{COMMIT[:8]}/{LOG_PATH}/",
              q_evals=n(seal["coverage"]["counts"]["target_evaluations_begun"]), q_revision=REVISION, q_commit_short=COMMIT[:7],
-             q_seal_short=summ["seal_sha256"][:12], q_source_base=base, q_local_base="data/check-2241-266/sources/", q_repo_commit=f"https://github.com/{REPO}/commit/{COMMIT}")
+             q_seal_short=summ["seal_sha256"][:12], q_source_base=base, q_local_base="data/check-2241-266/sources/", q_repo_commit=f"https://github.com/{PUBLIC_REPO}/tree/main/{COMMIT[:8]}")
 
     # ---- group table rows
     tr = []

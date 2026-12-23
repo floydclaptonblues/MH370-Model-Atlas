@@ -21,15 +21,16 @@ SRC = OUT / "sources"
 RESERVE_KG = 6.80388555
 COMMIT = "24655869cf3fe2452615157cf59c1ed3f28c3677"
 REPO = "floydclaptonblues/MH370-Ocean-GLORYS-Data"
+PUBLIC_REPO = "floydclaptonblues/MH370ATLASPUBLICREPO"   # public copies of the cited sources, laid out as <first 8 of revision>/<path>
 SOURCE_PATH = "reports/diagnostic/CRUISE_LEVEL_PRODUCTION_108"
-SOURCE_BASE = f"https://github.com/{REPO}/blob/{COMMIT}/{SOURCE_PATH}/"
+SOURCE_BASE = f"https://github.com/{PUBLIC_REPO}/blob/main/{COMMIT[:8]}/{SOURCE_PATH}/"
 LOCAL_BASE = "data/cruise-production-108/sources/"
 
 # Second source set: the same runner at Mach 0.76 and 0.77 (10 December 2026).
 EXT_SRC = OUT / "sources-mach-076-077"
 EXT_COMMIT = "04716386844a438fe103e093a024d8a0cea53bd2"
 EXT_SOURCE_PATH = "reports/diagnostic/CRUISE_MACH_076_077_001"
-EXT_SOURCE_BASE = f"https://github.com/{REPO}/blob/{EXT_COMMIT}/{EXT_SOURCE_PATH}/"
+EXT_SOURCE_BASE = f"https://github.com/{PUBLIC_REPO}/blob/main/{EXT_COMMIT[:8]}/{EXT_SOURCE_PATH}/"
 EXT_LOCAL_BASE = "data/cruise-production-108/sources-mach-076-077/"
 RUN_108 = "CRUISE_LEVEL_PRODUCTION_108"
 RUN_EXT = "CRUISE_MACH_076_077_001"

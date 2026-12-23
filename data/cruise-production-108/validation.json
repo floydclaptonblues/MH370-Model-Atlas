@@ -50,5 +50,5 @@
   "scientificValues": "Copied from source tables; fuel-reserve arithmetic checked; command-identical directional states checked for equality.",
   "flightCalculationsPerformed": 0,
   "interpolatedStates": 0,
-  "catalogueSha256": "3668a3337c3a522fb9b8d1030dcee011a9d563424c8a4cc8d9fd65e6d3b13e65"
+  "catalogueSha256": "a16df737463b3aa632b79eeedb393e12e1c021c8d114485a0c3824262ab81948"
 }

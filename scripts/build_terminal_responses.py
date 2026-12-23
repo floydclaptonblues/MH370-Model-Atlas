@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "terminal-responses-266"
 SRC = OUT / "sources"
 REPO = "floydclaptonblues/MH370-Ocean-GLORYS-Data"
+PUBLIC_REPO = "floydclaptonblues/MH370ATLASPUBLICREPO"   # public copies of the cited sources, laid out as <first 8 of revision>/<path>
 COMMIT = "429c11c4d41d7f26de46aaa71e74cba0cc3b401e"
 SOURCE_PATH = "reports/diagnostic/CATALOGUE_TERMINAL"
 REVISION = "c370b2cf70b9"
@@ -514,7 +515,7 @@ def compile_display():
 
     # ---- identity
     V["revision"], V["cruise_revision"], V["commit_short"] = REVISION, CRUISE_REVISION, COMMIT[:7]
-    V["source_base"] = f"https://github.com/{REPO}/blob/{COMMIT}/{SOURCE_PATH}/"
+    V["source_base"] = f"https://github.com/{PUBLIC_REPO}/blob/main/{COMMIT[:8]}/{SOURCE_PATH}/"
     V["local_base"] = "data/terminal-responses-266/sources/"
     return collections.OrderedDict(
         meta=dict(repository=REPO, commit=COMMIT, path=SOURCE_PATH, revision=REVISION, cruise_revision=CRUISE_REVISION,

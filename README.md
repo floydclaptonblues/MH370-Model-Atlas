@@ -30,7 +30,7 @@ Older satellite and flight pages remain available as historical records. Their s
 
 ## Sources and presentation
 
-Source links on the pages point to the public collection `floydclaptonblues/MH370ATLASPUBLICREPO`, which holds unchanged copies of the cited tables and notes, laid out as `<first eight characters of the source revision>/<original path>` with a manifest of SHA-256 hashes. The build scripts for the catalogue, the 22:41 check and the terminal responses still name the working repository in their `REPO` constant; the links in `data/*/display.json`, `data/research-register.json` and the page bodies were repointed on 23 December 2026, so re-running those scripts needs the same repointing afterwards. Provenance files (`source_manifest.json`, `catalogue.json` and similar) keep the original revision identifiers.
+Source links on the pages point to the public collection `floydclaptonblues/MH370ATLASPUBLICREPO`, which holds unchanged copies of the cited tables and notes, laid out as `<first eight characters of the source revision>/<original path>` with a manifest of SHA-256 hashes. The build scripts for the catalogue, the 22:41 check and the terminal responses form their links from a `PUBLIC_REPO` constant, so a rebuild writes links to the public collection; their `REPO` constant still records the working repository as the origin of the data. Provenance files (`source_manifest.json`, `catalogue.json` and similar) keep the original revision identifiers.
 
 `src/` contains page bodies and selected scripts. `gen.py` combines these with the shared shell and inline historical templates. `data/`, `img/` and `fields/` hold published display assets. The Lab has its own compiled dataset, source manifest and offline download under `flight-lab/`.
 
