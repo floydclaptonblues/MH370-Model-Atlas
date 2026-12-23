@@ -109,7 +109,10 @@ for x in R('data/lrc-cruise-climb-pilot/pilot_config_sides.csv'): sides[x['confi
 assert len(sides) == 24
 lq = collections.defaultdict(set); lf = collections.defaultdict(set)
 for x in R('data/lrc-cruise-climb-assessment/ASSESSMENT_42_ROWS.csv'): lq[x['group']].add('M' if x['timing_status'] == 'MEETS_THE_2241_TIMING' else 'O')
-for x in R('data/lrc-cruise-climb-pilot/pilot_accepted_flights.csv'): lf[x['configuration']].add('W' if x['continuation_ending'] == 'FUEL_EVENT' else 'P')
+def lrc_fuel(x):   # fuel event after 00:19:37 UTC, or no event in the record: after the final transmissions
+    t = x['event_utc'][11:19]
+    return 'W' if x['continuation_ending'] == 'FUEL_EVENT' and t and '00:11:00' <= t <= '00:19:37' else 'P'
+for x in R('data/lrc-cruise-climb-pilot/pilot_accepted_flights.csv'): lf[x['configuration']].add(lrc_fuel(x))
 for cfg, en in sorted(sides.items()):
     ai = int(cfg[1]); pol = cfg.split('_')[1]; m, lv = LARR[ai]
     fz = set(lf.get(cfg, set()))
@@ -146,8 +149,9 @@ with gzip.open('data/cruise-blanket-20261215/blanket_solutions.csv.gz', 'rt') as
         k = (float(x['Mach']), int(x['cruise_level_ft']), lb)
         b = blanket.setdefault(k, dict(k=collections.Counter(), st=collections.Counter(), inc=set()))
         b['k'][mk + '|' + cl + '|' + fz + '|N'] += 1; b['st'][x['status']] += 1; b['inc'].add(int(x['incoming_level_ft']))
-        bpts['t0011'].append((round(float(x['latitude_0011']),2), round(float(x['longitude_0011']),2), k))
-        if x['latitude_fuel_event']: bpts['tfuel'].append((round(float(x['latitude_fuel_event']),2), round(float(x['longitude_fuel_event']),2), k))
+        bcode = (mk, cl, fz, 'N')
+        bpts['t0011'].append((round(float(x['latitude_0011']),2), round(float(x['longitude_0011']),2), k, bcode))
+        if x['latitude_fuel_event']: bpts['tfuel'].append((round(float(x['latitude_fuel_event']),2), round(float(x['longitude_fuel_event']),2), k, bcode))
 assert nb == 21788
 # index CSV: every flight-engine row and starting state; the blanket solve's 21,788 rows stay in its own published table
 os.makedirs(OUT, exist_ok=True)
@@ -186,38 +190,60 @@ for k, b in blanket.items():
     clist.append(dict(e='BLANKET', g='starts from %.1f° to %.1f° latitude on the 19:41 arc' % (k[2], k[2]+0.5), m=k[0], y=k[1], yk='cruise level, pressure altitude', la=k[2]+0.25, lo=None, ln=None,
                       k=dict(b['k']), st=dict(b['st']), inc=sorted(b['inc'])))
 
-# positions for the linked map; each point carries the index of its cell
+# positions for the linked map. Each point carries the index of its cell and a code for that one flight
+# (outcome mark and climb policy of its row; fuel class and 22:41 class of the flight itself), so the map filters flight by flight.
 pts = {'t0011': [], 'tfuel': [], 't001937': []}
-cfgcell = {}
-for r in rows: cfgcell[(r['exp'], r['id'])] = cid[(r['exp'], r['group'], r['mach'], r['level_ft'], r['id'] if r['exp'] == 'CROSS' else '')]
+PC = []; PCI = {}
+def pc(mark, climb, fuel, q):
+    s = mark + '|' + climb + '|' + fuel + '|' + q
+    if s not in PCI: PCI[s] = len(PC); PC.append(s)
+    return PCI[s]
+cfgcell = {}; rowinfo = {}
+for r in rows:
+    cfgcell[(r['exp'], r['id'])] = cid[(r['exp'], r['group'], r['mach'], r['level_ft'], r['id'] if r['exp'] == 'CROSS' else '')]; rowinfo[(r['exp'], r['id'])] = r
 catcfg = {c['id']: ('CAT108' if c['run'] == 'CRUISE_LEVEL_PRODUCTION_108' else 'CAT7677') for c in cat['configurations']}
-fl2cfg = {}
+fq = {x['flight_id']: ('M' if x['timing_status'] == 'MEETS_THE_2241_TIMING' else 'O') for x in R('data/check-2241-266/sources/STAGE_B_RESULTS.csv')}
+fl = {}
 for f in cat['flights']:
-    ci = cfgcell[(catcfg[f['configId']], f['configId'])]; fl2cfg[f['id']] = ci
+    e = catcfg[f['configId']]; r = rowinfo[(e, f['configId'])]; ci = cfgcell[(e, f['configId'])]
+    q = fq.get(f['id']) or (r['q'] if len(r['q']) == 1 else 'N')
+    code = pc(r['mark'], r['climb'], CONT[f['continuation']], q); fl[f['id']] = (ci, code)
     p = f.get('position0011')
-    if p: pts['t0011'].append([round(p['latitude'],3), round(p['longitude'],3), ci])
+    if p: pts['t0011'].append([round(p['latitude'],3), round(p['longitude'],3), ci, code])
     x = f.get('exhaustion') or {}
-    if x.get('position'): pts['tfuel'].append([round(x['position']['latitude'],3), round(x['position']['longitude'],3), ci])
+    if x.get('position'): pts['tfuel'].append([round(x['position']['latitude'],3), round(x['position']['longitude'],3), ci, code])
 resp = R('data/terminal-responses-266/sources/RESPONSES.csv'); miss = 0
 for x in resp:
     if x['latitude_at_0019_37'] and x['longitude_at_0019_37']:
-        ci = fl2cfg.get(x['flight_id'])
-        if ci is None: miss += 1; continue
-        pts['t001937'].append([round(float(x['latitude_at_0019_37']),3), round(float(x['longitude_at_0019_37']),3), ci])
+        if x['flight_id'] not in fl: miss += 1; continue
+        ci, code = fl[x['flight_id']]
+        pts['t001937'].append([round(float(x['latitude_at_0019_37']),3), round(float(x['longitude_at_0019_37']),3), ci, code])
+LFC = {'FUEL_EVENT_COMPATIBLE_WITH_FAMILY':'W','FUEL_EVENT_AFTER_FINAL_TRANSMISSIONS':'P','':'X'}
+lfl = {}
 for f in leg['flights']:
-    ci = cfgcell.get(('LEGACY', f['configId'].split('|')[1]))
-    if ci is not None and f.get('latAt0011') is not None: pts['t0011'].append([round(f['latAt0011'],3), round(f['lonAt0011'],3), ci])
+    k = ('LEGACY', f['configId'].split('|')[1])
+    if k not in cfgcell: continue
+    r = rowinfo[k]; code = pc(r['mark'], r['climb'], LFC[f.get('fuelClass') or ''], 'N'); lfl[f['id']] = (cfgcell[k], code)
+    if f.get('latAt0011') is not None: pts['t0011'].append([round(f['latAt0011'],3), round(f['lonAt0011'],3), cfgcell[k], code])
 for p in leg['points']:
-    ci = cfgcell.get(('LEGACY', p['configId'].split('|')[1]))
-    if ci is not None and p.get('lat') is not None and p['experiment'] == 'FPC': pts['t001937'].append([round(p['lat'],3), round(p['lon'],3), ci])
+    if p.get('lat') is None or p['experiment'] != 'FPC': continue
+    k = ('LEGACY', p['configId'].split('|')[1])
+    if k not in cfgcell: continue
+    ci, code = lfl.get(p['flightId'], (cfgcell[k], pc(rowinfo[k]['mark'], rowinfo[k]['climb'], rowinfo[k]['fuel'][0], 'N')))
+    pts['t001937'].append([round(p['lat'],3), round(p['lon'],3), ci, code])
+nq = {x['flight_id']: ('M' if x['timing_status'] == 'MEETS_THE_2241_TIMING' else 'O') for x in R('data/check-2241-northern19/northern19_2241_comparison.csv')}
 for x in R('data/combined-endings/northern_closing_001937.csv'):
-    ci = cfgcell.get(('LOWN', x['parent_id'].split('#')[0]))
-    if ci is not None: pts['t001937'].append([round(float(x['latitude_deg']),3), round(float(x['longitude_deg']),3), ci])
+    k = ('LOWN', x['parent_id'].split('#')[0])
+    if k in cfgcell:
+        r = rowinfo[k]; pts['t001937'].append([round(float(x['latitude_deg']),3), round(float(x['longitude_deg']),3), cfgcell[k], pc(r['mark'], r['climb'], r['fuel'][0], nq.get(x['parent_id'], 'N'))])
+aq = {x['flight_id']: ('M' if x['timing_status'] == 'MEETS_THE_2241_TIMING' else 'O') for x in R('data/lrc-cruise-climb-assessment/ASSESSMENT_42_ROWS.csv')}
 for x in R('data/lrc-cruise-climb-pilot/pilot_accepted_flights.csv'):
-    ci = cfgcell.get(('LRC', x['configuration']))
-    if ci is not None and x['event_lat']: pts['tfuel'].append([round(float(x['event_lat']),3), round(float(x['event_lon']),3), ci])
+    k = ('LRC', x['configuration'])
+    if k in cfgcell and x['event_lat']:
+        r = rowinfo[k]; fid = '%s:%s:r%s:i%s' % (x['configuration'], x['side'], x['round'], x['index'])
+        pts['tfuel'].append([round(float(x['event_lat']),3), round(float(x['event_lon']),3), cfgcell[k], pc(r['mark'], r['climb'], lrc_fuel(x), aq.get(fid, 'N'))])
 for t in ('t0011', 'tfuel'):
-    for la, lo, k in bpts[t]: pts[t].append([la, lo, bid[k]])
+    for la, lo, k, code in bpts[t]: pts[t].append([la, lo, bid[k], pc(*code)])
 rings = {r['t'][11:16]: r for r in json.load(open('data/rings.json'))['rings']}
 summary = collections.OrderedDict()
 for r in rows: summary.setdefault(r['exp'], collections.Counter())[r['mark']] += 1
@@ -227,7 +253,7 @@ for b in blanket.values():
 summary['BLANKET'] = bs
 ordered = collections.OrderedDict((e, summary[e]) for e in EXP)
 lats = [c['la'] for c in clist if c['la'] is not None]
-meta = dict(txt=TXT, experiments=EXP, marks=MARKS, pri=PRI, fuel=FUEL, q2241=Q2241, lanes=[list(x) for x in order], counts={e: dict(v) for e, v in ordered.items()},
+meta = dict(txt=TXT, pc=PC, experiments=EXP, marks=MARKS, pri=PRI, fuel=FUEL, q2241=Q2241, lanes=[list(x) for x in order], counts={e: dict(v) for e, v in ordered.items()},
             rows=sum(sum(v.values()) for v in ordered.values()), cells=len(clist), latRange=[min(lats), max(lats)],
             mapCounts={k: len(v) for k, v in pts.items()}, responsesWithoutFlight=miss, rings={k: [rings[k]['clat'], rings[k]['clon'], rings[k]['theta']] for k in ('00:11','00:19')})
 open(OUT + '/grid.js', 'w').write('window.MH370_GRID=' + json.dumps(dict(meta=meta, cells=clist, pts=pts), separators=(',', ':')) + ';')

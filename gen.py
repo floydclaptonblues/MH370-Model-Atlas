@@ -430,6 +430,6 @@ MEWTWO_HEAD='''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta 
 pages["mewtwo-assessment.html"]=MEWTWO_HEAD+open("src/mewtwo_assessment_body.html").read()+'</body></html>'
 pages["doppler-terminal-reach.html"]=HEAD%"Offset-free Doppler and terminal reach | MH370 Model Atlas"+open("src/doppler_terminal_reach_body.html").read()+'<script>MH.nav("doppler-terminal-reach.html");</script>'+TAIL
 pages["sdu-model.html"]=HEAD%"Satellite data unit restart model | MH370 Model Atlas"+open("src/sdu_model_body.html").read()+'<script>MH.nav("sdu-model.html");</script>'+TAIL
-pages["flight-grid.html"]=HEAD%"Unified flight grid — MH370 Model Atlas"+open("src/flight_grid_body.html").read()+'<script src="data/unified-grid/grid.js?v=20261223b"></script><script src="src/flight_grid.js?v=20261223c"></script><script>MH.nav("flight-grid.html");</script>'+TAIL
+pages["flight-grid.html"]=HEAD%"Unified flight grid — MH370 Model Atlas"+open("src/flight_grid_body.html").read()+'<script src="data/unified-grid/grid.js?v=20261223d"></script><script src="src/flight_grid.js?v=20261223d"></script><script>MH.nav("flight-grid.html");</script>'+TAIL
 for k,v in pages.items(): open(k,"w").write(v)
 
