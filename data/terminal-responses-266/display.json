@@ -223,7 +223,7 @@
   "revision": "c370b2cf70b9",
   "cruise_revision": "2a016b1294fa",
   "commit_short": "429c11c",
-  "source_base": "https://github.com/floydclaptonblues/MH370-Ocean-GLORYS-Data/blob/429c11c4d41d7f26de46aaa71e74cba0cc3b401e/reports/diagnostic/CATALOGUE_TERMINAL/",
+  "source_base": "https://github.com/floydclaptonblues/MH370ATLASPUBLICREPO/blob/main/429c11c4/reports/diagnostic/CATALOGUE_TERMINAL/",
   "local_base": "data/terminal-responses-266/sources/"
  }
 }
