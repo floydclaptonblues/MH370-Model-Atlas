@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unified flight grid — MH370 Model Atlas</title><meta name="description" content="Part of the MH370 Model Atlas: an independent, physics-based reconstruction of the final flight of 9M-MRO from Inmarsat satellite measurements, aircraft performance and ocean transport."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css?v=atlas-20261223"><script src="common.js?v=atlas-20261223"></script></head><body><div class="wrap"><nav id="nav"></nav><h1>Unified flight grid <span class="tag prov">preview &middot; 23 December 2026</span></h1>
+<div class="card"><h2>Every public flight experiment on one grid</h2>
+<p>This page places the configurations and trials of seven flight experiments on one set of axes: commanded Mach, level at 19:41 UTC and latitude at 19:41 UTC. It is a display of saved results. No flight was computed to make it, nothing is interpolated between tested points, and each experiment keeps its own rule and its own wording for outcomes. A mark means what that experiment&rsquo;s rule says, not a common standard.</p>
+<p class="sub">It sits beside the existing <a href="flight-lab.html">Flight Dynamics Lab</a>, which is unchanged. Where an experiment did not save a quantity, its cells are placed in a labelled &ldquo;not saved&rdquo; lane; they are not positioned by guesswork. Model positions are conditional airborne states, not crash locations, and counts are not probabilities.</p></div>
+<div class="card"><h2>Grid</h2>
+<div class="fg-wrap">
+ <div class="fg-left">
+  <div class="fg-canvas"><canvas id="fg3" width="1100" height="760" aria-label="Three-dimensional grid of tested configurations"></canvas></div>
+  <p class="sub" id="fg-count" style="margin:6px 0"></p>
+  <div class="fg-row"><button type="button" id="fg-v1">Mach &times; level</button><button type="button" id="fg-v2">Mach &times; 19:41 position</button><button type="button" id="fg-v3">Angled</button><span class="sub">Drag to turn. Click a mark for its record.</span></div>
+ </div>
+ <div class="fg-right">
+  <fieldset><legend>Experiment</legend><div id="fg-exp"></div></fieldset>
+  <fieldset><legend>Outcome under that experiment&rsquo;s own rule</legend><div id="fg-mark"></div></fieldset>
+  <fieldset><legend>Climb policy</legend><div id="fg-climb"></div></fieldset>
+ </div>
+</div></div>
+<div class="card" id="fg-detail-card"><h2>Selected cell</h2><div id="fg-detail"><p class="sub">Click a mark in the grid.</p></div></div>
+<div class="card"><h2>Where those flights are on the map</h2>
+<div class="fg-row"><label><input type="radio" name="fgt" value="t0011" checked> 00:11 UTC</label><label><input type="radio" name="fgt" value="tfuel"> fuel exhaustion</label><label><input type="radio" name="fgt" value="t001937"> 00:19:37 UTC</label></div>
+<div class="fg-canvas" style="max-width:720px"><canvas id="fgm" width="900" height="640" aria-label="Map of saved model positions for the cells shown"></canvas></div>
+<p class="sub" id="fg-mapnote" style="margin-top:6px"></p></div>
+<div class="card"><h2>What is on the grid, and what is not</h2>
+<div class="scroll"><table id="fg-cov"></table></div>
+<div class="note" style="margin-top:8px"><b>Not placed on the grid.</b> The <a href="cruise-blanket.html">cruise blanket solve</a> is published as one summary row per speed (27 speeds, Mach 0.66 to 0.79), not as individual flights. The <a href="crossing-and-endings.html">19:41 crossing table</a> lists 765 arrival states at five speeds from Mach 0.62 to 0.84; those are starting states, not tested flights. No fast-model result is on the public record at row level, so that mark has no entries. For the 523 trials at Mach 0.80 to 0.84, the comparison with the 22:41 measurement and the trial positions are not yet on the public record and are not shown.</div>
+<p class="sub" style="margin-top:6px">Downloads: <a href="data/unified-grid/UNIFIED_INDEX.csv">every row with its experiment, original outcome and source (CSV, 6,798 rows)</a> &middot; <a href="data/unified-grid/COVERAGE.csv">coverage by experiment (CSV)</a> &middot; <a href="data/low-speed-northern/README.md">the two low-speed tables</a> &middot; <a href="data/task042-mach080-084/TRIALS_523.csv">the 523 trials (CSV)</a> &middot; <a href="scripts/build_unified_grid.py">import script</a></p></div>
+<style>
+.fg-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,300px);gap:10px}
+@media(max-width:900px){.fg-wrap{grid-template-columns:minmax(0,1fr)}}
+.fg-canvas{background:#fff;box-shadow:var(--sunken);padding:2px}
+.fg-canvas canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
+#fgm{touch-action:auto}
+.fg-row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:6px 0}
+.fg-right fieldset{border:2px groove #eee;margin:0 0 8px;padding:6px 8px;min-width:0}
+.fg-right legend{font-weight:700;padding:0 4px}
+.fg-right label{display:flex;gap:6px;align-items:flex-start;margin:3px 0;line-height:1.3}
+.fg-g{display:inline-block;width:16px;height:16px;flex:none}
+#fg-detail table td,#fg-detail table th{font-size:12.5px}
+#fg-cov td.n{white-space:nowrap}
+</style>
+<script src="data/unified-grid/grid.js?v=20261223"></script><script src="src/flight_grid.js?v=20261223"></script><script>MH.nav("flight-grid.html");</script></div></body></html>
