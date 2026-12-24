@@ -1,7 +1,8 @@
 # 22:41 timing comparison of saved flights (published 24 December 2026)
 
-Each table compares saved model flights with the timing measured at 22:41:22 UTC, the one cruise timing measurement that none of
-these flights was fitted to. The comparisons were made from saved states. No flight was rerun for this release.
+Each table compares saved model flights with the timing measured at 22:41:22 UTC, which was not part of any of these experiments'
+acceptance rules. The starting Mach 0.80-0.84 trials did fit the 22:41 frequency, and their set-up had prior exposure to the 22:41 timing.
+The comparisons were made from saved states. No flight was rerun for this release.
 
 | File | Flights | Result |
 |---|---|---|

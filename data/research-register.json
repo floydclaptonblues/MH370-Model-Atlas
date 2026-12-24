@@ -66,7 +66,9 @@
       "numerical_checks": "Position at 00:11 within 0.019 km of the engine on 12,597 trial flights, with the same timing decision on all of them; no disagreement on 535 configurations; 383 later engine flights on its commands: all 337 with a definite classing filed beforehand came out as classed, and 6 of 46 borderline cases passed.",
       "acceptance_rule": "Timing met at 20:41, 21:41 and 00:11, engine fuel above the reserve at 00:11, lift within the limit. Frequency and 22:41 not used.",
       "outcome": "21,788 timing solutions; 8,983 accepted and 980 possible. From starts inside the published 19:41 range at Mach 0.67 to 0.78: 5,449 accepted or possible at 29.37–36.17°S at 00:11, continuous to 0.08°. All 293 catalogue flights lie inside the band.",
-      "successor": [],
+      "successor": [
+        "check-2241-saved"
+      ],
       "evidence": [
         "cruise-blanket.html",
         "data/cruise-blanket-20261215/blanket_solutions.csv.gz",
@@ -209,7 +211,9 @@
       "numerical_checks": "All 10 samples pass 20 adjacent-step comparisons at 15, 7.5 and 3.75 seconds.",
       "acceptance_rule": "Model support and imposed engine-fuel-loss window 00:16:29–00:17:59. No statistical satellite-fit acceptance threshold.",
       "outcome": "Ten numerically repeatable samples retained. Saved-trial fuel-buffer sensitivity favours a different sampled Mach after imposing a 2-second buffer.",
-      "successor": [],
+      "successor": [
+        "check-2241-saved"
+      ],
       "evidence": [
         "mach080-084.html",
         "data/task042-mach080-084/source_manifest.json"
@@ -341,6 +345,29 @@
           "Prior exposure is disclosed; numerical agreement is not an estimate of physical model uncertainty."
         ]
       }
+    },
+    {
+      "id": "check-2241-saved",
+      "title": "22:41 comparison of saved blanket, Mach 0.80–0.84 and continuation flights",
+      "category": "Measurement checks",
+      "run_id": "CHECK_2241_SAVED_20261224",
+      "question": "How do the saved flights of the cruise blanket solve, the starting Mach 0.80–0.84 study and the 74-arrival continuation compare with the timing measured at 22:41?",
+      "population": "9,963 accepted or possible fast-model blanket solutions; 523 saved trials of the starting-Mach study; 89 accepted continuation flights. A stratified sample of 200 blanket solutions and the 18 closest to the limit were also flown in the full flight engine.",
+      "varied": "Nothing. Saved states were compared; no flight was rerun for this release.",
+      "execution": "Compiled and published 24 December 2026 from saved states. The blanket comparison is a fast-model result.",
+      "numerical_checks": "Each blanket row matched to the published solutions table by row number, Mach, 19:41 latitude and 00:11 position (0 mismatches of 9,963). Engine and fast model give the same outcome in all 200 sampled solutions (largest timing difference 0.026 microseconds); 1 of the 18 closest to the limit changes side.",
+      "acceptance_rule": "Timing within 43 microseconds at 22:41:22 UTC. Retrospective comparison with disclosed prior exposure; not part of any of these experiments' acceptance rules; no refit or removal.",
+      "outcome": "Blanket: 7,948 within, 2,015 outside; the 11,825 solutions rejected for fuel or lift have no comparison. Starting-Mach study: 56 within, 463 outside, 4 ended before 22:41; 39 of the 238 eligible trials within. Continuation: 66 within, 23 outside, the saved result of that run.",
+      "successor": [],
+      "evidence": [
+        "flight-grid.html",
+        "data/check-2241-saved-20261224/README.md",
+        "data/check-2241-saved-20261224/BLANKET_2241_9963.csv",
+        "data/check-2241-saved-20261224/TASK042_2241_523.csv",
+        "data/check-2241-saved-20261224/CONTINUATION_2241_89.csv"
+      ],
+      "limits": "A consistency check, not independent confirmation or a location. The starting-Mach trials fitted the 22:41 frequency and their set-up had prior exposure to the 22:41 timing; five of their states come from a geometry mesh. The continuation values are not the separate full-step and half-step comparison recorded for those flights. Counts are not probabilities.",
+      "execution_status": "completed_scope"
     },
     {
       "id": "tier2-terminal",
