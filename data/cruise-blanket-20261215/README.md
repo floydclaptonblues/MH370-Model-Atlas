@@ -15,6 +15,7 @@ Public extract. The page is [cruise-blanket.html](../../cruise-blanket.html).
 - `status`: `accepted`; `possible` (within 80 kg of the fuel reserve or 0.003 of the lift limit, the fast model's resolution); `fuel ends before 00:11`; `beyond the lift limit`.
 - `engine_fuel_above_reserve_0011_kg`: estimated engine fuel above the 6.8 kg reserve at 00:11.
 - `fuel_event_utc_s_after_midnight`, `fuel_event_s_before_001929`: when engine fuel ends, if it does within the modelled cruise. Blank where it does not.
+- `latitude_fuel_event`, `longitude_fuel_event`: the position at that fuel event. **Where the event time is blank (4,262 rows) this pair is the position at the end of the modelled cruise, about 30 minutes after 00:11 UTC, with engine fuel remaining. It is not a fuel-exhaustion position.** The latest recorded event is at 00:41:02.9 UTC. (Note added 23 December 2026; the table itself is unchanged.)
 - `cruise_level_run_by_engine`: true for 25,661, 27,830, 29,987, 30,053, 31,946 and 33,985 ft.
 - `speed_within_engine_runs`: true for Mach 0.67 to 0.78.
 - `start_within_published_1941_range_for_speed`: the start latitude lies inside the stretch of the 19:41 ring crossed by the published arrivals at that speed.

@@ -138,7 +138,7 @@ for x in R('data/crossing-1941/priority_102_arrivals.csv'):
 # 7. cruise blanket solve (fast model): aggregated by start, speed and cruise level; rows stay in the published table
 import gzip
 BST = {'accepted':'a','possible':'p','fuel ends before 00:11':'n','beyond the lift limit':'n'}
-blanket = collections.OrderedDict(); bpts = {'t0011': [], 'tfuel': []}; nb = 0
+blanket = collections.OrderedDict(); bpts = {'t0011': [], 'tfuel': [], 'thorizon': []}; nb = 0
 with gzip.open('data/cruise-blanket-20261215/blanket_solutions.csv.gz', 'rt') as fh:
     for x in csv.DictReader(fh):
         nb += 1; mk = BST[x['status']]; cl = 'U' if x['incoming_level_ft'] == x['cruise_level_ft'] else 'C'
@@ -151,7 +151,9 @@ with gzip.open('data/cruise-blanket-20261215/blanket_solutions.csv.gz', 'rt') as
         b['k'][mk + '|' + cl + '|' + fz + '|N'] += 1; b['st'][x['status']] += 1; b['inc'].add(int(x['incoming_level_ft']))
         bcode = (mk, cl, fz, 'N')
         bpts['t0011'].append((round(float(x['latitude_0011']),2), round(float(x['longitude_0011']),2), k, bcode))
-        if x['latitude_fuel_event']: bpts['tfuel'].append((round(float(x['latitude_fuel_event']),2), round(float(x['longitude_fuel_event']),2), k, bcode))
+        # the source fills this position column for every row; without a recorded event time it is the state at the end of the
+        # modelled cruise with engine fuel remaining, not a fuel-exhaustion position (corrected 23 Dec 2026)
+        if x['latitude_fuel_event']: bpts['tfuel' if x['fuel_event_utc_s_after_midnight'] else 'thorizon'].append((round(float(x['latitude_fuel_event']),2), round(float(x['longitude_fuel_event']),2), k, bcode))
 assert nb == 21788
 # index CSV: every flight-engine row and starting state; the blanket solve's 21,788 rows stay in its own published table
 os.makedirs(OUT, exist_ok=True)
@@ -192,7 +194,7 @@ for k, b in blanket.items():
 
 # positions for the linked map. Each point carries the index of its cell and a code for that one flight
 # (outcome mark and climb policy of its row; fuel class and 22:41 class of the flight itself), so the map filters flight by flight.
-pts = {'t0011': [], 'tfuel': [], 't001937': []}
+pts = {'t0011': [], 'tfuel': [], 'thorizon': [], 't001937': []}
 PC = []; PCI = {}
 def pc(mark, climb, fuel, q):
     s = mark + '|' + climb + '|' + fuel + '|' + q
@@ -242,7 +244,7 @@ for x in R('data/lrc-cruise-climb-pilot/pilot_accepted_flights.csv'):
     if k in cfgcell and x['event_lat']:
         r = rowinfo[k]; fid = '%s:%s:r%s:i%s' % (x['configuration'], x['side'], x['round'], x['index'])
         pts['tfuel'].append([round(float(x['event_lat']),3), round(float(x['event_lon']),3), cfgcell[k], pc(r['mark'], r['climb'], lrc_fuel(x), aq.get(fid, 'N'))])
-for t in ('t0011', 'tfuel'):
+for t in ('t0011', 'tfuel', 'thorizon'):
     for la, lo, k, code in bpts[t]: pts[t].append([la, lo, bid[k], pc(*code)])
 rings = {r['t'][11:16]: r for r in json.load(open('data/rings.json'))['rings']}
 summary = collections.OrderedDict()
