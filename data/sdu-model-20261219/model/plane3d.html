@@ -269,10 +269,10 @@ function power(fn) {
   const tx = D.sdu && ST.sdu && ST.sdu.logged;
   const map = {
     always: true, captFI: !!o.captFI, foFI: !!o.foFI, p110: !!(o.lMain || o.lXfr), p210: !!(o.rMain || o.rXfr), p310: !!(o.acStby || o.batBus || o.c1 || o.c2),
-    lDC: !!o.lDC, rDC: !!o.rDC, e3: !!(o.c1 || o.c2 || o.acStby), bat: !!sw.battery, bkc: bkpOn, aims: !!(o.lDC || o.rDC || o.batBus), cb: !!ST.cb.satcom,
+    lDC: !!('lTRU' in o ? o.lTRU : o.lDC), rDC: !!('rTRU' in o ? o.rTRU : o.rDC), e3: !!(o.c1 || o.c2 || o.acStby), bat: !!sw.battery, bkc: bkpOn, aims: !!('aimsL' in o ? (o.aimsL || o.aimsR) : (o.lDC || o.rDC || o.batBus)), cb: !!ST.cb.satcom,
     sdu: !!D.sdu, hga: !!tx, cvr: !!D.cvr, apu: o.apuState === "running" || o.apuState === "starting", rat: !!o.rat, engL: !!e.L, engR: !!e.R,
     lIDG: !!o.lIDG, rIDG: !!o.rIDG, bkL: !!(e.L && sw.bkpL), bkR: !!(e.R && sw.bkpR), bkOut: o.lXfr === "Backup converter" || o.rXfr === "Backup converter",
-    apuGen: !!o.apuGen, tie, aimsData: !!D.sdu && !!(o.lDC || o.rDC || o.batBus), tx: !!tx, batOn: !!o.onBattery || o.batBus === "Main battery",
+    apuGen: !!o.apuGen, tie, aimsData: !!D.sdu && !!('aimsL' in o ? (o.aimsL || o.aimsR) : (o.lDC || o.rDC || o.batBus)), tx: !!tx, batOn: !!o.onBattery || o.batBus === "Main battery",
     c1Capt: /C1/.test(String(o.captFI || "")), c2: !!o.c2 && !!o.foFI
   };
   return map[fn];

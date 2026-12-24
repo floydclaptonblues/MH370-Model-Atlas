@@ -22,6 +22,20 @@ cutaway, brute-force tests). Everything here runs in a browser or with Node.js 1
   04 power-routing exhaustive outcomes and fuzz summary; 05 linked page vs worker; 07 seed-31 rerun after the heater fix;
   08 panel vs grid.
 
+## Change of 24 December 2026 (power routing only)
+power.html and its copy of the routing function in brute.html, and the keys plane3d.html reads:
+- Each main DC bus is now a second source for the other (Malaysian SIR pp. 72-73), so one TRU carries both main DC busses.
+- Galleys and utility busses are no longer shed automatically when one generator carries both mains. ELMS sheds only when load
+  exceeds available power (SIR p. 69); no load figures are held, so shedding is a manual input, off by default.
+- The AIMS cabinets' power feeds are modelled (SIR pp. 85-86; input-loss rule SIR p. 378). Their data output is not.
+- An ACARS row is added to the device table (SIR pp. 376-377); ACARS is not modelled.
+Nothing in the oscillator, the retained settings or the cold-cabin test changed. Checked across all 16,384 switch, breaker and
+engine states against the previous version: SDU, voice recorder, TCAS, IFE, captain's and F/O instruments, APU and RAT states
+are identical in every state; the eight counts in reproduction/04_exhaustive_outcomes.csv are reproduced; 1,000 random
+sequences (40,000 actions) broke none of the stated invariants. The left main DC bus changes in 1,452 states and the galley
+indication in 1,940. The reproduction/ files are the 19 December rerun and are unchanged.
+SHA256SUMS.txt is updated for the three files.
+
 ## Raw grid
 SDU_Cold_Cabin_Grid.csv.gz, 333,987,933 bytes, SHA-256
 0df7870b2cbb12838b49f619eafdb5a1bc1e8ac61b6e5806d28b6dbae5e85557

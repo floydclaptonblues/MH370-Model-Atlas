@@ -107,7 +107,7 @@ function initialState() {
     t: 0, inFlight: true,
     eng: { L: true, R: true },
     sw: { battery: true, apuSel: "OFF", apuGen: true, busTieL: true, busTieR: true, genL: true, genR: true,
-          discL: false, discR: false, bkpL: true, bkpR: true, cabinUtil: true, ifePass: true },
+          discL: false, discR: false, bkpL: true, bkpR: true, cabinUtil: true, ifePass: true, elmsShed: false },
     cb: { satcom: true },                      // E/E bay SATCOM breakers closed (true = in)
     apu: { state: "off", t0: null },           // off | starting | running
     rat: false, xfrDeadSince: null,
@@ -129,7 +129,7 @@ function evaluate(S) {
   if (lIDG) lMain = "L IDG"; else if (apuGen && sw.busTieL) lMain = "APU GEN"; else if (rIDG && sw.busTieL && sw.busTieR) lMain = "R IDG via bus ties";
   if (rIDG) rMain = "R IDG"; else if (apuGen && sw.busTieR) rMain = "APU GEN"; else if (lIDG && sw.busTieL && sw.busTieR) rMain = "L IDG via bus ties";
   const gens = (lIDG ? 1 : 0) + (rIDG ? 1 : 0) + (apuGen ? 1 : 0);
-  // single generator carrying both mains -> utility/galley load shed [R13 secondary]
+  // one generator carrying both mains (reported only; load shedding is a manual input, see R13)
   const singleBoth = !!lMain && !!rMain && gens === 1;
   // --- backup system: powers a transfer bus whose main bus is unpowered [R5]; transfer never feeds main [R6] ---
   const bkp = (e.L && sw.bkpL) || (e.R && sw.bkpR);
@@ -139,7 +139,9 @@ function evaluate(S) {
   if (S.inFlight && !lXfr && !rXfr && S.xfrDeadSince !== null && S.t - S.xfrDeadSince >= 15) S.rat = true;  // AMM 24-33-00 p.12: >15 s
   // --- DC [R9] ---
   const c1 = !!lXfr || S.rat, c2 = !!rXfr || S.rat;
-  const lDC = lXfr ? "L TRU" : null, rDC = rXfr ? "R TRU" : null;
+  // each main DC bus is a second source for the other (Malaysian SIR pp. 72-73) [R9]
+  const lTRU = !!lXfr, rTRU = !!rXfr;
+  const lDC = lTRU ? "L TRU" : (rTRU ? "R main DC (second source)" : null), rDC = rTRU ? "R TRU" : (lTRU ? "L main DC (second source)" : null);
   const captFI = c1 ? "C1 TRU" : c2 ? "C2 TRU (alternate)" : (sw.battery ? "Main battery" : null);
   const foFI = c2 ? "C2 TRU" : null;
   const batBus = c1 || c2 ? "CAPT FLT INST bus" : (sw.battery ? "Main battery" : null);  // AMM 24-00-00 p.10
@@ -147,7 +149,10 @@ function evaluate(S) {
   const acStby = lXfr ? "L XFR (normal)" : (sw.battery ? "Standby inverter (battery)" : null);
   const onBattery = !c1 && !c2 && sw.battery;   // true standby: no TRU source at all
   // --- utility & galleys [R12, R13] ---
-  const util = (m) => m && sw.cabinUtil && !singleBoth;
+  const util = (m) => m && sw.cabinUtil && !sw.elmsShed;
+  // --- AIMS cabinets [R14]: left on the two instrument busses, right on the two main DC busses ---
+  const aimsOf = (a, b) => (a && b) ? "both feeds" : (a || b) ? "one feed" : null;
+  const aimsL = aimsOf(captFI, foFI), aimsR = aimsOf(lDC, rDC);
   const D = {};
   const dev = (id, on, via) => { D[id] = { on: !!on, via: on ? via : "" }; };
   dev("sdu", lMain && S.cb.satcom, `L MAIN AC ← ${lMain} · SATCOM breakers in`);
@@ -164,8 +169,10 @@ function evaluate(S) {
   dev("captFI", captFI, `CAPT FLT INST ← ${captFI}`);
   dev("foFI", foFI, `F/O FLT INST ← ${foFI}`);
   dev("stby", acStby, `AC STANDBY ← ${acStby}`);
+  dev("aimsL", aimsL, `CAPT / F/O FLT INST · ${aimsL}`);
+  dev("aimsR", aimsR, `L / R MAIN DC · ${aimsR}`);
   dev("fcdc", e.L || e.R || !!lDC || !!rDC || sw.battery, (e.L || e.R) ? "PSAs ← backup-generator PMGs" : "PSAs ← DC / hot battery");
-  S.out = { rat: S.rat, apuState: S.apu.state, lIDG, rIDG, apuGen, lMain, rMain, lXfr, rXfr, bkp, gens, singleBoth, c1, c2, lDC, rDC, captFI, foFI, batBus, hotBat, acStby, onBattery,
+  S.out = { rat: S.rat, apuState: S.apu.state, lIDG, rIDG, apuGen, lMain, rMain, lXfr, rXfr, bkp, gens, singleBoth, c1, c2, lTRU, rTRU, lDC, rDC, aimsL, aimsR, captFI, foFI, batBus, hotBat, acStby, onBattery,
             lUtil: util(lMain), rUtil: util(rMain), D };
   return S.out;
 }
@@ -182,8 +189,6 @@ function diffLog(S) {
   for (const [k, n] of [["sdu", "SDU"], ["cvr", "Cockpit voice recorder"], ["ife", "IFE / passenger satphone"], ["tcas", "TCAS"]])
     if (o.D[k].on !== p.D[k].on) logE(S, `${n} ${o.D[k].on ? "powered" : "lost power"}`, o.D[k].on ? "" : "bad");
   if (o.rat && !p.rat) logE(S, "RAT deploy command: both AC transfer busses unpowered >15 s in flight (generator power-ready taken as immediate: assumed)", "warn");
-  if (o.singleBoth && !p.singleBoth) logE(S, "One generator carrying both mains: galleys and utility busses shed (assumed rule)");
-  if (!o.singleBoth && p.singleBoth && (o.lMain || o.rMain)) logE(S, "Galley/utility load restored");
   if (o.onBattery !== p.onBattery) logE(S, o.onBattery ? "No TRU power: captain's instruments on MAIN BATTERY until RAT power arrives" : "Captain's instruments back on a TRU", o.onBattery ? "bad" : "");
   if ((o.captFI || "") !== (p.captFI || "") && o.captFI && !o.onBattery) logE(S, `Captain's flight instrument bus now fed from ${o.captFI}`);
 }

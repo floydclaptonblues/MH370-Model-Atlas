@@ -147,7 +147,7 @@ a{color:var(--navy)}
       </div>
       <div class="sunk where">
         <div><b>Not in the E/E bay:</b> the SDU, RFU and HPA sit on the E11 rack in the crown, aft of doors 3. The voice recorder is on rack E7 in the aft cabin ceiling.</div>
-        <div><b>Not modelled:</b> the AIMS cabinets, which have redundant DC feeds. A missing valid Flight ID at 18:25 does not show which feed, if any, was cut.</div>
+        <div><b>AIMS cabinets:</b> their power feeds are modelled (left on the captain's and F/O's instrument busses, right on the two main DC busses). What the cabinets send is not modelled. A missing valid Flight ID at 18:25 does not show that a cabinet lost power.</div>
       </div>
     </div>
   </div>
@@ -394,7 +394,7 @@ function initialState() {
     t: 0, inFlight: true,
     eng: { L: true, R: true },
     sw: { battery: true, apuSel: "OFF", apuGen: true, busTieL: true, busTieR: true, genL: true, genR: true,
-          discL: false, discR: false, bkpL: true, bkpR: true, cabinUtil: true, ifePass: true },
+          discL: false, discR: false, bkpL: true, bkpR: true, cabinUtil: true, ifePass: true, elmsShed: false },
     cb: { satcom: true },                      // E/E bay SATCOM breakers closed (true = in)
     apu: { state: "off", t0: null },           // off | starting | running
     rat: false, xfrDeadSince: null,
@@ -416,7 +416,7 @@ function evaluate(S) {
   if (lIDG) lMain = "L IDG"; else if (apuGen && sw.busTieL) lMain = "APU GEN"; else if (rIDG && sw.busTieL && sw.busTieR) lMain = "R IDG via bus ties";
   if (rIDG) rMain = "R IDG"; else if (apuGen && sw.busTieR) rMain = "APU GEN"; else if (lIDG && sw.busTieL && sw.busTieR) rMain = "L IDG via bus ties";
   const gens = (lIDG ? 1 : 0) + (rIDG ? 1 : 0) + (apuGen ? 1 : 0);
-  // single generator carrying both mains -> utility/galley load shed [R13 secondary]
+  // one generator carrying both mains (reported only; load shedding is a manual input, see R13)
   const singleBoth = !!lMain && !!rMain && gens === 1;
   // --- backup system: powers a transfer bus whose main bus is unpowered [R5]; transfer never feeds main [R6] ---
   const bkp = (e.L && sw.bkpL) || (e.R && sw.bkpR);
@@ -426,7 +426,9 @@ function evaluate(S) {
   if (S.inFlight && !lXfr && !rXfr && S.xfrDeadSince !== null && S.t - S.xfrDeadSince >= 15) S.rat = true;  // AMM 24-33-00 p.12: >15 s
   // --- DC [R9] ---
   const c1 = !!lXfr || S.rat, c2 = !!rXfr || S.rat;
-  const lDC = lXfr ? "L TRU" : null, rDC = rXfr ? "R TRU" : null;
+  // each main DC bus is a second source for the other (Malaysian SIR pp. 72-73) [R9]
+  const lTRU = !!lXfr, rTRU = !!rXfr;
+  const lDC = lTRU ? "L TRU" : (rTRU ? "R main DC (second source)" : null), rDC = rTRU ? "R TRU" : (lTRU ? "L main DC (second source)" : null);
   const captFI = c1 ? "C1 TRU" : c2 ? "C2 TRU (alternate)" : (sw.battery ? "Main battery" : null);
   const foFI = c2 ? "C2 TRU" : null;
   const batBus = c1 || c2 ? "CAPT FLT INST bus" : (sw.battery ? "Main battery" : null);  // AMM 24-00-00 p.10
@@ -434,7 +436,10 @@ function evaluate(S) {
   const acStby = lXfr ? "L XFR (normal)" : (sw.battery ? "Standby inverter (battery)" : null);
   const onBattery = !c1 && !c2 && sw.battery;   // true standby: no TRU source at all
   // --- utility & galleys [R12, R13] ---
-  const util = (m) => m && sw.cabinUtil && !singleBoth;
+  const util = (m) => m && sw.cabinUtil && !sw.elmsShed;
+  // --- AIMS cabinets [R14]: left on the two instrument busses, right on the two main DC busses ---
+  const aimsOf = (a, b) => (a && b) ? "both feeds" : (a || b) ? "one feed" : null;
+  const aimsL = aimsOf(captFI, foFI), aimsR = aimsOf(lDC, rDC);
   const D = {};
   const dev = (id, on, via) => { D[id] = { on: !!on, via: on ? via : "" }; };
   dev("sdu", lMain && S.cb.satcom, `L MAIN AC ← ${lMain} · SATCOM breakers in`);
@@ -451,8 +456,10 @@ function evaluate(S) {
   dev("captFI", captFI, `CAPT FLT INST ← ${captFI}`);
   dev("foFI", foFI, `F/O FLT INST ← ${foFI}`);
   dev("stby", acStby, `AC STANDBY ← ${acStby}`);
+  dev("aimsL", aimsL, `CAPT / F/O FLT INST · ${aimsL}`);
+  dev("aimsR", aimsR, `L / R MAIN DC · ${aimsR}`);
   dev("fcdc", e.L || e.R || !!lDC || !!rDC || sw.battery, (e.L || e.R) ? "PSAs ← backup-generator PMGs" : "PSAs ← DC / hot battery");
-  S.out = { rat: S.rat, apuState: S.apu.state, lIDG, rIDG, apuGen, lMain, rMain, lXfr, rXfr, bkp, gens, singleBoth, c1, c2, lDC, rDC, captFI, foFI, batBus, hotBat, acStby, onBattery,
+  S.out = { rat: S.rat, apuState: S.apu.state, lIDG, rIDG, apuGen, lMain, rMain, lXfr, rXfr, bkp, gens, singleBoth, c1, c2, lTRU, rTRU, lDC, rDC, aimsL, aimsR, captFI, foFI, batBus, hotBat, acStby, onBattery,
             lUtil: util(lMain), rUtil: util(rMain), D };
   return S.out;
 }
@@ -469,8 +476,6 @@ function diffLog(S) {
   for (const [k, n] of [["sdu", "SDU"], ["cvr", "Cockpit voice recorder"], ["ife", "IFE / passenger satphone"], ["tcas", "TCAS"]])
     if (o.D[k].on !== p.D[k].on) logE(S, `${n} ${o.D[k].on ? "powered" : "lost power"}`, o.D[k].on ? "" : "bad");
   if (o.rat && !p.rat) logE(S, "RAT deploy command: both AC transfer busses unpowered >15 s in flight (generator power-ready taken as immediate: assumed)", "warn");
-  if (o.singleBoth && !p.singleBoth) logE(S, "One generator carrying both mains: galleys and utility busses shed (assumed rule)");
-  if (!o.singleBoth && p.singleBoth && (o.lMain || o.rMain)) logE(S, "Galley/utility load restored");
   if (o.onBattery !== p.onBattery) logE(S, o.onBattery ? "No TRU power: captain's instruments on MAIN BATTERY until RAT power arrives" : "Captain's instruments back on a TRU", o.onBattery ? "bad" : "");
   if ((o.captFI || "") !== (p.captFI || "") && o.captFI && !o.onBattery) logE(S, `Captain's flight instrument bus now fed from ${o.captFI}`);
 }
@@ -559,6 +564,7 @@ const SW = [
   { k: "apuSel", n: "APU selector", sel: ["OFF", "ON", "START"], light: s => s.apu.state === "running" ? "RUN" : s.apu.state === "starting" ? "START" : "", green: true },
   { k: "cabinUtil", n: "CABIN/UTILITY", on: "ON", off: "OFF", light: s => !s.sw.cabinUtil ? "OFF" : "" },
   { k: "ifePass", n: "IFE/PASS SEATS", on: "ON", off: "OFF", light: s => !s.sw.ifePass ? "OFF" : "" },
+  { k: "elmsShed", n: "ELMS LOAD SHED (model input)", on: "SHED", off: "NONE", light: s => s.sw.elmsShed ? "SHED" : "" },
   { k: "busTieL", n: "L BUS TIE", on: "AUTO", off: "ISLN", light: s => !s.sw.busTieL ? "ISLN" : "" },
   { k: "busTieR", n: "R BUS TIE", on: "AUTO", off: "ISLN", light: s => !s.sw.busTieR ? "ISLN" : "" },
   { k: "genL", n: "L GEN CTRL", on: "ON", off: "OFF", light: s => !s.out.lIDG ? "OFF" : "" },
@@ -704,8 +710,8 @@ function drawDiagram() {
   setLn("l_lu", o.lUtil); setLn("l_ru", o.rUtil); setNd("n_lutil", o.lUtil); setNd("n_rutil", o.rUtil);
   setLn("l_cvr", o.D.cvr.on); setNd("n_cvr", o.D.cvr.on);
   setLn("l_ltru", o.lXfr); setLn("l_c1", o.lXfr); setLn("l_c2", o.rXfr); setLn("l_rtru", o.rXfr);
-  setNd("n_ltru", o.lDC); setNd("n_c1", o.c1); setNd("n_c2", o.c2); setNd("n_rtru", o.rDC);
-  setLn("l_ldc", o.lDC, 1); setLn("l_cfi", o.c1, 1); setLn("l_bb", o.c1, 1); setLn("l_fofi", o.c2, 1); setLn("l_rdc", o.rDC, 1);
+  setNd("n_ltru", o.lTRU); setNd("n_c1", o.c1); setNd("n_c2", o.c2); setNd("n_rtru", o.rTRU);
+  setLn("l_ldc", o.lTRU, 1); setLn("l_cfi", o.c1, 1); setLn("l_bb", o.c1, 1); setLn("l_fofi", o.c2, 1); setLn("l_rdc", o.rTRU, 1);
   setLn("b_ldc", o.lDC, 1); setLn("b_cfi", o.captFI, 1); setLn("b_batbus", o.batBus, 1); setLn("b_fofi", o.foFI, 1); setLn("b_rdc", o.rDC, 1);
   setNd("n_rat", S.rat); $("n_rat").querySelector("text").textContent = S.rat ? "RAT DEPLOYED" : "RAT (stowed)";
   setLn("l_rc1", S.rat && !o.lXfr); setLn("l_rc2", S.rat && !o.rXfr);
@@ -722,10 +728,11 @@ const RACK = [
   ["BPCU (bus power control)", o => o.lMain || o.rMain, 0, "Bus tie logic"],
   ["ELMS power panels", o => o.lMain || o.rMain || o.lXfr || o.rXfr, 0, "Load shed; breakers incl. SATCOM"],
   ["Backup converter", o => o.bkp && (o.lXfr === "Backup converter" || o.rXfr === "Backup converter"), 0, "400 Hz from backup gens"],
-  ["L TRU", o => o.lDC, 1, "→ L main DC"], ["R TRU", o => o.rDC, 1, "→ R main DC"],
+  ["L TRU", o => o.lTRU, 1, "→ L main DC"], ["R TRU", o => o.rTRU, 1, "→ R main DC"],
+  ["L main DC bus", o => o.lDC, 1, "L TRU, else R main DC"], ["R main DC bus", o => o.rDC, 1, "R TRU, else L main DC"],
   ["C1 TRU", o => o.c1, 1, "→ capt flt inst, battery bus"], ["C2 TRU", o => o.c2, 1, "→ F/O flt inst"],
   ["Main battery", () => S.sw.battery, 1, "≥5 min standby"], ["Standby inverter", o => o.acStby && o.acStby.startsWith("Standby"), 0, "AC standby from battery"],
-  ["L AIMS cabinet", null, 0, "Power feed not modelled"], ["R AIMS cabinet", null, 0, "Power feed not modelled"]
+  ["L AIMS cabinet", o => o.aimsL, 1, "28 V DC capt + F/O flt inst busses"], ["R AIMS cabinet", o => o.aimsR, 1, "28 V DC L + R main busses"]
 ];
 function drawRacks() {
   const o = S.out;
@@ -736,7 +743,10 @@ function drawRacks() {
 /* ---------- devices ---------- */
 const DEV = [
   ["sdu", "SDU (satellite data unit)", "L main AC + SATCOM breakers", "s", "Malaysian factual §1.9.5.1"],
-  ["fid", "Valid Flight ID at the SDU (from AIMS)", "AIMS cabinets, redundant DC feeds", "a", "Not modelled. Malaysian SIR §1.9.5 and Table 1.9C (verified): no Flight ID at the 18:25 log-on. Right AIMS cabinet fed from 28 V DC L and R (SIR §1.6.8). Not proof of which feed was lost"],
+  ["fid", "Valid Flight ID at the SDU (from AIMS)", "AIMS cabinets, redundant DC feeds", "a", "Not modelled. Malaysian SIR §1.9.5 and Table 1.9C (verified): no Flight ID at the 18:25 log-on. The cabinets' power feeds are modelled below; their data output is not. Not proof of which feed, if any, was lost"],
+  ["aimsL", "Left AIMS cabinet (power)", "28 V DC captain's and F/O's flight instrument busses; hot battery bus keeps memory", "s", "Malaysian SIR pp. 85–86 (verified). Losing two inputs on one side has no effect; one left and one right input, four modules lost; three or four, all lost (SIR §2.4.4 p. 378, verified). Which bus feeds which input is not stated, so with one feed the cabinet is shown powered and its condition is not resolved"],
+  ["aimsR", "Right AIMS cabinet (power)", "28 V DC left and right main busses; hot battery bus keeps memory", "s", "Malaysian SIR pp. 85–86 (verified); same input rule"],
+  ["acars", "ACARS downlink (SATCOM or VHF)", "AIMS data, the SDU or a VHF radio, and the ACARS Manager selections", "s", "Not modelled. Malaysian SIR §2.4.4 pp. 376–377 (verified): once the VHF and SATCOM boxes are deselected, a power interruption does not return ACARS to auto; only a data-link reset, a power-up, or the automatic reset after engine shutdown with a door opened does. The report offers this as a possible reason the 18:25 power return did not restart the downlink, assuming both boxes were deselected, and gives an AIMS fault as the alternative"],
   ["hpa", "HPA / RFU (SATCOM RF)", "L main AC (assumed same feed)", "a", "assumed"],
   ["cvr", "Cockpit voice recorder (SSCVR)", "L AC transfer bus", "c", "Malaysian SIR §1.11.2 (verified): runs whenever the L AC transfer bus has power; rack E7, aft ceiling. A pilot's sim list put it on the left main bus"],
   ["tcas", "TCAS", "L main AC", "d", "Pilot sim list (Wise 2016), unverified for a single main-bus loss. FCOM lists TCAS dead on backup-only power, which is a different state"],
@@ -746,7 +756,7 @@ const DEV = [
   ["hfA", "One HF radio (which side unclear)", "L main AC", "d", "Pilot sim list"],
   ["rhf", "Right HF radio", "R main AC", "a", "Inferred: FCOM lists R HF dead on backup power"],
   ["cabin", "Most cabin lighting", "Main AC + CABIN/UTILITY", "d", "Pilot sim list; FCOM 6.20.16"],
-  ["galley", "Galleys and utility loads", "Main AC via utility busses", "a", "Shed when one generator carries both mains (assumed)"],
+  ["galley", "Galleys and utility loads", "Main AC via utility busses", "s", "Shed only when load exceeds available power (Malaysian SIR p. 69, verified). No load figures are held, so shedding is the ELMS LOAD SHED model input, off by default"],
   ["captFI", "Captain's flight instruments", "TRU C1; C2 via captain-F/O bus tie if C1 fails; RAT via C1; battery until RAT", "s", "Boeing AMM 24-32-00 pp.2, 10–11; 24-33-00 p.1 (verified)"],
   ["foFI", "F/O flight instruments", "TRU C2 (R transfer or RAT); not on battery", "s", "Boeing AMM 24-32-00 p.10; 24-30-00 p.17 (verified)"],
   ["stby", "AC standby bus", "L transfer, else standby inverter", "s", "FCOM digest"],
@@ -768,11 +778,12 @@ const RULES = [
   ["R6", "When a main bus loses power, the backup converter feeds that side's transfer bus and isolates it from the main bus, so it cannot re-power the main bus. This is documented backup behaviour for that condition, not a claim about every wire. Martin's account had a path back to the main bus; Exner's did not.", "d", "Boeing 777 AMM D633W101-MAS 24-20-00 pp. 37–38 (verified, studylib copy): backup system feeds one or both transfer buses on loss of main AC power; with the L main bus unpowered the converter opens the L TBB and closes the L CCB. Exner 2018; Martin 2016"],
   ["R7", "In flight, the APU starts automatically if both transfer busses lose power, whatever the selector says. Its generator takes about 60 s to come online: an ATSB estimate, not a fixed timer. Adjustable.", "s", "FCOM 6.20.2 (digest); ATSB Dec 2015 p. 8"],
   ["R8", "In flight, when both AC transfer busses have been unpowered for more than 15 s, the P310 panel commands RAT deployment. The 15 s is the command threshold only; the manual treats the RAT generator's power-ready signal separately and gives no spin-up time. The model takes spin-up as zero: a simulation assumption, so the 15 s battery interval it shows is a minimum, not a verified figure. The RAT generator feeds only TRU C1 and TRU C2. Until RAT power arrives the main battery carries the standby loads except the F/O's instrument bus. Hydraulic triggers are not modelled.", "s", "Boeing AMM D633W101-MAS 24-33-00 pp.4, 12; 24-30-00 p.17 (verified); zero spin-up assumed"],
-  ["R9", "L/R TRUs from L/R transfer feed the main DC busses. Normally C1 feeds the captain's instrument bus and C2 the F/O's; if one TRU fails the captain-F/O bus tie relay closes and the other carries both. On standby the RAT feeds both through C1 and C2; without the RAT the battery feeds the captain's bus (not the F/O's). The captain's bus feeds the battery bus; AC standby comes from L transfer, or from the static inverter when L transfer is below 80 V. For a one-sided loss the model uses C2 as the default. The manual lists 'TRU C1 fails and the captain-F/O bus tie relay energizes to restore power' among the conditions that energize the main battery relay, so a battery relay that is on does not by itself mean the captain's instruments draw from the battery. Which relay moves first for a left-transfer-only loss is not verified. The main battery relay is not modelled.", "s", "Boeing AMM D633W101-MAS 24-32-00 pp.2, 10–11; 24-33-00 pp.1, 7, 16; 24-00-00 p.10 (verified); switching order unverified"],
+  ["R9", "L/R TRUs from L/R transfer feed the main DC busses. Normally C1 feeds the captain's instrument bus and C2 the F/O's; if one TRU fails the captain-F/O bus tie relay closes and the other carries both. Each main DC bus is likewise a second source for the other, so one of the L and R TRUs carries both main DC busses (Malaysian SIR pp. 72–73, verified; the relay's switching time is not modelled). On standby the RAT feeds both through C1 and C2; without the RAT the battery feeds the captain's bus (not the F/O's). The captain's bus feeds the battery bus; AC standby comes from L transfer, or from the static inverter when L transfer is below 80 V. For a one-sided loss the model uses C2 as the default. The manual lists 'TRU C1 fails and the captain-F/O bus tie relay energizes to restore power' among the conditions that energize the main battery relay, so a battery relay that is on does not by itself mean the captain's instruments draw from the battery. Which relay moves first for a left-transfer-only loss is not verified. The main battery relay is not modelled.", "s", "Boeing AMM D633W101-MAS 24-32-00 pp.2, 10–11; 24-33-00 pp.1, 7, 16; 24-00-00 p.10 (verified); switching order unverified"],
   ["R10", "The SDU takes 115 V AC from the left main bus, through SATCOM breakers in the main equipment centre.", "s", "Malaysian factual §1.9.5.1"],
   ["R11", "After power returns the SDU sends a Log-On Request about 60 s later (manufacturer test), a second clock separate from the APU's. Not a fixed timer. The SDU rides through brief source transfers; the cutoff is not published, so this 1-second-step model treats instant transfers as uninterrupted.", "s", "ATSB Dec 2015 fn 6"],
   ["R12", "The voice recorder runs whenever the left AC transfer bus has power, so backup power keeps it alive with the left main bus dead. Standby power does not revive it: the RAT feeds only the centre TRUs and the static inverter feeds the separate AC standby bus. This is a deduction from the documented wiring, not an observation from the flight.", "c", "Malaysian SIR §1.11.2 (verified); Boeing AMM 24-33-00 pp.4, 7 (verified). The battery/RAT sentence in SIR §1.9.5 is about SATCOM. Conflicts with a pilot sim list"],
-  ["R13", "When one generator carries both main busses, galleys and utility busses are shed (ELMS order: galleys, utility, then items).", "a", "ELMS order FCOM 6.20.1 (digest); trigger assumed"],
+  ["R13", "ELMS sheds AC loads by priority only when electrical load exceeds the power available: non-essential equipment first, then the utility busses, then individual items, restored in reverse. The model holds no load figures and so does not decide this itself: shedding is a manual input (ELMS LOAD SHED), off by default. It does not affect the SDU.", "s", "Malaysian SIR §1.6 p. 69 (verified)"],
+  ["R14", "The left AIMS cabinet is powered from the captain's and F/O's 28 V DC flight instrument busses, the right cabinet from the left and right 28 V DC main busses; each also has a hot-battery-bus feed that keeps its memories. Neither depends on the left main AC bus that feeds the SDU. The mapping of busses to a cabinet's four inputs is not stated, so the model reports how many feeds are live, not the cabinet's internal condition.", "s", "Malaysian SIR pp. 85–86; §2.4.4 p. 378 (verified)"],
   ["R14", "Other left-main loads (TCAS, door lock, centre pumps, IFE and satphone, one HF, most cabin lights) come from a pilot's simulated left-bus failure. Unverified for these presets until a 9M-MRO load schedule or wiring diagram is found.", "d", "Wise 2016"],
   ["R16", "A valid Flight ID at the SDU is a separate question from AIMS power. Its loss at 18:25 does not show which feed was interrupted.", "a", "Malaysian SIR §1.9.5 item 4 and Table 1.9C 10b (verified); not modelled"],
   ["R18", "Entertainment controller: Boeing's IFE power test confirms circuit breaker C23401 (MULTP AUDIO ENTMT CTRL) by checking that the CPMU, its memory expansion unit or the audio entertainment controller on the E2-4 shelf has power. The same bulletin lists C23401 at position D27 in both the right (P210) and the left (P110) power panel lists, so neither the panel nor the bus is established. Unverified for 9M-MRO: needs wiring diagram 23-32-01 and the equipment list for serial 28420 as of 7 March 2014. Not used by the model; it does not change R14.", "c", "Boeing SB 777-24-0075 Rev 4 (8 Jan 2014) pp. 45-46, 48 (FAA docket FAA-2013-0368-0020)"], ["R19", "Cabin telecommunication unit (C23430): on the right main AC bus (section 1 before the bulletin, section 2 after). Which cabin unit opens the data circuits after a log-on is not established, and whether the bulletin was embodied on 9M-MRO, and when, is unverified. Not used by the model.", "s", "Boeing SB 777-24-0075 Rev 4 (8 Jan 2014) p. 25 load table (FAA docket FAA-2013-0368-0020)"], ["R15", "Not modelled: AIMS cabinet feeds, transponders, hydraulics, external power, breaker numbers, supply ride-through time, load-management software details.", "a", "Not public"]
