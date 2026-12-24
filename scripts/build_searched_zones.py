@@ -37,9 +37,11 @@ line = tf(LineString(arc), laea)
 band = tf(line.buffer(22 * 1852.0, cap_style='flat'), back).intersection(box(80, -36, 110, -25))
 parts = lambda f: [r(q.exterior.coords) for q in (lambda g: getattr(g, 'geoms', [g]))(shape(json.load(open(D + '/' + f))['features'][0]['geometry']))]
 r = lambda c: [[round(x, 4), round(y, 4)] for x, y, *_ in c]
+TR = json.load(open(D + '/tracker_outlines.json'))['outlines']
 out = dict(
     built='23 December 2026', mask=dict(src=D + '/deep_tow_mask.png', w=W, e=E, s=S, n=N, res=RES),
     arc=[[round(a, 3), round(b, 3)] for a, b in arc], band2018=r(band.exterior.coords),
-    dhj=parts('dong_hai_jiu_101.geojson'), gp=parts('go_phoenix.geojson'))
+    dhj=parts('dong_hai_jiu_101.geojson'), gp=parts('go_phoenix.geojson'),
+    t18=TR['OI2018']['lonlat'], t25=[TR['OI2025A']['lonlat'], TR['OI2025B']['lonlat']])   # third-party outlines, unchanged
 open(D + '/zones.js', 'w').write('window.MH370_ZONES=' + json.dumps(out, separators=(',', ':')) + ';')
 print('zones.js', os.path.getsize(D + '/zones.js'), 'bytes; band points', len(out['band2018']), 'arc points', len(arc), 'DHJ parts', len(out['dhj']), 'Go Phoenix parts', len(out['gp']))

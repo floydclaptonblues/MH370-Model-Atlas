@@ -280,6 +280,6 @@ code,pre,.read,.eq{font-size:.875rem}
 #sz-map{width:100%;display:block;border:2px solid;border-color:#808080 #fff #fff #808080;touch-action:none;cursor:crosshair;background:#eef3f7}
 .sz-row{margin:0 0 9px;font-size:13px}.sz-row .sub{margin:2px 0 0;font-size:12px}.sz-row button{margin-left:2px}
 .sz-sw{display:inline-block;width:22px;height:10px;vertical-align:middle;margin-right:4px;border:2px solid var(--c)}
-.sz-sw[data-k=dt]{background:var(--c)}.sz-sw[data-k=gp]{border-style:dotted}.sz-sw[data-k=dhj]{border-style:dashed}.sz-sw[data-k=oi]{border-style:dashed;background:rgba(122,42,138,.13)}
+.sz-sw[data-k=dt]{background:var(--c)}.sz-sw[data-k=t18],.sz-sw[data-k=t25]{height:0;border-width:2px 0 0 0;margin-bottom:3px}.sz-sw[data-k=gp]{border-style:dotted}.sz-sw[data-k=dhj]{border-style:dashed}.sz-sw[data-k=oi]{border-style:dashed;background:rgba(122,42,138,.13)}
 .sz-read{background:#ffffe1;border:1px solid #000;padding:6px 9px;margin:8px 0;max-width:none;font-size:13px}
 @media(max-width:760px){.sz-wrap{grid-template-columns:1fr}}
