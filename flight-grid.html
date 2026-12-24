@@ -1,15 +1,16 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flight Lab: unified grid — MH370 Model Atlas</title><meta name="description" content="Part of the MH370 Model Atlas: an independent, physics-based reconstruction of the final flight of 9M-MRO from Inmarsat satellite measurements, aircraft performance and ocean transport."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=atlas-20261223j"><script src="common.js?v=atlas-20261223j"></script></head><body><div class="wrap"><nav id="nav"></nav><h1>Flight Lab: unified grid</h1>
+<link rel="stylesheet" href="common.css?v=atlas-20261224a"><script src="common.js?v=atlas-20261224a"></script></head><body><div class="wrap"><nav id="nav"></nav><h1>Flight Lab: unified grid</h1>
 <div class="card"><h2>Every public flight experiment on one grid</h2>
 <p>This page places the rows of nine public sources on one set of axes: seven flight-engine experiments, the fast-model cruise blanket solve, and the table of 19:41 starting states. The axes are commanded Mach, level and latitude at 19:41 UTC. It is a display of saved results. No flight was computed to make it, nothing is interpolated between tested points, and each experiment keeps its own rule and its own wording for outcomes. A mark means what that experiment&rsquo;s rule says, not a common standard.</p>
 <p class="sub">The original <a href="flight-lab.html">Flight Dynamics Lab</a>, with its 3D playback of individual flights, is unchanged and stays available: <a href="flight-lab.html"><b>open the original Lab</b></a>. Where an experiment did not save a quantity, its cells are placed in a labelled &ldquo;not saved&rdquo; lane; they are not positioned by guesswork. Model positions are conditional airborne states, not crash locations, and counts are not probabilities.</p></div>
 <div class="card"><h2>Grid</h2>
 <div class="fg-wrap">
  <div class="fg-left">
-  <div class="fg-canvas"><canvas id="fg3" width="1100" height="760" aria-label="Three-dimensional grid of tested configurations"></canvas></div>
+  <div class="fg-canvas"><canvas id="fg3" width="1100" height="760" tabindex="0" aria-label="Three-dimensional grid of tested configurations"></canvas></div>
   <p class="sub" id="fg-count" style="margin:6px 0"></p>
-  <div class="fg-row"><button type="button" id="fg-v1">Mach &times; level</button><button type="button" id="fg-v2">Mach &times; 19:41 position</button><button type="button" id="fg-v3">Angled</button><span class="sub">Drag to turn. Click a mark for its record.</span></div>
+  <div class="fg-row"><button type="button" id="fg-v1">Mach &times; level</button><button type="button" id="fg-v2">Mach &times; 19:41 position</button><button type="button" id="fg-v3">Angled</button><button type="button" id="fg-move" aria-pressed="false" title="Switch what a one-finger or mouse drag does">Drag turns</button><button type="button" id="fg-zin" aria-label="Zoom in">+</button><button type="button" id="fg-zout" aria-label="Zoom out">&minus;</button><button type="button" id="fg-zreset">Reset view</button><button type="button" id="fg-full" aria-pressed="false">Full screen</button></div>
+  <p class="sub" style="margin:2px 0 6px">Drag to turn; Shift-drag, right-drag or two fingers to move. Pinch, or Ctrl + wheel, to zoom; double-click zooms in. Click a mark for its record.</p>
  </div>
  <div class="fg-right">
   <fieldset><legend>Experiment</legend><div id="fg-exp"></div></fieldset>
@@ -34,6 +35,11 @@
 .fg-canvas{background:#fff;box-shadow:var(--sunken);padding:2px}
 .fg-canvas canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
 #fgm{touch-action:auto}
+.fg-wrap:fullscreen,.fg-wrap.fg-max{background:#c0c0c0;padding:8px;width:100vw;height:100vh;box-sizing:border-box;overflow:hidden;grid-template-columns:minmax(0,1fr) minmax(240px,320px)}
+.fg-wrap.fg-max{position:fixed;inset:0;z-index:95}
+.fg-wrap:fullscreen .fg-right,.fg-wrap.fg-max .fg-right{overflow:auto;max-height:calc(100vh - 16px)}
+.fg-wrap:fullscreen #fg-count,.fg-wrap.fg-max #fg-count{display:none}
+@media(max-width:900px){.fg-wrap:fullscreen,.fg-wrap.fg-max{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);overflow:auto}.fg-wrap:fullscreen .fg-right,.fg-wrap.fg-max .fg-right{max-height:none;overflow:visible}}
 .fg-row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:6px 0}
 .fg-right fieldset{border:2px groove #eee;margin:0 0 8px;padding:6px 8px;min-width:0}
 .fg-right legend{font-weight:700;padding:0 4px}
@@ -42,4 +48,4 @@
 #fg-detail table td,#fg-detail table th{font-size:12.5px}
 #fg-cov td.n{white-space:nowrap}
 </style>
-<script src="data/unified-grid/grid.js?v=20261223e"></script><script src="src/flight_grid.js?v=20261223e"></script><script>MH.nav("flight-grid.html");</script></div></body></html>
+<script src="data/unified-grid/grid.js?v=20261223e"></script><script src="src/flight_grid.js?v=20261224a"></script><script>MH.nav("flight-grid.html");</script></div></body></html>

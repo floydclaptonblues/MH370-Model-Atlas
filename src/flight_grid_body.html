@@ -5,9 +5,10 @@
 <div class="card"><h2>Grid</h2>
 <div class="fg-wrap">
  <div class="fg-left">
-  <div class="fg-canvas"><canvas id="fg3" width="1100" height="760" aria-label="Three-dimensional grid of tested configurations"></canvas></div>
+  <div class="fg-canvas"><canvas id="fg3" width="1100" height="760" tabindex="0" aria-label="Three-dimensional grid of tested configurations"></canvas></div>
   <p class="sub" id="fg-count" style="margin:6px 0"></p>
-  <div class="fg-row"><button type="button" id="fg-v1">Mach &times; level</button><button type="button" id="fg-v2">Mach &times; 19:41 position</button><button type="button" id="fg-v3">Angled</button><span class="sub">Drag to turn. Click a mark for its record.</span></div>
+  <div class="fg-row"><button type="button" id="fg-v1">Mach &times; level</button><button type="button" id="fg-v2">Mach &times; 19:41 position</button><button type="button" id="fg-v3">Angled</button><button type="button" id="fg-move" aria-pressed="false" title="Switch what a one-finger or mouse drag does">Drag turns</button><button type="button" id="fg-zin" aria-label="Zoom in">+</button><button type="button" id="fg-zout" aria-label="Zoom out">&minus;</button><button type="button" id="fg-zreset">Reset view</button><button type="button" id="fg-full" aria-pressed="false">Full screen</button></div>
+  <p class="sub" style="margin:2px 0 6px">Drag to turn; Shift-drag, right-drag or two fingers to move. Pinch, or Ctrl + wheel, to zoom; double-click zooms in. Click a mark for its record.</p>
  </div>
  <div class="fg-right">
   <fieldset><legend>Experiment</legend><div id="fg-exp"></div></fieldset>
@@ -32,6 +33,11 @@
 .fg-canvas{background:#fff;box-shadow:var(--sunken);padding:2px}
 .fg-canvas canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
 #fgm{touch-action:auto}
+.fg-wrap:fullscreen,.fg-wrap.fg-max{background:#c0c0c0;padding:8px;width:100vw;height:100vh;box-sizing:border-box;overflow:hidden;grid-template-columns:minmax(0,1fr) minmax(240px,320px)}
+.fg-wrap.fg-max{position:fixed;inset:0;z-index:95}
+.fg-wrap:fullscreen .fg-right,.fg-wrap.fg-max .fg-right{overflow:auto;max-height:calc(100vh - 16px)}
+.fg-wrap:fullscreen #fg-count,.fg-wrap.fg-max #fg-count{display:none}
+@media(max-width:900px){.fg-wrap:fullscreen,.fg-wrap.fg-max{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);overflow:auto}.fg-wrap:fullscreen .fg-right,.fg-wrap.fg-max .fg-right{max-height:none;overflow:visible}}
 .fg-row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:6px 0}
 .fg-right fieldset{border:2px groove #eee;margin:0 0 8px;padding:6px 8px;min-width:0}
 .fg-right legend{font-weight:700;padding:0 4px}
