@@ -271,3 +271,15 @@ code,pre,.read,.eq{font-size:.875rem}
 .ix-route{background:#ffffe1;border:1px solid #000;padding:8px 12px;margin:10px 0 14px;max-width:92ch}
 .ix-route ol{margin:6px 0 6px 1.4em;padding:0}.ix-route li{margin:2px 0}.ix-route p{margin:0;font-size:13.5px}
 .ix-route kbd{border:1px solid #404040;background:#c0c0c0;padding:0 4px;font:inherit}
+
+/* searched zones map, 23 Dec 2026 */
+.sz-bar{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+.sz-bar button,.sz-legend button{font:inherit;font-size:12.5px;background:#c0c0c0;color:#000;border:2px solid;border-color:#fff #404040 #404040 #fff;padding:3px 10px;cursor:pointer;border-radius:0}
+.sz-legend button[aria-pressed=true]{border-color:#404040 #fff #fff #404040;background:#ffffe1}
+.sz-wrap{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:10px;align-items:start}
+#sz-map{width:100%;display:block;border:2px solid;border-color:#808080 #fff #fff #808080;touch-action:none;cursor:crosshair;background:#eef3f7}
+.sz-row{margin:0 0 9px;font-size:13px}.sz-row .sub{margin:2px 0 0;font-size:12px}.sz-row button{margin-left:2px}
+.sz-sw{display:inline-block;width:22px;height:10px;vertical-align:middle;margin-right:4px;border:2px solid var(--c)}
+.sz-sw[data-k=dt]{background:var(--c)}.sz-sw[data-k=gp]{border-style:dotted}.sz-sw[data-k=dhj]{border-style:dashed}.sz-sw[data-k=oi]{border-style:dashed;background:rgba(122,42,138,.13)}
+.sz-read{background:#ffffe1;border:1px solid #000;padding:6px 9px;margin:8px 0;max-width:none;font-size:13px}
+@media(max-width:760px){.sz-wrap{grid-template-columns:1fr}}
