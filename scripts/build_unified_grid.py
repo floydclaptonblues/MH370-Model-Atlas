@@ -45,7 +45,8 @@ EXP = {
 MARKS = {'A':'Flight engine: compatible or accepted under that experiment\'s own rule','a':'Fast model: accepted','O':'Flight engine: tested, outside the response studied','I':'Flight engine: tested, incomplete or only at an end of the searched range','p':'Fast model: possible, within the fast model\'s resolution','N':'Flight engine: tested, none accepted under that experiment\'s rule','n':'Fast model: fuel ends before 00:11, or beyond the lift limit','S':'Starting state at 19:41, not a tested flight','U':'Planned, not computed'}
 PRI = 'AaOIpNnSU'
 FUEL = {'B':'Fuel ends before the required powered time (00:11, or that experiment\'s fuel window)','W':'Fuel ends between 00:11 and the final transmissions (or inside that experiment\'s fuel window)','P':'Fuel ends after the final transmissions or window, or the record ends still powered','X':'Not recorded, or not reached'}
-Q2241 = {'M':'Meets the 22:41 timing','O':'Outside the 22:41 timing band','N':'Not compared, or not on the public record'}
+Q2241 = {'M':'Meets the 22:41 timing','O':'Outside the 22:41 timing band','E':'Flight ended before 22:41','N':'Not compared, or not on the public record'}
+Q41 = {'WITHIN_43_US':'M','OUTSIDE_43_US':'O','STOPPED_BEFORE_EPOCH':'E'}
 ISA = lambda hpa: round(145366.45*(1-(hpa/1013.25)**0.190284))
 rows = []      # one per configuration or trial
 def add(**k): rows.append(k)
@@ -76,6 +77,9 @@ assert sum(r['exp'] == 'CAT108' for r in rows) == 424 and sum(r['exp'] == 'CAT76
 
 # 1b. two-turn continuation of 74 arrivals (cleared extract; the 22:41 comparison of these flights is not in the extract)
 c74f = R('data/continuation-74/ACCEPTED_FLIGHTS_89.csv'); c74fuel = collections.defaultdict(set)
+c74q = {x['flight_uid']: Q41[x['timing_status']] for x in R('data/check-2241-saved-20261224/CONTINUATION_2241_89.csv')}; assert len(c74q) == 89
+c74cq = collections.defaultdict(set)
+for x in c74f: c74cq[x['configuration']].add(c74q[x['flight_uid']])
 for x in c74f: c74fuel[x['configuration']].add(CONT[x['continuation']])
 for x in R('data/continuation-74/CONFIGURATIONS_280.csv'):
     en = (x['ending_left'], x['ending_right']); fz = set(c74fuel.get(x['configuration'], set()))
@@ -84,7 +88,7 @@ for x in R('data/continuation-74/CONFIGURATIONS_280.csv'):
     add(exp='CONT74', id=x['configuration'], group=x['arrival'], mach=float(x['Mach_1941']), level_ft=ISA(float(x['level_pressure_hPa'])), level_kind='pressure altitude',
         lat1941=float(x['latitude_1941']), lon1941=float(x['longitude_1941']), climb='U' if same else 'C', climb_text='unchanged level' if same else 'climb to this level',
         outcome='left: %s; right: %s' % tuple(s.replace('_', ' ').lower() for s in en),
-        mark='A' if x['outcome'] == 'accepted flight found' else 'I' if any(s == 'ACCEPTED_FLIGHT_ONLY_ON_AN_END_OF_THE_SEARCHED_RANGE' for s in en) else 'N', fuel=''.join(sorted(fz)), q='N')
+        mark='A' if x['outcome'] == 'accepted flight found' else 'I' if any(s == 'ACCEPTED_FLIGHT_ONLY_ON_AN_END_OF_THE_SEARCHED_RANGE' for s in en) else 'N', fuel=''.join(sorted(fz)), q=''.join(sorted(c74cq.get(x['configuration'], {'N'}))))
 assert sum(r['exp'] == 'CONT74' for r in rows) == 280 and sum(r['exp'] == 'CONT74' and r['mark'] == 'A' for r in rows) == 65
 
 # 2. earlier terminal catalogue
@@ -140,11 +144,12 @@ for cfg, en in sorted(sides.items()):
 
 # 5. TASK042 trials
 t = R('data/task042-mach080-084/TRIALS_523.csv'); assert len(t) == 523
+t42q = {x['id']: Q41[x['arc5_timing']] for x in R('data/check-2241-saved-20261224/TASK042_2241_523.csv')}; assert len(t42q) == 523
 for c in t:
     el = c['original_eligible'] == 'True'; rs = c['original_reasons']
     mk = 'A' if el else 'O' if rs.startswith('LOSS_AFTER_WINDOW_OR_UNRESOLVED') else 'N'
     add(exp='T042', id=c['id'][:12], group=c['label'].split(':')[0].rsplit('_M',1)[0].replace('_',' '), mach=float(c['starting_mach']), level_ft=None, level_kind='not saved in the trial table',
-        fuel='W' if el else 'P' if mk == 'O' else 'B', q='N', lat1941=None, lon1941=None, climb='NR', climb_text='not recorded in the trial table',
+        fuel='W' if el else 'P' if mk == 'O' else 'B', q=t42q[c['id']], lat1941=None, lon1941=None, climb='NR', climb_text='not recorded in the trial table',
         outcome='eligible under the original conditions' if el else 'not eligible: ' + rs.replace('_',' ').lower() + ' (' + c['original_resource_status'].replace('_',' ').lower() + ')', mark=mk)
 
 # 6. 19:41 crossing table: starting states
@@ -155,6 +160,7 @@ for x in R('data/crossing-1941/priority_102_arrivals.csv'):
 import gzip
 BST = {'accepted':'a','possible':'p','fuel ends before 00:11':'n','beyond the lift limit':'n'}
 blanket = collections.OrderedDict(); bpts = {'t0011': [], 'tfuel': [], 'thorizon': []}; nb = 0
+bq = {int(x['public_csv_data_row']): (Q41[x['arc5_timing_status']], x['status']) for x in R('data/check-2241-saved-20261224/BLANKET_2241_9963.csv')}; assert len(bq) == 9963; nbq = 0
 with gzip.open('data/cruise-blanket-20261215/blanket_solutions.csv.gz', 'rt') as fh:
     for x in csv.DictReader(fh):
         nb += 1; mk = BST[x['status']]; cl = 'U' if x['incoming_level_ft'] == x['cruise_level_ft'] else 'C'
@@ -164,13 +170,15 @@ with gzip.open('data/cruise-blanket-20261215/blanket_solutions.csv.gz', 'rt') as
         lb = math.floor(float(x['latitude_1941'])*2 + 1e-9)/2          # display bin: half a degree of 19:41 latitude, stated on the page
         k = (float(x['Mach']), int(x['cruise_level_ft']), lb)
         b = blanket.setdefault(k, dict(k=collections.Counter(), st=collections.Counter(), inc=set()))
-        b['k'][mk + '|' + cl + '|' + fz + '|N'] += 1; b['st'][x['status']] += 1; b['inc'].add(int(x['incoming_level_ft']))
-        bcode = (mk, cl, fz, 'N')
+        qc = 'N'
+        if nb in bq: assert bq[nb][1] == x['status'], nb; qc = bq[nb][0]; nbq += 1
+        b['k'][mk + '|' + cl + '|' + fz + '|' + qc] += 1; b['st'][x['status']] += 1; b['inc'].add(int(x['incoming_level_ft']))
+        bcode = (mk, cl, fz, qc)
         bpts['t0011'].append((round(float(x['latitude_0011']),2), round(float(x['longitude_0011']),2), k, bcode))
         # the source fills this position column for every row; without a recorded event time it is the state at the end of the
         # modelled cruise with engine fuel remaining, not a fuel-exhaustion position (corrected 23 Dec 2026)
         if x['latitude_fuel_event']: bpts['tfuel' if x['fuel_event_utc_s_after_midnight'] else 'thorizon'].append((round(float(x['latitude_fuel_event']),2), round(float(x['longitude_fuel_event']),2), k, bcode))
-assert nb == 21788
+assert nb == 21788 and nbq == 9963
 # index CSV: every flight-engine row and starting state; the blanket solve's 21,788 rows stay in its own published table
 os.makedirs(OUT, exist_ok=True)
 with open(OUT + '/UNIFIED_INDEX.csv', 'w', newline='', encoding='utf-8') as fh:
@@ -264,7 +272,7 @@ for x in R('data/lrc-cruise-climb-pilot/pilot_accepted_flights.csv'):
 # A shared response map is drawn once, on its representative flight.
 c74code = {}
 for x in c74f:
-    k = ('CONT74', x['configuration']); r = rowinfo[k]; code = pc(r['mark'], r['climb'], CONT[x['continuation']], 'N'); c74code[x['flight_uid']] = (cfgcell[k], code)
+    k = ('CONT74', x['configuration']); r = rowinfo[k]; code = pc(r['mark'], r['climb'], CONT[x['continuation']], c74q[x['flight_uid']]); c74code[x['flight_uid']] = (cfgcell[k], code)
     pts['t0011'].append([round(float(x['latitude_0011']),3), round(float(x['longitude_0011']),3), cfgcell[k], code])
     if x['continuation'].startswith('FUEL_EXHAUSTION') and x['latitude_at_exhaustion']:   # a recorded event only
         pts['tfuel'].append([round(float(x['latitude_at_exhaustion']),3), round(float(x['longitude_at_exhaustion']),3), cfgcell[k], code])
