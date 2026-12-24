@@ -1,6 +1,7 @@
 experiment,name,engine,rows,Flight engine: compatible or accepted under that experiment's own rule,Fast model: accepted,"Flight engine: tested, outside the response studied","Flight engine: tested, incomplete or only at an end of the searched range","Fast model: possible, within the fast model's resolution","Flight engine: tested, none accepted under that experiment's rule","Fast model: fuel ends before 00:11, or beyond the lift limit","Starting state at 19:41, not a tested flight","Planned, not computed",speed_min,speed_max,level_axis,position_1941_axis
 CAT108,108-arrival cruise catalogue,full flight engine,424,208,0,0,0,0,216,0,0,0,0.67,0.78,pressure altitude,saved
 CAT7677,Mach 0.76 and 0.77 cruise run,full flight engine,24,12,0,0,0,0,12,0,0,0,0.76,0.77,pressure altitude,saved
+CONT74,Two-turn continuation of 74 arrivals,full flight engine,280,65,0,0,0,0,215,0,0,0,0.62,0.84,pressure altitude,saved
 LEGACY,Earlier terminal catalogue (full-population campaign),full flight engine,5750,18,0,19,3,0,252,0,0,5458,0.65,0.86,"pressure altitude at 19:41 (from the saved pressure, standard atmosphere)",saved
 LOWN,"Northern closing run, Mach 0.590–0.625",full flight engine,25,11,0,13,0,0,1,0,0,0,0.59,0.625,"pressure altitude at 19:41 (from the saved pressure, standard atmosphere)",saved
 LOW65,"Below Mach 0.65 run, Mach 0.630–0.650",full flight engine,28,15,0,12,0,0,1,0,0,0,0.63,0.65,"pressure altitude at 19:41 (from the saved pressure, standard atmosphere)",saved

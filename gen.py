@@ -430,7 +430,7 @@ MEWTWO_HEAD='''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta 
 pages["mewtwo-assessment.html"]=MEWTWO_HEAD+open("src/mewtwo_assessment_body.html").read()+'</body></html>'
 pages["doppler-terminal-reach.html"]=HEAD%"Offset-free Doppler and terminal reach | MH370 Model Atlas"+open("src/doppler_terminal_reach_body.html").read()+'<script>MH.nav("doppler-terminal-reach.html");</script>'+TAIL
 pages["sdu-model.html"]=HEAD%"Satellite data unit restart model | MH370 Model Atlas"+open("src/sdu_model_body.html").read()+'<script>MH.nav("sdu-model.html");</script>'+TAIL
-pages["flight-grid.html"]=HEAD%"Flight Lab: unified grid — MH370 Model Atlas"+open("src/flight_grid_body.html").read()+'<script src="data/unified-grid/grid.js?v=20261223e"></script><script src="src/flight_grid.js?v=20261224a"></script><script>MH.nav("flight-grid.html");</script>'+TAIL
+pages["flight-grid.html"]=HEAD%"Flight Lab: unified grid — MH370 Model Atlas"+open("src/flight_grid_body.html").read()+'<script src="data/unified-grid/grid.js?v=20261224b"></script><script src="src/flight_grid.js?v=20261224b"></script><script>MH.nav("flight-grid.html");</script>'+TAIL
 pages["about.html"]=HEAD%"About Ryan Hall — MH370 Model Atlas"+open("src/about_body.html").read()+'<script>MH.nav("about.html");</script>'+TAIL
 for _f in ("claude_assessment.html","second_estimate.html","mewtwo-assessment.html"):  # pages without the shared menu get the self-contained Find button
     pages[_f]=pages[_f].replace("</body>",'<script src="finder-button.js?v=20261223c" defer></script>\n</body>',1)

@@ -17,6 +17,9 @@ EXP = {
  'CAT7677': dict(name='Mach 0.76 and 0.77 cruise run', date='10 December 2026', article='mach076-077.html', method='methods.html#cruise-production-method',
    rule='Same runner and acceptance rule as the 108-arrival catalogue, applied to eight further arrivals.',
    source='data/cruise-production-108/sources-mach-076-077/PROD_CONFIGURATIONS.csv', engine='full flight engine'),
+ 'CONT74': dict(name='Two-turn continuation of 74 arrivals', date='25–27 November 2026', article='runs.html#continuation-74', method='methods.html#cruise-production-method',
+   rule='Accepted flight: meets the timing bands at 20:41, 21:41 and 00:11 UTC with model support and engine fuel at 00:11, in a two-sided first-turn search from one of 74 selected arrivals. The 22:41 measurement was not used. "None accepted" describes the searched range only.',
+   source='data/continuation-74/CONFIGURATIONS_280.csv', engine='full flight engine'),
  'LEGACY': dict(name='Earlier terminal catalogue (full-population campaign)', date='October–November 2026', article='flight-lab.html', method='methods.html#terminal-responses-method',
    rule='A planned grid of 22 arrivals by 23 speeds by climb start. A cell is "compatible" when a returned flight has a terminal response compatible with the final transmissions under that campaign\'s treatments. Most planned cells were not computed and are shown as such.',
    source='flight-lab/assets/data.js', engine='full flight engine'),
@@ -70,6 +73,19 @@ for c in cat['configurations']:
         climb_text='unchanged level' if c['kind'] == 'UNCHANGED_LEVEL_CONTROL' else 'climb to this level',
         outcome=c['summary'], mark='A' if c['summary'] == 'ACCEPTED_FLIGHT_FOUND' else 'N', fuel=''.join(sorted(fz)), q=''.join(sorted(q2241.get(c['id'], {'N'}))))
 assert sum(r['exp'] == 'CAT108' for r in rows) == 424 and sum(r['exp'] == 'CAT7677' for r in rows) == 24
+
+# 1b. two-turn continuation of 74 arrivals (cleared extract; the 22:41 comparison of these flights is not in the extract)
+c74f = R('data/continuation-74/ACCEPTED_FLIGHTS_89.csv'); c74fuel = collections.defaultdict(set)
+for x in c74f: c74fuel[x['configuration']].add(CONT[x['continuation']])
+for x in R('data/continuation-74/CONFIGURATIONS_280.csv'):
+    en = (x['ending_left'], x['ending_right']); fz = set(c74fuel.get(x['configuration'], set()))
+    if not fz: fz = {'B'} if any(s.startswith('FUEL_EXHAUSTED_BEFORE') for s in en) and not any(s.startswith('ACCEPTED') for s in en) else {'X'}
+    same = abs(float(x['level_pressure_hPa']) - float(x['incoming_pressure_hPa'])) < 0.01
+    add(exp='CONT74', id=x['configuration'], group=x['arrival'], mach=float(x['Mach_1941']), level_ft=ISA(float(x['level_pressure_hPa'])), level_kind='pressure altitude',
+        lat1941=float(x['latitude_1941']), lon1941=float(x['longitude_1941']), climb='U' if same else 'C', climb_text='unchanged level' if same else 'climb to this level',
+        outcome='left: %s; right: %s' % tuple(s.replace('_', ' ').lower() for s in en),
+        mark='A' if x['outcome'] == 'accepted flight found' else 'I' if any(s == 'ACCEPTED_FLIGHT_ONLY_ON_AN_END_OF_THE_SEARCHED_RANGE' for s in en) else 'N', fuel=''.join(sorted(fz)), q='N')
+assert sum(r['exp'] == 'CONT74' for r in rows) == 280 and sum(r['exp'] == 'CONT74' and r['mark'] == 'A' for r in rows) == 65
 
 # 2. earlier terminal catalogue
 s = open('flight-lab/assets/data.js').read(); leg = json.loads(s[s.index('{'):s.rindex('}')+1])
@@ -244,6 +260,32 @@ for x in R('data/lrc-cruise-climb-pilot/pilot_accepted_flights.csv'):
     if k in cfgcell and x['event_lat']:
         r = rowinfo[k]; fid = '%s:%s:r%s:i%s' % (x['configuration'], x['side'], x['round'], x['index'])
         pts['tfuel'].append([round(float(x['event_lat']),3), round(float(x['event_lon']),3), cfgcell[k], pc(r['mark'], r['climb'], lrc_fuel(x), aq.get(fid, 'N'))])
+# continuation flights and their end states; Tier 2 end states on the parents' existing cells.
+# A shared response map is drawn once, on its representative flight.
+c74code = {}
+for x in c74f:
+    k = ('CONT74', x['configuration']); r = rowinfo[k]; code = pc(r['mark'], r['climb'], CONT[x['continuation']], 'N'); c74code[x['flight_uid']] = (cfgcell[k], code)
+    pts['t0011'].append([round(float(x['latitude_0011']),3), round(float(x['longitude_0011']),3), cfgcell[k], code])
+    if x['continuation'].startswith('FUEL_EXHAUSTION') and x['latitude_at_exhaustion']:   # a recorded event only
+        pts['tfuel'].append([round(float(x['latitude_at_exhaustion']),3), round(float(x['longitude_at_exhaustion']),3), cfgcell[k], code])
+n74 = 0
+for x in R('data/continuation-74/END_STATES_001937.csv'):
+    ci, code = c74code[x['representative_uid']]; pts['t001937'].append([round(float(x['latitude_001937']),3), round(float(x['longitude_001937']),3), ci, code]); n74 += 1
+bysrc = {}
+for f in cat['flights']:
+    for s_ in f['sourceRows']: bysrc['%s#%s#%s' % (f['configId'], s_['side'], s_['index'])] = f['id']
+lrccode = {}
+for x in R('data/lrc-cruise-climb-pilot/pilot_accepted_flights.csv'):
+    k = ('LRC', x['configuration'])
+    if k in cfgcell:
+        r = rowinfo[k]; fid = '%s:%s:r%s:i%s' % (x['configuration'], x['side'], x['round'], x['index'])
+        lrccode['%s#%s#r%s#%s' % (x['configuration'], x['side'], x['round'], x['index'])] = (cfgcell[k], pc(r['mark'], r['climb'], lrc_fuel(x), aq.get(fid, 'N')))
+nt2 = 0; t2miss = 0
+for x in R('data/tier2-final-transmissions/END_STATES_001937.csv'):
+    u = x['representative_uid']; hit_ = fl.get(bysrc.get(u)) or lrccode.get(u)
+    if not hit_: t2miss += 1; continue
+    pts['t001937'].append([round(float(x['latitude_001937']),3), round(float(x['longitude_001937']),3), hit_[0], hit_[1]]); nt2 += 1
+assert t2miss == 0 and n74 == 1608 and nt2 == 5925, (t2miss, n74, nt2)
 for t in ('t0011', 'tfuel', 'thorizon'):
     for la, lo, k, code in bpts[t]: pts[t].append([la, lo, bid[k], pc(*code)])
 rings = {r['t'][11:16]: r for r in json.load(open('data/rings.json'))['rings']}
