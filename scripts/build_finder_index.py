@@ -111,7 +111,7 @@ for r in recs:
 for r in recs:
     for lab, u in r.get('links', []) + [[x[1], x[0]] for x in r.get('related', [])]:
         if not u.startswith('http'): assert os.path.exists(u.split('#')[0]), (r['id'], u)
-meta = dict(built='23 December 2026', pages=npages, sections=nsec, research=sum(r['t'] == 'exp' for r in recs), grid=sum(r['t'] == 'grid' for r in recs), reference=len(ref), records=len(recs), marks=M['marks'], pri=M['pri'])
+meta = dict(built='25 December 2026', pages=npages, sections=nsec, research=sum(r['t'] == 'exp' for r in recs), grid=sum(r['t'] == 'grid' for r in recs), reference=len(ref), records=len(recs), marks=M['marks'], pri=M['pri'])
 os.makedirs(OUT, exist_ok=True)
 open(OUT + '/index.js', 'w', encoding='utf-8').write('window.MH370_FINDER=' + json.dumps(dict(meta=meta, recs=recs, mach=machtab), separators=(',', ':'), ensure_ascii=False) + ';')
 print(meta, 'local links and', anch, 'anchors verified;', os.path.getsize(OUT + '/index.js'), 'bytes')

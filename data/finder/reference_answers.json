@@ -1,5 +1,5 @@
 {
- "note": "Reference answers shown by Atlas Finder only when asked for. Textbook definitions and reading guidance; none is a finding of the project's models. Drafted 23 December 2026; corrected after review the same day.",
+ "note": "Reference answers shown by Atlas Finder only when asked for. Textbook definitions and reading guidance; none is a finding of the project's models. Drafted 23 December 2026; corrected after review the same day. One entry describing how the project's calculations are set up (deterministic, not Bayesian) added 25 December 2026.",
  "answers": [
   {
    "id": "bto-bfo",
@@ -1182,6 +1182,49 @@
     [
      "methods.html",
      "Methods"
+    ]
+   ],
+   "kind": "How to read this site"
+  },
+  {
+   "id": "deterministic",
+   "q": "Is this model deterministic or Bayesian, and what was done to make it deterministic?",
+   "a": "It is deterministic. A Bayesian analysis, such as the one that guided the official search, starts from an assumed spread of possible flights, including assumptions about how often an aircraft turns or changes speed, weights each by how well it fits the measurements under assumed error distributions, and reports a map of probability. This project does none of that. Each flight here is one stated set of inputs: a starting position and time, a Mach number, a level, the turns, and the fuel on board. The flight is then advanced step by step through the equations of motion and the aircraft's performance data, in the wind and temperature recorded for that night by the ERA5 reanalysis. The same inputs always give the same flight. Several things were done to keep it that way. The inputs are laid out on stated grids or searched by stated rules, not drawn at random. No assumption is made about what a pilot was likely to do. The satellite measurements are applied as fixed tolerances declared before the flights are computed, for example 43 microseconds either side on timing, so a flight is inside or outside each band and is never given a weight. No setting is adjusted toward a wanted result. Flights computed with the full flight engine are repeated at half the time step to confirm that the answer does not depend on the step. Where random numbers are needed, as in the small random motion that stands in for unresolved turbulence in the ocean drift runs, the seed is recorded so the run reproduces exactly. Published inputs and outputs are saved with checksums so they can be checked and rerun. The cost is that the model cannot say how likely any flight is. It says which flights are possible under the stated assumptions and which are not supported. Counts of matching flights reflect how finely the inputs were laid out, so they are not probabilities.",
+   "keys": [
+    "deterministic",
+    "determinism",
+    "bayesian",
+    "bayes",
+    "probabilistic",
+    "probability map",
+    "prior",
+    "priors",
+    "likelihood",
+    "monte carlo",
+    "particle filter",
+    "random",
+    "how the model works",
+    "dstg"
+   ],
+   "sources": [
+    [
+     "Davey et al. (2016), Bayesian Methods in the Search for MH370, Springer (open access)",
+     "https://doi.org/10.1007/978-981-10-0379-0"
+    ]
+   ],
+   "source_note": "This entry describes how the project's calculations are set up; it is not a finding. The cited book describes the Bayesian method used for the official search. The settings, tolerances and checks for each experiment are on the Methods page and on each experiment's own page.",
+   "related": [
+    [
+     "methods.html",
+     "Methods"
+    ],
+    [
+     "statements.html",
+     "Statements and scope"
+    ],
+    [
+     "runs.html",
+     "Runs and models"
     ]
    ],
    "kind": "How to read this site"

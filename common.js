@@ -14,7 +14,7 @@ MH.orient={"ai-role.html":"This page explains who did what in this project: whic
 MH.sections=[];MH.groups.forEach(([g,ps])=>{MH.sections.push(g);ps.forEach(p=>MH.sections.push(p))});
 MH.nav=function(cur){
  const nav=document.getElementById("nav");if(!nav)return;
- nav.innerHTML='<button type="button" class="ix-menu-toggle" aria-expanded="false" aria-controls="atlas-menu-links">Browse Atlas sections</button><div id="atlas-menu-links" class="ix-menu-links">'+MH.groups.map(([g,ps],i)=>{const on=ps.some(p=>p[0]===cur);return `<div class="ix-grp"><button type="button" class="ix-grp-btn${on?' cur':''}" aria-expanded="false" aria-controls="ix-grp-${i}">${g}</button><div class="ix-grp-panel" id="ix-grp-${i}">`+ps.map(([h,l])=>`<a href="${h}"${h===cur?' aria-current="page"':''}>${l}</a>`).join("")+'</div></div>'}).join("")+'</div><button type="button" class="ix-find-btn" aria-haspopup="dialog" aria-controls="atlas-finder" title="Search the Atlas (press /)">Search</button>';
+ nav.innerHTML='<button type="button" class="ix-menu-toggle" aria-expanded="false" aria-controls="atlas-menu-links">Browse Atlas sections</button><div id="atlas-menu-links" class="ix-menu-links">'+MH.groups.map(([g,ps],i)=>{const on=ps.some(p=>p[0]===cur);return `<div class="ix-grp"><button type="button" class="ix-grp-btn${on?' cur':''}" aria-expanded="false" aria-controls="ix-grp-${i}">${g}</button><div class="ix-grp-panel" id="ix-grp-${i}">`+ps.map(([h,l])=>`<a href="${h}"${h===cur?' aria-current="page"':''}>${l}</a>`).join("")+'</div></div>'}).join("")+'</div><button type="button" class="ix-find-btn" aria-haspopup="dialog" aria-controls="atlas-finder" title="Search the Atlas and its questions and answers (press /)">Search-Q&amp;A</button>';
  const toggle=nav.querySelector('.ix-menu-toggle'),btns=[...nav.querySelectorAll('.ix-grp-btn')];
  const closeAll=x=>btns.forEach(b=>{if(b!==x)b.setAttribute('aria-expanded','false')});
  toggle.addEventListener('click',()=>toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true')));
@@ -33,7 +33,7 @@ MH.nextLink=function(cur){const flat=[];MH.groups.forEach(([g,ps])=>ps.forEach(p
  p.innerHTML=(nx[0]===flat[i][0]?'Next in '+nx[0]:'Next: '+nx[0])+': <a href="'+nx[1]+'">'+nx[2]+' &rarr;</a>';host.appendChild(p)};
 MH.finder=function(btn){if(window.AtlasFinder){window.AtlasFinder.toggle(btn);return}if(MH._finderLoading)return;MH._finderLoading=true;
  const load=(src,cb)=>{const s=document.createElement('script');s.src=src;s.onload=cb;s.onerror=()=>{MH._finderLoading=false;alertless('Atlas Finder could not be loaded.')};document.head.appendChild(s)};
- const alertless=m=>{btn.textContent=m};load('data/finder/index.js?v=20261223c',()=>load('finder.js?v=20261223c',()=>{MH._finderLoading=false;window.AtlasFinder.toggle(btn)}));
+ const alertless=m=>{btn.textContent=m};load('data/finder/index.js?v=20261225a',()=>load('finder.js?v=20261225a',()=>{MH._finderLoading=false;window.AtlasFinder.toggle(btn)}));
 };
 MH.fit=function(c,h){const r=c.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);c.width=Math.round(r.width*d);c.height=Math.round(h*d);c.style.height=h+"px";const x=c.getContext("2d");x.setTransform(d,0,0,d,0,0);return {x,w:r.width,h}};
 MH.fmt=(v,d=0)=>v==null?"–":Number(v).toLocaleString("en",{maximumFractionDigits:d,minimumFractionDigits:d});
