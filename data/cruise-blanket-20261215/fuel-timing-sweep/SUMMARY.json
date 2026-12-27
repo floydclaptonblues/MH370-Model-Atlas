@@ -18,5 +18,44 @@
  "height_at_0011_km_150s": [
   8.15,
   10.77
- ]
+ ],
+ "exact_burn": {
+  "routes": 757,
+  "routes_with_exact_burn": 738,
+  "both_neighbours_accepted": 738,
+  "both_inside_2241_band": 706,
+  "calibrated_airspeed_kn": [
+   261,
+   270,
+   277
+  ],
+  "calibrated_airspeed_all_blanket_rows_kn": [
+   226,
+   333
+  ],
+  "Mach": [
+   0.66,
+   0.781
+  ],
+  "arc7_latitude": [
+   -30.5,
+   -37.7
+  ],
+  "seconds_of_fuel_time_per_Mach_step": [
+   135,
+   147,
+   153
+  ],
+  "mean_fuel_flow_kg_per_h": [
+   5620.0,
+   5840.0
+  ],
+  "median_airspeed_if_target_150s_earlier_kn": 273,
+  "median_airspeed_if_target_150s_later_kn": 268,
+  "latitude_shift_deg_per_60s_of_fuel_time": [
+   0.07,
+   0.09,
+   0.12
+  ]
+ }
 }

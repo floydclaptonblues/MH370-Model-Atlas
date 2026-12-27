@@ -24,6 +24,11 @@ The three windows (30 s, 60 s and 150 s either side of 00:17:30) were fixed befo
   median (3 degrees for angles, half a degree for positions). That threshold was chosen after the spreads had been seen;
   the lowest, median and highest values are given so another threshold can be applied.
 
+- Exact burn: a route is one 19:41 latitude, one level before 19:41 and one cruise level. Where two neighbouring flights on a
+  route, 0.005 of Mach apart, run out of fuel either side of 00:17:30, the Mach number giving exactly 00:17:30 is found by
+  straight-line interpolation. These are interpolated values, not computed flights. Calibrated airspeed comes from the
+  Mach number and the cruise pressure by the standard relation for compressible flow.
+
 ## Files
 
 | File | Contents |
@@ -32,6 +37,8 @@ The three windows (30 s, 60 s and 150 s either side of 00:17:30) were fixed befo
 | `BY_LATITUDE_150S.csv` | The 150 s window by one-degree band of latitude where the track meets the 7th arc |
 | `FUEL_TIMED_FLIGHTS_150S.csv` | The 1,537 flights of the 150 s window, one row each, keyed to the row of the blanket file |
 | `INVARIANTS.csv` | Lowest, median and highest value of each quantity over the 1,483 flights, and over all blanket rows that have the quantity |
+| `EXACT_BURN_BY_LEVEL.csv` | The exact-burn Mach number and calibrated airspeed by cruise level |
+| `EXACT_BURN_ROUTES.csv` | One row per route with an exact-burn speed, with the two blanket rows it was interpolated between |
 | `SUMMARY.json` | Supporting figures quoted on the page |
 
 ## Limits
@@ -40,5 +47,7 @@ The three windows (30 s, 60 s and 150 s either side of 00:17:30) were fixed befo
 - Frequency is not used anywhere in the blanket.
 - Fuel on board at 19:41 and the engines' burn are not known to the minute at exhaustion. The 150 s window is the widest
   of the three and still narrower than that uncertainty.
+- The exact-burn airspeed depends on the fuel assumed on board at 19:41 and on the fast model's performance data, and applies
+  to a steady cruise at one Mach number and one level after 19:41.
 - Counts follow the density of the blanket's grid. They are not probabilities. No location is established.
 - Distances are on a sphere of radius 6371.0088 km, as the published arc circle is.

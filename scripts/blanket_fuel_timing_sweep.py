@@ -19,6 +19,12 @@ Method (the windows were fixed before the counts were made, 25 December 2026):
      band, the full range of each quantity. A quantity is listed as "the same in every flight" when its full range is
      within 3 per cent either side of its median (3 degrees for angles, half a degree for positions). That threshold was chosen after the spreads had
      been seen; the ranges are given so a reader can apply another.
+  5. Exact burn (added 27 December 2026, method stated before computing): a route is one 19:41 latitude, one level
+     before 19:41 and one cruise level. On each route the blanket holds flights at Mach numbers 0.005 apart. Where two
+     neighbouring flights run out of fuel either side of 00:17:30, the Mach number that gives exactly 00:17:30 is found
+     by straight-line interpolation between them, and the other quantities likewise. These are interpolated values, not
+     computed flights. Calibrated airspeed is found from the Mach number and the cruise pressure by the standard
+     relation for compressible flow (sea-level pressure 1013.25 hPa, sea-level speed of sound 661.4786 kn).
 Distances are great-circle distances on a sphere of radius 6371.0088 km, the same sphere as the published arc circle.
 Counts follow the density of the blanket's grid. They are not probabilities.
 """
@@ -148,11 +154,62 @@ for name, unit, v, kind, why in Q:
 table('INVARIANTS.csv', ['quantity', 'unit', 'lowest', 'median', 'highest', 'spread', 'verdict', 'fixed_by', 'lowest_in_all_blanket_rows_with_the_quantity', 'highest_in_all_blanket_rows_with_the_quantity'],
       [[f'"{r[0]}"'] + r[1:5] + [f'"{r[5]}"'] + r[6:] for r in inv])
 
+# 5: exact burn
+import collections
+def cas(M, p):
+    qc = p * ((1 + 0.2 * M * M) ** 3.5 - 1)
+    return 661.4786 * np.sqrt(5 * ((qc / 1013.25 + 1) ** (2 / 7) - 1))
+routes = collections.defaultdict(list)
+for i, x in enumerate(rows):
+    routes[(x['latitude_1941'], x['incoming_level_ft'], x['cruise_level_ft'])].append(i)
+def exact(T):
+    out = []
+    for k, idx in routes.items():
+        idx = sorted(idx, key=lambda i: float(rows[i]['Mach']))
+        for i, j in zip(idx, idx[1:]):
+            A, B = rows[i], rows[j]
+            if not (np.isfinite(t[i]) and np.isfinite(t[j]) and np.isfinite(la7[i]) and np.isfinite(la7[j])): continue
+            if abs(float(B['Mach']) - float(A['Mach'])) > 0.0051 or t[i] == t[j] or (t[i] - T) * (t[j] - T) > 0: continue
+            w = (T - t[i]) / (t[j] - t[i]); f = lambda c: float(A[c]) + w * (float(B[c]) - float(A[c]))
+            m = f('Mach')
+            out.append(dict(lat0=k[0], inc=k[1], lvl=k[2], p=float(A['cruise_pressure_hPa']), M=m, cas=float(cas(m, float(A['cruise_pressure_hPa']))),
+                            lat7=f('latitude_track_meets_reference_arc7'), lon7=f('longitude_track_meets_reference_arc7'), fuel=f('fuel_1941_kg'),
+                            acc=A['status'] == 'accepted' and B['status'] == 'accepted', q=bool(in41[i] and in41[j]), step=abs(t[j] - t[i]), rows=(i + 1, j + 1)))
+            break
+    return out
+EX = exact(T0)
+table('EXACT_BURN_ROUTES.csv', ['latitude_1941', 'level_before_1941_ft', 'cruise_level_ft', 'cruise_pressure_hPa', 'exact_burn_Mach_interpolated', 'calibrated_airspeed_kn',
+      'arc7_crossing_latitude_interpolated', 'arc7_crossing_longitude_interpolated', 'fuel_1941_kg', 'both_neighbours_accepted', 'both_neighbours_inside_2241_band',
+      'lower_Mach_blanket_row', 'higher_Mach_blanket_row'],
+      [[e['lat0'], e['inc'], e['lvl'], f"{e['p']:.1f}", f"{e['M']:.4f}", f"{e['cas']:.1f}", f"{e['lat7']:.3f}", f"{e['lon7']:.3f}", f"{e['fuel']:.0f}", int(e['acc']), int(e['q']), e['rows'][0], e['rows'][1]] for e in EX])
+lv_rows = []
+for lv in sorted({float(e['lvl']) for e in EX}):
+    s_ = [e for e in EX if float(e['lvl']) == lv]
+    lv_rows.append([f'{lv:.0f}', len(s_), f"{min(e['M'] for e in s_):.3f}", f"{max(e['M'] for e in s_):.3f}", f"{min(e['cas'] for e in s_):.0f}", f"{max(e['cas'] for e in s_):.0f}",
+                    f"{max(e['lat7'] for e in s_):.1f}", f"{min(e['lat7'] for e in s_):.1f}"])
+table('EXACT_BURN_BY_LEVEL.csv', ['cruise_level_ft', 'routes', 'exact_burn_Mach_min', 'exact_burn_Mach_max', 'calibrated_airspeed_kn_min', 'calibrated_airspeed_kn_max',
+      'arc7_crossing_latitude_north_end', 'arc7_crossing_latitude_south_end'], lv_rows)
+cx = np.array([e['cas'] for e in EX]); allcas = cas(F('Mach'), F('cruise_pressure_hPa'))
+hrs = (T0 + 86400 - (19 * 3600 + 41 * 60 + 3)) / 3600
+exact_summary = dict(routes=len(routes), routes_with_exact_burn=len(EX), both_neighbours_accepted=int(sum(e['acc'] for e in EX)), both_inside_2241_band=int(sum(e['q'] for e in EX)),
+    calibrated_airspeed_kn=[round(float(cx.min())), round(float(np.median(cx))), round(float(cx.max()))],
+    calibrated_airspeed_all_blanket_rows_kn=[round(float(np.nanmin(allcas))), round(float(np.nanmax(allcas)))],
+    Mach=[round(min(e['M'] for e in EX), 3), round(max(e['M'] for e in EX), 3)],
+    arc7_latitude=[round(max(e['lat7'] for e in EX), 1), round(min(e['lat7'] for e in EX), 1)],
+    seconds_of_fuel_time_per_Mach_step=[round(min(e['step'] for e in EX)), round(float(np.median([e['step'] for e in EX]))), round(max(e['step'] for e in EX))],
+    mean_fuel_flow_kg_per_h=[round(min(e['fuel'] for e in EX) / hrs, -1), round(max(e['fuel'] for e in EX) / hrs, -1)],
+    median_airspeed_if_target_150s_earlier_kn=round(float(np.median([e['cas'] for e in exact(T0 - 150)]))),
+    median_airspeed_if_target_150s_later_kn=round(float(np.median([e['cas'] for e in exact(T0 + 150)]))))
+D60 = {(e['lat0'], e['inc'], e['lvl']): e for e in exact(T0 + 60)}
+sh = [abs(D60[k]['lat7'] - e['lat7']) for e in EX for k in [(e['lat0'], e['inc'], e['lvl'])] if k in D60]
+exact_summary['latitude_shift_deg_per_60s_of_fuel_time'] = [round(min(sh), 2), round(float(np.median(sh)), 2), round(max(sh), 2)]
+
 summary = dict(flights_in_invariant_set=int(P.sum()), flights_fuel_within_150s=int(W.sum()), slant_range_km=round(float(rho), 2),
                arc_shift_at_own_height_km=[round(float(((thh - TH40) * np.pi / 180 * RE).min()), 2), round(float(((thh - TH40) * np.pi / 180 * RE).max()), 2)],
                extra_ground_speed_needed_kn_150s=[round(float(kn(-offh[W] / (T7 - T11)).min()), 1), round(float(np.median(kn(-offh[W] / (T7 - T11)))), 1), round(float(kn(-offh[W] / (T7 - T11)).max()), 1)],
                own_ground_speed_kn_150s=[round(float(kn(gs[W]).min())), round(float(kn(gs[W]).max()))],
                height_at_0011_km_150s=[round(float(h[W].min()), 2), round(float(h[W].max()), 2)])
+summary['exact_burn'] = exact_summary
 files['SUMMARY.json'] = json.dumps(summary, indent=1) + '\n'
 
 if '--check' in sys.argv:
