@@ -1,0 +1,5 @@
+fuel_case,fuel_at_the_light_kg,branch,flights,meet_timing_and_frequency_gate,also_meet_fuel_window,fuel_exhaustion_earliest_passing,fuel_exhaustion_latest_passing,latitude_at_fuel_exhaustion_north_end,latitude_at_fuel_exhaustion_south_end,longitude_west_end,longitude_east_end,still_powered_at_0040
+1,31523,southbound,131,131,15,00:12:58,00:16:31,-32.8,-34.0,93.5,94.7,10
+1,31523,east-north-east,109,109,11,00:12:49,00:17:03,-14.8,-17.7,105.0,106.4,13
+2,30772,southbound,121,121,28,00:13:00,00:17:11,-32.3,-33.9,93.6,95.5,0
+2,30772,east-north-east,103,103,22,00:12:50,00:16:59,-15.2,-18.7,104.6,106.2,0
