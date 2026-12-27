@@ -1,0 +1,4 @@
+window_s_either_side_of_001730,flights,status_accepted,inside_2241_band,outside_2241_band,km_from_40000ft_arc_at_001929_median,min,max,within_8.5km_of_40000ft_arc,km_from_arc_at_own_height_at_001929_median,min_own,max_own,within_8.5km_of_arc_at_own_height,Mach_min,Mach_max,arc7_crossing_latitude_north_end,arc7_crossing_latitude_south_end
+30,313,313,305,8,-5.2,-9.5,-2.3,303,-2.5,-5.9,-0.4,313,0.660,0.780,-30.47,-37.68
+60,618,618,598,20,-5.2,-9.7,-1.5,587,-2.5,-5.9,0.0,618,0.660,0.780,-30.09,-37.68
+150,1537,1537,1483,54,-5.3,-9.8,-1.3,1468,-2.6,-5.9,0.3,1537,0.660,0.785,-30.09,-37.86

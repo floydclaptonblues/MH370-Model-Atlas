@@ -1,0 +1,22 @@
+{
+ "flights_in_invariant_set": 1483,
+ "flights_fuel_within_150s": 1537,
+ "slant_range_km": 37873.75,
+ "arc_shift_at_own_height_km": [
+  -3.24,
+  -1.09
+ ],
+ "extra_ground_speed_needed_kn_150s": [
+  -1.2,
+  10.0,
+  22.6
+ ],
+ "own_ground_speed_kn_150s": [
+  392,
+  442
+ ],
+ "height_at_0011_km_150s": [
+  8.15,
+  10.77
+ ]
+}

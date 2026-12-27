@@ -1,0 +1,20 @@
+quantity,unit,lowest,median,highest,spread,verdict,fixed_by,lowest_in_all_blanket_rows_with_the_quantity,highest_in_all_blanket_rows_with_the_quantity
+"Speed away from the satellite after 00:11",kn,302.01,310.71,318.29,"2.8 per cent either side of the median",same in every flight,Timing,294.92,319.39
+"Distance along track from the 00:11 position to the 7th arc (40,000 ft)",km,112.44,115.20,116.89,"2.4 per cent either side of the median",same in every flight,Timing,110.00,117.32
+"Ground speed needed from 00:11 to reach that arc at 00:19:29",kn,429.44,440.00,446.44,"2.4 per cent either side of the median",same in every flight,Timing,420.13,448.07
+"Angle between the 00:11 track and the direction straight away from the satellite",deg,39.74,42.45,43.88,"2.7 degrees either side of the median",same in every flight,Timing and speed together,38.21,45.46
+"Fuel burned from 19:41 to 00:11",kg,25216.00,25860.80,26489.80,"2.5 per cent either side of the median",same in every flight,Fuel time,22759.50,33133.70
+"Engine fuel above the reserve at 00:11",kg,349.00,577.10,818.20,"41.8 per cent either side of the median",varies,,-7809.70,4532.60
+"Ground speed from 00:11 to fuel exhaustion",kn,394.74,420.51,441.56,"6.1 per cent either side of the median",varies,,379.80,444.22
+"Average ground speed 20:41 to 21:41 (straight line between positions)",kn,409.85,445.83,467.58,"8.1 per cent either side of the median",varies,,386.31,502.39
+"Average ground speed 21:41 to 00:11 (straight line between positions)",kn,408.61,440.07,458.94,"7.2 per cent either side of the median",varies,,393.29,489.41
+"Cruise Mach number",,0.660,0.740,0.785,"10.8 per cent either side of the median",varies,,0.66,0.80
+"Cruise level",ft,25661.00,31364.00,33985.00,"18.2 per cent either side of the median",varies,,25661.00,33985.00
+"True track at 00:11",deg,167.07,177.75,186.46,"10.7 degrees either side of the median",varies,,162.48,192.64
+"Latitude at 19:41",deg,-2.50,-0.40,1.50,"2.1 degrees either side of the median",varies,,-2.50,1.50
+"Latitude at 20:41",deg,-10.26,-7.88,-5.48,"2.4 degrees either side of the median",varies,,-10.72,-5.11
+"Latitude at 21:41",deg,-18.02,-15.30,-12.39,"2.9 degrees either side of the median",varies,,-18.88,-11.59
+"Latitude at 00:11",deg,-36.82,-33.53,-29.10,"4.4 degrees either side of the median",varies,,-38.41,-27.30
+"Longitude at 00:11",deg,88.82,93.47,97.95,"4.6 degrees either side of the median",varies,,85.85,99.43
+"Latitude where the track meets the 7th arc",deg,-37.86,-34.56,-30.09,"4.5 degrees either side of the median",varies,,-39.48,-28.22
+"Longitude where the track meets the 7th arc",deg,88.67,93.52,98.22,"4.8 degrees either side of the median",varies,,85.54,99.76

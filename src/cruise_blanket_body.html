@@ -11,7 +11,7 @@
   <div class="card"><h2>337 of 337</h2><p>Later engine flights with a definite classing filed beforehand that came out as classed; 6 of 46 borderline cases passed</p></div>
 </div>
 
-<p><a href="#result">Result</a> · <a href="#speed">By cruise speed</a> · <a href="#model">The fast model and its checks</a> · <a href="#limits">Limits</a> · <a href="#record">Method and downloads</a></p>
+<p><a href="#result">Result</a> · <a href="#speed">By cruise speed</a> · <a href="#model">The fast model and its checks</a> · <a href="#fuel-timing">Fuel time against timing</a> · <a href="#limits">Limits</a> · <a href="#record">Method and downloads</a></p>
 
 <section class="card" id="result" aria-labelledby="result-title">
 <h2 id="result-title">Where the solutions are at 00:11 UTC</h2>
@@ -84,6 +84,60 @@
 <tr><th scope="row">Outcomes filed before the engine flew them: 383 cruise flights at fourteen speeds, Mach 0.67 to 0.80</th><td>337 had a definite classing and all 337 came out as classed: 296 accepted, 41 not accepted. 46 were classed possible, and 6 of those were accepted. Positions at 00:11 within 26&nbsp;m.</td></tr>
 </tbody></table></div>
 <p class="sub">The last row is the strongest test. The fast model solved the turn commands for 19:41 arrival states outside the catalogue, the outcomes were filed, and the engine then flew each command set once with no search. Those flights are not part of the published catalogue. In that test, every case classed possible that the engine accepted had its margin on the passing side of the limit.</p>
+</section>
+
+<section class="card" id="fuel-timing" aria-labelledby="fuel-timing-title">
+<h2 id="fuel-timing-title">Fuel-exhaustion time against the timing</h2>
+<p>Added 27 December 2026. If these flights are also required to run out of fuel near 00:17:30 UTC, is one flight or one latitude picked out? It is not. 1,537 flights run out of fuel within two and a half minutes of that time, and they meet the 7th arc anywhere from 30.1&deg;S to 37.9&deg;S. No flight was run for this section; it reads the saved blanket and the saved 22:41 comparison.</p>
+<p class="sub">00:17:30 is the ATSB&rsquo;s estimate of when the second engine stopped, inferred from the 00:19:29 log-on. It is not a recording. The three windows were fixed before the counts were made.</p>
+<div class="scroll" style="max-height:none" tabindex="0" role="region" aria-label="Flights by fuel-exhaustion window; scroll horizontally on a narrow screen"><table>
+<thead><tr><th>Fuel exhaustion within</th><th>Flights</th><th>Inside the 22:41 timing band</th><th>Outside it</th><th>Distance from the 7th arc at 00:19:29, arc for the flight&rsquo;s own height</th><th>Within 8.5 km of it</th></tr></thead><tbody>
+<tr><td>30 s of 00:17:30</td><td>313</td><td>305</td><td>8</td><td>5.9 km short to 0.4 km short; median 2.5 km short</td><td>313</td></tr>
+<tr><td>60 s of 00:17:30</td><td>618</td><td>598</td><td>20</td><td>5.9 km short to on the arc; median 2.5 km short</td><td>618</td></tr>
+<tr><td>150 s of 00:17:30</td><td>1,537</td><td>1,483</td><td>54</td><td>5.9 km short to 0.3 km past; median 2.6 km short</td><td>1,537</td></tr>
+</tbody></table></div>
+<p>Every flight in the table has the status &ldquo;accepted&rdquo;. Timing at 20:41, 21:41 and 00:11 is met by every flight in the blanket by construction; the 22:41 timing was not used to make it. For 00:19:29 each flight keeps the ground speed it had after 00:11 and continues along its track, with no slowing and no descent after the engines stop. 8.5 km on the ground is roughly what 43 microseconds of timing corresponds to here.</p>
+<h3>Where they meet the 7th arc</h3>
+<div class="scroll" style="max-height:none" tabindex="0" role="region" aria-label="Flights by latitude band; scroll horizontally on a narrow screen"><table>
+<thead><tr><th>Latitude where the track meets the 7th arc</th><th>Flights, fuel within 150 s</th><th>Of those, inside the 22:41 band</th><th>Mach numbers</th></tr></thead><tbody>
+<tr><td>30&deg;S to 31&deg;S</td><td>15</td><td>15</td><td>0.660 to 0.680</td></tr>
+<tr><td>31&deg;S to 32&deg;S</td><td>60</td><td>60</td><td>0.660 to 0.710</td></tr>
+<tr><td>32&deg;S to 33&deg;S</td><td>165</td><td>165</td><td>0.660 to 0.750</td></tr>
+<tr><td>33&deg;S to 34&deg;S</td><td>315</td><td>308</td><td>0.660 to 0.775</td></tr>
+<tr><td>34&deg;S to 35&deg;S</td><td>365</td><td>347</td><td>0.670 to 0.780</td></tr>
+<tr><td>35&deg;S to 36&deg;S</td><td>342</td><td>313</td><td>0.700 to 0.780</td></tr>
+<tr><td>36&deg;S to 37&deg;S</td><td>230</td><td>230</td><td>0.720 to 0.780</td></tr>
+<tr><td>37&deg;S to 38&deg;S</td><td>45</td><td>45</td><td>0.750 to 0.785</td></tr>
+</tbody></table></div>
+<p>A slower, lower flight and a faster, higher one use the same fuel by 00:17:30 and end at different latitudes, which is why the Mach numbers rise from north to south. The counts follow how densely the blanket was laid out. They are not probabilities.</p>
+<h3>The 7th arc and the flight&rsquo;s height</h3>
+<p>Measured against the published 7th arc for 40,000 ft, every one of the 1,537 flights is short of the arc at 00:19:29, by 1.3 to 9.8 km (median 5.3 km), and none is past it. About half of that is the height: these flights cruise at 8.2 to 10.8 km, below 40,000 ft, and the arc for a lower aircraft lies 1.1 to 3.2 km nearer the satellite. Against the arc for each flight&rsquo;s own height the median is 2.6 km short and all 1,537 are within 8.5 km.</p>
+<p>What is left is still mostly on one side: the flights would need a median of 10 kn more ground speed over those eight and a half minutes (from 1 kn less to 23 kn more). An aircraft lower at 00:19:29 than in cruise would also close it, since the arc moves about 0.8 km nearer the satellite for each kilometre of height lost. The remainder is inside the timing tolerance, so this model cannot tell those explanations apart and none is claimed.</p>
+<h3>Invariants: what is the same in every flight, and what is not</h3>
+<p>Over the 1,483 flights that are accepted, run out of fuel within 150 s of 00:17:30 and are inside the 22:41 band. A quantity is listed as the same when its whole range lies within 3 per cent either side of its median (3 degrees for angles, half a degree for positions). That threshold was chosen after the spreads had been seen, so the ranges are given. Quantities that hold across every member of a set like this are often called invariants.</p>
+<div class="scroll" style="max-height:none" tabindex="0" role="region" aria-label="Quantities that are the same in every flight; scroll horizontally on a narrow screen"><table>
+<thead><tr><th>The same in every flight</th><th>Range</th><th>Median</th><th>Fixed by</th></tr></thead><tbody><tr><td>Speed away from the satellite after 00:11</td><td>302 kn to 318 kn</td><td>311 kn</td><td>Timing</td></tr>
+<tr><td>Distance along track from the 00:11 position to the 7th arc (40,000 ft)</td><td>112.4 km to 116.9 km</td><td>115.2 km</td><td>Timing</td></tr>
+<tr><td>Ground speed needed from 00:11 to reach that arc at 00:19:29</td><td>429 kn to 446 kn</td><td>440 kn</td><td>Timing</td></tr>
+<tr><td>Angle between the 00:11 track and the direction straight away from the satellite</td><td>39.7&deg; to 43.9&deg;</td><td>42.5&deg;</td><td>Timing and speed together</td></tr>
+<tr><td>Fuel burned from 19:41 to 00:11</td><td>25,216 kg to 26,490 kg</td><td>25,861 kg</td><td>Fuel time</td></tr></tbody></table></div>
+<div class="scroll" style="max-height:none" tabindex="0" role="region" aria-label="Quantities that vary between flights; scroll horizontally on a narrow screen"><table>
+<thead><tr><th>Varies between flights</th><th>Range</th><th>Median</th><th>Fixed by</th></tr></thead><tbody><tr><td>Engine fuel above the reserve at 00:11</td><td>349 kg to 818 kg</td><td>577 kg</td><td>&ndash;</td></tr>
+<tr><td>Ground speed from 00:11 to fuel exhaustion</td><td>395 kn to 442 kn</td><td>421 kn</td><td>&ndash;</td></tr>
+<tr><td>Average ground speed 20:41 to 21:41 (straight line between positions)</td><td>410 kn to 468 kn</td><td>446 kn</td><td>&ndash;</td></tr>
+<tr><td>Average ground speed 21:41 to 00:11 (straight line between positions)</td><td>409 kn to 459 kn</td><td>440 kn</td><td>&ndash;</td></tr>
+<tr><td>Cruise Mach number</td><td>0.660 to 0.785</td><td>0.740</td><td>&ndash;</td></tr>
+<tr><td>Cruise level</td><td>25,661 ft to 33,985 ft</td><td>31,364 ft</td><td>&ndash;</td></tr>
+<tr><td>True track at 00:11</td><td>167.1&deg; to 186.5&deg;</td><td>177.8&deg;</td><td>&ndash;</td></tr>
+<tr><td>Latitude at 19:41</td><td>2.5&deg;S to 1.5&deg;N</td><td>0.4&deg;S</td><td>&ndash;</td></tr>
+<tr><td>Latitude at 20:41</td><td>10.3&deg;S to 5.5&deg;S</td><td>7.9&deg;S</td><td>&ndash;</td></tr>
+<tr><td>Latitude at 21:41</td><td>18.0&deg;S to 12.4&deg;S</td><td>15.3&deg;S</td><td>&ndash;</td></tr>
+<tr><td>Latitude at 00:11</td><td>36.8&deg;S to 29.1&deg;S</td><td>33.5&deg;S</td><td>&ndash;</td></tr>
+<tr><td>Longitude at 00:11</td><td>88.8&deg;E to 98.0&deg;E</td><td>93.5&deg;E</td><td>&ndash;</td></tr>
+<tr><td>Latitude where the track meets the 7th arc</td><td>37.9&deg;S to 30.1&deg;S</td><td>34.6&deg;S</td><td>&ndash;</td></tr>
+<tr><td>Longitude where the track meets the 7th arc</td><td>88.7&deg;E to 98.2&deg;E</td><td>93.5&deg;E</td><td>&ndash;</td></tr></tbody></table></div>
+<p>The quantities that come out the same are the ones measured along the line to the satellite, which is what the timing records, and the total fuel burned, which the fuel time sets. Everything across that line is left open: the latitude, the track, the speed and the level. Nothing unexpected appears in the first table. The timing and the fuel time fix how fast the aircraft was moving away from the satellite and how much fuel it used, and do not fix where along the arc it was.</p>
+<p class="sub">Limits: one route family and the fast model; frequency is not used in the blanket; fuel on board at 19:41 and the engines&rsquo; burn are not known to the minute, so even the 150 s window is narrower than that uncertainty. No location is established. Files: <a href="data/cruise-blanket-20261215/fuel-timing-sweep/SWEEP_BY_WINDOW.csv">by window</a> &middot; <a href="data/cruise-blanket-20261215/fuel-timing-sweep/BY_LATITUDE_150S.csv">by latitude</a> &middot; <a href="data/cruise-blanket-20261215/fuel-timing-sweep/INVARIANTS.csv">invariants</a> &middot; <a href="data/cruise-blanket-20261215/fuel-timing-sweep/FUEL_TIMED_FLIGHTS_150S.csv">the 1,537 flights</a> &middot; <a href="data/cruise-blanket-20261215/fuel-timing-sweep/README.md">method</a> &middot; <a href="scripts/blanket_fuel_timing_sweep.py">script</a></p>
 </section>
 
 <section class="card" id="limits" aria-labelledby="limits-title">
