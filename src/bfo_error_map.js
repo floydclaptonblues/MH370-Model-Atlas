@@ -17,15 +17,15 @@ const GROUPS=[['Satellite terminal on the aircraft',[
 const ALL=GROUPS.flatMap(g=>g[1]),fmt=(v,u,s)=>(v>0&&s?'+':v<0?'−':'')+(+Math.abs(v).toFixed(2))+(u=='%'?'%':' '+u),deg=x=>Math.abs(x).toFixed(1)+(x<0?'°S':'°N');
 $('ctl').innerHTML=GROUPS.map(([n,l])=>`<fieldset><legend>${n}</legend>${l.map(([i,t,a,b,s,u,w,as])=>`<div class="bm-c"><label for="bm-${i}"><span>${t}${as?' <span class="tag prov">assumed size</span>':''}</span><output id="bm-${i}-o" for="bm-${i}"></output></label><input type="range" id="bm-${i}" min="${a}" max="${b}" step="${s}" value="0"><div class="bm-lim"><span>${fmt(a,u,1)}</span><span>${fmt(b,u,1)}</span></div><p class="bm-why">${w}</p></div>`).join('')}</fieldset>`).join('');
 const read=()=>{const s={};for(const c of ALL)s[c[0]]=+$(c[0]).value;s.sf=+document.querySelector('[name=bm-sf]:checked').value;return s};
-let R=null,want=null,busy=false,timer=0,seqNo=0,name='no added error',hold=false;
+let R=null,want=null,busy=false,timer=0,seqNo=0,name='no added error',flying=name,shown=name;
 // ---- worker, with a plain fallback
 let W=null,direct=null;
 const fallback=()=>{W=null;direct??=makeFitter(K);busy=false;pump()};
-try{W=new Worker('src/bfo_error_worker.js?v=20261229');W.postMessage(K);W.onmessage=e=>{busy=false;R=e.data[1];paint();pump()};W.onerror=fallback}catch(e){W=null}
-function pump(){if(busy||!want)return;const j=want;want=null;busy=true;if(W)W.postMessage(j);else{direct??=makeFitter(K);setTimeout(()=>{R=direct(j[1],j[2]);busy=false;paint();pump()},0)}}
-function ask(){const s=read();for(const c of ALL)$(c[0]+'-o').textContent=fmt(s[c[0]],c[5],c[0]!='phase'&&c[0]!='speed');want=[++seqNo,s,false];pump();clearTimeout(timer);timer=setTimeout(()=>{want=[++seqNo,read(),true];pump()},220)}
-$('section-map').addEventListener('input',e=>{if(e.target.type=='range'||e.target.name=='bm-sf'){if(!hold)name=ALL.every(c=>c[0]=='phase'||+$(c[0]).value==0)?'no added error':'this setting';ask()}else draw()});
-const set=(v,n)=>{hold=true;name=n;for(const c of ALL){const e=$(c[0]);e.value=v[c[0]]??0;e.dispatchEvent(new Event('input',{bubbles:true}))}hold=false};
+try{W=new Worker('src/bfo_error_worker.js?v=20261229');W.postMessage(K);W.onmessage=e=>{busy=false;R=e.data[1];shown=flying;paint();pump()};W.onerror=fallback}catch(e){W=null}
+function pump(){if(busy||!want)return;const j=want;want=null;busy=true;flying=j[3];if(W)W.postMessage(j);else{direct??=makeFitter(K);setTimeout(()=>{R=direct(j[1],j[2]);busy=false;shown=flying;paint();pump()},0)}}
+function ask(){const s=read();for(const c of ALL)$(c[0]+'-o').textContent=fmt(s[c[0]],c[5],c[0]!='phase'&&c[0]!='speed');want=[++seqNo,s,false,name];pump();clearTimeout(timer);timer=setTimeout(()=>{want=[++seqNo,read(),true,name];pump()},220)}
+$('section-map').addEventListener('input',e=>{if(e.target.type=='range'||e.target.name=='bm-sf'){name=ALL.every(c=>c[0]=='phase'||+$(c[0]).value==0)?'no added error':'this setting';ask()}else draw()});
+const set=(v,n)=>{name=n;for(const c of ALL)$(c[0]).value=v[c[0]]??0;ask()};
 $('p0').onclick=()=>set({},'no added error');$('p1').onclick=()=>set({off:7},'offset +7 Hz');$('p2').onclick=()=>set({off:5,drift:6},'offset +5, drift +6 Hz');
 $('p3').onclick=()=>set({off:1.5,gate:2,drift:6,scale:.6,speed:2,phase:16,climb:-100,perth:7,clock:-4},'all pushed north');$('p4').onclick=()=>set({off:4,drift:-6,scale:-.6,speed:2,phase:8,climb:100,perth:-4.5,clock:5},'all pushed south');
 const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.2832*Math.random());
@@ -63,7 +63,10 @@ function draw(){const[w,h]=size(cv,cx);if(!w)return;const X=lo=>w/2+(lo-V.x)*V.k
  dot(b.p7,7,'#ff5a36','#fff');cx.font='700 15px Tahoma,Verdana,sans-serif';txt(deg(b.p7[0])+' at 00:19',X(b.p7[1])+13,Y(b.p7[0])+(n0?-6:5),'#fff');cx.font='13px Tahoma,Verdana,sans-serif';
  // each arc's time, beside the best path's place on it
  P.slice(0,5).forEach((p,k)=>txt(UTC[k],X(p[1])-9,Y(p[0])+(k==4?-4:4),'#9eeeff','right'));
- for(const[n,la,lo,al]of[['Kuala Lumpur',3.14,101.69,1],['Perth',-31.95,115.86,-1],['Near last radar, 18:28',7.1,95.6,1]]){cx.fillStyle='#fff';cx.fillRect(X(lo)-2.5,Y(la)-2.5,5,5);if(V.k>4.2)txt(n,X(lo)+al*8,Y(la)-6,'#fff',al<0?'right':'left')}
+ for(const[n,la,lo,al]of[['Kuala Lumpur',3.14,101.69,1],['Perth',-31.95,115.86,-1],['Near last radar, 18:28',7.1,95.6,1]]){cx.fillStyle='#fff';cx.fillRect(X(lo)-2.5,Y(la)-2.5,5,5);let ty=Y(la)-6;const ly=Y(b.p7[0])+(n0?-6:5),lx=X(b.p7[1])+13;
+  // keep a place name clear of the crossing's own label
+  if(al<0&&lx<X(lo)&&lx+125>X(lo)-45&&Math.abs(ly-ty)<17)ty=ly<=Y(la)+2?Y(la)+17:Y(la)-14;
+  if(V.k>4.2)txt(n,X(lo)+al*8,ty,'#fff',al<0?'right':'left')}
  strip()}
 // ---- fit along the 7th arc by latitude
 let SX=null;function strip(){const[w,h]=size(st,sx);if(!w||!R)return;const a=-45,b=-8,l=10,r=10,X=q=>l+(q-a)/(b-a)*(w-l-r),B=h-22,mixH=h>130?26:18,T=20,Y=s=>B-mixH-s*(B-mixH-T);SX=x=>a+(x-l)/(w-l-r)*(b-a);
@@ -76,9 +79,9 @@ let SX=null;function strip(){const[w,h]=size(st,sx);if(!w||!R)return;const a=-45
  const H={};let m=0;for(const q of MIX){const c=Math.floor(q);H[c]=(H[c]||0)+1;m=Math.max(m,H[c])}for(const c in H){const y=H[c]/m*(mixH-5);sx.fillStyle='#aab4bd';sx.fillRect(X(+c)+1,B-y,X(+c+1)-X(+c)-2,y)}
  sx.textAlign='left';sx.fillStyle='#fff';sx.fillText(w>620?'Fit along the 7th arc by latitude. Dashed: no added error. North is to the right.':'Fit along the 7th arc. Dashed: no error.',l,14)}
 function paint(){draw();const b=R.best,l=x=>x.toFixed(1),range=q=>l(Math.abs(q[1]))+' to '+l(Math.abs(q[0]))+'°S',d=b.chi-R.ref0,c=R.s.sf==4.3?'':' at '+R.s.sf+' Hz scatter';
- $('nm').textContent='Best 7th-arc crossing, '+name;$('where').textContent=deg(b.p7[0])+', '+l(b.p7[1])+'°E';
+ $('nm').textContent='Best 7th-arc crossing, '+shown;$('where').textContent=deg(b.p7[0])+', '+l(b.p7[1])+'°E';
  $('rng').textContent=`One sigma: ${range(R.s1)}. 90%: ${range(R.s2)}.`;
- const none=name=='no added error'&&ALL.every(c=>c[0]=='phase'||R.s[c[0]]==0);
+ const none=shown=='no added error'&&ALL.every(c=>c[0]=='phase'||R.s[c[0]]==0);
  $('say').textContent=none?`Misfit ${l(b.chi)}${c}. This is the starting case.`:`Misfit ${l(b.chi)}, against ${l(R.ref0)} with no added error. `+(d<=1?'The satellite data cannot tell this setting from no error, so it is possible.':d<=2.71?'It fits a little worse. Still possible.':d<=9?'It fits poorly, so the arcs almost vanish.':'It fits nowhere, so the arcs fade out.');
  $('spd').textContent=`Needs about ${Math.round(b.v)} knots over the ground. Fuel not checked. Best place north of 18°N: misfit ${Math.round(R.north.chi)}.`;
  const h=$('hz').tBodies[0];h.replaceChildren();b.pr.forEach((p,i)=>{const r=h.insertRow();const sg=v=>(v>=.05?'+':v<=-.05?'−':'')+Math.abs(v).toFixed(1);[UTC[i],K.BFO[i],sg(p-b.f0[i]),p.toFixed(1),sg(K.BFO[i]-p)].forEach(v=>{r.insertCell().textContent=v})})}
