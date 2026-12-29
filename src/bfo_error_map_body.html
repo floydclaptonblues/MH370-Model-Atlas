@@ -1,0 +1,91 @@
+<style>
+#bfo{overflow-wrap:break-word}#bfo *{min-width:0}
+#bfo .bm-bar{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}#bfo button{min-height:40px}
+#bfo .bm-box{container-type:inline-size}
+#bfo .bm-work{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+#bfo canvas{width:100%;touch-action:none;background:#06263f}
+#bfo #bm-map{height:400px;cursor:grab}#bfo #bm-strip{height:120px;touch-action:pan-y;margin-top:4px}
+#bfo .bm-tip{background:#ffffe1;border:1px solid #000;padding:4px 9px;font-size:.875rem;line-height:1.5;margin-top:4px;min-height:31px}
+#bfo .bm-key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.875rem;margin-top:6px}#bfo .bm-key i{display:inline-block;width:22px;height:7px;margin-inline-end:6px;vertical-align:middle;border:1px solid #333}
+#bfo .bm-res{background:#fff;box-shadow:var(--sunken);padding:10px 12px;margin-bottom:10px}#bfo .bm-res b.v{display:block;font-size:1.6rem;line-height:1.25}#bfo .bm-res p{margin:4px 0 0;line-height:1.5}
+#bfo fieldset{border:2px groove #eee;margin:0 0 10px;padding:4px 10px 8px}#bfo legend{font-weight:700;padding:0 5px;color:#000080}
+#bfo .bm-c{padding:8px 0;border-top:1px solid #a0a0a0}#bfo .bm-c:first-of-type{border:0}
+#bfo .bm-c label{display:flex;justify-content:space-between;gap:10px;font-weight:700;line-height:1.35}#bfo .bm-c output{white-space:nowrap;color:#000080}
+#bfo .bm-c input{width:100%;height:32px;margin:2px 0 0}
+#bfo .bm-lim{display:flex;justify-content:space-between;font-size:.875rem;line-height:1.4}#bfo .bm-why{font-size:.875rem;line-height:1.5;margin:3px 0 0}
+#bfo .bm-r{display:flex;gap:8px;align-items:center;min-height:34px}#bfo .bm-r input{width:18px;height:18px}
+#bfo .ix-well>table{min-width:0}#bfo #bm-hz td,#bfo #bm-hz th{text-align:right}#bfo #bm-hz td:first-child,#bfo #bm-hz th:first-child{text-align:left}
+@container (min-width:820px){#bfo .bm-work{grid-template-columns:minmax(0,1fr) 350px}#bfo .bm-view{position:sticky;top:6px;align-self:start}#bfo #bm-map{height:min(600px,calc(100vh - 270px));min-height:380px}#bfo #bm-strip{height:150px}}
+@container (max-width:819px){#bfo .bm-work{display:block}#bfo .bm-view{display:contents}#bfo .bm-top{position:sticky;top:0;z-index:2;background:var(--gray);padding-bottom:4px}#bfo #bm-map{height:38vh;min-height:250px}#bfo .bm-res{margin-top:10px}}
+</style>
+<article id="bfo">
+<h1>BFO error map: how far small frequency errors could move the fit</h1>
+<p class="sub">The burst frequency offset (BFO) is how far each transmission from the aircraft&rsquo;s satellite terminal arrived from its expected frequency. It depends on how the aircraft was moving, but each value also passed through the terminal&rsquo;s oscillator and its own Doppler correction, the satellite, and the ground station at Perth. A few hertz of ordinary error at several of those steps could go unnoticed. This map asks which parts of the timing arcs still fit if such errors were present, one at a time or together.</p>
+<div class="note bad"><b>These are what-if settings.</b> Nothing here shows that any of these errors happened, and no aircraft location is established. Fuel has not been checked for any setting, so a crossing that fits the satellite data here may still be out of the aircraft&rsquo;s reach. Four of the eight limits are ordinary sizes that were assumed, not measured. They are marked.</div>
+<p class="page-jumps"><a href="#bm-section-map">The map</a> · <a href="#bm-section-values">Values behind the setting</a> · <a href="#bm-section-shows">What it shows</a> · <a href="#bm-section-read">How to read it</a> · <a href="#bm-section-left">Errors left out</a> · <a href="#bm-section-method">Method and limits</a> · <a href="#bm-section-files">Files</a></p>
+
+<section class="card" id="bm-section-map"><h2>The map</h2>
+<p>Move a slider, or start from a ready-made setting. Each arc is bright where a whole flight still fits and fades where it does not.</p>
+<div class="bm-bar" role="group" aria-label="Ready-made settings"><button type="button" id="bm-p0">No added error</button><button type="button" id="bm-p1">Offset +7 Hz</button><button type="button" id="bm-p2">Offset +5, drift +6 Hz</button><button type="button" id="bm-p3">All pushed north</button><button type="button" id="bm-p4">All pushed south</button><button type="button" id="bm-p5">Random mix</button></div>
+<div class="bm-box"><div class="bm-work"><div class="bm-view">
+<div class="bm-top"><canvas id="bm-map" role="img" aria-label="Map of the timing arcs from 19:41 to 00:19 UTC, brighter where a whole flight still fits the logged frequencies"></canvas>
+<div class="bm-tip" id="bm-tip" aria-live="polite">Tap an arc for its fit. Drag to move the map, pinch or scroll to zoom.</div></div>
+<canvas id="bm-strip" role="img" aria-label="Fit along the 7th arc by latitude: this setting, no added error, and the most that any mix of the errors allows"></canvas>
+<div class="bm-key"><span><i style="background:#ffd83a"></i>7th arc, 00:19 UTC</span><span><i style="background:#5fe3ff"></i>Arcs from 19:41 to 00:11</span><span><i style="background:#8f7fe0"></i>Most that any mix allows</span><span><i style="background:#aab4bd"></i>Best crossings of 400 random mixes</span></div>
+</div><div>
+<div class="bm-res"><span id="bm-nm">Best 7th-arc crossing, no added error</span><b class="v" id="bm-where">Working…</b><p id="bm-rng"></p><p id="bm-say"></p><p id="bm-spd"></p></div>
+<div id="bm-ctl"></div>
+<fieldset><legend>Scatter of a single reading</legend><div class="bm-r"><input type="radio" name="bm-sf" id="bm-sf4" value="4.3" checked><label for="bm-sf4">4.3 Hz, measured on 20 earlier flights (DSTG)</label></div><div class="bm-r"><input type="radio" name="bm-sf" id="bm-sf7" value="7"><label for="bm-sf7">7.0 Hz, DSTG&rsquo;s cautious allowance</label></div></fieldset>
+<fieldset><legend>Map view</legend><div class="bm-r"><input type="checkbox" id="bm-showreach"><label for="bm-showreach">Show the most that any mix allows</label></div><div class="bm-r"><input type="checkbox" id="bm-showpath" checked><label for="bm-showpath">Show the best-fitting path</label></div><div class="bm-bar"><button type="button" id="bm-zs">South</button><button type="button" id="bm-zw">Whole arcs</button><button type="button" id="bm-zi" aria-label="Zoom in">+</button><button type="button" id="bm-zo" aria-label="Zoom out">&minus;</button><button type="button" id="bm-copy">Copy this fit as CSV</button></div></fieldset>
+</div></div></div></section>
+
+<section class="card" id="bm-section-values"><h2>The values behind this setting</h2><table id="bm-hz"><thead><tr><th>UTC</th><th>Logged</th><th>Error added</th><th>Predicted</th><th>Left over</th></tr></thead><tbody></tbody></table>
+<p style="margin-top:8px">All in hertz, along the best-fitting path. &ldquo;Error added&rdquo; is what the sliders add at that time. Plus means the logged value came out higher than it should have.</p></section>
+
+<section class="card" id="bm-section-shows"><h2>What it shows</h2><ul>
+<li><b>No added error.</b> The best crossing of the 7th arc is 35.6&deg;S, with 32.8 to 38.1&deg;S inside one standard deviation.</li>
+<li><b>One error at its limit.</b> The terminal&rsquo;s offset at +7 Hz moves the best crossing to 31.9&deg;S. At +13 Hz it reaches 28.6&deg;S with a worse fit. Perth&rsquo;s reference record moves it to 29.5&deg;S at +7 Hz and to 39.1&deg;S at &minus;7 Hz.</li>
+<li><b>Two errors together.</b> An offset of +5 Hz with a drift of +6 Hz gives 29.2&deg;S and fits about as well as no error at all.</li>
+<li><b>Errors drawn at random, 400 times.</b> They mostly cancel. 90 per cent of the best crossings fall between 38.7 and 30.0&deg;S. That share follows from the spreads assumed for the draw, and is not a probability of where the aircraft is.</li>
+<li><b>All eight lined up.</b> Crossings from 14 to 42&deg;S remain possible, and 19 to 42&deg;S with every limit halved. That needs the errors to push the same way at once, which is the extreme case.</li>
+<li><b>North.</b> No mix inside these limits brings a northern route close to fitting. North of 18&deg;N the misfit stays above 500, against about 5 for a place that still fits.</li></ul>
+<p>These figures use the 4.3 Hz scatter.</p>
+<p>Small frequency errors that share a direction could move the fitted crossing a long way along the southern arc without spoiling the fit. The satellite data alone do not show whether they did. A shifted setting that fits as well as no error is possible, and no setting here is preferred.</p>
+<p>The shifted crossings near 30&deg;S need about 480 to 500 knots over the ground. Fuel and airspeed could rule out places that the frequencies cannot. That check has not been run.</p></section>
+
+<section class="card" id="bm-section-read"><h2>How to read it</h2><ul>
+<li><b>The arcs do not move.</b> They come from the timing readings (BTO). A frequency error only changes which part of each arc fits. No timing error is included here.</li>
+<li><b>Brightness is for a whole flight.</b> At each place on every arc, that place is held fixed and the rest of the path is solved again. The path has to meet the five timing arcs from 19:41 to 00:11 and the five hourly frequency readings together.</li>
+<li><b>Misfit</b> adds up the squared differences between path and readings, each divided by its normal scatter, with small costs for turning and changing speed. Lower is better.</li>
+<li><b>Full brightness</b> means a place fits as well as the best case with no added error. It halves for every 1.4 of extra misfit. If a setting fits nowhere, every arc fades. Brightness compares fits. It is not a probability.</li>
+<li><b>The 7th arc</b> has no usable cruise frequency of its own. Its shading is the 00:11 path carried on for 8.5 minutes, so descent and glide after that are not included.</li>
+<li><b>18:25 is not drawn.</b> The terminal was still warming up after its restart, so that frequency is not used. The paths only have to be reachable from the area of the last radar contact.</li></ul></section>
+
+<section class="card" id="bm-section-left"><h2>Errors left out, and why</h2><table><thead><tr><th>Error</th><th>Why it has no slider</th></tr></thead><tbody>
+<tr><td>Perth&rsquo;s latitude entered as north</td><td>Real, up to about 115 Hz, and already corrected in Inmarsat&rsquo;s published table.</td></tr>
+<tr><td>Eclipse left out, or counted twice</td><td>Up to 38 Hz. It was missing from the first analysis in March 2014. Inmarsat&rsquo;s comparison with flight MH21, tracked through the eclipse that night, does not allow it now.</td></tr>
+<tr><td>Satellite-to-Perth Doppler left out or doubled, or the table&rsquo;s sign reversed</td><td>74 to 119 Hz by 21:20. The MH21 comparison does not allow it.</td></tr>
+<tr><td>Terminal using frozen or wrong navigation data</td><td>Its Doppler correction would be hundreds of hertz out, which the timing readings do not support.</td></tr>
+<tr><td>Terminal&rsquo;s assumed satellite position half a degree out</td><td>It would show as about 10 Hz on this aircraft&rsquo;s earlier flights to Europe.</td></tr>
+<tr><td>Telephone calls reading differently</td><td>The calls at 18:40 and 23:14 are not among the five readings used here.</td></tr>
+<tr><td>Rounding, source of the satellite orbit, shape of the Earth</td><td>Under 1.5 Hz each, or avoided here.</td></tr></tbody></table></section>
+
+<section class="card" id="bm-section-method"><h2>Method and limits</h2>
+<p><b>Path.</b> The smoothest ground path through the arcs at 35,000 ft, between 330 and 520 knots over the ground. The frequency depends on ground speed and track, so wind does not enter this fit. Wind does matter for the airspeed and fuel a path needs, and neither is worked out here.</p>
+<p><b>Limits on the errors.</b> Fixed on 28 December 2026, before any place on this map was computed, and not changed afterwards.</p>
+<p><b>Checks.</b> The arcs match the Atlas&rsquo;s <a href="reference.html">timing rings</a> at the same height. The solver on this page and a separate Python version agree to 0.001 in misfit on 400 test cases.</p>
+<p><b>Between computed places.</b> The 7th arc is solved at every degree of bearing with a smooth curve between. In 80 random settings that changed brightness by at most 0.3 of a percentage point and the best crossing by 0.01&deg;. A coarser grid is used while a slider moves, then the map redraws.</p>
+<p><b>Assumed, not measured.</b></p><ul>
+<li>Drift of up to 1 Hz an hour, 2 knots of ground-speed error, 100 ft/min of unnoticed climb and 5 minutes of clock error are ordinary sizes chosen for this test.</li>
+<li>Each error grows in proportion to its slider. The clock error is not quite proportional.</li>
+<li>Seven of the eight use sizes in hertz worked out on Inmarsat&rsquo;s published example path. The correction-scale error is worked out on each path.</li>
+<li>The random mixes take half of each limit as one standard deviation, 2.5 Hz for the offset, and leave out Perth&rsquo;s record.</li></ul>
+<p><b>Sources.</b> <a href="https://doi.org/10.1017/S037346331400068X">Ashton and others, The Search for MH370 (2014)</a>, for the frequency model, the ground table and the MH21 comparison. <a href="https://doi.org/10.1007/978-981-10-0379-0">DSTG, Bayesian Methods in the Search for MH370 (2016)</a>, for the scatter and the change of offset between flights. Coastlines: Natural Earth.</p></section>
+
+<section class="card" id="bm-section-files"><h2>Files</h2><ul>
+<li><a href="data/bfo-error-map-20261229/BFO_ERROR_CASES_7TH_ARC.csv">Best 7th-arc crossing for 21 settings (CSV)</a></li>
+<li><a href="data/bfo-error-map-20261229/BFO_FIT_ALONG_ARCS.csv">Fit along every arc for those settings (CSV)</a></li>
+<li><a href="data/bfo-error-map-20261229/BFO_REACH_OF_ALL_ERRORS.csv">Most that any mix allows, place by place (CSV)</a></li>
+<li><a href="data/bfo-error-map-20261229/README.md">What the files contain</a></li></ul>
+<p>Related: <a href="sdu-model.html">Satellite data unit model</a> · <a href="doppler-terminal-reach.html">Doppler and terminal reach</a> · <a href="canonical.html">Canonical data</a></p></section>
+</article>
